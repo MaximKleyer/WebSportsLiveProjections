@@ -1,0 +1,43 @@
+# NHL model configuration. Every tunable parameter lives here (CLAUDE.md rule 4): code reads
+# these values and never hardcodes them or falls back to defaults. The parsed content is
+# hashed into model_version, so changing any value produces a new model_version.
+
+paths:                          # relative paths resolve against the project root
+  db: data/nhl.sqlite
+  raw_cache: data/raw
+  outputs: outputs
+
+ingest:
+  first_season: 20212022        # NHL season id; backfill runs from 2021-22 to the current season
+  game_types: [2, 3]            # 2 = regular season, 3 = playoffs
+
+xg:
+  rebound_window_s: 3           # a shot within 3 s of the previous shot is a rebound
+
+ratings:
+  half_life_games: 30           # exponential decay of past games
+  xg_weight: 0.6                # weight on 5v5 xG (vs actual goals) in the rating input
+  prior_regression: 0.5         # preseason prior: last season's rating regressed 50% to league average
+
+goalie:
+  gsax_prior_shots: 1500        # shrink GSAx per shot toward 0 as if backed by 1,500 league-average shots
+
+score_model:
+  max_goals: 10                 # ScoreDist covers 0..max_goals regulation goals per team
+
+season_sim:
+  n_sims: 10000
+
+standings:
+  points_win: 2
+  points_otl: 1                 # overtime or shootout loss
+
+playoffs:
+  division_qualifiers: 3        # top 3 in each division
+  wildcards_per_conference: 2
+
+betting:
+  vig_removal: multiplicative
+  min_edge: 0.025               # flag bets only when model minus no-vig probability >= 2.5 points
+  kelly_fraction: 0.25
+  max_stake_fraction: 0.02      # per-bet cap, as a fraction of bankroll

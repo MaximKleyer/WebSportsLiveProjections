@@ -1,0 +1,1 @@
+"""Team strength ratings."""
