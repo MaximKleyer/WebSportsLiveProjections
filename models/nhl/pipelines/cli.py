@@ -13,6 +13,7 @@ import typer
 from core.config import PROJECT_ROOT, Config, load_config, model_version
 from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
+from pipelines import backtest_run
 from sports.nhl import ingest as nhl_ingest
 from sports.nhl import verify as nhl_verify
 from sports.nhl import xg as nhl_xg
@@ -143,6 +144,26 @@ def xg(ctx: typer.Context) -> None:
     typer.echo(f"acceptance: {'PASS' if nhl_xg.passed(result) else 'FAIL'}; report and plot in {outputs}")
     if not nhl_xg.passed(result):
         raise typer.Exit(1)
+
+
+@app.command()
+def backtest(ctx: typer.Context, season: Seasons = None) -> None:
+    """Walk-forward predictions for every finished game, stored with the model version."""
+    config: Config = ctx.obj
+    version = model_version(config)
+    with closing(_migrated_db(config)) as conn:
+        finished = [row[0] for row in conn.execute(
+            "SELECT DISTINCT season FROM games WHERE home_score IS NOT NULL ORDER BY season")]
+        unknown = sorted(set(season or []) - set(finished))
+        if unknown:
+            raise typer.BadParameter(f"no finished games in seasons {unknown}", param_hint="--season")
+        summaries = backtest_run.run(conn, config, sorted(season or finished), version)
+    typer.echo(f"model_version {version}")
+    for s in summaries:
+        typer.echo(
+            f"{nhl_xg.season_label(s.season)}  games {s.games:>5}  log loss {s.log_loss:.4f}  accuracy {s.accuracy:.1%}"
+            f"  total goals predicted {s.mean_predicted_total:.2f} vs actual {s.mean_actual_total:.2f}"
+        )
 
 
 def _log_progress() -> None:

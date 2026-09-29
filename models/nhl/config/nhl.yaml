@@ -37,15 +37,33 @@ xg:
   calibration_bins: 20          # equal-count bins in the calibration plot and ECE
 
 ratings:
-  half_life_games: 30           # exponential decay of past games
+  half_life_games: 30           # a game's weight halves every 30 team-games played since it
   xg_weight: 0.6                # weight on 5v5 xG (vs actual goals) in the rating input
   prior_regression: 0.5         # preseason prior: last season's rating regressed 50% to league average
+  prior_games: 20               # the prior counts as 20 games played just before opening night
+  predecessors: {59: 53, 68: 59}  # team_id -> team it continues: Arizona -> Utah Hockey Club -> Utah Mammoth
+  opening_goals_per_game: 2.8   # first season only (nothing earlier): regulation goals per team-game
+  opening_home_advantage: 0.07  # first season only: log home-ice effect
+  solver_tolerance: 1.0e-9      # Newton stops when no parameter moves more than this
+  solver_max_iterations: 50
+
+backtest:
+  as_of_lead_minutes: 60        # a date's games are predicted this long before its first puck drop
 
 goalie:
   gsax_prior_shots: 1500        # shrink GSAx per shot toward 0 as if backed by 1,500 league-average shots
 
 score_model:
   max_goals: 10                 # ScoreDist covers 0..max_goals regulation goals per team
+  regulation_periods: 3
+  empty_net_leads: [1, 2, 3]    # leads an empty-net goal extends by one (97% of empty-net goals, 2021-26)
+  opening_params:               # first season only, before any game has been predicted: neutral
+    correlation: 0.0
+    empty_net: [0.0, 0.0, 0.0]
+    ot_intercept: 0.0
+    ot_slope: 0.0
+    ot_decided: 0.5
+    shootout_home: 0.5
 
 season_sim:
   n_sims: 10000

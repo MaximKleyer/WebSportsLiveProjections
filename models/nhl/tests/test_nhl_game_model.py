@@ -1,0 +1,84 @@
+import numpy as np
+import pytest
+from scipy.special import expit
+
+from core.game_model import derived
+from sports.nhl.game_model import (
+    GameModelError,
+    GameParams,
+    GameRecord,
+    empty_net_rate,
+    fit_game_params,
+    p_home_ot_win,
+    score_distribution,
+)
+
+LEADS = (1, 2, 3)
+PARAMS = GameParams(0.05, (0.45, 0.65, 0.3), 0.05, 0.5, 0.68, 0.5)
+
+
+def record(home: int, away: int, *, lam=(3.0, 2.7), end="REG", home_won=None, en=(0, 0), playoff=False) -> GameRecord:
+    won = home > away if home_won is None else home_won
+    return GameRecord(lam[0], lam[1], home, away, en[0], en[1], end, won, playoff)
+
+
+def simulate(n: int, rho: float, seed: int = 4) -> list[GameRecord]:
+    """Bivariate Poisson regulation scores; ties split 2:1 between OT and shootout."""
+    rng = np.random.default_rng(seed)
+    records = []
+    for index in range(n):
+        lam_home, lam_away = rng.uniform(2.4, 3.4), rng.uniform(2.2, 3.2)
+        shared = rho * np.sqrt(lam_home * lam_away)
+        common = rng.poisson(shared)
+        home, away = rng.poisson(lam_home - shared) + common, rng.poisson(lam_away - shared) + common
+        end = "REG" if home != away else ("OT" if index % 3 else "SO")
+        home_won = home > away if end == "REG" else bool(rng.uniform() < expit(0.1 + 0.8 * (lam_home - lam_away)))
+        records.append(record(home, away, lam=(lam_home, lam_away), end=end, home_won=home_won))
+    return records
+
+
+def test_correlation_is_recovered() -> None:
+    params = fit_game_params(simulate(6000, rho=0.10), LEADS)
+    assert params.correlation == pytest.approx(0.10, abs=0.03)
+
+
+def test_independent_scores_fit_near_zero_correlation() -> None:
+    assert fit_game_params(simulate(6000, rho=0.0), LEADS).correlation < 0.03
+
+
+def test_empty_net_rates_are_frequencies_by_lead() -> None:
+    records = [
+        record(3, 2, en=(1, 0)), record(2, 3, en=(0, 0)),  # one-goal leads: one of two extended
+        record(4, 2, en=(1, 0)), record(1, 3, en=(0, 1)), record(5, 3, en=(0, 0)),  # two-goal: two of three
+        record(2, 2, end="OT", home_won=True),
+    ]
+    assert [empty_net_rate(records, lead) for lead in LEADS] == pytest.approx([0.5, 2 / 3, 0.0])
+
+
+def test_overtime_and_shootout_rates() -> None:
+    params = fit_game_params(simulate(6000, rho=0.0), LEADS)
+    assert params.ot_slope > 0  # the stronger team wins overtime more often
+    assert params.ot_decided == pytest.approx(2 / 3, abs=0.03)
+    assert params.shootout_home == pytest.approx(0.5, abs=0.1)
+
+
+def test_fitting_needs_overtime_and_shootouts() -> None:
+    with pytest.raises(GameModelError):
+        fit_game_params([record(3, 2), record(1, 4)], LEADS)
+
+
+def test_playoff_overtime_has_no_shootout() -> None:
+    overtime = float(expit(PARAMS.ot_intercept + PARAMS.ot_slope * 0.4))
+    assert p_home_ot_win(3.2, 2.8, PARAMS, playoff=True) == pytest.approx(overtime)
+    assert p_home_ot_win(3.2, 2.8, PARAMS, playoff=False) == pytest.approx(0.68 * overtime + 0.32 * 0.5)
+
+
+def test_score_distribution_adds_empty_net_goals_to_leads() -> None:
+    no_empty_net = GameParams(0.05, (0.0, 0.0, 0.0), 0.05, 0.5, 0.68, 0.5)
+    base = score_distribution(3.0, 2.8, no_empty_net, playoff=False, max_goals=10, empty_net_leads=LEADS)
+    with_en = score_distribution(3.0, 2.8, PARAMS, playoff=False, max_goals=10, empty_net_leads=LEADS)
+    assert derived.p_regulation_tie(with_en) == pytest.approx(derived.p_regulation_tie(base))  # ties untouched
+    assert derived.expected_total(with_en) > derived.expected_total(base)
+    one_goal = lambda d: sum(d.p_reg[i + 1, i] + d.p_reg[i, i + 1] for i in range(10))  # noqa: E731
+    # Leads already at the "10 or more" boundary stay put, a ~1e-6 exception.
+    assert one_goal(with_en) == pytest.approx(one_goal(base) * (1 - 0.45), rel=1e-4)

@@ -3,11 +3,14 @@
 import hashlib
 import re
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
+
+import pandas as pd
 
 from core.config import PROJECT_ROOT
 
@@ -63,6 +66,13 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
+
+
+def frame(conn: sqlite3.Connection, sql: str, params: Mapping[str, Any] | None = None) -> pd.DataFrame:
+    """Run a query and return its rows as a DataFrame with the query's column names."""
+    cursor = conn.execute(sql, params or {})
+    columns = [column[0] for column in cursor.description]
+    return pd.DataFrame([tuple(row) for row in cursor], columns=columns)
 
 
 @contextmanager
