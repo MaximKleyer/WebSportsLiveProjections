@@ -10,6 +10,16 @@ paths:                          # relative paths resolve against the project roo
 ingest:
   first_season: 20212022        # NHL season id; backfill runs from 2021-22 to the current season
   game_types: [2, 3]            # 2 = regular season, 3 = playoffs
+  web_api: https://api-web.nhle.com/v1
+  stats_api: https://api.nhle.com/stats/rest/en
+  workers: 4                    # concurrent boxscore/play-by-play downloads
+  progress_every: 250           # log download progress every N games
+  http:
+    timeout_s: 30
+    max_retries: 6
+    backoff_base_s: 1.0         # retry k sleeps up to min(backoff_max_s, backoff_base_s * 2**k)
+    backoff_max_s: 60
+    min_interval_s: 0.1         # minimum spacing between requests across workers (<= 10 req/s)
 
 xg:
   rebound_window_s: 3           # a shot within 3 s of the previous shot is a rebound
@@ -35,6 +45,7 @@ standings:
 playoffs:
   division_qualifiers: 3        # top 3 in each division
   wildcards_per_conference: 2
+  series_best_of: 7
 
 betting:
   vig_removal: multiplicative

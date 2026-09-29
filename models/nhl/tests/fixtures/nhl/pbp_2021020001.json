@@ -1,0 +1,2389 @@
+{
+ "id": 2021020001,
+ "season": 20212022,
+ "gameType": 2,
+ "gameState": "OFF",
+ "gameOutcome": {
+  "lastPeriodType": "REG"
+ },
+ "homeTeam": {
+  "id": 14,
+  "abbrev": "TBL",
+  "placeName": {
+   "default": "Tampa Bay"
+  },
+  "commonName": {
+   "default": "Lightning"
+  },
+  "score": 2,
+  "sog": 28
+ },
+ "awayTeam": {
+  "id": 5,
+  "abbrev": "PIT",
+  "placeName": {
+   "default": "Pittsburgh"
+  },
+  "commonName": {
+   "default": "Penguins"
+  },
+  "score": 6,
+  "sog": 35
+ },
+ "plays": [
+  {
+   "eventId": 51,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "00:00",
+   "situationCode": "1551",
+   "typeDescKey": "period-start",
+   "sortOrder": 8
+  },
+  {
+   "eventId": 54,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:03",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 18,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8474564,
+    "shotType": "wrist",
+    "xCoord": 61,
+    "yCoord": -32,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 56,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:25",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 24,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8474567,
+    "xCoord": 60,
+    "yCoord": -17,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 57,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:44",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 28,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8476934,
+    "shotType": "wrist",
+    "xCoord": -65,
+    "yCoord": 19,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 58,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:01",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 31,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8480172,
+    "shotType": "wrist",
+    "xCoord": -8,
+    "yCoord": -27,
+    "zoneCode": "N"
+   }
+  },
+  {
+   "eventId": 60,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:47",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 39,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478046,
+    "shotType": "wrist",
+    "xCoord": -60,
+    "yCoord": -4,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 62,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "03:07",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 42,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8476292,
+    "shotType": "wrist",
+    "xCoord": 63,
+    "yCoord": 4,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 17,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "03:11",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 43,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8478416,
+    "xCoord": 52,
+    "yCoord": -21,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 64,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "03:33",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 47,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8478542,
+    "xCoord": -71,
+    "yCoord": 11,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 66,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "04:32",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 56,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478017,
+    "shotType": "wrist",
+    "xCoord": -63,
+    "yCoord": -33,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 68,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "04:39",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 60,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478866,
+    "shotType": "slap",
+    "xCoord": -61,
+    "yCoord": -10,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 70,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:11",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 66,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "wrist",
+    "xCoord": 64,
+    "yCoord": 31,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 71,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:18",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 67,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8480172,
+    "xCoord": 76,
+    "yCoord": -1,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 24,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:18",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 68,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475810,
+    "shotType": "backhand",
+    "xCoord": -75,
+    "yCoord": -9,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 73,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:45",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 77,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8482055,
+    "shotType": "wrist",
+    "xCoord": -73,
+    "yCoord": 12,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 74,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:53",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 78,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8471724,
+    "xCoord": -76,
+    "yCoord": 1,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 75,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "06:04",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 81,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8470619,
+    "shotType": "wrist",
+    "xCoord": -66,
+    "yCoord": -17,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 77,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "06:47",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 89,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8477953,
+    "shotType": "wrist",
+    "xCoord": -58,
+    "yCoord": 7,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 79,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "07:20",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 94,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8471724,
+    "shotType": "tip-in",
+    "xCoord": -72,
+    "yCoord": 0,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 81,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "08:10",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 102,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8477244,
+    "xCoord": -73,
+    "yCoord": 9,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 34,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "08:18",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 103,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8477244,
+    "shotType": "snap",
+    "xCoord": -32,
+    "yCoord": 35,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 83,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:55",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 127,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478866,
+    "shotType": "wrist",
+    "xCoord": -81,
+    "yCoord": -4,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 85,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "12:00",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 137,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8478519,
+    "xCoord": 75,
+    "yCoord": -4,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 87,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "12:15",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 142,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "wrist",
+    "xCoord": 48,
+    "yCoord": 34,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 88,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "12:26",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 144,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8470604,
+    "shotType": "wrist",
+    "xCoord": -48,
+    "yCoord": 4,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 89,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "12:31",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 146,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "wrist",
+    "xCoord": 49,
+    "yCoord": 28,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 90,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "12:36",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 148,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8470604,
+    "xCoord": -82,
+    "yCoord": 8,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 92,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "13:29",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 157,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8476927,
+    "shotType": "wrist",
+    "xCoord": -61,
+    "yCoord": 33,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 93,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "14:16",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 163,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8479525,
+    "shotType": "snap",
+    "xCoord": 63,
+    "yCoord": 6,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 95,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:38",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 177,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475208,
+    "shotType": "slap",
+    "xCoord": -37,
+    "yCoord": -31,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 96,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:51",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 179,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8471724,
+    "shotType": "wrist",
+    "xCoord": -42,
+    "yCoord": 30,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 97,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "16:03",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 180,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478416,
+    "shotType": "slap",
+    "xCoord": 41,
+    "yCoord": 8,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 98,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "17:39",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 193,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8470621,
+    "xCoord": 72,
+    "yCoord": 4,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 100,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "17:45",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 194,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8479410,
+    "xCoord": 76,
+    "yCoord": -1,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 252,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "18:30",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 202,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475722,
+    "shotType": "wrist",
+    "xCoord": -75,
+    "yCoord": 28,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 253,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "18:41",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 203,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478542,
+    "shotType": "wrist",
+    "xCoord": -81,
+    "yCoord": 3,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 255,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:39",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 211,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478416,
+    "shotType": "slap",
+    "xCoord": 51,
+    "yCoord": -15,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 257,
+   "periodDescriptor": {
+    "number": 1,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:51",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 216,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475810,
+    "shotType": "wrist",
+    "xCoord": -50,
+    "yCoord": 24,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 258,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "00:00",
+   "situationCode": "1551",
+   "typeDescKey": "period-start",
+   "sortOrder": 224
+  },
+  {
+   "eventId": 260,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "00:12",
+   "situationCode": "1551",
+   "typeDescKey": "goal",
+   "sortOrder": 227,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "scoringPlayerId": 8478046,
+    "shotType": "snap",
+    "xCoord": 74,
+    "yCoord": -9,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 263,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:41",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 237,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8477969,
+    "xCoord": 56,
+    "yCoord": 14,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 264,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:04",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 241,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8471724,
+    "shotType": "wrist",
+    "xCoord": 54,
+    "yCoord": -7,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 265,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:18",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 243,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475208,
+    "shotType": "wrist",
+    "xCoord": 61,
+    "yCoord": 3,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 266,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:26",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 245,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475208,
+    "shotType": "wrist",
+    "xCoord": 70,
+    "yCoord": 16,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 267,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "03:13",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 251,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8479525,
+    "xCoord": -82,
+    "yCoord": -14,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 269,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "03:45",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 258,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478043,
+    "shotType": "wrist",
+    "xCoord": 71,
+    "yCoord": 9,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 270,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "04:11",
+   "situationCode": "1551",
+   "typeDescKey": "goal",
+   "sortOrder": 262,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "scoringPlayerId": 8470619,
+    "shotType": "wrist",
+    "xCoord": 72,
+    "yCoord": 2,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 272,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "04:39",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 267,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8477930,
+    "shotType": "backhand",
+    "xCoord": -80,
+    "yCoord": 4,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 273,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "04:50",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 268,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "wrist",
+    "xCoord": -37,
+    "yCoord": -19,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 274,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:08",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 272,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "wrist",
+    "xCoord": 31,
+    "yCoord": -20,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 276,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:34",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 279,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475810,
+    "shotType": "wrist",
+    "xCoord": 76,
+    "yCoord": 23,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 277,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "06:11",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 283,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8474567,
+    "shotType": "slap",
+    "xCoord": -37,
+    "yCoord": -14,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 278,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "07:05",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 289,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478542,
+    "shotType": "wrist",
+    "xCoord": 57,
+    "yCoord": 29,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 279,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "07:29",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 292,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478416,
+    "shotType": "wrist",
+    "xCoord": -45,
+    "yCoord": 9,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 280,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "07:30",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 293,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8474151,
+    "shotType": "slap",
+    "xCoord": -53,
+    "yCoord": -19,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 283,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "08:42",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 308,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478046,
+    "shotType": "wrap-around",
+    "xCoord": 83,
+    "yCoord": 6,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 285,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "09:00",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 312,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478046,
+    "shotType": "wrist",
+    "xCoord": 74,
+    "yCoord": 10,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 286,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "09:45",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 319,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475722,
+    "shotType": "wrist",
+    "xCoord": 79,
+    "yCoord": 13,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 287,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:17",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 323,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475722,
+    "shotType": "snap",
+    "xCoord": 74,
+    "yCoord": 9,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 289,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:30",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 328,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8476453,
+    "shotType": "wrist",
+    "xCoord": -59,
+    "yCoord": 24,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 290,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:32",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 329,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8475167,
+    "xCoord": -80,
+    "yCoord": -2,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 292,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "11:06",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 335,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8476934,
+    "xCoord": 79,
+    "yCoord": 0,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 293,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "11:18",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 337,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8476934,
+    "shotType": "deflected",
+    "xCoord": 66,
+    "yCoord": -1,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 294,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "12:09",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 343,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8477930,
+    "xCoord": -77,
+    "yCoord": -17,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 296,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "13:16",
+   "situationCode": "1451",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 357,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478010,
+    "shotType": "wrist",
+    "xCoord": -72,
+    "yCoord": 5,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 297,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "13:24",
+   "situationCode": "1451",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 358,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478010,
+    "shotType": "wrist",
+    "xCoord": -66,
+    "yCoord": 2,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 300,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "14:58",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 370,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "slap",
+    "xCoord": -45,
+    "yCoord": 31,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 451,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:00",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 371,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8473986,
+    "shotType": "wrist",
+    "xCoord": -77,
+    "yCoord": -2,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 452,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:01",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 372,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478010,
+    "shotType": "backhand",
+    "xCoord": -81,
+    "yCoord": 6,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 454,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:21",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 377,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8478010,
+    "xCoord": -78,
+    "yCoord": 2,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 455,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:45",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 380,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8476292,
+    "shotType": "wrist",
+    "xCoord": -53,
+    "yCoord": -19,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 457,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "17:25",
+   "situationCode": "1541",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 392,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8478472,
+    "xCoord": -77,
+    "yCoord": 7,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 459,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "18:03",
+   "situationCode": "1541",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 400,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8478542,
+    "xCoord": 79,
+    "yCoord": 0,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 460,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "18:49",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 405,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8476927,
+    "shotType": "wrist",
+    "xCoord": 80,
+    "yCoord": 12,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 461,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:01",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 406,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8478416,
+    "xCoord": -77,
+    "yCoord": -1,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 463,
+   "periodDescriptor": {
+    "number": 2,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:56",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 412,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475208,
+    "shotType": "wrist",
+    "xCoord": 30,
+    "yCoord": 27,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 464,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "00:00",
+   "situationCode": "1551",
+   "typeDescKey": "period-start",
+   "sortOrder": 420
+  },
+  {
+   "eventId": 466,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "00:12",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 422,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478519,
+    "shotType": "wrist",
+    "xCoord": 74,
+    "yCoord": -20,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 467,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "00:45",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 426,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "slap",
+    "xCoord": 39,
+    "yCoord": 21,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 468,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:03",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 430,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8480172,
+    "shotType": "wrist",
+    "xCoord": 48,
+    "yCoord": -33,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 470,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:38",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 434,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8476927,
+    "shotType": "wrist",
+    "xCoord": -53,
+    "yCoord": 5,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 472,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:44",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 439,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8477244,
+    "shotType": "wrist",
+    "xCoord": -42,
+    "yCoord": 30,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 474,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "01:52",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 442,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478017,
+    "shotType": "snap",
+    "xCoord": -81,
+    "yCoord": -2,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 477,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "02:56",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 452,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8474151,
+    "shotType": "slap",
+    "xCoord": 40,
+    "yCoord": 28,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 481,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "03:25",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 462,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8482055,
+    "shotType": "wrist",
+    "xCoord": -83,
+    "yCoord": 18,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 483,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "05:39",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 479,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8476292,
+    "shotType": "wrist",
+    "xCoord": 56,
+    "yCoord": 5,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 485,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "06:27",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 486,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8474567,
+    "xCoord": 56,
+    "yCoord": -12,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 486,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "06:40",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 489,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8479410,
+    "shotType": "wrist",
+    "xCoord": 63,
+    "yCoord": 18,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 487,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "06:49",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 490,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8474567,
+    "xCoord": 54,
+    "yCoord": -5,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 488,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "07:27",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 496,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478017,
+    "shotType": "wrist",
+    "xCoord": -42,
+    "yCoord": 4,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 489,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "07:34",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 497,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8477244,
+    "xCoord": -79,
+    "yCoord": 2,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 490,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "08:08",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 503,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8474151,
+    "shotType": "slap",
+    "xCoord": 60,
+    "yCoord": 32,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 500,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:11",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 521,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8482055,
+    "shotType": "wrist",
+    "xCoord": -61,
+    "yCoord": 14,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 492,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:14",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 522,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478507,
+    "shotType": "wrist",
+    "xCoord": -61,
+    "yCoord": -9,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 493,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:22",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 523,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8478507,
+    "xCoord": -80,
+    "yCoord": 3,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 495,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "10:48",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 528,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8475722,
+    "shotType": "wrist",
+    "xCoord": -73,
+    "yCoord": -14,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 496,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "11:32",
+   "situationCode": "1551",
+   "typeDescKey": "goal",
+   "sortOrder": 533,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "scoringPlayerId": 8478866,
+    "shotType": "wrist",
+    "xCoord": -52,
+    "yCoord": 29,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 498,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "11:40",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 537,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8475167,
+    "shotType": "wrist",
+    "xCoord": -8,
+    "yCoord": 35,
+    "zoneCode": "N"
+   }
+  },
+  {
+   "eventId": 499,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "11:46",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 539,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8480172,
+    "shotType": "wrist",
+    "xCoord": 40,
+    "yCoord": -24,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 652,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "11:52",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 544,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "shootingPlayerId": 8480172,
+    "xCoord": 60,
+    "yCoord": 0,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 653,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "12:27",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 549,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8478866,
+    "shotType": "wrist",
+    "xCoord": -53,
+    "yCoord": -28,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 656,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "13:48",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 562,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8474151,
+    "shotType": "snap",
+    "xCoord": 72,
+    "yCoord": 34,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 658,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "14:18",
+   "situationCode": "1560",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 569,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8473986,
+    "shotType": "tip-in",
+    "xCoord": 84,
+    "yCoord": -5,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 660,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "14:23",
+   "situationCode": "1560",
+   "typeDescKey": "goal",
+   "sortOrder": 573,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "scoringPlayerId": 8478519,
+    "shotType": "tip-in",
+    "xCoord": 75,
+    "yCoord": 1,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 662,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "14:53",
+   "situationCode": "1560",
+   "typeDescKey": "goal",
+   "sortOrder": 578,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "scoringPlayerId": 8476927,
+    "shotType": "wrist",
+    "xCoord": -63,
+    "yCoord": 14,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 664,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:31",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 582,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8478507,
+    "xCoord": -51,
+    "yCoord": 11,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 665,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "15:40",
+   "situationCode": "1551",
+   "typeDescKey": "blocked-shot",
+   "sortOrder": 584,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "shootingPlayerId": 8475810,
+    "xCoord": -51,
+    "yCoord": 19,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 668,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "16:35",
+   "situationCode": "1560",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 597,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478010,
+    "shotType": "wrist",
+    "xCoord": 78,
+    "yCoord": 2,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 669,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "16:49",
+   "situationCode": "1560",
+   "typeDescKey": "goal",
+   "sortOrder": 598,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "scoringPlayerId": 8473986,
+    "shotType": "snap",
+    "xCoord": 69,
+    "yCoord": 10,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 671,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "17:21",
+   "situationCode": "1560",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 603,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8479525,
+    "shotType": "wrist",
+    "xCoord": 53,
+    "yCoord": 1,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 672,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "17:35",
+   "situationCode": "1560",
+   "typeDescKey": "goal",
+   "sortOrder": 604,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "scoringPlayerId": 8478542,
+    "shotType": "wrist",
+    "xCoord": 31,
+    "yCoord": 32,
+    "zoneCode": "D"
+   }
+  },
+  {
+   "eventId": 674,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "18:11",
+   "situationCode": "1560",
+   "typeDescKey": "goal",
+   "sortOrder": 611,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "scoringPlayerId": 8475810,
+    "shotType": "wrist",
+    "xCoord": 24,
+    "yCoord": 10,
+    "zoneCode": "N"
+   }
+  },
+  {
+   "eventId": 677,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:04",
+   "situationCode": "1551",
+   "typeDescKey": "missed-shot",
+   "sortOrder": 618,
+   "details": {
+    "eventOwnerTeamId": 5,
+    "goalieInNetId": 8476883,
+    "shootingPlayerId": 8482055,
+    "shotType": "wrist",
+    "xCoord": -75,
+    "yCoord": -23,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 680,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:40",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 627,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478416,
+    "shotType": "slap",
+    "xCoord": 45,
+    "yCoord": 2,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 681,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:48",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 628,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8479525,
+    "shotType": "wrist",
+    "xCoord": 56,
+    "yCoord": 29,
+    "zoneCode": "O"
+   }
+  },
+  {
+   "eventId": 682,
+   "periodDescriptor": {
+    "number": 3,
+    "periodType": "REG",
+    "maxRegulationPeriods": 3
+   },
+   "timeInPeriod": "19:55",
+   "situationCode": "1551",
+   "typeDescKey": "shot-on-goal",
+   "sortOrder": 629,
+   "details": {
+    "eventOwnerTeamId": 14,
+    "goalieInNetId": 8477465,
+    "shootingPlayerId": 8478416,
+    "shotType": "slap",
+    "xCoord": 37,
+    "yCoord": -28,
+    "zoneCode": "O"
+   }
+  }
+ ]
+}
