@@ -15,6 +15,7 @@ from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
 from sports.nhl import ingest as nhl_ingest
 from sports.nhl import verify as nhl_verify
+from sports.nhl import xg as nhl_xg
 
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "nhl.yaml"
 
@@ -116,6 +117,31 @@ def verify(ctx: typer.Context, season: Seasons = None) -> None:
     failed = [check for check in checks if check.acceptance and not check.passed]
     typer.echo(f"acceptance: {len(failed)} of {sum(check.acceptance for check in checks)} checks failed")
     if failed:
+        raise typer.Exit(1)
+
+
+@app.command()
+def xg(ctx: typer.Context) -> None:
+    """Fit walk-forward xG models, score every shot, and report held-out log loss vs a distance-only baseline."""
+    config: Config = ctx.obj
+    version = model_version(config)
+    spec = nhl_xg.XgSpec.from_config(config)
+    with closing(_migrated_db(config)) as conn:
+        result = nhl_xg.run(conn, spec, model_version=version, n_bins=config["xg.calibration_bins"])
+    if not result.evaluations:
+        typer.echo("no season has an earlier season to train on; ingest at least two seasons", err=True)
+        raise typer.Exit(1)
+    outputs = config.path("paths.outputs")
+    outputs.mkdir(parents=True, exist_ok=True)
+    (outputs / "xg_report.md").write_text(nhl_xg.report_markdown(result, version), encoding="utf-8")
+    (outputs / "xg_calibration.svg").write_text(nhl_xg.calibration_svg(result), encoding="utf-8")
+    for e in result.evaluations:
+        typer.echo(
+            f"{nhl_xg.season_label(e.season)}  shots {e.shots:>7,}  log loss {e.log_loss:.4f}"
+            f"  distance-only {e.baseline_log_loss:.4f}  ECE {e.ece:.2%}"
+        )
+    typer.echo(f"acceptance: {'PASS' if nhl_xg.passed(result) else 'FAIL'}; report and plot in {outputs}")
+    if not nhl_xg.passed(result):
         raise typer.Exit(1)
 
 

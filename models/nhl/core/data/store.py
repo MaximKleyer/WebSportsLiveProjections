@@ -1,7 +1,7 @@
 """Typed rows for the core tables, idempotent upserts, and derived schedule columns."""
 
 import sqlite3
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import astuple, dataclass, fields
 from datetime import date
 
@@ -63,7 +63,31 @@ class GoalieStartRow:
     snapshot_ts: str
 
 
-Row = TeamRow | GameRow | TeamGameStatsRow | GoalieGameRow | GoalieStartRow
+@dataclass(frozen=True)
+class ShotRow:
+    """An unblocked attempt. The xg column is written by the xG model."""
+
+    game_id: int
+    event_id: int
+    team_id: int
+    shooter_id: int | None
+    goalie_id: int | None
+    period: int
+    period_time_s: int
+    event_type: str
+    x: float | None
+    y: float | None
+    shot_type: str | None
+    shooter_skaters: int | None
+    defender_skaters: int | None
+    empty_net: int
+    prev_shot_gap_s: int | None
+    prev_event_gap_s: int | None
+    prev_event_x: float | None
+    prev_event_type: str | None
+
+
+Row = TeamRow | GameRow | TeamGameStatsRow | GoalieGameRow | GoalieStartRow | ShotRow
 
 # Row type -> (table, conflict key).
 _TABLES: dict[type, tuple[str, tuple[str, ...]]] = {
@@ -72,10 +96,11 @@ _TABLES: dict[type, tuple[str, tuple[str, ...]]] = {
     TeamGameStatsRow: ("team_game_stats", ("game_id", "team_id")),
     GoalieGameRow: ("goalie_games", ("game_id", "goalie_id")),
     GoalieStartRow: ("goalie_starts", ("game_id", "team_id", "status", "snapshot_ts")),
+    ShotRow: ("shots", ("game_id", "event_id")),
 }
 
 # Tables that reference games; a game referenced by any of them is never deleted.
-_GAME_REFERENCES = ("team_game_stats", "goalie_games", "goalie_starts", "market_lines", "predictions")
+_GAME_REFERENCES = ("team_game_stats", "goalie_games", "goalie_starts", "shots", "market_lines", "predictions")
 
 
 def upsert(conn: sqlite3.Connection, rows: Sequence[Row]) -> None:
@@ -98,6 +123,17 @@ def upsert(conn: sqlite3.Connection, rows: Sequence[Row]) -> None:
         f" ON CONFLICT ({', '.join(key)}) DO UPDATE SET {updates}",
         [astuple(row) for row in rows],
     )
+
+
+def sync_shots(conn: sqlite3.Connection, shots_by_game: Mapping[int, Sequence[ShotRow]]) -> None:
+    """Make each game's stored shots match `shots_by_game`, keeping xG on unchanged events."""
+    for game_id, shots in shots_by_game.items():
+        keep = [shot.event_id for shot in shots]
+        conn.execute(
+            f"DELETE FROM shots WHERE game_id = ? AND event_id NOT IN ({', '.join('?' * len(keep))})",
+            (game_id, *keep),
+        )
+        upsert(conn, shots)
 
 
 def update_rest_days(conn: sqlite3.Connection, season: int) -> None:

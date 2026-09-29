@@ -33,6 +33,8 @@ SPEC_COLUMNS = {
         "closing_price", "result", "clv",
     ],
 }
+# Tables beyond the spec, each added deliberately: migration bookkeeping and the xG model's inputs.
+EXTENSION_TABLES = {"schema_migrations", "shots", "xg_models"}
 
 GAME_ID = 2024020001
 START_TS = "2024-10-08T23:00:00Z"
@@ -85,7 +87,7 @@ def test_schema_matches_spec(conn: sqlite3.Connection) -> None:
             "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
         )
     }
-    assert tables == set(SPEC_COLUMNS) | {"schema_migrations"}
+    assert tables == set(SPEC_COLUMNS) | EXTENSION_TABLES
     for table, columns in SPEC_COLUMNS.items():
         assert [row["name"] for row in conn.execute(f"PRAGMA table_info({table})")] == columns
 

@@ -22,7 +22,19 @@ ingest:
     min_interval_s: 0.1         # minimum spacing between requests across workers (<= 10 req/s)
 
 xg:
-  rebound_window_s: 3           # a shot within 3 s of the previous shot is a rebound
+  rebound_window_s: 3           # an attempt within 3 s of the same team's previous attempt is a rebound
+  rush_window_s: 4              # an attempt within 4 s of an event outside the offensive zone is a rush
+  rush_triggers: [hit, giveaway, takeaway, blocked-shot, missed-shot, shot-on-goal]  # not faceoffs
+  goal_line_x: 89               # rink geometry in feet: the nets sit at x = +/-89
+  blue_line_x: 25               # the offensive zone starts at x = 25
+  skaters: [3, 6]               # skaters per side the model covers; penalty shots fall outside
+  distance_knots_ft: [5, 10, 15, 20, 30, 45, 60]
+  angle_knots_deg: [15, 30, 45, 60, 80]
+  shot_types: [wrist, snap, slap, tip-in, backhand, deflected, wrap-around]  # first is the reference
+  strength_states: ["5v5", "5v4", "4v5", "4v4", "3v3", "5v3", "6v5", "6v4"]  # first is the reference
+  min_term_shots: 200           # model terms seen on fewer training shots are dropped (avoids separation)
+  season_half_life: 1.0         # training weight halves per season back; shot recording drifts year to year
+  calibration_bins: 20          # equal-count bins in the calibration plot and ECE
 
 ratings:
   half_life_games: 30           # exponential decay of past games

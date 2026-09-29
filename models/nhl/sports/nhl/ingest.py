@@ -24,19 +24,20 @@ from core.data.store import (
     GameRow,
     GoalieGameRow,
     GoalieStartRow,
+    ShotRow,
     TeamGameStatsRow,
     TeamRow,
     prune_unscheduled_games,
+    sync_shots,
     update_rest_days,
     upsert,
 )
+from sports.nhl.shots import SHOOTOUT, UNBLOCKED, clock_seconds, parse_shots
 
 log = logging.getLogger(__name__)
 
 OFFICIAL = "OFF"  # gameState once the league has made the result official
 FINISHED_STATES = frozenset({"FINAL", OFFICIAL})
-SHOOTOUT = "SO"
-SHOT_EVENTS = frozenset({"shot-on-goal", "missed-shot", "goal"})
 ALL_ROWS = -1  # stats API `limit` value that returns every row in one response
 
 
@@ -149,6 +150,7 @@ class PlayByPlay:
     goals: Counter[int]  # outside the shootout
     empty_net_goals: Counter[int]
     first_goalie: dict[int, int]  # defending team -> first goalie seen in its net
+    shots: tuple[ShotRow, ...]  # unblocked attempts outside the shootout
 
 
 @dataclass(frozen=True)
@@ -228,15 +230,10 @@ def _goalie_line(team_id: int, goalie: dict[str, Any]) -> GoalieLine:
         team_id=team_id,
         goalie_id=goalie["playerId"],
         starter=bool(goalie.get("starter", False)),
-        toi=_seconds(goalie["toi"]),
+        toi=clock_seconds(goalie["toi"]),
         shots_against=goalie["shotsAgainst"],
         goals_against=goalie["goalsAgainst"],
     )
-
-
-def _seconds(clock: str) -> int:
-    minutes, seconds = clock.split(":")
-    return int(minutes) * 60 + int(seconds)
 
 
 def parse_play_by_play(payload: dict[str, Any]) -> PlayByPlay:
@@ -245,7 +242,7 @@ def parse_play_by_play(payload: dict[str, Any]) -> PlayByPlay:
     empty_net: Counter[int] = Counter()
     first_goalie: dict[int, int] = {}
     for play in sorted(payload["plays"], key=lambda play: play["sortOrder"]):
-        if play["typeDescKey"] not in SHOT_EVENTS or play["periodDescriptor"]["periodType"] == SHOOTOUT:
+        if play["typeDescKey"] not in UNBLOCKED or play["periodDescriptor"]["periodType"] == SHOOTOUT:
             continue
         details = play["details"]
         shooter = details["eventOwnerTeamId"]
@@ -256,7 +253,7 @@ def parse_play_by_play(payload: dict[str, Any]) -> PlayByPlay:
             goals[shooter] += 1
             if goalie is None:
                 empty_net[shooter] += 1
-    return PlayByPlay(goals, empty_net, first_goalie)
+    return PlayByPlay(goals, empty_net, first_goalie, tuple(parse_shots(payload)))
 
 
 def parse_special_teams(
@@ -293,12 +290,13 @@ class GameRecords:
     stats: list[TeamGameStatsRow]
     goalies: list[GoalieGameRow]
     starts: list[GoalieStartRow]
+    shots: list[ShotRow]
 
 
 def game_records(
     game: GameRow, box: Boxscore, pbp: PlayByPlay, special: dict[tuple[int, int], SpecialTeams]
 ) -> GameRecords:
-    """team_game_stats, goalie_games and actual-starter rows for one finished game."""
+    """team_game_stats, goalie_games, actual-starter and shot rows for one finished game."""
     goals = goals_excluding_shootout(box)
     starters = actual_starters(box, pbp)
     stats = [_team_stats(game.game_id, team_id, goals, box, special) for team_id in (box.home_id, box.away_id)]
@@ -313,7 +311,7 @@ def game_records(
         GoalieStartRow(game.game_id, team_id, goalie_id, "actual", game.start_ts)
         for team_id, goalie_id in starters.items()
     ]
-    return GameRecords(stats, goalies, starts)
+    return GameRecords(stats, goalies, starts, list(pbp.shots))
 
 
 def _team_stats(
@@ -415,7 +413,7 @@ def ingest_season(
     workers: int,
     progress_every: int,
 ) -> SeasonResult:
-    """Load one season's teams, games, team stats, goalie games and actual starters."""
+    """Load one season's teams, games, team stats, goalie games, actual starters and shots."""
     schedule = season_schedule(api, season, game_types)
     result = SeasonResult(season, scheduled=len(schedule))
     log.info("%d: %d scheduled games", season, len(schedule))
@@ -429,6 +427,7 @@ def ingest_season(
     finished = [scheduled for scheduled in schedule if scheduled.finished]
     special = season_special_teams(api, season, game_types, settled)
     stats, goalies, starts = [], [], []
+    shots: dict[int, list[ShotRow]] = {}
     for scheduled, outcome in fetch_game_details(api, finished, workers, progress_every):
         if isinstance(outcome, Exception):
             result.failed[scheduled.game.game_id] = repr(outcome)
@@ -441,11 +440,13 @@ def ingest_season(
         stats += records.stats
         goalies += records.goalies
         starts += records.starts
+        shots[scheduled.game.game_id] = records.shots
     result.finished = len(finished) - len(result.failed)
     with db.transaction(conn):
         upsert(conn, stats)
         upsert(conn, goalies)
         upsert(conn, starts)
+        sync_shots(conn, shots)
         update_rest_days(conn, season)
     return result
 
