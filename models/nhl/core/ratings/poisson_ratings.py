@@ -12,6 +12,11 @@ maximizes a weighted Poisson log-likelihood over three kinds of observations:
 Every observation is down-weighted by 0.5 ** (age / half_life_games), with age in team-games
 played since it. The prior sits before the season's first game, so its weight fades as games
 accumulate.
+
+The fit maximizes a likelihood that includes the prior's pseudo-games, so it is a posterior
+mode. `ratings_posterior` gives the ratings' uncertainty as the normal approximation around it
+(Laplace): its covariance is the inverse of the log-likelihood's curvature at the fit. Decayed
+games inform it less, so a rating resting on old games is less certain.
 """
 
 import math
@@ -20,6 +25,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from scipy.linalg import solve_triangular
 
 OBSERVATION_COLUMNS = ("attacker", "defender", "is_home", "goals", "xg", "age_games")
 
@@ -56,11 +62,11 @@ class Ratings:
     home: float
     xg_intercept: float | None = None  # log xG per team-game on the same footing; None without xG
 
-    def expected_goals(self, home_id: int, away_id: int) -> tuple[float, float]:
-        """Poisson means (home, away) for a game between two rated teams."""
+    def expected_goals(self, home_id: int, away_id: int, neutral: bool = False) -> tuple[float, float]:
+        """Poisson means (home, away) for a game between two rated teams; no home ice at a neutral site."""
         home, away = self.teams.index(home_id), self.teams.index(away_id)
         return (
-            float(np.exp(self.intercept + self.home + self.offense[home] - self.defense[away])),
+            float(np.exp(self.intercept + self.home * (not neutral) + self.offense[home] - self.defense[away])),
             float(np.exp(self.intercept + self.offense[away] - self.defense[home])),
         )
 
@@ -68,6 +74,53 @@ class Ratings:
         return pd.DataFrame(
             {"team_id": self.teams, "off": self.offense, "def": self.defense, "home_adv": self.home}
         )
+
+
+@dataclass(frozen=True, eq=False)
+class RatingDraws:
+    """Ratings drawn from their posterior, one row per draw; team columns follow `Ratings.teams`."""
+
+    intercept: np.ndarray  # (draws,)
+    home: np.ndarray  # (draws,)
+    offense: np.ndarray  # (draws, teams)
+    defense: np.ndarray  # (draws, teams)
+
+
+@dataclass(frozen=True, eq=False)
+class RatingsPosterior:
+    """Ratings and their uncertainty: parameters = fitted + scale @ z, with z standard normal.
+
+    The parameters run intercept, home, offense by team, defense by team (in `ratings.teams`
+    order). Draws keep offense and defense summing to zero, as the fit does.
+    """
+
+    ratings: Ratings
+    scale: np.ndarray  # (2 + 2 teams, parameters of the fit)
+
+    @property
+    def fitted(self) -> np.ndarray:
+        r = self.ratings
+        return np.concatenate([[r.intercept, r.home], r.offense, r.defense])
+
+    @property
+    def sd(self) -> np.ndarray:
+        """Posterior standard deviation of each parameter, in the order of `fitted`."""
+        return np.sqrt(np.sum(self.scale**2, axis=1))
+
+    def draw(self, n: int, rng: np.random.Generator) -> RatingDraws:
+        return self.from_normal(rng.standard_normal((n, self.scale.shape[1])))
+
+    def from_normal(self, z: np.ndarray) -> RatingDraws:
+        """The draws that standard normal rows `z` (one per draw, one column per parameter of the fit) map to."""
+        return self._split(self.fitted + z @ self.scale.T)
+
+    def at_fitted(self, n: int) -> RatingDraws:
+        """`n` copies of the fitted ratings: no uncertainty."""
+        return self._split(np.tile(self.fitted, (n, 1)))
+
+    def _split(self, values: np.ndarray) -> RatingDraws:
+        teams = len(self.ratings.teams)
+        return RatingDraws(values[:, 0], values[:, 1], values[:, 2 : 2 + teams], values[:, 2 + teams :])
 
 
 def decay(age_games: np.ndarray | float, half_life_games: float) -> np.ndarray:
@@ -111,6 +164,49 @@ def fit_ratings(
     `start` (earlier ratings of the same teams, e.g. the previous day's) only speeds up the solve.
     """
     teams = tuple(teams)
+    design = _design(observations, teams, prior, prior_age_games, config)
+    start_beta = design.layout.start(teams, prior, start, design.xg)
+    beta = _newton(design.X, design.y, design.w, start_beta, config.tolerance, config.max_iterations)
+    return design.layout.ratings(teams, beta)
+
+
+def ratings_posterior(
+    observations: pd.DataFrame,
+    teams: Sequence[int],
+    prior: Prior,
+    prior_age_games: float,
+    config: RatingsConfig,
+    ratings: Ratings,
+) -> RatingsPosterior:
+    """The uncertainty of `ratings`, which `fit_ratings` fit on these same inputs.
+
+    Laplace: the posterior is taken as normal around the fit, with the inverse of the weighted
+    log-likelihood's Hessian there as covariance. The xG intercept is integrated out.
+    """
+    teams = tuple(teams)
+    if ratings.teams != teams:
+        raise ValueError("the ratings are of other teams")
+    design = _design(observations, teams, prior, prior_age_games, config)
+    beta = design.layout.parameters(ratings)
+    root = np.linalg.cholesky(_information(design.X, design.w, beta))  # information = root @ root.T
+    # beta = fit + inv(root.T) @ z has covariance inv(root @ root.T): the inverse information.
+    spread = solve_triangular(root.T, np.eye(len(beta)), lower=False)
+    return RatingsPosterior(ratings, design.layout.natural() @ spread)
+
+
+@dataclass(frozen=True, eq=False)
+class _Design:
+    layout: "_Layout"
+    X: np.ndarray
+    y: np.ndarray
+    w: np.ndarray
+    xg: np.ndarray  # the xG observations in the fit, for the solver's start
+
+
+def _design(
+    observations: pd.DataFrame, teams: tuple[int, ...], prior: Prior, prior_age_games: float, config: RatingsConfig
+) -> _Design:
+    """The weighted Poisson regression behind the ratings: one row per observation."""
     if len(teams) < 2:
         raise ValueError("ratings need at least two teams")
     index = {team: position for position, team in enumerate(teams)}
@@ -134,11 +230,13 @@ def fit_ratings(
     if has_xg:
         blocks.append(layout.block(2, is_home[with_xg], attacker[with_xg], defender[with_xg], xg[with_xg],
                                    weight[with_xg] * config.xg_weight))
-    X = np.vstack([block[0] for block in blocks])
-    y = np.concatenate([block[1] for block in blocks])
-    w = np.concatenate([block[2] for block in blocks])
-    beta = _newton(X, y, w, layout.start(teams, prior, start, xg[with_xg]), config.tolerance, config.max_iterations)
-    return layout.ratings(teams, beta)
+    return _Design(
+        layout,
+        np.vstack([block[0] for block in blocks]),
+        np.concatenate([block[1] for block in blocks]),
+        np.concatenate([block[2] for block in blocks]),
+        xg[with_xg],
+    )
 
 
 class _Layout:
@@ -195,6 +293,22 @@ class _Layout:
             float(beta[2]) if self.has_xg else None,
         )
 
+    def parameters(self, ratings: Ratings) -> np.ndarray:
+        """The parameter vector behind `ratings` (the inverse of `ratings`)."""
+        if self.has_xg != (ratings.xg_intercept is not None):
+            raise ValueError("the ratings were fit with and without xG observations at once")
+        xg = [ratings.xg_intercept] if self.has_xg else []
+        return np.array([ratings.intercept, ratings.home, *xg, *ratings.offense[:-1], *ratings.defense[:-1]])
+
+    def natural(self) -> np.ndarray:
+        """Maps the parameter vector to intercept, home, offense by team, defense by team."""
+        middle = self.first_team + self.n_teams - 1
+        out = np.zeros((2 + 2 * self.n_teams, self.width))
+        out[0, 0] = out[1, 1] = 1.0
+        out[2 : 2 + self.n_teams, self.first_team : middle] = self.coding
+        out[2 + self.n_teams :, middle:] = self.coding
+        return out
+
 
 def _prior_blocks(
     layout: _Layout, prior: Prior, teams: tuple[int, ...], age_games: float, config: RatingsConfig
@@ -210,6 +324,11 @@ def _prior_blocks(
         blocks.append(layout.block(0, sides, positions, None, np.exp(prior.intercept + prior.home * home + offense), weight))
         blocks.append(layout.block(0, 1 - sides, None, positions, np.exp(prior.intercept + prior.home * (1 - home) - defense), weight))
     return blocks
+
+
+def _information(X: np.ndarray, w: np.ndarray, beta: np.ndarray) -> np.ndarray:
+    """Minus the Hessian of the weighted Poisson log-likelihood at `beta`."""
+    return (X.T * (w * np.exp(X @ beta))) @ X
 
 
 def _newton(X: np.ndarray, y: np.ndarray, w: np.ndarray, beta: np.ndarray, tolerance: float, max_iterations: int) -> np.ndarray:

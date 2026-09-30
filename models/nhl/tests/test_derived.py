@@ -193,3 +193,55 @@ def test_an_uncalibrated_expected_total_is_regulation_goals_plus_the_overtime_go
     home, away = derived.expected_regulation_goals(REALISTIC[1])
     plain = ScoreDist(REALISTIC[1].p_reg, REALISTIC[1].p_home_ot_win)
     assert derived.expected_total(plain) == pytest.approx(home + away + derived.p_regulation_tie(plain))
+
+
+# DIST's results when 40% of ties go to a shootout, which each side wins half the time: of the
+# home team's 0.6 of each tie, 0.2 is shootout wins and 0.4 overtime wins; of the away team's
+# 0.4, 0.2 and 0.2. Ties are 0.10 at each of 0-0, 1-1 and 2-2.
+REG, OT, SO = derived.REGULATION, derived.OVERTIME, derived.SHOOTOUT
+RESULTS = {
+    (0, 1, REG): 0.05, (0, 2, REG): 0.05, (1, 0, REG): 0.20, (1, 2, REG): 0.05, (2, 0, REG): 0.10, (2, 1, REG): 0.25,
+    (1, 0, OT): 0.04, (2, 1, OT): 0.04, (3, 2, OT): 0.04,
+    (1, 0, SO): 0.02, (2, 1, SO): 0.02, (3, 2, SO): 0.02,
+    (0, 1, OT): 0.02, (1, 2, OT): 0.02, (2, 3, OT): 0.02,
+    (0, 1, SO): 0.02, (1, 2, SO): 0.02, (2, 3, SO): 0.02,
+}
+
+
+def by_result(dist: ScoreDist, p_shootout: float, p_home_shootout: float) -> dict[tuple[int, int, int], float]:
+    layout = derived.results(dist.max_goals)
+    p = derived.result_probabilities(dist, p_shootout, p_home_shootout)
+    return {(int(h), int(a), int(e)): float(x) for h, a, e, x in zip(layout.home, layout.away, layout.end, p)}
+
+
+def test_results_by_hand() -> None:
+    assert by_result(DIST, p_shootout=0.4, p_home_shootout=0.5) == pytest.approx(RESULTS)
+
+
+def test_calibrated_results_scale_each_sides_wins() -> None:
+    expected = {result: p * (HOME_UP if result[0] > result[1] else AWAY_UP) for result, p in RESULTS.items()}
+    assert by_result(TO_EIGHTY, p_shootout=0.4, p_home_shootout=0.5) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("dist", [DIST, TO_EIGHTY, *REALISTIC])
+def test_results_add_up_to_the_final_scores_and_the_moneyline(dist: ScoreDist) -> None:
+    layout = derived.results(dist.max_goals)
+    p = derived.result_probabilities(dist, p_shootout=0.3, p_home_shootout=0.55)
+    scores = np.zeros_like(derived.final_scores(dist))
+    np.add.at(scores, (layout.home, layout.away), p)
+    assert scores == pytest.approx(derived.final_scores(dist), abs=1e-15)
+    assert p[layout.home_won].sum() == pytest.approx(derived.p_home_win(dist), abs=1e-12)
+    if derived.p_home_win(dist) == derived.p_home_win_uncalibrated(dist):
+        assert p[layout.end != REG].sum() == pytest.approx(derived.p_regulation_tie(dist), abs=1e-15)
+
+
+def test_without_shootouts_every_tie_is_decided_in_overtime() -> None:
+    layout = derived.results(DIST.max_goals)
+    p = derived.result_probabilities(DIST, p_shootout=0.0, p_home_shootout=0.5)
+    assert p[layout.end == SO].sum() == 0.0
+    assert p[(layout.end == OT) & layout.home_won].sum() == pytest.approx(0.30 * 0.6)
+
+
+def test_more_shootout_wins_than_the_overtime_split_holds_is_an_error() -> None:
+    with pytest.raises(ValueError, match="shootouts"):
+        derived.result_probabilities(DIST, p_shootout=1.0, p_home_shootout=0.7)  # 0.7 of ties > 0.6 home wins

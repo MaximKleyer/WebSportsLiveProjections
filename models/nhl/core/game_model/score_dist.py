@@ -9,8 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import ArrayLike
-from scipy.special import i0e, i1e
-from scipy.stats import poisson
+from scipy.special import gammaln, i0e, i1e, xlogy
 
 # Numerical tolerance for "probabilities sum to one"; not a model parameter.
 SUM_TOLERANCE = 1e-9
@@ -94,20 +93,25 @@ def bivariate_poisson(lam_home: float, lam_away: float, correlation: float, max_
     if not 0 <= shared < min(lam_home, lam_away):
         raise ValueError(f"correlation {correlation} is outside [0, sqrt(min/max lambda))")
     goals = np.arange(max_goals)
-    home_only = poisson.pmf(goals, lam_home - shared)
-    away_only = poisson.pmf(goals, lam_away - shared)
+    home_only = _poisson_pmf(goals, lam_home - shared)
+    away_only = _poisson_pmf(goals, lam_away - shared)
+    common_goals = _poisson_pmf(goals, shared) if shared > 0 else (goals == 0).astype(float)
     inner = np.zeros((max_goals, max_goals))
-    for common in range(max_goals):
-        weight = poisson.pmf(common, shared) if shared > 0 else float(common == 0)
+    for common, weight in enumerate(common_goals):
         if weight == 0:
             break
         inner[common:, common:] += weight * np.outer(home_only[: max_goals - common], away_only[: max_goals - common])
     p = np.zeros((max_goals + 1, max_goals + 1))
     p[:max_goals, :max_goals] = inner
-    p[max_goals, :max_goals] = poisson.pmf(goals, lam_away) - inner.sum(axis=0)
-    p[:max_goals, max_goals] = poisson.pmf(goals, lam_home) - inner.sum(axis=1)
+    p[max_goals, :max_goals] = _poisson_pmf(goals, lam_away) - inner.sum(axis=0)
+    p[:max_goals, max_goals] = _poisson_pmf(goals, lam_home) - inner.sum(axis=1)
     p[max_goals, max_goals] = 1.0 - p.sum()
     return np.clip(p, 0.0, None)
+
+
+def _poisson_pmf(k: np.ndarray, mu: float) -> np.ndarray:
+    """scipy.stats.poisson.pmf's own formula for whole k >= 0 and mu > 0, without its argument checks."""
+    return np.exp(xlogy(k, mu) - gammaln(k + 1) - mu)
 
 
 def inflate_ties(p: np.ndarray, log_factor: float) -> np.ndarray:

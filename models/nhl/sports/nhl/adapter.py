@@ -11,15 +11,20 @@ game's own day (rule 2). The one exception is a backtest's actual starting goali
 prior from the previous season's final ratings, and a season's adjustment coefficients,
 game-model parameters and win calibration on earlier seasons' games, using what was predicted
 for those games on their own game days.
+
+A game at a neutral site (the Global Series) has no home ice, in the ratings fit and in its
+prediction. `season_inputs` hands the season simulator a season as known at a snapshot.
 """
 
 import math
 import sqlite3
-from collections.abc import Hashable, Mapping
+from collections import Counter
+from collections.abc import Callable, Hashable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from core.config import Config
@@ -29,11 +34,22 @@ from core.eval.calibration import PlattScaling, fit_platt
 from core.game_model import derived
 from core.game_model.adjustments import RateAdjustment, fit_rate_adjustment, prior_adjustment
 from core.game_model.score_dist import ScoreDist
-from core.ratings.poisson_ratings import Prior, Ratings, RatingsConfig, decay, fit_ratings, games_since, goals_share
+from core.ratings.poisson_ratings import (
+    Prior,
+    Ratings,
+    RatingsConfig,
+    RatingsPosterior,
+    decay,
+    fit_ratings,
+    games_since,
+    goals_share,
+    ratings_posterior,
+)
 from core.ratings.priors import opening_prior, season_prior
-from core.season.standings import PlayoffSpec, StandingsRules
+from core.season.simulate import GameModel, SeasonInputs
+from core.season.standings import UNPLAYED, League, PlayoffSpec, Schedule, Standings, StandingsRules
 from sports.base import SportAdapter
-from sports.nhl import game_model, goalies
+from sports.nhl import game_model, goalies, tiebreakers
 from sports.nhl.features import (
     AWAY_ATTACKING,
     HOME_ATTACKING,
@@ -47,16 +63,16 @@ from sports.nhl.features import (
 from sports.nhl.game_model import GameParams, GameRecord, fit_game_params
 from sports.nhl.goalies import GoalieRatings, TeamGoaltending
 
-PLAYOFFS = 3
+REGULAR_SEASON, PLAYOFFS = 2, 3
 ACTUAL = "actual"  # a starter known only at puck drop: the backtest's flagged leak
 SIDES = (HOME_ATTACKING, AWAY_ATTACKING)  # pairs below are (home, away)
 
 # One row per team per completed game: regulation goals excluding empty-net goals, 5v5 xG, and
-# the venue's clock relative to Eastern time.
+# the venue's clock relative to Eastern time. Nobody is at home at a neutral site.
 _OBSERVATIONS_SQL = """
 WITH done AS (
     SELECT g.game_id, g.date, g.start_ts, g.home_id, g.away_id,
-           v.utc_offset_min - v.eastern_utc_offset_min AS zone_min
+           v.utc_offset_min - v.eastern_utc_offset_min AS zone_min, coalesce(v.neutral_site, 0) AS neutral_site
     FROM games g LEFT JOIN game_venues v ON v.game_id = g.game_id
     WHERE g.season = :season AND g.home_score IS NOT NULL AND g.date < :before_date AND g.start_ts < :as_of
 ), regulation AS (
@@ -67,10 +83,41 @@ WITH done AS (
 )
 SELECT d.game_id, d.date, d.start_ts, d.zone_min, t.team_id AS attacker,
        CASE WHEN t.team_id = d.home_id THEN d.away_id ELSE d.home_id END AS defender,
-       t.team_id = d.home_id AS is_home, coalesce(r.goals, 0) AS goals, t.xg_5v5 AS xg
+       t.team_id = d.home_id AND d.neutral_site = 0 AS is_home, coalesce(r.goals, 0) AS goals, t.xg_5v5 AS xg
 FROM done d JOIN team_game_stats t ON t.game_id = d.game_id
 LEFT JOIN regulation r ON r.game_id = t.game_id AND r.team_id = t.team_id
 ORDER BY d.start_ts, d.game_id, t.team_id
+"""
+
+# A season's regular-season fixtures, known in advance; results only for games inside the snapshot.
+# `forfeit`: the game was won in overtime by a goal into an empty net. NHL Rule 84: a club that
+# pulls its goalie in overtime and concedes into the empty net forfeits its point for the
+# overtime loss (the league's own standings and game summaries score Minnesota's 1-2 loss to Vegas
+# on 2024-03-30, game 2023021166, as a regulation loss worth nothing). The rule spares a goalie
+# pulled for a delayed penalty, which the data cannot tell apart: that takes an own goal into the
+# empty net, and none of 2021-26 needed it.
+_FIXTURES_SQL = """
+SELECT g.game_id, g.date, g.start_ts, g.home_id, g.away_id,
+       CASE WHEN g.date < :before_date AND g.start_ts < :as_of THEN g.home_score END AS home_score,
+       CASE WHEN g.date < :before_date AND g.start_ts < :as_of THEN g.away_score END AS away_score,
+       CASE WHEN g.date < :before_date AND g.start_ts < :as_of THEN g.end_type END AS end_type,
+       CASE WHEN g.date < :before_date AND g.start_ts < :as_of THEN
+           g.end_type = 'OT' AND EXISTS (
+               SELECT 1 FROM shots s WHERE s.game_id = g.game_id AND s.event_type = 'goal'
+                 AND s.period > :regulation_periods AND s.empty_net = 1)
+       END AS forfeit,
+       coalesce(v.neutral_site, 0) AS neutral_site, v.utc_offset_min - v.eastern_utc_offset_min AS zone_min
+FROM games g LEFT JOIN game_venues v ON v.game_id = g.game_id
+WHERE g.season = :season AND g.game_type = :game_type
+ORDER BY g.start_ts, g.game_id
+"""
+_FIXTURE_OUTCOMES = ("home_score", "away_score", "end_type", "forfeit")
+
+_PLAYOFF_RESULTS_SQL = """
+SELECT game_id, date, start_ts, home_id, away_id, home_score, away_score FROM games
+WHERE season = :season AND game_type = :game_type AND home_score IS NOT NULL
+  AND date < :before_date AND start_ts < :as_of
+ORDER BY start_ts, game_id
 """
 
 # Every completed game of earlier seasons, with regulation goals split into empty-net and other.
@@ -227,6 +274,7 @@ class NhlAdapter(SportAdapter):
         self._states = store.states
         self._latest = store.latest
         self._games: dict[int, sqlite3.Row] = {}
+        self._venues: dict[int, tuple[float | None, bool]] = {}
         self._day_snapshots: dict[str, Snapshot] = {}
         self._inputs: dict[tuple[int, Snapshot], GameInputs] = {}
         self._day_win: dict[int, float] = {}  # uncalibrated home win probability as of the game's own day
@@ -279,10 +327,16 @@ class NhlAdapter(SportAdapter):
         return dist
 
     def standings_rules(self) -> StandingsRules:
-        return StandingsRules(self.config["standings.points_win"], self.config["standings.points_otl"])
+        return tiebreakers.standings_rules(self.config["standings.points_win"], self.config["standings.points_otl"])
 
     def playoff_format(self) -> PlayoffSpec:
-        return PlayoffSpec(self.config["playoffs.division_qualifiers"], self.config["playoffs.wildcards_per_conference"])
+        return tiebreakers.playoff_format(
+            self.config["playoffs.division_qualifiers"],
+            self.config["playoffs.wildcards_per_conference"],
+            self.config["playoffs.series_best_of"],
+            tuple(self.config["playoffs.home_games"]),
+            self.config["playoffs.seeded_rounds"],
+        )
 
     # --- Snapshots and games --------------------------------------------------------------------
 
@@ -304,6 +358,17 @@ class NhlAdapter(SportAdapter):
         if as_of >= game["start_ts"]:
             raise ValueError(f"as_of {as_of} is not before game {game['game_id']} starts ({game['start_ts']})")
         return Snapshot(as_of, game["date"])
+
+    def _venue(self, game_id: int) -> tuple[float | None, bool]:
+        """(the venue's clock minus Eastern time in minutes, neutral site): schedule facts, known in advance."""
+        if game_id not in self._venues:
+            row = self.conn.execute(
+                "SELECT utc_offset_min - eastern_utc_offset_min, coalesce(neutral_site, 0)"
+                " FROM game_venues WHERE game_id = ?",
+                (game_id,),
+            ).fetchone()
+            self._venues[game_id] = (None, False) if row is None else (row[0], bool(row[1]))
+        return self._venues[game_id]
 
     def _teams(self, season: int) -> tuple[int, ...]:
         rows = self.conn.execute(
@@ -480,14 +545,15 @@ class NhlAdapter(SportAdapter):
     def _build_inputs(self, game: sqlite3.Row, snapshot: Snapshot) -> GameInputs:
         state = self._season_state(game["season"], snapshot)
         teams = (game["home_id"], game["away_id"])
-        base = state.ratings.expected_goals(*teams)
+        zone, neutral = self._venue(game["game_id"])
+        base = state.ratings.expected_goals(*teams, neutral=neutral)
         if not (self.goalie.enabled or self.situational.enabled):
             return GameInputs(base, (None, None), (None, None), (NO_TERMS, NO_TERMS))
         starters = self._starters(game, snapshot)
         unknown = (math.nan,) * len(SITUATION_TERMS)  # a part that is switched off leaves its terms unknown
         situations, edges = (unknown, unknown), (math.nan, math.nan)
         if self.situational.enabled:
-            situations = self._situation_terms(game, snapshot, state, teams, starters)
+            situations = self._situation_terms(game, zone, snapshot, state, teams, starters)
         if self.goalie.enabled:
             edges = self._goalie_edges(game["season"], snapshot, state, teams, starters)
         return GameInputs(
@@ -518,20 +584,18 @@ class NhlAdapter(SportAdapter):
     def _situation_terms(
         self,
         game: sqlite3.Row,
+        zone: float | None,
         snapshot: Snapshot,
         state: SeasonState,
         teams: tuple[int, int],
         starters: list[tuple[int, str] | None],
     ) -> tuple[tuple[float, ...], tuple[float, ...]]:
         """Situational terms for the home team's scoring and for the away team's."""
-        zone = self.conn.execute(
-            "SELECT utc_offset_min - eastern_utc_offset_min FROM game_venues WHERE game_id = ?", (game["game_id"],)
-        ).fetchone()
         in_net_yesterday = self._in_net_the_day_before(snapshot)
         home, away = (
             team_situation(
                 game["date"],
-                None if zone is None else zone[0],
+                zone,
                 state.last_game.get(team),
                 None if starter is None else starter[0] in in_net_yesterday,
             )
@@ -626,6 +690,162 @@ class NhlAdapter(SportAdapter):
             dist = self._distribution(self._game(game_id), self.day_inputs(game_id, day), PlattScaling())
             self._day_win[game_id] = derived.p_home_win_uncalibrated(dist)
         return self._day_win[game_id]
+
+    # --- Season simulation ----------------------------------------------------------------------
+
+    def league(self, season: int) -> League:
+        """The season's teams, in id order as the ratings list them, and their conference and division."""
+        teams = self._teams(season)
+        marks = ", ".join("?" * len(teams))
+        rows = {row["team_id"]: row for row in self.conn.execute(
+            f"SELECT team_id, conference, division FROM teams WHERE team_id IN ({marks})", teams)}
+        unaligned = [team for team in teams if rows[team]["conference"] is None or rows[team]["division"] is None]
+        if unaligned:
+            raise ValueError(f"teams {unaligned} have no conference or division; run `nhl ingest`")
+        return League(
+            teams, tuple(rows[team]["conference"] for team in teams), tuple(rows[team]["division"] for team in teams)
+        )
+
+    def standings(self, season: int, snapshot: Snapshot) -> Standings:
+        """`season`'s regular-season standings from the games played inside the snapshot."""
+        league = self.league(season)
+        fixtures = self._fixtures(season, snapshot)
+        home_goals, away_goals, end = _results(fixtures)
+        return Standings(league, _schedule(league, fixtures), home_goals, away_goals, end, self.standings_rules(),
+                         forfeit=_forfeits(fixtures))
+
+    def season_inputs(self, season: int, snapshot: Snapshot) -> SeasonInputs:
+        """`season` as known at `snapshot`, for the season simulator.
+
+        Results come only from games inside the snapshot. Later fixtures are schedule facts:
+        teams, dates and venues. Their starters are unknown, so each team's recent mix of goalies
+        stands in (never the goalie who did start), and their situational terms come from the
+        schedule: rest and travel since the team's previous game on it, played or not. A playoff
+        game between any two teams gets the goalie terms only: its date is unknown.
+        """
+        league = self.league(season)
+        fixtures = self._fixtures(season, snapshot)
+        home_goals, away_goals, end = _results(fixtures)
+        edges = self._goalie_mix_edges(season, snapshot, league)
+        params = self._game_params(season)
+        return SeasonInputs(
+            league=league,
+            schedule=_schedule(league, fixtures),
+            home_goals=home_goals,
+            away_goals=away_goals,
+            end=end,
+            home_ice=1.0 - fixtures["neutral_site"].to_numpy(dtype=float),
+            adjustment=self._schedule_adjustments(season, fixtures, end, league, edges),
+            playoff_adjustment=self._playoff_adjustments(season, edges),
+            posterior=self._ratings_posterior(season, snapshot),
+            model=GameModel(self._distribution_at(season), 1.0 - params.ot_decided, params.shootout_home),
+            playoff_wins=self._playoff_wins(season, snapshot, league),
+            forfeit=_forfeits(fixtures),
+        )
+
+    def _fixtures(self, season: int, snapshot: Snapshot) -> pd.DataFrame:
+        return snapshot.read_fixtures(
+            self.conn, _FIXTURES_SQL, outcomes=_FIXTURE_OUTCOMES, season=season, game_type=REGULAR_SEASON,
+            regulation_periods=self.regulation_periods,
+        )
+
+    def _ratings_posterior(self, season: int, snapshot: Snapshot) -> RatingsPosterior:
+        """The uncertainty of the ratings `_season_state` fits at this snapshot, from the same inputs."""
+        state = self._season_state(season, snapshot)
+        teams = self._teams(season)
+        return ratings_posterior(
+            self._observations(season, snapshot, len(teams)),
+            teams,
+            self._prior(season),
+            2 * state.games_played / len(teams),
+            self.ratings_config,
+            state.ratings,
+        )
+
+    def _goalie_mix_edges(self, season: int, snapshot: Snapshot, league: League) -> np.ndarray:
+        """Per team (league order): the edge of its recent mix of goalies, the starter when he is unknown.
+
+        NaN (no effect) with the goalie adjustment off.
+        """
+        if not self.goalie.enabled:
+            return np.full(len(league.teams), math.nan)
+        goalie_state = self._goalie_state(season, snapshot, self._season_state(season, snapshot))
+        edges = []
+        for team in league.teams:
+            goaltending = goalie_state.teams.get(team, TeamGoaltending(0.0, 0.0))
+            edges.append(goalies.goalie_edge(goaltending.expected, goaltending, goalie_state.ratings.goals_per_shot))
+        return np.array(edges)
+
+    def _schedule_adjustments(
+        self, season: int, fixtures: pd.DataFrame, end: np.ndarray, league: League, edges: np.ndarray
+    ) -> np.ndarray:
+        """(games, 2): the fitted adjustment of each unplayed game's home and away means."""
+        adjustment = self._adjustment(season)
+        caps = (self.situational.rest_cap_days, self.situational.travel_cap_hours)
+        unknown = (math.nan,) * len(SITUATION_TERMS)
+        last_game: dict[int, tuple[str, float | None]] = {}
+        out = np.zeros((len(fixtures), 2))
+        for index, game in enumerate(fixtures.itertuples(index=False)):
+            zone = None if pd.isna(game.zone_min) else float(game.zone_min)
+            teams = (game.home_id, game.away_id)
+            if end[index] == UNPLAYED:
+                situations = (unknown, unknown)
+                if self.situational.enabled:
+                    home, away = (team_situation(game.date, zone, last_game.get(team), None) for team in teams)
+                    situations = (situation_terms(home, away, *caps), situation_terms(away, home, *caps))
+                faced = [edges[league.position(team)] for team in reversed(teams)]  # the goalie each side shoots on
+                out[index] = [adjustment.log_factor((*situations[side], faced[side]), SIDES[side]) for side in (0, 1)]
+            for team in teams:
+                last_game[team] = (game.date, zone)
+        return out
+
+    def _playoff_adjustments(self, season: int, edges: np.ndarray) -> np.ndarray:
+        """(teams, teams, 2): the adjustment of a playoff game's means, home team first: goalies only."""
+        adjustment = self._adjustment(season)
+        unknown = (math.nan,) * len(SITUATION_TERMS)
+        home = [adjustment.log_factor((*unknown, edge), SIDES[0]) for edge in edges]  # by the away team's goalies
+        away = [adjustment.log_factor((*unknown, edge), SIDES[1]) for edge in edges]  # by the home team's goalies
+        n = len(edges)
+        return np.stack([np.tile(home, (n, 1)), np.tile(away, (n, 1)).T], axis=-1)
+
+    def _distribution_at(self, season: int) -> Callable[[float, float, bool], ScoreDist]:
+        """The season's score model at any means: (home mean, away mean, playoff game) -> ScoreDist."""
+        params, calibration = self._game_params(season), self._calibration(season)
+
+        def distribution(lam_home: float, lam_away: float, playoff: bool) -> ScoreDist:
+            return game_model.score_distribution(
+                lam_home, lam_away, params, playoff=playoff, max_goals=self.max_goals,
+                empty_net_leads=self.empty_net_leads, calibration=calibration,
+            )
+
+        return distribution
+
+    def _playoff_wins(self, season: int, snapshot: Snapshot, league: League) -> dict[tuple[int, int], int]:
+        """(winner, loser) league positions -> playoff games won, from the playoff games inside the snapshot."""
+        rows = snapshot.read(self.conn, _PLAYOFF_RESULTS_SQL, season=season, game_type=PLAYOFFS)
+        wins: Counter[tuple[int, int]] = Counter()
+        for game in rows.itertuples(index=False):
+            teams = (game.home_id, game.away_id) if game.home_score > game.away_score else (game.away_id, game.home_id)
+            wins[league.position(teams[0]), league.position(teams[1])] += 1
+        return dict(wins)
+
+
+def _schedule(league: League, fixtures: pd.DataFrame) -> Schedule:
+    return Schedule([league.position(team) for team in fixtures["home_id"]],
+                    [league.position(team) for team in fixtures["away_id"]])
+
+
+def _results(fixtures: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Final scores and end types of the fixtures (end UNPLAYED and scores 0 for games without a result)."""
+    end = np.array([UNPLAYED if pd.isna(kind) else derived.END_TYPES.index(kind) for kind in fixtures["end_type"]],
+                   dtype=np.int64)
+    scores = (fixtures[column].fillna(0).to_numpy(dtype=np.int64) for column in ("home_score", "away_score"))
+    return *scores, end
+
+
+def _forfeits(fixtures: pd.DataFrame) -> np.ndarray:
+    """Per fixture: its overtime loser forfeited the point (see _FIXTURES_SQL)."""
+    return fixtures["forfeit"].fillna(0).to_numpy(dtype=bool)
 
 
 def _no_shares() -> pd.DataFrame:

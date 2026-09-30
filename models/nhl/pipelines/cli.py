@@ -4,6 +4,7 @@ import logging
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
+from datetime import date as date_type
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated
@@ -15,7 +16,7 @@ from core.betting import odds_api
 from core.config import PROJECT_ROOT, Config, load_config, model_version
 from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
-from pipelines import backtest_report, backtest_run, bets_run
+from pipelines import backtest_report, backtest_run, bets_run, season_run
 from sports.nhl import ingest as nhl_ingest
 from sports.nhl import verify as nhl_verify
 from sports.nhl import xg as nhl_xg
@@ -299,6 +300,104 @@ def settle(ctx: typer.Context) -> None:
     if totals.bets:
         clv_text = "no closing lines yet" if totals.mean_clv is None else f"{totals.mean_clv:+.2%} over {totals.with_clv} bets"
         typer.echo(f"ROI {totals.profit / totals.staked:+.2%}; mean CLV {clv_text}")
+
+
+@app.command()
+def simulate(
+    ctx: typer.Context,
+    date: Annotated[str | None, typer.Option(
+        "--date", "-d", help="Play the season out from this date (YYYY-MM-DD), its games included. Default: today.")] = None,
+    season: Annotated[int | None, typer.Option(
+        "--season", "-s", help="NHL season id such as 20262027. Default: that of the first game from --date on.")] = None,
+    sims: Annotated[int | None, typer.Option("--sims", min=1, help="Simulated seasons. Default: season_sim.n_sims.")] = None,
+    seed: Annotated[int | None, typer.Option("--seed", help="Random seed. Default: season_sim.seed.")] = None,
+    backtest: Annotated[bool, typer.Option(
+        "--backtest", help="Instead, check the simulation walk-forward on every complete season.")] = False,
+) -> None:
+    """Season and playoff odds: play out the rest of the season thousands of times."""
+    config: Config = ctx.obj
+    if backtest:
+        _simulate_backtest(config, sims or config["season_sim.backtest_sims"])
+        return
+    day = _day(date)
+    with closing(_migrated_db(config)) as conn:
+        result = season_run.run(conn, config, day, season=season, n_sims=sims, seed=seed)
+    outputs = config.path("paths.outputs")
+    outputs.mkdir(parents=True, exist_ok=True)
+    (outputs / "season_sim.md").write_text(season_run.report_markdown(result), encoding="utf-8")
+    result.table.to_csv(outputs / "season_sim.csv", index=False)
+    fit = f", fit on {result.scale.checks} moments of earlier seasons" if result.scale.checks else ""
+    typer.echo(
+        f"{nhl_xg.season_label(result.season)} from {day}: {result.n_sims:,} seasons, {result.played:,} of"
+        f" {result.scheduled:,} games played; rating spread x{result.scale.value:.2f}{fit}"
+    )
+    for row in result.table.sort_values(["conference", "points_mean"], ascending=[True, False]).itertuples(index=False):
+        typer.echo(
+            f"  {row.conference[:4]} {row.abbrev:<4} {row.points:>4} pts now, {row.points_mean:5.1f} projected"
+            f"  playoffs {row.playoffs:6.1%}  Cup {row.series_4:5.1%}"
+        )
+    typer.echo(f"report in {outputs / 'season_sim.md'}")
+
+
+def _simulate_backtest(config: Config, n_sims: int) -> None:
+    with closing(_migrated_db(config)) as conn:
+        result = season_run.backtest(conn, config, n_sims)
+    if not result.rows:
+        typer.echo("no complete season after the burn-in to check", err=True)
+        raise typer.Exit(1)
+    outputs = config.path("paths.outputs")
+    outputs.mkdir(parents=True, exist_ok=True)
+    path = outputs / "season_sim_backtest.md"
+    path.write_text(season_run.backtest_markdown(result, model_version(config)), encoding="utf-8")
+    for season, scale in result.scales.items():
+        typer.echo(f"{nhl_xg.season_label(season)}: scale {scale.value:.2f} fit on {scale.checks} moments of earlier seasons")
+    for variant in season_run.UNCERTAINTY_VARIANTS:
+        rows = [row for row in result.rows if row.variant == variant]
+        teams = sum(row.teams for row in rows)
+        typer.echo(
+            f"{variant:<9} outside 10-90% {sum(row.outside for row in rows) / teams:6.1%}"
+            f"  playoffs Brier {sum(row.brier for row in rows) / teams:.4f}"
+            f"  log loss {sum(row.log_loss for row in rows) / teams:.4f}"
+        )
+    typer.echo(f"report in {path}")
+
+
+@app.command()
+def standings(
+    ctx: typer.Context,
+    season: Seasons = None,
+    date: Annotated[str | None, typer.Option(
+        "--date", "-d", help="Standings before this date's games (YYYY-MM-DD). Default: today.")] = None,
+    check: Annotated[bool, typer.Option(
+        "--check", help="Rebuild each finished season's standings and bracket; compare with NHL.com.")] = False,
+) -> None:
+    """Standings from results by the NHL tiebreakers; --check is the Phase 7 acceptance check."""
+    config: Config = ctx.obj
+    if check:
+        with _nhl_api(config) as api, closing(_migrated_db(config)) as conn:
+            checks = season_run.check_standings(conn, api, config, season)
+        for item in checks:
+            status = "PASS" if item.passed else ("FAIL" if item.acceptance else "WARN")
+            typer.echo(f"{item.season}  {status}  {item.name:<26} {item.detail}")
+        failed = [item for item in checks if item.acceptance and not item.passed]
+        typer.echo(f"acceptance: {len(failed)} of {sum(item.acceptance for item in checks)} checks failed")
+        if failed or not checks:
+            raise typer.Exit(1)
+        return
+    day = _day(date)
+    with closing(_migrated_db(config)) as conn:
+        for season_id in season or [season_run.season_of(conn, day)]:
+            typer.echo(season_run.standings_text(conn, config, season_id, day))
+
+
+def _day(text: str | None) -> str:
+    """A YYYY-MM-DD option, today (UTC) if not given."""
+    if text is None:
+        return datetime.now(timezone.utc).date().isoformat()
+    try:
+        return date_type.fromisoformat(text).isoformat()
+    except ValueError as error:
+        raise typer.BadParameter(f"not a YYYY-MM-DD date: {text}", param_hint="--date") from error
 
 
 def _log_progress() -> None:

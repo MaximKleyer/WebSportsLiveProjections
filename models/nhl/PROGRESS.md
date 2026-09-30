@@ -4,7 +4,7 @@ Read this after `CLAUDE.md` (the build spec). It records where the build stands,
 machine ready, and what the remaining phases need to know that the code does not say.
 Update it at the end of every phase.
 
-Last updated: 2026-09-30, after Phase 6.
+Last updated: 2026-09-30, after Phase 7.
 
 ## Status
 
@@ -17,10 +17,10 @@ Last updated: 2026-09-30, after Phase 6.
 | 4 | Backtest metrics and baselines | done | `phase-4` | `nhl report` compares the model with both baselines; its log loss beats both in every season |
 | 5 | Goalies, situational adjustments, Platt calibration | done | `phase-5` | `nhl report`: pooled log loss 0.6669 against 0.6684 for the Phase 3 model; pooled ECE 1.25% against the 3% target |
 | 6 | Derived markets and betting layer | done | `phase-6` | puck line and totals sum to one by test, both sides computed separately; the edge, Kelly and CLV tests pass |
-| 7 | Season simulation | **next** | | |
-| 8 | Daily pipeline | not started | | |
+| 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
+| 8 | Daily pipeline | **next** | | |
 
-514 tests pass with `uv run pytest` (about 70 s; they need no network and no data).
+586 tests pass with `uv run pytest` (about 100 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -45,6 +45,10 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl lines fetch` | current odds from The Odds API; needs `ODDS_API_KEY` in the environment | seconds |
 | `uv run nhl bets --date D` | flags bets on D's games: stored predictions against the lines known when they were made | seconds |
 | `uv run nhl settle` | grades bets on finished games, records closing prices and CLV, prints profit and mean CLV | seconds |
+| `uv run nhl simulate [--date D]` | season and playoff odds: plays the season out 10,000 times from D (default today); writes `outputs/season_sim.md` and `.csv` | about 80 s for 2026-27 |
+| `uv run nhl simulate --backtest` | the simulation walk-forward on every complete season: fixed ratings, the posterior, the fitted scale; writes `outputs/season_sim_backtest.md` | about 5 min |
+| `uv run nhl standings [--date D]` | standings from results, ranked by the NHL tiebreakers | seconds |
+| `uv run nhl standings --check` | Phase 7 acceptance: each finished season's standings and playoff bracket, rebuilt from its results, against NHL.com's (fetches the standings calendar; standings are cached) | seconds |
 
 A database made before Phase 5 needs `uv run nhl ingest` once. It applies migrations 0003 and
 0004 and fills `game_venues` from the cached schedule in under a minute. Without venues the
@@ -156,6 +160,34 @@ that without moving the moneyline (log loss 0.6669 either way; pooled ECE 1.38%)
 run 0.044 goals low, from 0.074: 0.026 of it is empty-net goals, which have been rising faster
 than their fitted rates follow. So overs are priced 1.5 points short.
 
+**Season simulation (Phase 7).** `nhl standings --check` rebuilds each finished season's
+standings and bracket from its games and compares them with NHL.com's final standings and the
+playoff games played: every team's record (GP, W, L, OTL, points, RW, ROW, GF, GA), its place in
+its division, conference, the league and the wild-card race, the 16 playoff clubs, all 15 series
+pairings of each postseason (given who won), which club had home ice in each, and that it hosted
+games 1, 2, 5 and 7 (433 of 433 playoff games). 45 of 45 acceptance checks pass. The first run
+failed on one team: see the Rule 84 decision below. Fed 2025-26's results (from 2026-04-17), all
+2,000 simulated seasons have NHL.com's points for every team and its 16 playoff clubs.
+
+Walk-forward calibration, from `nhl simulate --backtest`: 2023-24 to 2025-26 (the seasons with
+an earlier season to fit the uncertainty scale on), each simulated 2,000 times from its first
+game day and after 25%, 50% and 75% of its games, 384 team-moments in all. A calibrated 10-90%
+band misses 20% of final points.
+
+| Rating uncertainty | Final points outside the 10-90% band | Playoffs: Brier | Log loss |
+|---|---:|---:|---:|
+| None (ratings fixed) | 31.5% | 0.1362 | 0.4067 |
+| The posterior as it is (CLAUDE.md) | 9.6% | 0.1346 | 0.4083 |
+| The posterior, scaled by the fitted factor (0.68, 0.60, 0.58) | 17.7% | 0.1331 | 0.3998 |
+
+The projected points themselves do not depend on the scale: they miss by 12.4 points (RMSE) from
+the first game day, 9.4, 6.8 and 4.3 later. The report also has 2022-23, which has no earlier
+season to fit on and so gets the posterior as it is. The scale fitted for 2026-27 is 0.61.
+
+Game-level metrics moved by the neutral-site change only: pooled log loss 0.6671 (0.6669 in
+Phase 6), ECE 1.41% (1.38%), accuracy 58.5%, totals MAE 1.841. The listed home team won 15 of
+the 24 scored neutral-site games, so taking its home ice away cost a little, by chance.
+
 ## Decisions the spec does not spell out
 
 **Data and time**
@@ -191,6 +223,9 @@ than their fitted rates follow. So overs are priced 1.5 points short.
 - Game-model parameters for a season (score correlation, tie inflation, empty-net rates,
   overtime logistic, shootout rate) are fit on all earlier seasons, using the means predicted
   for those games on their own game days. The first season uses neutral values from config.
+- A game at a neutral site (`game_venues.neutral_site`: the Global Series, 27 games in 2021-26 and
+  7 in 2026-27) has no home ice: neither team counts as at home in the ratings fit, and its
+  prediction leaves the home term out (Phase 7).
 - Tie inflation (Phase 6) is a Dixon-Coles-style adjustment: every level regulation score is
   scaled by a fitted factor (1.45 to 1.56 so far) and the Poisson means underneath are raised
   so that each team's expected goals stay its rating's (`score_dist.regulation_scores`, solved
@@ -203,6 +238,13 @@ than their fitted rates follow. So overs are priced 1.5 points short.
 - The goalie adjustment's size is a fitted coefficient, not face value (see Goalies).
 - The goalie is measured against what the team's rating has absorbed, not against the team's
   average goalie outright (see Goalies).
+- The season simulation draws each rating from its posterior with the spread scaled by a factor
+  fit on earlier seasons, where the spec says "with its posterior uncertainty" (Phase 7). As it
+  is, the posterior is about twice too wide: final points land outside their 10-90% band 10% of
+  the time, not 20%, and its playoff odds score about as well as with no uncertainty at all
+  (Brier 0.1346 against 0.1362, log loss 0.4083 against 0.4067), where the fitted scale gives
+  0.1331 and 0.3998 (see Results and Season simulation). `season_sim.uncertainty_scale: 1` is
+  the spec's version.
 
 **Goalies**
 - A "shot" is a shot on goal. A goalie's rating is (rescaled xG faced - goals allowed) over
@@ -289,6 +331,65 @@ than their fitted rates follow. So overs are priced 1.5 points short.
   `odds_api.match_window_minutes`. Its test uses events written in the documented v4 format,
   not a recorded response: there was no key to record one with.
 
+**Standings and playoff format (Phase 7)**
+- Sources are cited in `sports/nhl/tiebreakers.py`: NHL.com's tie-breaking procedure and playoff
+  format pages, and the league's 2019-20 procedure document.
+- Clubs are ranked by points, then: fewer games played, RW, ROW, W, points in games among the
+  tied clubs, goal differential, goals for. CLAUDE.md says "points %" first; NHL.com ranks by
+  points and breaks ties by games played, the same at season's end. NHL.com's mid-season
+  standings (checked on two dates) put more points above a better points percentage.
+- Each step applies only among the clubs still level after the earlier ones, and never restarts
+  (the 2019-20 document: "among two or more Clubs having equal priority under..."). This matters
+  only for head-to-head: three clubs level through W compare points shares among all three; two
+  of them still level go on to goal differential, not to their own head-to-head games.
+- Head-to-head leaves out the odd game ("the first game played in the city that has the extra
+  game"); a neutral-site game belongs to the listed home team's city. A club with no counted game
+  against the others (possible only early in a season) makes the step separate nobody.
+- Rule 84: a club that pulls its goalie in overtime and concedes into the empty net forfeits its
+  overtime-loss point, and the league records a regulation loss. The check found the one case
+  since 2021-22: Minnesota's 1-2 loss to Vegas on 2024-03-30 (game 2023021166), 87 points on
+  NHL.com against 88 before the rule was in. The adapter marks overtime games won by an
+  empty-net goal (`forfeit`). The rule's exception, a goalie pulled for a delayed penalty, needs
+  an own goal and cannot be told apart in the data; simulated games never forfeit.
+- Clubs level after every step: a random draw in a simulated season; an error in the check.
+- Playoffs: the division winner with the better record meets the lesser wild card. In rounds 1-2
+  home ice goes by placing: a division's top three above the wild cards (Ottawa, 98 points,
+  hosted the wild-card Rangers, 102, in 2017). In rounds 3-4 it goes by the better record, by the
+  same tiebreakers between the two clubs. The club with home ice hosts games 1, 2, 5 and 7.
+
+**Season simulation (Phase 7)**
+- `nhl simulate --date D` plays the season out from the snapshot `Snapshot.before_day(D)`: lead
+  minutes before D's first puck drop, or the end of D if it has no games. Results come only from
+  games inside it. The rest of the schedule is read with `Snapshot.read_fixtures`, which lets
+  future fixtures through but fails if any of them carries a result.
+- Games still to play: starters unknown (each team's recent mix of goalies, never the goalie who
+  did start) and situational terms from the schedule (rest and travel since the team's previous
+  game on it, played or not). A playoff game between any two teams gets the goalie terms only.
+- Each simulated season draws every rating once: intercept, home ice, offense and defense of
+  every team, jointly, from the Laplace posterior of the ratings fit at the snapshot (the inverse
+  Hessian of its weighted likelihood, prior pseudo-games included: `ratings_posterior`), its
+  spread scaled as below. Draws keep offense and defense summing to zero.
+- The scale (`season_sim.uncertainty_scale: fitted`) is fit on every complete season before the
+  one simulated, after the burn-in, at the first game day and after 25%, 50% and 75% of its
+  games: 1,000 simulated seasons with the ratings fixed and 1,000 with the full posterior (the
+  same random numbers), and the method of moments on how far final points strayed from the
+  simulated means (`fit_uncertainty_scale`). 2022-23 has nothing earlier and gets 1. The likely
+  reasons the posterior is too wide, not tested: the preseason prior counts as 20 games of
+  evidence, and xG enters the likelihood as Poisson counts, which overstates how noisy it is.
+- Game results come from `derived.result_probabilities`: the calibrated final-score distribution
+  split by how the game ended (regulation, overtime, shootout: ROW needs it), with the shootout
+  share `1 - ot_decided` and home shootout wins `shootout_home` from the game parameters. The
+  distributions are computed once on a grid of log means (step 0.04) and sampled with bilinear
+  weights through alias tables (`ResultGrid`); playoff win probabilities are interpolated the same
+  way (`WinGrid`, within 2e-4 of the model by test). A series is decided by its exact odds under
+  2-2-1-1-1 (`series_win_probability`), from its current score when it is under way.
+- Every simulated season has its own random stream from `season_sim.seed`: a season's result does
+  not depend on how many are simulated, and a rerun gives the same odds.
+- Titles reported: each division, the best record in each conference and in the league
+  (Presidents' Trophy), and each playoff round.
+- `scipy.stats.poisson.pmf` was the bulk of building a score distribution; `score_dist` now calls
+  the same formula directly (bit-identical, 14 times faster).
+
 **Evaluation**
 - Only complete seasons after `backtest.burn_in_seasons` are scored. 2021-22 is burn-in and
   2026-27 is in progress, so both are predicted but left out of the report.
@@ -353,18 +454,19 @@ than their fitted rates follow. So overs are priced 1.5 points short.
   seasons. Weighting recent seasons more, or fitting the rates as-of within the season, are the
   options.
 
-**Phase 7 (season simulation)**
-- Never hardcode games per team: 82 through 2025-26, 84 from 2026-27.
-- Neutral-site games (Global Series, 34 in the data) still get home ice.
-  `game_venues.neutral_site` is there now; nothing reads it yet.
-- `StandingsRules` and `PlayoffSpec` are minimal placeholders.
-- A simulated game needs regulation and overtime outcomes that agree with the calibrated
-  moneyline: take them from `derived.final_scores` (and its overtime split), not the raw matrix.
+**Left open by Phase 7**
+- A past season's schedule is its final one: games postponed during it (many in 2021-22) sit at
+  their new dates, so a simulation from a date inside a past season knows about moves made after
+  it. The current season's schedule is as ingested.
+- `nhl simulate` refits the scale on every run (about 30 of its 80 seconds for 2026-27). It
+  changes only when a season completes, so it could be stored.
 
 **Phase 8 (daily pipeline)**
 - Predicting one game in a fresh process replays every earlier season for the adjustment
   coefficients, game-model parameters and calibration (about 45 seconds for a 2026-27 game).
   Load them from stored predictions, or store the fitted parameters.
+- `season_run.run` gives the day's season odds for the report; with playoff games in the
+  database it starts every series from its score.
 - New games need `nhl ingest` then `nhl xg` before their shots count toward ratings and goalies.
 - The pieces exist: `lines fetch` (or `lines import`), then predictions stored with
   `total_line` and `p_over` from the market total known at the time, then `bets`, and `settle`

@@ -4,7 +4,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from core.ratings.poisson_ratings import Prior, Ratings, RatingsConfig, fit_ratings, games_since, goals_share
+from core.ratings.poisson_ratings import (
+    Prior,
+    Ratings,
+    RatingsConfig,
+    RatingsPosterior,
+    fit_ratings,
+    games_since,
+    goals_share,
+    ratings_posterior,
+)
 from core.ratings.priors import opening_prior, season_prior
 
 TEAMS = (1, 2, 3, 4, 5, 6)
@@ -148,3 +157,61 @@ def test_opening_prior_is_league_average() -> None:
     prior = opening_prior(goals_per_game=2.8, home_advantage=0.07)
     assert prior.intercept == pytest.approx(math.log(2.8))
     assert (prior.home, prior.offense, prior.defense) == (0.07, {}, {})
+
+
+# --- Posterior uncertainty ----------------------------------------------------------------------
+
+
+def posterior_of(games: pd.DataFrame, cfg: RatingsConfig | None = None, prior: Prior = LEAGUE_AVERAGE) -> RatingsPosterior:
+    cfg = cfg or config()
+    fitted = fit_ratings(games, TEAMS, prior, 0.0, cfg)
+    return ratings_posterior(games, TEAMS, prior, 0.0, cfg, fitted)
+
+
+def test_the_posterior_spread_is_the_spread_of_refits_on_simulated_data() -> None:
+    """Refit many datasets drawn from the fitted ratings: the ratings scatter as the posterior says."""
+    games = simulate(400, seed=1)
+    posterior = posterior_of(games)
+    fitted = posterior.ratings
+    index = {team: position for position, team in enumerate(TEAMS)}
+    attack, defend = games["attacker"].map(index), games["defender"].map(index)
+    means = np.exp(fitted.intercept + fitted.home * games["is_home"] + np.array(fitted.offense)[attack]
+                   - np.array(fitted.defense)[defend])
+    rng = np.random.default_rng(2)
+    refits = []
+    for _ in range(300):
+        again = fit_ratings(games.assign(goals=rng.poisson(means)), TEAMS, LEAGUE_AVERAGE, 0.0, config(), start=fitted)
+        refits.append([again.home, again.offense[0], again.offense[4], again.defense[2]])
+    sd = posterior.sd
+    teams = len(TEAMS)
+    assert np.std(refits, axis=0) == pytest.approx([sd[1], sd[2], sd[2 + 4], sd[2 + teams + 2]], rel=0.15)
+
+
+def test_draws_centre_on_the_fit_and_keep_ratings_summing_to_zero() -> None:
+    posterior = posterior_of(simulate(400, seed=3))
+    draws = posterior.draw(20000, np.random.default_rng(4))
+    teams = len(TEAMS)
+    assert draws.offense.sum(axis=1) == pytest.approx(0.0, abs=1e-9)
+    assert draws.defense.sum(axis=1) == pytest.approx(0.0, abs=1e-9)
+    assert draws.offense.mean(axis=0) == pytest.approx(posterior.ratings.offense, abs=0.005)
+    assert draws.offense.std(axis=0) == pytest.approx(posterior.sd[2 : 2 + teams], rel=0.03)
+    assert draws.home.std() == pytest.approx(posterior.sd[1], rel=0.03)
+    fixed = posterior.at_fitted(3)
+    assert fixed.defense == pytest.approx(np.tile(posterior.ratings.defense, (3, 1)))
+
+
+def test_uncertainty_shrinks_with_games_and_grows_with_their_age() -> None:
+    teams = len(TEAMS)
+    few, many = posterior_of(simulate(100, seed=5)), posterior_of(simulate(1600, seed=5))
+    assert many.sd[2 : 2 + teams] == pytest.approx(few.sd[2 : 2 + teams] / 4, rel=0.15)  # 16 times the games
+    games = simulate(400, seed=6)
+    fresh = posterior_of(games, config(half_life=30))
+    aged = posterior_of(games.assign(age_games=60.0), config(half_life=30))  # every game counts a quarter
+    assert aged.sd[2:] == pytest.approx(2 * fresh.sd[2:], rel=0.02)
+
+
+def test_before_any_game_the_prior_alone_bounds_the_ratings() -> None:
+    empty = simulate(1).iloc[0:0]
+    weak, strong = (posterior_of(empty, config(prior_games=games)) for games in (10, 40))
+    assert strong.sd[2:] == pytest.approx(weak.sd[2:] / 2, rel=1e-6)  # four times the pseudo-games
+    assert 0.05 < float(strong.sd[2]) < 0.2

@@ -86,6 +86,14 @@ score_model:
 
 season_sim:
   n_sims: 10000
+  seed: 2027                    # simulated seasons are reproducible from this; `nhl simulate --seed` overrides it
+  uncertainty_scale: fitted     # each simulated season draws every rating from its posterior, the spread times this:
+                                # "fitted" on earlier seasons, or a number (1 = the posterior as it is, 0 = no draws)
+  scale_checkpoints: [0.0, 0.25, 0.5, 0.75]  # when in each earlier season (share of its games played) the fit looks
+  scale_sims: 1000              # simulated seasons per checkpoint in that fit
+  backtest_sims: 2000           # simulated seasons per season and checkpoint in `nhl simulate --backtest`
+  grid_step: 0.04               # spacing in log means of the precomputed game distributions (numerical: about
+                                # 0.01 points of win probability)
 
 standings:
   points_win: 2
@@ -95,6 +103,8 @@ playoffs:
   division_qualifiers: 3        # top 3 in each division
   wildcards_per_conference: 2
   series_best_of: 7
+  home_games: [1, 2, 5, 7]      # the games of a series the club with home ice hosts (2-2-1-1-1)
+  seeded_rounds: 2              # home ice goes to the higher-placed club in rounds 1-2, the better record after
 
 betting:
   vig_removal: multiplicative

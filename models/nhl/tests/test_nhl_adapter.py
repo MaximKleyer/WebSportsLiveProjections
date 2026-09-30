@@ -17,6 +17,9 @@ from core.data.store import GameRow, GameVenueRow, GoalieStartRow, ShotRow, Team
 from core.game_model import derived
 from core.game_model.score_dist import ScoreDist
 from pipelines import backtest_run
+from core.data.snapshots import Snapshot
+from core.season.simulate import SeasonInputs
+from core.season.standings import UNPLAYED
 from sports.nhl.adapter import ACTUAL, NhlAdapter, RatingsCache
 from sports.nhl.features import GOALIE_TERM, SITUATION_TERMS, TERMS
 
@@ -434,3 +437,94 @@ def test_adapters_with_the_same_ratings_settings_share_their_fits(conn: sqlite3.
 
     goals_only = NhlAdapter(conn, CONFIG.override({"ratings.xg_weight": 0.0}), cache)
     assert goals_only._states is not model.adapter._states  # different ratings: its own fits
+
+
+# --- Season simulation inputs -------------------------------------------------------------------
+
+
+def season_inputs(conn: sqlite3.Connection, day: str, config: Config = CONFIG) -> SeasonInputs:
+    return NhlAdapter(conn, config).season_inputs(SEASONS[1], Snapshot.before_day(conn, day, 60))
+
+
+def as_arrays(inputs: SeasonInputs) -> list[np.ndarray]:
+    return [inputs.home_goals, inputs.away_goals, inputs.end, inputs.forfeit, inputs.home_ice, inputs.adjustment,
+            inputs.playoff_adjustment, inputs.posterior.fitted, inputs.posterior.scale]
+
+
+def test_season_inputs_never_see_the_snapshots_day_or_later(conn: sqlite3.Connection) -> None:
+    """Rule 1 for the season simulator. Later fixtures are schedule facts (teams, dates, venues),
+    so the venues go back after poisoning; their results, stats, shots and starters stay wrecked.
+    CONFIG backtests with actual starters: none may reach a game the simulator plays out."""
+    seed_league(conn)
+    day = game_day(SEASONS[1], 20)
+    before = season_inputs(conn, day)
+    venues = conn.execute("SELECT utc_offset_min, game_id FROM game_venues").fetchall()
+    poison(conn, ">=", day, SEASONS[1])
+    conn.executemany("UPDATE game_venues SET utc_offset_min = ? WHERE game_id = ?", venues)
+    after = season_inputs(conn, day)
+    assert all(np.array_equal(a, b) for a, b in zip(as_arrays(before), as_arrays(after)))
+    assert (after.end[40:] == UNPLAYED).all() and (after.end[:40] != UNPLAYED).all()  # two games a day
+
+
+def test_season_inputs_do_use_the_days_before(conn: sqlite3.Connection) -> None:
+    seed_league(conn)  # the control for the test above
+    day = game_day(SEASONS[1], 20)
+    before = season_inputs(conn, day)
+    poison(conn, "<", day, SEASONS[1])
+    assert not np.array_equal(before.posterior.fitted, season_inputs(conn, day).posterior.fitted)
+
+
+def test_the_simulators_means_are_the_adapters_for_the_snapshots_games(conn: sqlite3.Connection) -> None:
+    """At the fitted ratings, a game on the snapshot's own day gets the means the adapter predicts
+    for it (starters unknown), and the posterior's teams follow the league."""
+    seed_league(conn)
+    day = game_day(SEASONS[1], 20)
+    inputs = season_inputs(conn, day, STARTERS_UNKNOWN)
+    adapter = NhlAdapter(conn, STARTERS_UNKNOWN)
+    snapshot = Snapshot.before_day(conn, day, 60)
+    fitted = inputs.posterior.at_fitted(1)
+    for index in (40, 41):  # that day's two games
+        game_id = int(conn.execute("SELECT game_id FROM games WHERE season = ? ORDER BY start_ts, game_id"
+                                   " LIMIT 1 OFFSET ?", (SEASONS[1], index)).fetchone()[0])
+        features = adapter.build_features(game_id, db.parse_ts(snapshot.as_of))
+        home, away = inputs.schedule.home[index], inputs.schedule.away[index]
+        log_home = (fitted.intercept[0] + fitted.home[0] * inputs.home_ice[index] + fitted.offense[0, home]
+                    - fitted.defense[0, away] + inputs.adjustment[index, 0])
+        log_away = fitted.intercept[0] + fitted.offense[0, away] - fitted.defense[0, home] + inputs.adjustment[index, 1]
+        assert (np.exp(log_home), np.exp(log_away)) == pytest.approx(
+            (features["lambda_home"], features["lambda_away"]), rel=1e-9)
+    assert inputs.league.teams == TEAMS
+    assert inputs.posterior.sd[2:].min() > 0
+
+
+def test_a_neutral_site_takes_home_ice_away(conn: sqlite3.Connection) -> None:
+    seed_league(conn)
+    game = late_game(conn, SEASONS[1], 30)
+    as_of = db.parse_ts(f"{game['date']}T12:00:00Z")
+    at_home = NhlAdapter(conn, RATINGS_ONLY).build_features(game["game_id"], as_of)
+    conn.execute("UPDATE game_venues SET neutral_site = 1 WHERE game_id = ?", (game["game_id"],))
+    neutral = NhlAdapter(conn, RATINGS_ONLY).build_features(game["game_id"], as_of)
+    ratings = NhlAdapter(conn, RATINGS_ONLY).team_ratings(as_of)
+    assert neutral["lambda_home"] == pytest.approx(at_home["lambda_home"] * np.exp(-ratings["home_adv"].iloc[0]))
+    assert neutral["lambda_away"] == pytest.approx(at_home["lambda_away"])
+    index = int(np.flatnonzero(season_inputs(conn, game["date"]).home_ice == 0)[0])
+    assert conn.execute("SELECT game_id FROM games WHERE season = ? ORDER BY start_ts, game_id LIMIT 1 OFFSET ?",
+                        (SEASONS[1], index)).fetchone()[0] == game["game_id"]
+
+
+def test_an_overtime_goal_into_an_empty_net_costs_the_loser_its_point(conn: sqlite3.Connection) -> None:
+    seed_league(conn)
+    last = game_day(SEASONS[1], DATES - 1)
+    after = (date.fromisoformat(last) + timedelta(days=1)).isoformat()
+    adapter = NhlAdapter(conn, CONFIG)
+    before = adapter.standings(SEASONS[1], Snapshot.before_day(conn, after, 60))
+    game_id, home, away, home_score, away_score = conn.execute(
+        "SELECT game_id, home_id, away_id, home_score, away_score FROM games WHERE season = ? AND end_type = 'OT'"
+        " ORDER BY start_ts LIMIT 1", (SEASONS[1],)).fetchone()
+    loser = home if home_score < away_score else away
+    conn.execute("UPDATE shots SET empty_net = 1, goalie_id = NULL WHERE game_id = ? AND period = 4", (game_id,))
+    now = NhlAdapter(conn, CONFIG).standings(SEASONS[1], Snapshot.before_day(conn, after, 60))
+    position = TEAMS.index(loser)
+    assert now.record.points[position] == before.record.points[position] - 1
+    assert now.record.losses[position] == before.record.losses[position] + 1
+    assert now.record.points.sum() == before.record.points.sum() - 1
