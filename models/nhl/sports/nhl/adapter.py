@@ -65,6 +65,7 @@ from sports.nhl.goalies import GoalieRatings, TeamGoaltending
 
 REGULAR_SEASON, PLAYOFFS = 2, 3
 ACTUAL = "actual"  # a starter known only at puck drop: the backtest's flagged leak
+LIKELY = "likely"  # no starter on record: the team's likeliest goalies, weighed by their chances
 SIDES = (HOME_ATTACKING, AWAY_ATTACKING)  # pairs below are (home, away)
 
 # One row per team per completed game: regulation goals excluding empty-net goals, 5v5 xG, and
@@ -160,6 +161,25 @@ GROUP BY d.game_id, team_id, s.goalie_id
 ORDER BY d.start_ts, d.game_id, s.goalie_id
 """
 
+# Every back-to-back of earlier seasons: did the goalie who started the first game start the second?
+_REPEAT_STARTS_SQL = """
+WITH starts AS (
+    SELECT g.game_id, g.date, g.start_ts, s.team_id, s.goalie_id
+    FROM games g JOIN goalie_starts s ON s.game_id = g.game_id AND s.status = 'actual'
+    WHERE g.season < :season AND g.date < :before_date AND g.start_ts < :as_of
+)
+SELECT later.game_id, later.date, later.start_ts, later.goalie_id = earlier.goalie_id AS same
+FROM starts later JOIN starts earlier ON earlier.team_id = later.team_id AND earlier.date = date(later.date, '-1 day')
+"""
+
+# Each team's latest goalie list known before the snapshot (goalie_rosters, fetched by `nhl daily`).
+_ROSTERS_SQL = """
+SELECT r.team_id, r.goalie_id, r.snapshot_ts FROM goalie_rosters r
+JOIN (SELECT team_id, max(snapshot_ts) AS latest FROM goalie_rosters WHERE snapshot_ts < :as_of GROUP BY team_id) l
+  ON l.team_id = r.team_id AND l.latest = r.snapshot_ts
+ORDER BY r.team_id, r.goalie_id
+"""
+
 _PREGAME_STARTERS_SQL = """
 SELECT team_id, goalie_id, status, snapshot_ts FROM goalie_starts
 WHERE game_id = :game_id AND status IN ('projected', 'confirmed') AND snapshot_ts < :as_of
@@ -173,6 +193,7 @@ class GoalieSettings:
     prior_shots: float
     use_actual_starters: bool
     coefficient_prior_sd: float
+    likely_starters: int  # an unknown starter: the team's this many likeliest goalies; 0 for its recent mix
 
 
 @dataclass(frozen=True)
@@ -196,6 +217,10 @@ class SeasonState:
 class GoalieState:
     ratings: GoalieRatings
     teams: Mapping[int, TeamGoaltending]
+    start_odds: Mapping[int, Mapping[int, float]]  # team -> goalie -> usual share of its starts
+
+
+StarterOdds = tuple[tuple[int, float], ...]  # (goalie, P(he starts)), likeliest first; empty when nothing is known
 
 
 @dataclass(frozen=True)
@@ -203,9 +228,10 @@ class GameInputs:
     """What one game's means are built from, as of a snapshot. Pairs are (home, away)."""
 
     base: tuple[float, float]  # the ratings' means
-    starters: tuple[int | None, int | None]
-    starter_sources: tuple[str | None, str | None]  # 'confirmed', 'projected' or 'actual' (a leak)
+    starters: tuple[int | None, int | None]  # the likeliest starter
+    starter_sources: tuple[str | None, str | None]  # 'confirmed', 'projected', 'actual' (a leak) or 'likely'
     terms: tuple[tuple[float, ...], tuple[float, ...]]  # features.TERMS for each team's scoring
+    starter_odds: tuple[StarterOdds, StarterOdds] = ((), ())
 
 
 @dataclass
@@ -247,6 +273,7 @@ class NhlAdapter(SportAdapter):
             prior_shots=config["goalie.gsax_prior_shots"],
             use_actual_starters=config["goalie.use_actual_starters"],
             coefficient_prior_sd=config["goalie.coefficient_prior_sd"],
+            likely_starters=config["goalie.likely_starters"],
         )
         self.situational = SituationalSettings(
             enabled=config["situational.enabled"],
@@ -286,6 +313,9 @@ class NhlAdapter(SportAdapter):
         self._goalie_states: dict[tuple[int, Snapshot], GoalieState] = {}
         self._final_shares: dict[int, pd.DataFrame] = {}
         self._played_yesterday: dict[Snapshot, frozenset[int]] = {}
+        self._yesterday_starters: dict[Snapshot, dict[int, int]] = {}
+        self._repeat_rates: dict[int, float | None] = {}
+        self._roster_reads: dict[Snapshot, dict[int, list[int]]] = {}
 
     # --- SportAdapter ---------------------------------------------------------------------------
 
@@ -305,6 +335,8 @@ class NhlAdapter(SportAdapter):
             "away_starter": inputs.starters[1],
             "home_starter_source": inputs.starter_sources[0],
             "away_starter_source": inputs.starter_sources[1],
+            "home_starter_odds": inputs.starter_odds[0],
+            "away_starter_odds": inputs.starter_odds[1],
             "playoff": game["game_type"] == PLAYOFFS,
         }
 
@@ -465,17 +497,80 @@ class NhlAdapter(SportAdapter):
             earlier = self._seasons_before(season)
             previous = self._final_net_shares(earlier[-1], season, appearances) if earlier else _no_shares()
             previous_share = goals_share(self._final_ratings(earlier[-1], season), xg_weight) if earlier else 1.0
+            current = self._net_shares(appearances, season, n_teams)
+            prior_weight = self.ratings_config.prior_games * float(decay(2 * state.games_played / n_teams, half_life))
             teams = goalies.team_goaltending(
-                self._net_shares(appearances, season, n_teams),
+                current,
                 previous,
                 ratings,
                 goals_share=goals_share(state.ratings, xg_weight),
                 previous_goals_share=previous_share,
-                prior_weight=self.ratings_config.prior_games * float(decay(2 * state.games_played / n_teams, half_life)),
+                prior_weight=prior_weight,
                 prior_keep=1 - self.prior_regression,
             )
-            self._goalie_states[key] = GoalieState(ratings, teams)
+            self._goalie_states[key] = GoalieState(ratings, teams, goalies.start_odds(current, previous, prior_weight))
         return self._goalie_states[key]
+
+    def _started_yesterday(self, snapshot: Snapshot) -> dict[int, int]:
+        """team -> the goalie who started for it the day before the snapshot's game day (the one
+        who faced the most shots)."""
+        if snapshot not in self._yesterday_starters:
+            yesterday = (date.fromisoformat(snapshot.before_date) - timedelta(days=1)).isoformat()
+            appearances = self._goalie_appearances(snapshot)
+            played = appearances[appearances["date"] == yesterday].sort_values(["shots", "goalie_id"], ascending=False)
+            starters = played.drop_duplicates("team_id")[["team_id", "goalie_id"]]
+            self._yesterday_starters[snapshot] = {
+                int(team): int(goalie) for team, goalie in starters.itertuples(index=False)
+            }
+        return self._yesterday_starters[snapshot]
+
+    def _rosters(self, snapshot: Snapshot) -> dict[int, list[int]]:
+        """team -> its goalies on the latest list known before the snapshot; teams never listed are left out."""
+        if snapshot not in self._roster_reads:
+            rows = snapshot.read_known(self.conn, _ROSTERS_SQL)
+            rosters: dict[int, list[int]] = {}
+            for team, goalie in rows[["team_id", "goalie_id"]].itertuples(index=False):
+                rosters.setdefault(int(team), []).append(int(goalie))
+            self._roster_reads[snapshot] = rosters
+        return self._roster_reads[snapshot]
+
+    def _repeat_rate(self, season: int) -> float | None:
+        """How often the goalie who started a back-to-back's first game started the second, in
+        earlier seasons. None with nothing earlier: then the usual shares of starts stand."""
+        if season not in self._repeat_rates:
+            if not self._seasons_before(season):
+                self._repeat_rates[season] = None
+            else:
+                rows = self._season_start(season).read(self.conn, _REPEAT_STARTS_SQL, season=season)
+                self._repeat_rates[season] = float(rows["same"].mean()) if len(rows) else None
+        return self._repeat_rates[season]
+
+    def _starter_odds(
+        self, season: int, snapshot: Snapshot, state: SeasonState, teams: tuple[int, int],
+        starters: list[tuple[int, str] | None],
+    ) -> tuple[tuple[StarterOdds, StarterOdds], tuple[str | None, str | None]]:
+        """Per team, who starts with what chance, and where that comes from: a starter on record
+        for certain; else, with `goalie.likely_starters`, the team's likeliest goalies ('likely');
+        else nothing (its recent mix stands in)."""
+        odds, sources = [], []
+        for team, starter in zip(teams, starters):
+            if starter is not None:
+                odds.append(((starter[0], 1.0),))
+                sources.append(starter[1])
+            elif self.goalie.enabled and self.goalie.likely_starters > 0:
+                start_odds = self._goalie_state(season, snapshot, state).start_odds
+                usual = start_odds.get(team, {})
+                roster = self._rosters(snapshot).get(team)
+                if roster:  # the goalies the team has now, including any signed or traded for
+                    usual = goalies.on_roster(usual, roster, goalies.workloads(start_odds))
+                likely = goalies.likely_starters(usual, self._started_yesterday(snapshot).get(team),
+                                                 self._repeat_rate(season), self.goalie.likely_starters)
+                odds.append(likely)
+                sources.append(LIKELY if likely else None)
+            else:
+                odds.append(())
+                sources.append(None)
+        return (odds[0], odds[1]), (sources[0], sources[1])
 
     def _in_net_the_day_before(self, snapshot: Snapshot) -> frozenset[int]:
         """Goalies who played on the day before the snapshot's game day."""
@@ -549,18 +644,19 @@ class NhlAdapter(SportAdapter):
         base = state.ratings.expected_goals(*teams, neutral=neutral)
         if not (self.goalie.enabled or self.situational.enabled):
             return GameInputs(base, (None, None), (None, None), (NO_TERMS, NO_TERMS))
-        starters = self._starters(game, snapshot)
+        odds, sources = self._starter_odds(game["season"], snapshot, state, teams, self._starters(game, snapshot))
         unknown = (math.nan,) * len(SITUATION_TERMS)  # a part that is switched off leaves its terms unknown
         situations, edges = (unknown, unknown), (math.nan, math.nan)
         if self.situational.enabled:
-            situations = self._situation_terms(game, zone, snapshot, state, teams, starters)
+            situations = self._situation_terms(game, zone, snapshot, state, teams, odds)
         if self.goalie.enabled:
-            edges = self._goalie_edges(game["season"], snapshot, state, teams, starters)
+            edges = self._goalie_edges(game["season"], snapshot, state, teams, odds)
         return GameInputs(
             base,
-            tuple(None if starter is None else starter[0] for starter in starters),
-            tuple(None if starter is None else starter[1] for starter in starters),
+            tuple(side[0][0] if side else None for side in odds),
+            sources,
             ((*situations[0], edges[0]), (*situations[1], edges[1])),
+            odds,
         )
 
     def _goalie_edges(
@@ -569,16 +665,24 @@ class NhlAdapter(SportAdapter):
         snapshot: Snapshot,
         state: SeasonState,
         teams: tuple[int, int],
-        starters: list[tuple[int, str] | None],
+        odds: tuple[StarterOdds, StarterOdds],
     ) -> tuple[float, float]:
-        """The edge of the goalie the home team shoots on, and of the one the away team shoots on."""
+        """The edge of the goalie the home team shoots on, and of the one the away team shoots on.
+
+        With several possible starters it is their edges weighed by their chances; with none on
+        record, the team's recent mix of goalies.
+        """
         goalie_state = self._goalie_state(season, snapshot, state)
+        per_shot = goalie_state.ratings.goals_per_shot
         edges = []
         for defending in (1, 0):  # the home team shoots on the away goalie, and the other way round
             team = goalie_state.teams.get(teams[defending], TeamGoaltending(0.0, 0.0))
-            starter = starters[defending]
-            rating = team.expected if starter is None else goalie_state.ratings.of(starter[0])
-            edges.append(goalies.goalie_edge(rating, team, goalie_state.ratings.goals_per_shot))
+            starters = odds[defending]
+            if starters:
+                edges.append(sum(chance * goalies.goalie_edge(goalie_state.ratings.of(goalie), team, per_shot)
+                                 for goalie, chance in starters))
+            else:
+                edges.append(goalies.goalie_edge(team.expected, team, per_shot))
         return edges[0], edges[1]
 
     def _situation_terms(
@@ -588,18 +692,19 @@ class NhlAdapter(SportAdapter):
         snapshot: Snapshot,
         state: SeasonState,
         teams: tuple[int, int],
-        starters: list[tuple[int, str] | None],
+        odds: tuple[StarterOdds, StarterOdds],
     ) -> tuple[tuple[float, ...], tuple[float, ...]]:
-        """Situational terms for the home team's scoring and for the away team's."""
+        """Situational terms for the home team's scoring and for the away team's. Whether the starter
+        played yesterday is the chance that he did when the starter is not certain."""
         in_net_yesterday = self._in_net_the_day_before(snapshot)
         home, away = (
             team_situation(
                 game["date"],
                 zone,
                 state.last_game.get(team),
-                None if starter is None else starter[0] in in_net_yesterday,
+                sum(chance for goalie, chance in starters if goalie in in_net_yesterday) if starters else None,
             )
-            for team, starter in zip(teams, starters)
+            for team, starters in zip(teams, odds)
         )
         caps = (self.situational.rest_cap_days, self.situational.travel_cap_hours)
         return situation_terms(home, away, *caps), situation_terms(away, home, *caps)

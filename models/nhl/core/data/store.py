@@ -97,7 +97,16 @@ class ShotRow:
     prev_event_type: str | None
 
 
-Row = TeamRow | GameRow | GameVenueRow | TeamGameStatsRow | GoalieGameRow | GoalieStartRow | ShotRow
+@dataclass(frozen=True)
+class GoalieRosterRow:
+    """A goalie on a team's roster, as listed at `snapshot_ts`."""
+
+    team_id: int
+    goalie_id: int
+    snapshot_ts: str
+
+
+Row = TeamRow | GameRow | GameVenueRow | TeamGameStatsRow | GoalieGameRow | GoalieStartRow | GoalieRosterRow | ShotRow
 
 # Row type -> (table, conflict key).
 _TABLES: dict[type, tuple[str, tuple[str, ...]]] = {
@@ -107,6 +116,7 @@ _TABLES: dict[type, tuple[str, tuple[str, ...]]] = {
     TeamGameStatsRow: ("team_game_stats", ("game_id", "team_id")),
     GoalieGameRow: ("goalie_games", ("game_id", "goalie_id")),
     GoalieStartRow: ("goalie_starts", ("game_id", "team_id", "status", "snapshot_ts")),
+    GoalieRosterRow: ("goalie_rosters", ("team_id", "snapshot_ts", "goalie_id")),
     ShotRow: ("shots", ("game_id", "event_id")),
 }
 
@@ -130,9 +140,10 @@ def upsert(conn: sqlite3.Connection, rows: Sequence[Row]) -> None:
     updates = ", ".join(
         f"{column} = coalesce(excluded.{column}, {table}.{column})" for column in columns if column not in key
     )
+    conflict = f"DO UPDATE SET {updates}" if updates else "DO NOTHING"  # a row that is all key has nothing to update
     conn.executemany(
         f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})"
-        f" ON CONFLICT ({', '.join(key)}) DO UPDATE SET {updates}",
+        f" ON CONFLICT ({', '.join(key)}) {conflict}",
         [astuple(row) for row in rows],
     )
 

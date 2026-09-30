@@ -60,6 +60,8 @@ goalie:
   use_actual_starters: true     # a game with no projected or confirmed starter on record uses the one who did start:
                                 # mild leakage in backtests (flagged in reports); live games have no such row to use
   coefficient_prior_sd: 0.5     # the goalie term's fitted coefficient starts at face value (-1); prior sd around it
+  likely_starters: 2            # no starter on record: weigh the team's two likeliest goalies by their chances
+                                # (usual share of starts; back-to-backs); 0 uses its recent mix of goalies
 
 situational:
   enabled: true                 # fitted back-to-back, rest and travel terms

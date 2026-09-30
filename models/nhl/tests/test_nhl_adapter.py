@@ -13,14 +13,23 @@ import pytest
 
 from core.config import PROJECT_ROOT, Config, load_config
 from core.data import db
-from core.data.store import GameRow, GameVenueRow, GoalieStartRow, ShotRow, TeamGameStatsRow, TeamRow, upsert
+from core.data.store import (
+    GameRow,
+    GameVenueRow,
+    GoalieRosterRow,
+    GoalieStartRow,
+    ShotRow,
+    TeamGameStatsRow,
+    TeamRow,
+    upsert,
+)
 from core.game_model import derived
 from core.game_model.score_dist import ScoreDist
 from pipelines import backtest_run
 from core.data.snapshots import Snapshot
 from core.season.simulate import SeasonInputs
 from core.season.standings import UNPLAYED
-from sports.nhl.adapter import ACTUAL, NhlAdapter, RatingsCache
+from sports.nhl.adapter import ACTUAL, LIKELY, NhlAdapter, RatingsCache
 from sports.nhl.features import GOALIE_TERM, SITUATION_TERMS, TERMS
 
 CONFIG = load_config(PROJECT_ROOT / "config" / "nhl.yaml")
@@ -210,16 +219,41 @@ def test_backtests_fall_back_to_the_actual_starter_and_say_so(conn: sqlite3.Conn
     assert (features["home_starter_source"], features["away_starter_source"]) == (ACTUAL, ACTUAL)
 
 
-def test_without_actual_starters_no_starter_is_known(conn: sqlite3.Connection) -> None:
+def test_without_actual_starters_the_likeliest_goalies_stand_in(conn: sqlite3.Connection) -> None:
     seed_league(conn)
     game = late_game(conn, SEASONS[1], 21)
     as_of = db.parse_ts(f"{game['date']}T22:00:00Z")
     adapter = NhlAdapter(conn, STARTERS_UNKNOWN)
     features = adapter.build_features(game["game_id"], as_of)
-    assert (features["home_starter"], features["home_starter_source"]) == (None, None)
+    odds = features["home_starter_odds"]
+    assert features["home_starter_source"] == LIKELY and features["home_starter"] == odds[0][0]
+    assert {goalie for goalie, _ in odds} == {10 * game["home_id"] + 1, 10 * game["home_id"] + 2}
+    assert sum(chance for _, chance in odds) == pytest.approx(1.0)
     terms = dict(zip(TERMS, adapter._game_inputs(game, adapter._snapshot_for(game, db.format_ts(as_of))).terms[0]))
+    assert 0 < terms["def_goalie_back_to_back"] < 1  # the chance the starter also played last night
+    assert not np.isnan(terms[GOALIE_TERM])
+
+    mixed = NhlAdapter(conn, STARTERS_UNKNOWN.override({"goalie.likely_starters": 0}))
+    features = mixed.build_features(game["game_id"], as_of)
+    assert (features["home_starter"], features["home_starter_source"]) == (None, None)
+    terms = dict(zip(TERMS, mixed._game_inputs(game, mixed._snapshot_for(game, db.format_ts(as_of))).terms[0]))
     assert np.isnan(terms["def_goalie_back_to_back"])  # unknowable without the starter
     assert not np.isnan(terms[GOALIE_TERM])  # the team's recent mix of goalies stands in
+
+
+def test_the_goalie_who_started_last_night_is_as_likely_to_start_again_as_before(conn: sqlite3.Connection) -> None:
+    """Day 21 is the second night of a back-to-back. Each team has two goalies, so the one who
+    started on day 20 starts again with the rate fit on the earlier season: in this league the
+    backup takes one night in four, so half of all back-to-backs have the same goalie twice."""
+    seed_league(conn)
+    game = late_game(conn, SEASONS[1], 21)
+    adapter = NhlAdapter(conn, STARTERS_UNKNOWN)
+    features = adapter.build_features(game["game_id"], db.parse_ts(f"{game['date']}T12:00:00Z"))
+    rate = adapter._repeat_rate(SEASONS[1])
+    assert rate == pytest.approx(0.5, abs=0.1)
+    assert adapter._repeat_rate(SEASONS[0]) is None  # nothing earlier to fit on
+    for side, team in (("home", game["home_id"]), ("away", game["away_id"])):
+        assert dict(features[f"{side}_starter_odds"])[goalie(team, 20)] == pytest.approx(rate)
 
 
 def test_an_announcement_before_the_snapshot_beats_the_actual_starter(conn: sqlite3.Connection) -> None:
@@ -245,7 +279,7 @@ def test_a_game_not_yet_played_has_no_actual_starter_to_leak(conn: sqlite3.Conne
     adapter = NhlAdapter(conn, CONFIG)
     as_of = db.parse_ts(f"{day}T22:00:00Z")
     features = adapter.build_features(2022029999, as_of)
-    assert (features["home_starter"], features["home_starter_source"]) == (None, None)
+    assert features["home_starter_source"] == LIKELY  # never ACTUAL: there is none to leak
     dist = adapter.score_distribution(2022029999, as_of)
     assert 0 < derived.p_home_win(dist) < 1
     assert features["lambda_home"] != features["ratings_lambda_home"]  # rest, travel and the goalie mix still count
@@ -479,8 +513,9 @@ def test_the_simulators_means_are_the_adapters_for_the_snapshots_games(conn: sql
     for it (starters unknown), and the posterior's teams follow the league."""
     seed_league(conn)
     day = game_day(SEASONS[1], 20)
-    inputs = season_inputs(conn, day, STARTERS_UNKNOWN)
-    adapter = NhlAdapter(conn, STARTERS_UNKNOWN)
+    team_mix = STARTERS_UNKNOWN.override({"goalie.likely_starters": 0})  # as the simulator weighs unknown starters
+    inputs = season_inputs(conn, day, team_mix)
+    adapter = NhlAdapter(conn, team_mix)
     snapshot = Snapshot.before_day(conn, day, 60)
     fitted = inputs.posterior.at_fitted(1)
     for index in (40, 41):  # that day's two games
@@ -528,3 +563,20 @@ def test_an_overtime_goal_into_an_empty_net_costs_the_loser_its_point(conn: sqli
     assert now.record.points[position] == before.record.points[position] - 1
     assert now.record.losses[position] == before.record.losses[position] + 1
     assert now.record.points.sum() == before.record.points.sum() - 1
+
+
+def test_a_goalie_list_known_before_the_prediction_decides_the_likely_starters(conn: sqlite3.Connection) -> None:
+    """The home team's number one has left, and the other number one of a team has joined; the
+    list comes out at 10:00 on the game day. Before it, the old pair; after, the new one, the
+    newcomer bringing his share of starts from his old team."""
+    seed_league(conn)
+    game = late_game(conn, SEASONS[1], 30)
+    home, other = game["home_id"], next(team for team in TEAMS if team not in (game["home_id"], game["away_id"]))
+    backup, newcomer = 10 * home + 2, 10 * other + 1
+    upsert(conn, [GoalieRosterRow(home, goalie, f"{game['date']}T10:00:00Z") for goalie in (backup, newcomer)])
+    adapter = NhlAdapter(conn, STARTERS_UNKNOWN)
+    before = dict(adapter.build_features(game["game_id"], db.parse_ts(f"{game['date']}T09:00:00Z"))["home_starter_odds"])
+    after = dict(adapter.build_features(game["game_id"], db.parse_ts(f"{game['date']}T11:00:00Z"))["home_starter_odds"])
+    assert set(before) == {10 * home + 1, backup}
+    assert set(after) == {newcomer, backup}
+    assert after[newcomer] > after[backup]  # a number one elsewhere, a backup here

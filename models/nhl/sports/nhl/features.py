@@ -35,7 +35,9 @@ HOME_ATTACKING, AWAY_ATTACKING = "home", "away"  # the groups a rate adjustment 
 class TeamSituation:
     rest_days: int | None  # full days off since the team's previous game this season; None before its first
     travel_hours: float  # clock shift between that game's venue and this one, in hours
-    goalie_played_yesterday: bool | None  # the starting goalie played the day before; None if the starter is unknown
+    # The starting goalie played the day before: 1 or 0 for a known starter, the chance he did when
+    # only his likelihood is known, None when nothing is.
+    goalie_played_yesterday: float | None
 
 
 def coefficient_priors(situational_sd: float, goalie_sd: float) -> tuple[tuple[float, ...], tuple[float, ...]]:
@@ -48,7 +50,7 @@ def team_situation(
     game_date: str,
     venue_zone_min: float | None,
     last_game: tuple[str, float | None] | None,
-    goalie_played_yesterday: bool | None,
+    goalie_played_yesterday: float | None,
 ) -> TeamSituation:
     """`last_game` is (date, venue zone) of the team's previous game this season.
 

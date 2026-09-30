@@ -295,7 +295,7 @@ def report_markdown(result: BacktestReport) -> str:
         f"- **{MODEL}**: `{result.versions[MODEL]}`. Ratings from goals blended with 5v5 xG, a fitted adjustment for",
         "  the opposing goalie and each team's rest and travel, and Platt-scaled win probabilities.",
         f"- **{NO_STARTERS}**: `{result.versions[NO_STARTERS]}`. The model without knowing who starts in goal:",
-        "  each team's recent mix of goalies stands in.",
+        "  each team's likeliest starters stand in, weighed by their usual share of starts and back-to-backs.",
         f"- **{RATINGS_ONLY}**: `{result.versions[RATINGS_ONLY]}`. No goalie or situational adjustment and no",
         "  calibration: the Phase 3 model.",
         f"- **{GOALS_ONLY}**: `{result.versions[GOALS_ONLY]}`. The model with `ratings.xg_weight: 0`.",

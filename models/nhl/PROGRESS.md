@@ -1,10 +1,10 @@
 # Progress and handoff notes
 
 Read this after `CLAUDE.md` (the build spec). It records where the build stands, how to get a
-machine ready, and what the remaining phases need to know that the code does not say.
-Update it at the end of every phase.
+machine ready, and what anyone changing it needs to know that the code does not say.
+Update it with every change of substance.
 
-Last updated: 2026-09-30, after Phase 7.
+Last updated: 2026-09-30, after Phase 8.
 
 ## Status
 
@@ -18,9 +18,9 @@ Last updated: 2026-09-30, after Phase 7.
 | 5 | Goalies, situational adjustments, Platt calibration | done | `phase-5` | `nhl report`: pooled log loss 0.6669 against 0.6684 for the Phase 3 model; pooled ECE 1.25% against the 3% target |
 | 6 | Derived markets and betting layer | done | `phase-6` | puck line and totals sum to one by test, both sides computed separately; the edge, Kelly and CLV tests pass |
 | 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
-| 8 | Daily pipeline | **next** | | |
+| 8 | Daily pipeline | done | `phase-8` | `nhl daily` pulls games, goalie lists, starters and lines, predicts the day's games, flags bets and writes `outputs/daily/`; run live for 2026-09-30, and end to end offline by test |
 
-586 tests pass with `uv run pytest` (about 100 s; they need no network and no data).
+610 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -48,6 +48,8 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl simulate [--date D]` | season and playoff odds: plays the season out 10,000 times from D (default today); writes `outputs/season_sim.md` and `.csv` | about 80 s for 2026-27 |
 | `uv run nhl simulate --backtest` | the simulation walk-forward on every complete season: fixed ratings, the posterior, the fitted scale; writes `outputs/season_sim_backtest.md` | about 5 min |
 | `uv run nhl standings [--date D]` | standings from results, ranked by the NHL tiebreakers | seconds |
+| `uv run nhl daily [--date D]` | the day's pipeline: pulls the season's games and results (then xG), each team's goalies and live odds, predicts D's games not yet started, flags bets, settles finished ones, writes `outputs/daily/D.md` and CSVs; `--starters F` and `--lines F` import CSVs first, `--offline` skips the network; D defaults to the next game day | about 80 s |
+| `uv run nhl starters import FILE` | projected and confirmed starters from a CSV: `game_id,side,goalie_id,status,snapshot_ts` | seconds |
 | `uv run nhl standings --check` | Phase 7 acceptance: each finished season's standings and playoff bracket, rebuilt from its results, against NHL.com's (fetches the standings calendar; standings are cached) | seconds |
 
 A database made before Phase 5 needs `uv run nhl ingest` once. It applies migrations 0003 and
@@ -188,6 +190,16 @@ Game-level metrics moved by the neutral-site change only: pooled log loss 0.6671
 Phase 6), ECE 1.41% (1.38%), accuracy 58.5%, totals MAE 1.841. The listed home team won 15 of
 the 24 scored neutral-site games, so taking its home ice away cost a little, by chance.
 
+**Daily pipeline (Phase 8).** `nhl daily` ran live on 2026-09-30 at 22:03 UTC, against a copy of
+the database: it ingested 2026-27, listed each team's goalies from NHL.com and predicted the
+day's three games (Philadelphia 51% against Pittsburgh, Toronto 42% against the Islanders,
+Colorado 60% against Los Angeles) in 80 seconds, season odds included. With no odds key there
+were no lines; a made-up lines file run through the same pipeline flagged four bets and priced
+two totals. The likely-starter mode leaves the backtest where it was: "starters unknown"
+scores 0.6671 against 0.6671 with the recent mix (ECE 1.96% against 1.85%). The fitted
+back-to-back rate is about 0.1: the goalie who started a back-to-back's first game started the
+second 9.5% of the time in 2021-26.
+
 ## Decisions the spec does not spell out
 
 **Data and time**
@@ -271,7 +283,18 @@ the 24 scored neutral-site games, so taking its home ice away cost a little, by 
   allowed). With none on record, `goalie.use_actual_starters` falls back to the goalie who did
   start. That is the one leak. `nhl backtest` and the report count the games it touched, and
   the report's "starters unknown" column is the same model without it. With the fallback off,
-  or for a game not yet played, the team's recent mix of goalies stands in.
+  or for a game not yet played, the team's likeliest starters stand in (Phase 8, below).
+- Likely starters (`goalie.likely_starters: 2`, CLAUDE.md's starter-uncertainty mode): each
+  goalie's usual share of the team's starts (its net shares, last season's counting as the
+  ratings' prior does), limited to the goalies NHL.com lists for the team when a list is known
+  (`goalie_rosters`), a goalie new to the team bringing his share on his old one. On the second
+  night of a back-to-back, the goalie who started the first starts again at the rate fit on
+  earlier seasons (0.095 for 2026-27). The two likeliest, renormalized, are mixed in the scoring
+  rate: the goalie term is their chance-weighted edge, and the goalie back-to-back term the
+  chance that the starter played the night before. The spec says the mode "mixes the two most
+  likely starters"; mixing their score distributions instead would differ by far less than the
+  goalie effect itself, which is small. `goalie.likely_starters: 0` brings back the team's
+  recent mix of goalies.
 
 **Situational terms**
 - Seven terms per scoring rate: the scoring team's and the opponent's back-to-back, rest (days
@@ -314,7 +337,8 @@ the 24 scored neutral-site games, so taking its home ice away cost a little, by 
   the stake. A side is flagged when its edge is at least `betting.min_edge` and quarter-Kelly
   gives it a stake; at most one bet per game, market and side, the best expected return across
   books and lines. Stakes are `betting.bankroll` times the Kelly fraction (1.0: fractions of
-  the bankroll). A prediction is flagged once.
+  the bankroll). A game is bet on once per model_version: a later prediction of it, which
+  `nhl daily` can make, adds no bets once any exist.
 - The quotes a bet is priced on are each side's latest before the prediction's as_of, read with
   `Snapshot.read_known`. The closing quote of a side is its last before puck drop
   (`lines.mark_closing`, run by `lines import`, `lines fetch` and `settle`); a closing flag from
@@ -323,8 +347,10 @@ the 24 scored neutral-site games, so taking its home ice away cost a little, by 
   p_close x decimal odds - 1. p_close is the mean over every book whose closing quotes cover
   both sides at the bet's line; `closing_price` is the median closing price of the side. With no
   such book the CLV stays empty and `settle` tries again later.
-- `predictions.p_home_pl` is home -1.5 (`betting.puck_line`). `p_over` and `total_line` stay
-  empty until a prediction is made with a market total in hand (Phase 8).
+- `predictions.p_home_pl` is home -1.5 (`betting.puck_line`). `total_line` is the market's main
+  total known when the prediction was made (`lines.main_total`: the line the most books price
+  both sides of, then the one nearest even) and `p_over` is P(total above it), a push being
+  neither; both are empty without a two-sided total, and in backtests.
 - The Odds API client is optional: the key comes from `ODDS_API_KEY`, and errors are re-raised
   without the URL so the key never reaches a message or a log. Events are matched to games by
   team names (compared without accents, case or punctuation) and a start within
@@ -363,7 +389,8 @@ the 24 scored neutral-site games, so taking its home ice away cost a little, by 
   games inside it. The rest of the schedule is read with `Snapshot.read_fixtures`, which lets
   future fixtures through but fails if any of them carries a result.
 - Games still to play: starters unknown (each team's recent mix of goalies, never the goalie who
-  did start) and situational terms from the schedule (rest and travel since the team's previous
+  did start; the likely-starter rule needs last night's starter, which is unknown for games
+  further out) and situational terms from the schedule (rest and travel since the team's previous
   game on it, played or not). A playoff game between any two teams gets the goalie terms only.
 - Each simulated season draws every rating once: intercept, home ice, offense and defense of
   every team, jointly, from the Laplace posterior of the ratings fit at the snapshot (the inverse
@@ -389,6 +416,27 @@ the 24 scored neutral-site games, so taking its home ice away cost a little, by 
   (Presidents' Trophy), and each playoff round.
 - `scipy.stats.poisson.pmf` was the bulk of building a score distribution; `score_dist` now calls
   the same formula directly (bit-identical, 14 times faster).
+
+**Daily pipeline (Phase 8)**
+- `nhl daily --date D` pulls (the current season from the NHL API, xG for finished games that
+  lack it, each team's goalies from the page of D's games, a starters CSV, a lines CSV, The
+  Odds API's odds when `ODDS_API_KEY` is set), marks closing lines and settles finished bets,
+  then predicts every game of D that has not started, flags bets and writes
+  `outputs/daily/D.md`, `D_predictions.csv` and `D_bets.csv`. D defaults to the date of the
+  next game to start.
+- The predictions are made as of the moment the pull finished, at least a second after the last
+  goalie list fetched, so they see everything pulled. A game that has started is never
+  predicted: its actual starter may be on record by then, which would be the backtest's leak.
+- The NHL publishes no starter before puck drop. Announced starters come from a CSV
+  (`sports.nhl.starters`: `game_id,side,goalie_id,status,snapshot_ts`); the adapter uses the
+  latest confirmed, else projected, known before the prediction. What NHL.com does publish is
+  each team's goalies on the page of a coming game: stored as `goalie_rosters` when fetched,
+  and used for the likely starters. That is how the model knows, today, that Woll now plays
+  for Philadelphia and Bobrovsky for Toronto.
+- Predictions are stored whatever the model_version; the report says when the code had
+  uncommitted changes. Run from a clean commit for predictions and bets to keep.
+- The day's season odds (`season_run.run`) share the predictions' adapter, so the earlier
+  seasons are replayed once.
 
 **Evaluation**
 - Only complete seasons after `backtest.burn_in_seasons` are scored. 2021-22 is burn-in and
@@ -420,12 +468,13 @@ the 24 scored neutral-site games, so taking its home ice away cost a little, by 
 - Beyond the spec's layout: `core/config.py`, `core/data/http.py`, `core/data/store.py`,
   `core/eval/plots.py`, `core/eval/report.py`, `core/game_model/adjustments.py`,
   `pipelines/cli.py`, `pipelines/backtest_report.py`, and `shots.py`, `xg.py`, `game_model.py`,
-  `goalies.py`, `verify.py` in `sports/nhl/`. Tables beyond the spec: `shots` and `xg_models`
-  (migration 0002) and `game_venues` (0003). Migration 0004 adds an index on goal rows.
+  `goalies.py`, `verify.py`, `tiebreakers.py`, `standings_check.py`, `starters.py` in
+  `sports/nhl/`. Tables beyond the spec: `shots` and `xg_models` (migration 0002),
+  `game_venues` (0003) and `goalie_rosters` (0005). Migration 0004 adds an index on goal rows.
 
-## Open items for the remaining phases
+## Open items
 
-**Left open by Phase 5 (no phase owns these yet)**
+**Left open by Phase 5**
 - Platt scaling is not earning its keep. Against no calibration (0.6664) every form tried
   costs log loss: all earlier seasons 0.6669 (the model), slope only on all earlier seasons
   0.6665, the season before 0.6681. Pooled ECE is 1.25%, 1.43% and 1.93% for those three and
@@ -461,19 +510,15 @@ the 24 scored neutral-site games, so taking its home ice away cost a little, by 
 - `nhl simulate` refits the scale on every run (about 30 of its 80 seconds for 2026-27). It
   changes only when a season completes, so it could be stored.
 
-**Phase 8 (daily pipeline)**
-- Predicting one game in a fresh process replays every earlier season for the adjustment
-  coefficients, game-model parameters and calibration (about 45 seconds for a 2026-27 game).
-  Load them from stored predictions, or store the fitted parameters.
-- `season_run.run` gives the day's season odds for the report; with playoff games in the
-  database it starts every series from its score.
-- New games need `nhl ingest` then `nhl xg` before their shots count toward ratings and goalies.
-- The pieces exist: `lines fetch` (or `lines import`), then predictions stored with
-  `total_line` and `p_over` from the market total known at the time, then `bets`, and `settle`
-  the next day.
-- Projected and confirmed starters go into `goalie_starts` with the time they were announced;
-  the adapter already prefers them. The spec's starter-uncertainty mode (mix the two most
-  likely starters) is not built: an unknown starter is the team's recent mix.
+**Left open by Phase 8**
+- No historical odds, so CLV and ROI are still unmeasured, and no live odds without a key.
+- A fresh process replays every earlier season to fit the adjustment coefficients, game
+  parameters and calibration (about 45 seconds of the daily run). Storing the fitted values per
+  season and model_version would remove it.
+- Goalie names come from NHL.com, so an `--offline` report shows goalie ids.
+- The season simulation still weighs unknown starters by the team's recent mix, which after an
+  offseason is last season's goalies; the goalie lists fix this only for the day's games.
+- `nhl daily` writes no `ratings_history`; the backtest does.
 
 **Performance, if it starts to matter**
 - A full-model backtest takes about 40 s: some 1,100 rating fits at roughly 5 ms of Newton and

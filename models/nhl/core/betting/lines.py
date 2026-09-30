@@ -12,7 +12,7 @@ from dataclasses import astuple, dataclass, fields
 from pathlib import Path
 
 from core.betting import markets
-from core.betting.odds import check_price
+from core.betting.odds import check_price, no_vig_probabilities
 from core.data import db
 from core.data.snapshots import Snapshot
 
@@ -160,6 +160,24 @@ def _from_row(row: Iterable[object]) -> MarketLine:
         snapshot_ts=str(values["snapshot_ts"]),
         is_closing=int(values["is_closing"]),
     )
+
+
+def main_total(quotes: Sequence[MarketLine], vig_removal: str) -> float | None:
+    """The market's total: the line the most books price both sides of, and between lines as
+    common the one priced nearest to even (no-vig over probability nearest 50%). None without a
+    two-sided total."""
+    by_line: dict[float, list[MarketPair]] = {}
+    for pair in pairs(quotes):
+        if pair.first.market == markets.TOTAL and pair.first.line is not None:
+            by_line.setdefault(pair.first.line, []).append(pair)
+    if not by_line:
+        return None
+
+    def distance_from_even(line: float) -> float:
+        over = [no_vig_probabilities(pair.prices, vig_removal)[0] for pair in by_line[line]]
+        return abs(sum(over) / len(over) - 0.5)
+
+    return min(by_line, key=lambda line: (-len(by_line[line]), distance_from_even(line), line))
 
 
 def pairs(quotes: Sequence[MarketLine]) -> list[MarketPair]:

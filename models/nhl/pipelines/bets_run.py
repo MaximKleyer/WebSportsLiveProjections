@@ -1,9 +1,10 @@
 """`nhl bets` and `nhl settle`: flag bets from stored predictions and market lines, then settle them.
 
 A game's bets are priced with its newest stored prediction under the current model_version and
-the lines known before that prediction's as_of: the moment it was made. Flagging is done once
-per prediction. Settling grades each bet on the final score and records the closing price and
-CLV once the game's closing lines are in.
+the lines known before that prediction's as_of: the moment it was made. A game is bet on once per
+model_version: `nhl daily` may predict it again later, but once any of its predictions has bets,
+no later one adds to them. Settling grades each bet on the final score and records the closing
+price and CLV once the game's closing lines are in.
 """
 
 import sqlite3
@@ -25,6 +26,9 @@ SELECT p.pred_id, p.as_of, p.dist_blob, g.date FROM predictions p JOIN games g U
 WHERE p.pred_id = (SELECT max(pred_id) FROM predictions WHERE game_id = ? AND model_version = ?)
 """
 _INSERT_BET = "INSERT INTO bets (pred_id, market, side, line, price, stake) VALUES (?, ?, ?, ?, ?, ?)"
+_ALREADY_BET_SQL = """
+SELECT 1 FROM bets b JOIN predictions p USING (pred_id) WHERE p.game_id = ? AND p.model_version = ? LIMIT 1
+"""
 # Bets on finished games that still lack a result or a CLV.
 _OPEN_BETS_SQL = """
 SELECT b.bet_id, b.market, b.side, b.line, b.price, b.result, p.game_id, g.home_score, g.away_score
@@ -77,8 +81,8 @@ def flag(conn: sqlite3.Connection, config: Config, game_ids: Sequence[int], mode
         if row is None:
             skipped[game_id] = f"no prediction stored under {model_version}"
             continue
-        if conn.execute("SELECT 1 FROM bets WHERE pred_id = ? LIMIT 1", (row["pred_id"],)).fetchone():
-            skipped[game_id] = "already flagged"
+        if conn.execute(_ALREADY_BET_SQL, (game_id, model_version)).fetchone():
+            skipped[game_id] = "already bet on"
             continue
         dist = ScoreDist.from_bytes(row["dist_blob"])
         quotes = lines.known_quotes(conn, Snapshot(row["as_of"], row["date"]), game_id)

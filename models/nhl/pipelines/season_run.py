@@ -97,9 +97,13 @@ def run(
     season: int | None = None,
     n_sims: int | None = None,
     seed: int | None = None,
+    adapter: NhlAdapter | None = None,
 ) -> SeasonRun:
-    """Simulate `season` (by default the one `day` falls in) from the morning of `day`."""
-    adapter = NhlAdapter(conn, config)
+    """Simulate `season` (by default the one `day` falls in) from the morning of `day`.
+
+    `adapter` may be one already fit on this database (the daily run's), to reuse its fits.
+    """
+    adapter = adapter or NhlAdapter(conn, config)
     season = season or season_of(conn, day)
     snapshot = Snapshot.before_day(conn, day, config["backtest.as_of_lead_minutes"])
     n_sims = n_sims or config["season_sim.n_sims"]

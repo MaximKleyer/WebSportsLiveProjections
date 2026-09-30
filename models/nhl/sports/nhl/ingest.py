@@ -79,6 +79,10 @@ class NhlApi:
     def play_by_play(self, game_id: int) -> dict[str, Any]:
         return self.client.get_json(f"{self.web_api}/gamecenter/{game_id}/play-by-play", reuse=_official)
 
+    def landing(self, game_id: int) -> dict[str, Any]:
+        """A game's centre page: for a game not yet played, each team's goalies (not who starts)."""
+        return self.client.get_json(f"{self.web_api}/gamecenter/{game_id}/landing", reuse=_official)
+
     def official_games(self, season: int, settled: bool) -> list[dict[str, Any]]:
         """The league's game list for the season, every game type."""
         params = {"cayenneExp": f"season={season}"}
@@ -220,6 +224,27 @@ def parse_standings(payload: dict[str, Any], season: int) -> dict[str, tuple[str
         for row in payload["standings"]
         if row["seasonId"] == season
     }
+
+
+def parse_goalie_names(landing: dict[str, Any]) -> dict[int, str]:
+    """goalie id -> name, for the goalies a game centre page lists for either team."""
+    comparison = landing.get("matchup", {}).get("goalieComparison", {})
+    return {
+        int(goalie["playerId"]): goalie["name"]["default"]
+        for side in ("homeTeam", "awayTeam")
+        for goalie in comparison.get(side, {}).get("leaders", [])
+    }
+
+
+def parse_goalie_roster(landing: dict[str, Any]) -> dict[int, list[int]]:
+    """team id -> the goalies a game centre page lists for it (a team with none listed is left out)."""
+    comparison = landing.get("matchup", {}).get("goalieComparison", {})
+    roster = {}
+    for side in ("homeTeam", "awayTeam"):
+        goalies = [int(goalie["playerId"]) for goalie in comparison.get(side, {}).get("leaders", [])]
+        if goalies:
+            roster[int(landing[side]["id"])] = goalies
+    return roster
 
 
 def parse_boxscore(payload: dict[str, Any]) -> Boxscore:

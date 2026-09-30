@@ -16,8 +16,10 @@ from core.betting import odds_api
 from core.config import PROJECT_ROOT, Config, load_config, model_version
 from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
-from pipelines import backtest_report, backtest_run, bets_run, season_run
+from core.game_model import derived
+from pipelines import backtest_report, backtest_run, bets_run, daily_run, season_run
 from sports.nhl import ingest as nhl_ingest
+from sports.nhl import starters as nhl_starters
 from sports.nhl import verify as nhl_verify
 from sports.nhl import xg as nhl_xg
 
@@ -35,6 +37,8 @@ Seasons = Annotated[
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 lines_app = typer.Typer(no_args_is_help=True, help="Load market lines: a CSV, or live odds.")
 app.add_typer(lines_app, name="lines")
+starters_app = typer.Typer(no_args_is_help=True, help="Load announced starting goalies from a CSV.")
+app.add_typer(starters_app, name="starters")
 
 
 @app.callback()
@@ -259,6 +263,82 @@ def fetch_lines(ctx: typer.Context) -> None:
     typer.echo(f"{len(events)} events: {len(fetched.lines):,} quotes stored; {closed:,} closing quotes marked")
     for event in fetched.unmatched:
         typer.echo(f"  no game for {event}", err=True)
+
+
+@starters_app.command("import")
+def import_starters(
+    ctx: typer.Context,
+    path: Annotated[Path, typer.Argument(
+        exists=True, dir_okay=False, help="CSV: game_id,side,goalie_id,status,snapshot_ts.")],
+) -> None:
+    """Import projected and confirmed starters (the NHL publishes none before puck drop)."""
+    config: Config = ctx.obj
+    with closing(_migrated_db(config)) as conn:
+        try:
+            announcements = nhl_starters.read_csv(path)
+            with db.transaction(conn):
+                stored = nhl_starters.store(conn, announcements)
+        except nhl_starters.StartersError as error:
+            typer.echo(f"{path.name}: {error}", err=True)
+            raise typer.Exit(1) from error
+    typer.echo(f"{stored} starter announcements imported")
+
+
+@app.command()
+def daily(
+    ctx: typer.Context,
+    date: Annotated[str | None, typer.Option(
+        "--date", "-d", help="Game date YYYY-MM-DD. Default: the date of the next game to start.")] = None,
+    starters: Annotated[Path | None, typer.Option(
+        "--starters", exists=True, dir_okay=False, help="CSV of announced starters to import first.")] = None,
+    lines: Annotated[Path | None, typer.Option(
+        "--lines", exists=True, dir_okay=False, help="CSV of market lines to import first.")] = None,
+    offline: Annotated[bool, typer.Option(
+        "--offline", help="Skip the NHL API and The Odds API: use the database as it is.")] = False,
+) -> None:
+    """The day's pipeline: pull games, starters and lines; predict; flag bets; write a report."""
+    config: Config = ctx.obj
+    _log_progress()
+    with closing(_migrated_db(config)) as conn:
+        day = _day(date) if date else daily_run.next_game_day(conn, db.now_ts())
+        try:
+            events, note = ([], "offline") if offline else _live_odds(config)
+            if offline:
+                result = daily_run.run(conn, config, day, clock=db.now_ts, odds_note=note, starters_csv=starters,
+                                       lines_csv=lines)
+            else:
+                with _nhl_api(config) as api:
+                    result = daily_run.run(conn, config, day, clock=db.now_ts, api=api, odds_events=events,
+                                           odds_note=note, starters_csv=starters, lines_csv=lines)
+        except (market_lines.LinesError, nhl_starters.StartersError) as error:
+            typer.echo(str(error), err=True)
+            raise typer.Exit(1) from error
+    paths = daily_run.write(result, config.path("paths.outputs"))
+    predicted = [game for game in result.games if game.prediction is not None]
+    typer.echo(f"{day}: {len(predicted)} of {len(result.games)} games predicted as of {result.now} (model_version"
+               f" {result.model_version}); {len(result.flags.flagged)} bets flagged")
+    for game in predicted:
+        typer.echo(f"  {game.away} @ {game.home}: home {derived.p_home_win(game.prediction.dist):.1%}"
+                   + ("" if game.market_home is None else f" (market {game.market_home:.1%})"))
+    typer.echo(f"report in {paths[0]}")
+
+
+def _live_odds(config: Config) -> tuple[list[dict], str]:
+    """The Odds API's current odds, or none (and why) without a key."""
+    try:
+        key = odds_api.api_key()
+    except odds_api.OddsApiError:
+        return [], f"{odds_api.API_KEY_VARIABLE} not set"
+    settings = odds_api.OddsApiSettings(
+        base_url=config["odds_api.base_url"], sport=config["odds_api.sport"], regions=config["odds_api.regions"],
+        markets=tuple(config["odds_api.markets"]), match_window_minutes=config["odds_api.match_window_minutes"],
+    )
+    try:
+        with CachedJsonClient(RawCache(config.path("paths.raw_cache")), HttpSettings(**config["ingest.http"])) as client:
+            events = odds_api.fetch(client, settings, key)
+    except odds_api.OddsApiError as error:
+        return [], f"The Odds API failed: {error}"
+    return events, f"The Odds API, {len(events)} events"
 
 
 @app.command()

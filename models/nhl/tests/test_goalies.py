@@ -6,6 +6,10 @@ import pandas as pd
 import pytest
 
 from sports.nhl.goalies import (
+    likely_starters,
+    on_roster,
+    workloads,
+    start_odds,
     APPEARANCE_COLUMNS,
     SHARE_COLUMNS,
     GoalieRatings,
@@ -149,3 +153,54 @@ def test_a_confirmed_starter_beats_a_projection_and_the_latest_word_wins() -> No
     assert pregame_starter(rows) == (2, "confirmed")
     assert pregame_starter(rows[rows["status"] == "projected"]) == (3, "projected")
     assert pregame_starter(announcements()) is None
+
+
+# --- Likely starters ------------------------------------------------------------------------------
+
+
+def test_start_odds_blend_this_season_with_last_by_the_priors_weight() -> None:
+    current = pd.DataFrame({"team_id": [1, 1], "goalie_id": [11, 12], "weight": [6.0, 2.0]})
+    previous = pd.DataFrame({"team_id": [1, 1, 2], "goalie_id": [11, 13, 21], "weight": [30.0, 10.0, 5.0]})
+    odds = start_odds(current, previous, prior_weight=4.0)
+    # Team 1: 6 + 4 x 0.75 = 9 for goalie 11, 2 for 12, 4 x 0.25 = 1 for 13; 12 in all.
+    assert odds[1] == pytest.approx({11: 0.75, 12: 2 / 12, 13: 1 / 12})
+    assert odds[2] == pytest.approx({21: 1.0})  # only last season's word
+    assert start_odds(current, previous.iloc[0:0], prior_weight=4.0)[1] == pytest.approx({11: 0.75, 12: 0.25})
+
+
+def likely(*args: object) -> tuple[list[int], dict[int, float]]:
+    """likely_starters' goalies in order, and their chances."""
+    odds = likely_starters(*args)  # type: ignore[arg-type]
+    return [goalie for goalie, _ in odds], dict(odds)
+
+
+def test_likely_starters_by_hand() -> None:
+    usual = {11: 0.6, 12: 0.3, 13: 0.1}
+    # A normal night: the two likeliest, renormalized: 0.6 / 0.9 and 0.3 / 0.9.
+    order, chances = likely(usual, None, 0.2, 2)
+    assert order == [11, 12] and chances == pytest.approx({11: 2 / 3, 12: 1 / 3})
+    # The number one started last night: he starts again 30% of the time, the others share 70%:
+    # 12 gets 0.7 x 0.3 / 0.4 = 0.525 and 13 gets 0.175; the top two are 12 and 11, over 0.825.
+    order, chances = likely(usual, 11, 0.3, 2)
+    assert order == [12, 11] and chances == pytest.approx({12: 0.525 / 0.825, 11: 0.3 / 0.825})
+    assert likely(usual, 11, None, 2)[1] == pytest.approx({11: 2 / 3, 12: 1 / 3})  # no rate to go on yet
+    assert likely(usual, 11, 0.3, 3)[1] == pytest.approx({12: 0.525, 11: 0.3, 13: 0.175})
+
+
+def test_likely_starters_with_little_to_go_on() -> None:
+    assert likely_starters({}, None, 0.2, 2) == ()
+    assert likely_starters({11: 1.0}, 11, 0.2, 2) == ((11, 1.0),)  # nobody else has started for them
+    assert likely({11: 1.0}, 99, 0.2, 2)[1] == pytest.approx({11: 0.8, 99: 0.2})  # a call-up started last night
+
+
+def test_a_roster_keeps_the_teams_goalies_and_brings_in_new_ones() -> None:
+    team_odds = {11: 0.66, 12: 0.34}  # last season: 11 started two games in three
+    loads = {11: 0.66, 12: 0.34, 21: 0.63, 22: 0.37}
+    # 11 has left and 21, another team's starter, has signed: he brings his share there, 63%.
+    assert on_roster(team_odds, [21, 12], loads) == pytest.approx({21: 0.63 / 0.97, 12: 0.34 / 0.97})
+    assert on_roster(team_odds, [11, 12], loads) == pytest.approx(team_odds)
+    assert on_roster(team_odds, [99], loads) == {}  # nobody with a record: nothing to weigh
+
+
+def test_workloads_are_each_goalies_biggest_share() -> None:
+    assert workloads({1: {11: 0.6, 12: 0.4}, 2: {12: 0.9}}) == {11: 0.6, 12: 0.9}

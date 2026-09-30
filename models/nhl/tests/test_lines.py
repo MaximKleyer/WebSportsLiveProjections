@@ -159,3 +159,25 @@ def test_closing_consensus_and_clv_by_hand() -> None:
     assert close.price == -127  # the median of decimal 1.909 and 1.667 is 1.788: -127 in American odds
     assert clv.closing_line_value(120, close.probability) == pytest.approx(close.probability * 2.2 - 1)
     assert clv.closing("total", "over", 6.0, closing_pairs, "multiplicative") is None  # no book closed 6.0
+
+
+def total(book: str, line: float, over: int, under: int) -> list[MarketLine]:
+    return [MarketLine(1, book, "total", "over", line, over, "2024-10-08T12:00:00Z"),
+            MarketLine(1, book, "total", "under", line, under, "2024-10-08T12:00:00Z")]
+
+
+def test_the_main_total_is_the_line_most_books_price() -> None:
+    quotes = [*total("a", 6.5, -110, -110), *total("b", 6.5, -105, -115), *total("c", 5.5, -150, 130)]
+    assert lines.main_total(quotes, "multiplicative") == 6.5
+
+
+def test_between_lines_as_common_the_main_total_is_the_one_nearest_even() -> None:
+    quotes = [*total("a", 5.5, -160, 135), *total("b", 6.0, -102, -118)]  # 6.0 is priced nearly even
+    assert lines.main_total(quotes, "multiplicative") == 6.0
+
+
+def test_no_two_sided_total_no_main_total() -> None:
+    one_sided = [MarketLine(1, "a", "total", "over", 6.5, -110, "2024-10-08T12:00:00Z")]
+    moneyline = [MarketLine(1, "a", "ml", "home", None, -120, "2024-10-08T12:00:00Z"),
+                 MarketLine(1, "a", "ml", "away", None, 100, "2024-10-08T12:00:00Z")]
+    assert lines.main_total(one_sided + moneyline, "multiplicative") is None

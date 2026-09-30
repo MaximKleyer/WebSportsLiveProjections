@@ -16,12 +16,17 @@ rating has absorbed (`goalie_edge`). With ratings fit to goals alone that is exa
 starter relative to the team's average goalie"; with xG in the blend, less of the average goalie
 is subtracted, because the rating never saw that part.
 
+When nobody has announced a team's starter, the game weighs its likeliest starters instead
+(CLAUDE.md's starter-uncertainty mode: "mixes the two most likely starters"): `start_odds` gives
+each goalie's usual share of the team's starts and `likely_starters` the few likeliest tonight,
+since the goalie who started last night rarely starts the second game of a back-to-back.
+
 Every input here is a table of goalie appearances, one row per goalie per game, read as of a
 snapshot by the adapter.
 """
 
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 import pandas as pd
@@ -123,6 +128,70 @@ def goalie_edge(goalie_rating: float, team: TeamGoaltending, goals_per_shot: flo
     if not goals_per_shot > 0:
         return 0.0
     return (goalie_rating - team.absorbed) / goals_per_shot
+
+
+def start_odds(current: pd.DataFrame, previous: pd.DataFrame, prior_weight: float) -> dict[int, dict[int, float]]:
+    """team -> goalie -> share of the team's games he is expected to start.
+
+    From who was in net: this season's net shares (weighted as the ratings weight their games)
+    plus last season's, which count as `prior_weight` games in all and fade as the ratings' prior
+    does.
+    """
+    weights: dict[int, dict[int, float]] = {}
+    for team, goalie, weight in current[list(SHARE_COLUMNS)].itertuples(index=False):
+        team_weights = weights.setdefault(int(team), {})
+        team_weights[int(goalie)] = team_weights.get(int(goalie), 0.0) + float(weight)
+    before = previous.groupby("team_id")["weight"].sum() if len(previous) else pd.Series(dtype=float)
+    for team, goalie, weight in previous[list(SHARE_COLUMNS)].itertuples(index=False):
+        if before[team] > 0:
+            team_weights = weights.setdefault(int(team), {})
+            team_weights[int(goalie)] = team_weights.get(int(goalie), 0.0) + prior_weight * float(weight) / before[team]
+    return {
+        team: {goalie: weight / sum(team_weights.values()) for goalie, weight in team_weights.items()}
+        for team, team_weights in weights.items()
+        if sum(team_weights.values()) > 0
+    }
+
+
+def on_roster(team_odds: Mapping[int, float], roster: Sequence[int], workloads: Mapping[int, float]) -> dict[int, float]:
+    """A team's usual shares of starts, limited to the goalies on its roster.
+
+    A goalie new to the team (signed or traded for) has no share of its starts yet: he counts his
+    share of his previous team's (`workloads`). A goalie with neither counts as none.
+    """
+    weights = {goalie: team_odds.get(goalie, workloads.get(goalie, 0.0)) for goalie in roster}
+    total = sum(weights.values())
+    return {goalie: weight / total for goalie, weight in weights.items()} if total > 0 else {}
+
+
+def workloads(odds: Mapping[int, Mapping[int, float]]) -> dict[int, float]:
+    """goalie -> his usual share of starts, on whichever team gives him the most."""
+    shares: dict[int, float] = {}
+    for team_odds in odds.values():
+        for goalie, share in team_odds.items():
+            shares[goalie] = max(shares.get(goalie, 0.0), share)
+    return shares
+
+
+def likely_starters(
+    odds: Mapping[int, float], yesterday: int | None, repeat_rate: float | None, count: int
+) -> tuple[tuple[int, float], ...]:
+    """The `count` goalies likeliest to start, with the chances they do, summing to one.
+
+    `odds` are the team's usual shares of starts. On the second night of a back-to-back
+    (`yesterday` started the night before) he starts again with probability `repeat_rate`, and
+    the others share the rest in proportion to their usual shares. Without a repeat rate (nothing
+    to fit it on yet) the usual shares stand.
+    """
+    chances = {goalie: share for goalie, share in odds.items() if share > 0}
+    if yesterday is not None and repeat_rate is not None:
+        others = {goalie: share for goalie, share in chances.items() if goalie != yesterday}
+        rest = sum(others.values())
+        chances = {yesterday: repeat_rate if rest > 0 else 1.0,
+                   **{goalie: (1 - repeat_rate) * share / rest for goalie, share in others.items()}}
+    top = sorted(chances.items(), key=lambda item: (-item[1], item[0]))[:count]
+    total = sum(chance for _, chance in top)
+    return tuple((goalie, chance / total) for goalie, chance in top) if total > 0 else ()
 
 
 def pregame_starter(announcements: pd.DataFrame) -> tuple[int, str] | None:

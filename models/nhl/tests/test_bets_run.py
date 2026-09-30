@@ -60,11 +60,17 @@ def test_a_bet_is_flagged_from_the_lines_known_when_the_prediction_was_made(leag
     assert row["result"] is None and row["clv"] is None
 
 
-def test_a_prediction_is_flagged_once(league) -> None:
-    conn, game, _ = league
+def test_a_game_is_bet_on_once(league) -> None:
+    conn, game, prediction = league
     bets_run.flag(conn, CONFIG, [game["game_id"]], VERSION)
     again = bets_run.flag(conn, CONFIG, [game["game_id"]], VERSION)
-    assert again.flagged == [] and again.skipped == {game["game_id"]: "already flagged"}
+    assert again.flagged == [] and again.skipped == {game["game_id"]: "already bet on"}
+    # Predicted again later (as `nhl daily` may): still no second helping of bets on the game.
+    conn.execute("INSERT INTO predictions (game_id, model_version, created_ts, as_of, p_home_win, dist_blob)"
+                 " VALUES (?, ?, ?, ?, ?, ?)", (game["game_id"], VERSION, f"{game['date']}T21:00:00Z",
+                                                f"{game['date']}T21:00:00Z", prediction["p_home_win"], prediction["dist_blob"]))
+    later = bets_run.flag(conn, CONFIG, [game["game_id"]], VERSION)
+    assert later.flagged == [] and later.skipped == {game["game_id"]: "already bet on"}
     assert conn.execute("SELECT count(*) FROM bets").fetchone()[0] == 1
 
 
