@@ -64,9 +64,25 @@ def test_the_models_calibration_is_reported_by_season(first_report: BacktestRepo
     assert slope > 0 and (intercept, slope) != (0.0, 1.0)
 
 
+def test_the_models_puck_line_totals_and_overtime_are_scored(first_report: BacktestReport) -> None:
+    assert list(first_report.markets) == ["Home -1.5 covers", "Away -1.5 covers", "Over 5.5", "Over 6.5", "Overtime"]
+    for scores in first_report.markets.values():
+        assert scores.games == GAMES
+        assert 0 < scores.mean_predicted < 1 and 0 <= scores.observed_rate <= 1
+    # Every third synthetic game is forced level after regulation; the Poisson draws add a few more.
+    assert 1 / 3 <= first_report.markets["Overtime"].observed_rate < 0.5
+
+
+def test_the_report_refuses_lines_that_could_push(conn: sqlite3.Connection) -> None:
+    seed_league(conn)
+    with pytest.raises(ValueError, match="half goals"):
+        backtest_report.run(conn, CONFIG.override({"backtest.total_lines": [6.0]}), version_of=dirty_version)
+
+
 def test_markdown_and_plot(first_report: BacktestReport) -> None:
     text = backtest_report.report_markdown(first_report)
-    for heading in ("Leakage", "Win log loss", "Brier score", "Win accuracy", "ECE", "Totals MAE", "Seasons not scored"):
+    for heading in ("Leakage", "Win log loss", "Brier score", "Win accuracy", "ECE", "Totals MAE",
+                    "Puck line, totals and overtime", "Seasons not scored"):
         assert f"## {heading}" in text
     for name in (*BACKTESTS, ALWAYS_HOME):
         assert f"| {name} | {GAMES} |" in text

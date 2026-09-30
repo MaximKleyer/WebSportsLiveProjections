@@ -4,7 +4,7 @@ Read this after `CLAUDE.md` (the build spec). It records where the build stands,
 machine ready, and what the remaining phases need to know that the code does not say.
 Update it at the end of every phase.
 
-Last updated: 2026-09-30, after Phase 5.
+Last updated: 2026-09-30, after Phase 6.
 
 ## Status
 
@@ -16,10 +16,11 @@ Last updated: 2026-09-30, after Phase 5.
 | 3 | Ratings and Poisson game model | done | `phase-3` | `nhl backtest` runs all 6,993 finished games end to end |
 | 4 | Backtest metrics and baselines | done | `phase-4` | `nhl report` compares the model with both baselines; its log loss beats both in every season |
 | 5 | Goalies, situational adjustments, Platt calibration | done | `phase-5` | `nhl report`: pooled log loss 0.6669 against 0.6684 for the Phase 3 model; pooled ECE 1.25% against the 3% target |
-| 6 | Derived markets and betting layer | **next** | | |
-| 7-8 | Season sim, daily pipeline | not started | | |
+| 6 | Derived markets and betting layer | done | `phase-6` | puck line and totals sum to one by test, both sides computed separately; the edge, Kelly and CLV tests pass |
+| 7 | Season simulation | **next** | | |
+| 8 | Daily pipeline | not started | | |
 
-368 tests pass with `uv run pytest` (about 50 s; they need no network and no data).
+514 tests pass with `uv run pytest` (about 70 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -28,7 +29,7 @@ uv sync
 uv run pytest
 ```
 
-Data is not in git: `data/` (about 300 MB, and 35 MB more for each commit a report is run on)
+Data is not in git: `data/` (about 300 MB, and 45 MB more for each commit a report is run on)
 and `outputs/` are ignored. Either copy the `data/` folder from a machine that has it, or
 rebuild it. Run these in order, because xG needs shots and the backtest needs xG:
 
@@ -40,6 +41,10 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl backtest` | walk-forward predictions; from a clean commit they go into `predictions`, with daily ratings in `ratings_history` | about 1 min |
 | `uv run nhl report` | scores the model against four baselines (starters unknown, ratings only, goals only, always home), writes `outputs/backtest_report.md` and `outputs/backtest_calibration.svg` | seconds if the four backtests are stored, else about 2 min |
 | `uv run nhl model-version` | prints the git short hash plus config digest | instant |
+| `uv run nhl lines import FILE` | market lines from a CSV with the `market_lines` columns; marks closing lines of started games | seconds |
+| `uv run nhl lines fetch` | current odds from The Odds API; needs `ODDS_API_KEY` in the environment | seconds |
+| `uv run nhl bets --date D` | flags bets on D's games: stored predictions against the lines known when they were made | seconds |
+| `uv run nhl settle` | grades bets on finished games, records closing prices and CLV, prints profit and mean CLV | seconds |
 
 A database made before Phase 5 needs `uv run nhl ingest` once. It applies migrations 0003 and
 0004 and fills `game_venues` from the cached schedule in under a minute. Without venues the
@@ -47,7 +52,7 @@ travel terms are all zero.
 
 `model_version` includes the git hash of HEAD, so every commit changes it, including a
 documentation-only commit. After a commit, run `uv run nhl report` once: it backtests the model
-and its baselines, stores them under the new clean version (about 35 MB), and later runs read
+and its baselines, stores them under the new clean version (about 45 MB), and later runs read
 them back. Backtests of uncommitted code are scored in memory and never stored. The backtest
 stored on the first PC was run just before the Phase 3 commit and is labelled
 `a279ba4-dirty+2142e9fe`.
@@ -135,6 +140,22 @@ after wrecking every row from their own day onward, up to 4,158 games. All three
 came back bit-identical, with starters unknown and with actual starters (sparing only the
 game's own starter rows).
 
+**Markets (Phase 6).** Model predictions on the same 5,592 games, from `nhl report`. No market
+lines are stored for past games, so these check the probabilities, not betting results:
+
+| Event | Predicted | Observed | ECE (10 bins) | ECE from noise alone |
+|---|---:|---:|---:|---:|
+| Home -1.5 covers | 34.0% | 32.5% | 1.64% | 1.56% |
+| Away -1.5 covers | 28.0% | 27.3% | 1.37% | 1.48% |
+| Over 5.5 | 55.6% | 57.0% | 1.53% | 1.66% |
+| Over 6.5 | 44.1% | 45.7% | 2.16% | 1.66% |
+| Overtime | 23.1% | 22.4% | 1.05% | 1.42% |
+
+Before Phase 6 the model put overtime at 17% (it happens 22%); the tie inflation below fixed
+that without moving the moneyline (log loss 0.6669 either way; pooled ECE 1.38%). Totals now
+run 0.044 goals low, from 0.074: 0.026 of it is empty-net goals, which have been rising faster
+than their fitted rates follow. So overs are priced 1.5 points short.
+
 ## Decisions the spec does not spell out
 
 **Data and time**
@@ -167,9 +188,15 @@ game's own starter rows).
   Utah Mammoth 68.
 - The empty-net adjustment extends leads of 1, 2 and 3 goals, not just 1 as the spec says: 51% of
   empty-net goals come at 2- and 3-goal leads, and leaving them out shorts every expected total.
-- Game-model parameters for a season (score correlation, empty-net rates, overtime logistic,
-  shootout rate) are fit on all earlier seasons, using the means predicted for those games on
-  their own game days. The first season uses neutral values from config.
+- Game-model parameters for a season (score correlation, tie inflation, empty-net rates,
+  overtime logistic, shootout rate) are fit on all earlier seasons, using the means predicted
+  for those games on their own game days. The first season uses neutral values from config.
+- Tie inflation (Phase 6) is a Dixon-Coles-style adjustment: every level regulation score is
+  scaled by a fitted factor (1.45 to 1.56 so far) and the Poisson means underneath are raised
+  so that each team's expected goals stay its rating's (`score_dist.regulation_scores`, solved
+  in closed form with Bessel functions). Correlation and tie inflation are fit together by
+  maximum likelihood; the correlation drops from about 0.06 to 0.01-0.02 once ties are free
+  to rise.
 
 **Departures from the spec's wording that the user reviewed and kept (2026-09-30)**
 - Platt scaling is fit on all earlier seasons, not only the season before (see Calibration).
@@ -230,6 +257,38 @@ game's own starter rows).
   `derived.p_home_win_uncalibrated` is the raw one. A serialized ScoreDist grew by two floats;
   blobs written before still load.
 
+**Markets and betting (Phase 6)**
+- Every market reads the final score: a regulation tie ends k + 1 to k. `derived.final_scores`
+  builds that distribution and applies the Platt calibration by scaling every home-win score by
+  p_calibrated / p_uncalibrated and every away-win score by the complement's ratio: the smallest
+  change that gives the calibrated moneyline, which keeps the puck line and totals consistent
+  with it. `core.betting.markets` grades a bet at a final score; `derived.market_outcome` sums
+  the distribution over the same grading, so a bet's probability and its settlement cannot
+  disagree.
+- A line's `line` is its own side's: home -1.5 and away +1.5 are one puck-line market, keyed by
+  the home team's handicap. A book's two sides of a market at the same line make a pair; the
+  no-vig probability comes from that pair only (multiplicative).
+- Probabilities in edge and Kelly are of winning given the bet is decided, since a push returns
+  the stake. A side is flagged when its edge is at least `betting.min_edge` and quarter-Kelly
+  gives it a stake; at most one bet per game, market and side, the best expected return across
+  books and lines. Stakes are `betting.bankroll` times the Kelly fraction (1.0: fractions of
+  the bankroll). A prediction is flagged once.
+- The quotes a bet is priced on are each side's latest before the prediction's as_of, read with
+  `Snapshot.read_known`. The closing quote of a side is its last before puck drop
+  (`lines.mark_closing`, run by `lines import`, `lines fetch` and `settle`); a closing flag from
+  an import is kept.
+- CLV is the bet's expected return if the closing no-vig probability is the truth:
+  p_close x decimal odds - 1. p_close is the mean over every book whose closing quotes cover
+  both sides at the bet's line; `closing_price` is the median closing price of the side. With no
+  such book the CLV stays empty and `settle` tries again later.
+- `predictions.p_home_pl` is home -1.5 (`betting.puck_line`). `p_over` and `total_line` stay
+  empty until a prediction is made with a market total in hand (Phase 8).
+- The Odds API client is optional: the key comes from `ODDS_API_KEY`, and errors are re-raised
+  without the URL so the key never reaches a message or a log. Events are matched to games by
+  team names (compared without accents, case or punctuation) and a start within
+  `odds_api.match_window_minutes`. Its test uses events written in the documented v4 format,
+  not a recorded response: there was no key to record one with.
+
 **Evaluation**
 - Only complete seasons after `backtest.burn_in_seasons` are scored. 2021-22 is burn-in and
   2026-27 is in progress, so both are predicted but left out of the report.
@@ -285,18 +344,14 @@ game's own starter rows).
   Tuning these, the goalie prior or the coefficient priors on the four scored seasons would be
   selecting on the test set.
 
-**Phase 6 (markets and betting)**
-- `derived.py` has moneyline only. Puck line and totals are still to write, with hand-computed
-  tests.
-- The moneyline is calibrated and the score matrix is not. A puck line or a regulation split
-  read off the matrix will disagree slightly with the calibrated moneyline (the scaling moves a
-  65% favourite by about two points). Decide whether to live with it or to tilt the two means
-  until the matrix agrees.
-- Totals run 0.074 goals low (0.167 in 2025-26, when scoring rose). The goalie term adds to
-  it: starters are better than the mix the ratings absorbed, and the centring, fit on earlier
-  seasons, lags. Fix the level before pricing totals.
-- Read `market_lines` with `Snapshot.read_known`: lines are facts stamped with when they
-  became known, like starter announcements.
+**Left open by Phase 6**
+- No market lines exist for past games, so neither CLV nor ROI has been measured. The CSV
+  importer takes historical odds in the `market_lines` format; with them, `nhl bets` over past
+  dates and `nhl settle` would give both from the stored backtest predictions.
+- Totals run 0.044 goals low. Empty-net goals are 0.026 of it: they rose from 0.33 a game in
+  2022-23 to about 0.40 in 2024-26, and their rates are plain frequencies over all earlier
+  seasons. Weighting recent seasons more, or fitting the rates as-of within the season, are the
+  options.
 
 **Phase 7 (season simulation)**
 - Never hardcode games per team: 82 through 2025-26, 84 from 2026-27.
@@ -304,13 +359,16 @@ game's own starter rows).
   `game_venues.neutral_site` is there now; nothing reads it yet.
 - `StandingsRules` and `PlayoffSpec` are minimal placeholders.
 - A simulated game needs regulation and overtime outcomes that agree with the calibrated
-  moneyline: see the first Phase 6 item.
+  moneyline: take them from `derived.final_scores` (and its overtime split), not the raw matrix.
 
 **Phase 8 (daily pipeline)**
 - Predicting one game in a fresh process replays every earlier season for the adjustment
   coefficients, game-model parameters and calibration (about 45 seconds for a 2026-27 game).
   Load them from stored predictions, or store the fitted parameters.
 - New games need `nhl ingest` then `nhl xg` before their shots count toward ratings and goalies.
+- The pieces exist: `lines fetch` (or `lines import`), then predictions stored with
+  `total_line` and `p_over` from the market total known at the time, then `bets`, and `settle`
+  the next day.
 - Projected and confirmed starters go into `goalie_starts` with the time they were announced;
   the adapter already prefers them. The spec's starter-uncertainty mode (mix the two most
   likely starters) is not built: an unknown starter is the team's recent mix.

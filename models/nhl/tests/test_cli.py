@@ -7,9 +7,10 @@ import yaml
 from typer.testing import CliRunner
 
 import core.config as core_config
+from core.betting import lines as market_lines
 from core.data import db
 from pipelines.cli import DEFAULT_CONFIG, app
-from test_nhl_adapter import seed_league
+from test_nhl_adapter import SEASONS, late_game, seed_league
 
 runner = CliRunner()
 
@@ -73,6 +74,56 @@ def test_backtest_and_report_on_a_seeded_league(config_file: Path, tmp_path: Pat
     assert (tmp_path / "outputs" / "backtest_calibration.svg").exists()
     with closing(db.connect(tmp_path / "nhl.sqlite")) as conn:
         assert conn.execute("SELECT count(*) FROM predictions").fetchone()[0] == 0  # a dirty tree stores nothing
+
+
+def test_lines_bets_and_settle_on_a_seeded_league(config_file: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    assert runner.invoke(app, ["--config", str(config_file), "migrate"]).exit_code == 0
+    monkeypatch.setattr(core_config, "git_short_hash", lambda: "abc1234")  # a clean commit, so predictions are stored
+    with closing(db.connect(tmp_path / "nhl.sqlite")) as conn, db.transaction(conn):
+        seed_league(conn)
+    assert runner.invoke(app, ["--config", str(config_file), "backtest"]).exit_code == 0
+    with closing(db.connect(tmp_path / "nhl.sqlite")) as conn:
+        game = late_game(conn, SEASONS[1], 25)
+    day, game_id = game["date"], game["game_id"]
+    rows = [
+        f"{game_id},book,ml,home,,+400,{day}T12:00:00Z,0",  # a price no model would pass up on either side
+        f"{game_id},book,ml,away,,+400,{day}T12:00:00Z,0",
+        f"{game_id},book,ml,home,,-110,{day}T22:50:00Z,0",
+        f"{game_id},book,ml,away,,-110,{day}T22:50:00Z,0",
+    ]
+    csv_path = tmp_path / "lines.csv"
+    csv_path.write_text("\n".join([",".join(market_lines.CSV_COLUMNS), *rows]) + "\n", encoding="utf-8")
+
+    imported = runner.invoke(app, ["--config", str(config_file), "lines", "import", str(csv_path)])
+    assert imported.exit_code == 0, imported.output
+    assert "4 quotes imported; 2 closing quotes marked" in imported.output
+
+    flagged = runner.invoke(app, ["--config", str(config_file), "bets", "--date", day])
+    assert flagged.exit_code == 0, flagged.output
+    assert "1 bets on 2 games" in flagged.output and f"{game_id} ml " in flagged.output
+
+    settled = runner.invoke(app, ["--config", str(config_file), "settle"])
+    assert settled.exit_code == 0, settled.output
+    assert "1 bets updated; 1 settled" in settled.output and "mean CLV +" in settled.output
+
+
+def test_importing_lines_for_unknown_games_or_bad_rows_fails(config_file: Path, tmp_path: Path) -> None:
+    assert runner.invoke(app, ["--config", str(config_file), "migrate"]).exit_code == 0
+    header = ",".join(market_lines.CSV_COLUMNS)
+    bad = tmp_path / "bad.csv"
+    bad.write_text(f"{header}\n1,book,ml,home,,-90,2024-10-08T12:00:00Z,0\n", encoding="utf-8")
+    result = runner.invoke(app, ["--config", str(config_file), "lines", "import", str(bad)])
+    assert result.exit_code == 1 and "line 2: not an American price" in result.output
+    unknown = tmp_path / "unknown.csv"
+    unknown.write_text(f"{header}\n99,book,ml,home,,-110,2024-10-08T12:00:00Z,0\n", encoding="utf-8")
+    result = runner.invoke(app, ["--config", str(config_file), "lines", "import", str(unknown)])
+    assert result.exit_code == 1 and "unknown games [99]" in result.output
+
+
+def test_fetching_live_odds_needs_a_key(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("ODDS_API_KEY", raising=False)
+    result = runner.invoke(app, ["--config", str(config_file), "lines", "fetch"])
+    assert result.exit_code == 1 and "ODDS_API_KEY" in result.output
 
 
 def test_model_version_is_git_hash_plus_config_digest(config_file: Path) -> None:

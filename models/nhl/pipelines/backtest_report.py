@@ -24,6 +24,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
+from core.betting import markets
 from core.config import Config, model_version, pins_code
 from core.data import db
 from core.eval import report
@@ -52,9 +53,11 @@ SEASON_TABLES = (
     ("Totals MAE (goals)", "totals_mae", ".3f"),
 )
 _CALIBRATION_COLUMNS = ["win_intercept", "win_slope"]
+OVERTIME = "Overtime"
 
 _OUTCOMES_SQL = """
-SELECT game_id, season, home_score > away_score AS home_won, home_score + away_score AS actual_total
+SELECT game_id, season, home_score > away_score AS home_won, home_score + away_score AS actual_total,
+       home_score, away_score, end_type
 FROM games WHERE home_score IS NOT NULL ORDER BY start_ts, game_id
 """
 # The newest stored prediction of each game under one model_version.
@@ -85,6 +88,41 @@ class NothingToScore(ValueError):
 
 
 @dataclass(frozen=True)
+class MarketEvent:
+    """A yes-or-no event the model prices: one side of a market covering, or overtime (no market)."""
+
+    name: str
+    market: str | None
+    side: str | None
+    line: float | None
+
+    def probability(self, dist: ScoreDist) -> float:
+        if self.market is None:
+            return derived.p_regulation_tie(dist)
+        return derived.market_outcome(dist, self.market, self.side, self.line).win
+
+    def happened(self, home_score: int, away_score: int, end_type: str) -> bool:
+        if self.market is None:
+            return end_type != "REG"
+        return markets.grade(self.market, self.side, self.line, home_score, away_score) == "win"
+
+
+def market_events(config: Config) -> list[MarketEvent]:
+    """The puck line both ways, the totals lines in `backtest.total_lines` (half goals, so nothing
+    pushes), and overtime."""
+    handicap = config["betting.puck_line"]
+    lines = config["backtest.total_lines"]
+    if any(line % 1 != 0.5 for line in (handicap, *lines)):
+        raise ValueError("the report's puck line and total lines must be half goals, so no bet pushes")
+    return [
+        MarketEvent(f"Home -{handicap:g} covers", markets.PUCK_LINE, "home", -handicap),
+        MarketEvent(f"Away -{handicap:g} covers", markets.PUCK_LINE, "away", -handicap),
+        *(MarketEvent(f"Over {line:g}", markets.TOTAL, "over", line) for line in lines),
+        MarketEvent(OVERTIME, None, None, None),
+    ]
+
+
+@dataclass(frozen=True)
 class BacktestReport:
     versions: Mapping[str, str]  # forecast name -> model_version, for the backtests
     backtested: tuple[str, ...]  # forecasts that had to be run rather than read back
@@ -93,6 +131,7 @@ class BacktestReport:
     calibration: Mapping[int, tuple[float, float]]  # season -> the model's Platt (intercept, slope)
     actual_starter_games: int  # scored games in which the model used a starter known only at puck drop
     ece_target: float
+    markets: Mapping[str, report.EventScores]  # the model's puck line, totals and overtime, all scored seasons
     skipped: Mapping[int, str]  # season -> why it is not scored
 
 
@@ -107,6 +146,7 @@ def run(
     if not scored:
         raise NothingToScore("no complete season after the burn-in to score")
     outcomes = db.frame(conn, _OUTCOMES_SQL)
+    events = market_events(config)
     ratings_cache = RatingsCache()
     forecasts: dict[str, pd.DataFrame] = {}
     versions: dict[str, str] = {}
@@ -114,16 +154,18 @@ def run(
     backtested = []
     for name, variant in ((MODEL, config), *((name, config.override(changes)) for name, changes in VARIANTS.items())):
         versions[name] = version = version_of(variant)
+        wanted = events if name == MODEL else ()
         if version not in by_version:
-            stored = None if rerun or not pins_code(version) else _stored_forecast(conn, version, outcomes)
+            stored = None if rerun or not pins_code(version) else _stored_forecast(conn, version, outcomes, wanted)
             if stored is None or not _covers(stored, outcomes, scored):
                 backtest = backtest_run.walk(conn, variant, finished, ratings_cache)
                 backtested.append(name)
                 if pins_code(version):
                     backtest_run.store(conn, backtest, version, ratings_history=name == MODEL)
-                    stored = _stored_forecast(conn, version, outcomes)
+                    stored = _stored_forecast(conn, version, outcomes, wanted)
                 else:
-                    stored = _forecast(outcomes, [(p.game_id, derived.p_home_win(p.dist), p.dist) for p in backtest.predictions])
+                    triples = [(p.game_id, derived.p_home_win(p.dist), p.dist) for p in backtest.predictions]
+                    stored = _forecast(outcomes, triples, wanted)
             by_version[version] = stored
         forecasts[name] = by_version[version]
     forecasts[ALWAYS_HOME] = report.always_home(outcomes)
@@ -141,26 +183,44 @@ def run(
         },
         actual_starter_games=_actual_starter_games(conn, scored, config["backtest.as_of_lead_minutes"]) if uses_actual else 0,
         ece_target=config["backtest.ece_target"],
+        markets={
+            event.name: report.score_event(model[f"p:{event.name}"], model[f"y:{event.name}"], n_bins) for event in events
+        },
         skipped=skipped,
     )
 
 
-def _forecast(outcomes: pd.DataFrame, predictions: Sequence[tuple[int, float, ScoreDist]]) -> pd.DataFrame:
-    """A report forecast from (game, win probability, distribution) triples, joined to what happened."""
+def _forecast(
+    outcomes: pd.DataFrame, predictions: Sequence[tuple[int, float, ScoreDist]], events: Sequence[MarketEvent] = ()
+) -> pd.DataFrame:
+    """A report forecast from (game, win probability, distribution) triples, joined to what happened.
+
+    Each event adds its probability (`p:<name>`) and whether it happened (`y:<name>`).
+    """
     frame = pd.DataFrame(
         [
-            (game_id, p_home_win, derived.expected_total(dist), dist.win_intercept, dist.win_slope)
+            (game_id, p_home_win, derived.expected_total(dist), dist.win_intercept, dist.win_slope,
+             *(event.probability(dist) for event in events))
             for game_id, p_home_win, dist in predictions
         ],
-        columns=["game_id", "p_home_win", "expected_total", *_CALIBRATION_COLUMNS],
+        columns=["game_id", "p_home_win", "expected_total", *_CALIBRATION_COLUMNS, *(f"p:{e.name}" for e in events)],
     )
-    return outcomes.merge(frame, on="game_id")[[*report.FORECAST_COLUMNS, *_CALIBRATION_COLUMNS]]
+    joined = outcomes.merge(frame, on="game_id")
+    for event in events:
+        joined[f"y:{event.name}"] = [
+            event.happened(home, away, end)
+            for home, away, end in zip(joined["home_score"], joined["away_score"], joined["end_type"])
+        ]
+    extra = [column for event in events for column in (f"p:{event.name}", f"y:{event.name}")]
+    return joined[[*report.FORECAST_COLUMNS, *_CALIBRATION_COLUMNS, *extra]]
 
 
-def _stored_forecast(conn: sqlite3.Connection, version: str, outcomes: pd.DataFrame) -> pd.DataFrame:
+def _stored_forecast(
+    conn: sqlite3.Connection, version: str, outcomes: pd.DataFrame, events: Sequence[MarketEvent] = ()
+) -> pd.DataFrame:
     """The newest stored prediction of every finished game under `version`."""
     rows = conn.execute(_STORED_SQL, {"version": version}).fetchall()
-    return _forecast(outcomes, [(row[0], row[1], ScoreDist.from_bytes(row[2])) for row in rows])
+    return _forecast(outcomes, [(row[0], row[1], ScoreDist.from_bytes(row[2])) for row in rows], events)
 
 
 def _seasons(conn: sqlite3.Connection, burn_in: int) -> tuple[list[int], list[int], dict[int, str]]:
@@ -290,6 +350,19 @@ def report_markdown(result: BacktestReport) -> str:
         *(
             f"| {season_label(season)} | {intercept:+.3f} | {slope:.3f} |"
             for season, (intercept, slope) in result.calibration.items()
+        ),
+        "",
+        "## Puck line, totals and overtime",
+        "",
+        "The model's probability of each event, from the same score distributions, against how often it",
+        "happened. No lines are stored for past games, so this checks the probabilities, not betting results.",
+        "",
+        "| Event | Games | Predicted | Observed | Log loss | ECE | ECE from noise alone |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *(
+            f"| {name} | {scores.games:,} | {scores.mean_predicted:.1%} | {scores.observed_rate:.1%}"
+            f" | {scores.log_loss:.4f} | {scores.ece:.2%} | {scores.ece_noise:.2%} |"
+            for name, scores in result.markets.items()
         ),
         "",
         "## Seasons not scored",

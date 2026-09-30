@@ -1,1 +1,1 @@
-"""Market comparison: vig removal, edge and stake sizing."""
+"""Betting: markets and lines, vig removal, edge, stake sizing and which bets to make."""

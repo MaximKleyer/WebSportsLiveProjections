@@ -8,10 +8,15 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 import numpy as np
+from numpy.typing import ArrayLike
+from scipy.special import i0e, i1e
 from scipy.stats import poisson
 
 # Numerical tolerance for "probabilities sum to one"; not a model parameter.
 SUM_TOLERANCE = 1e-9
+# Numerical settings of the solve for tie-inflated means; not model parameters.
+_BASE_TOLERANCE = 1e-12
+_BASE_MAX_ITERATIONS = 100
 _HEADER = 3  # floats before the matrix in a serialized ScoreDist
 _LEGACY_HEADER = 1  # before win calibration existed: p_home_ot_win only
 
@@ -103,6 +108,76 @@ def bivariate_poisson(lam_home: float, lam_away: float, correlation: float, max_
     p[:max_goals, max_goals] = poisson.pmf(goals, lam_home) - inner.sum(axis=1)
     p[max_goals, max_goals] = 1.0 - p.sum()
     return np.clip(p, 0.0, None)
+
+
+def inflate_ties(p: np.ndarray, log_factor: float) -> np.ndarray:
+    """Scale every tied score (the diagonal) by exp(log_factor), then renormalise.
+
+    A Dixon-Coles-style correction for scores that draw level more often than steady scoring
+    rates allow: a trailing team presses and a leading one sits back. Every other score keeps
+    its proportion to the rest.
+    """
+    out = np.array(p, dtype=float)
+    diagonal = np.arange(out.shape[0])
+    out[diagonal, diagonal] *= math.exp(log_factor)
+    return out / out.sum()
+
+
+def regulation_scores(
+    lam_home: float, lam_away: float, correlation: float, tie_inflation: float, max_goals: int
+) -> np.ndarray:
+    """A bivariate Poisson with inflated ties whose expected goals are still lam_home and lam_away.
+
+    Inflating ties takes probability from every other score, and tied scores run lower than the
+    rest, so on its own it would cut the expected goals. The Poisson means underneath are raised
+    until the finished distribution's means are the ones asked for (`tied_poisson_bases`).
+    """
+    base_home, base_away = tied_poisson_bases(lam_home, lam_away, correlation, tie_inflation)
+    return inflate_ties(bivariate_poisson(float(base_home), float(base_away), correlation, max_goals), tie_inflation)
+
+
+def tied_poisson_bases(
+    lam_home: ArrayLike, lam_away: ArrayLike, correlation: float, tie_inflation: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """The bivariate Poisson means whose tie-inflated distribution has means (lam_home, lam_away).
+
+    Works on arrays. With k = exp(tie_inflation), T the probability of a tie and E[home; tie] the
+    expected home goals over tied scores (`tie_terms`), inflating the ties gives
+    E[home] = (base + (k - 1) E[home; tie]) / (1 + (k - 1) T). A fixed-point iteration solves for
+    the bases; each step removes about nine tenths of the error.
+    """
+    target_home, target_away = np.asarray(lam_home, dtype=float), np.asarray(lam_away, dtype=float)
+    base_home, base_away = target_home.copy(), target_away.copy()
+    extra = math.expm1(tie_inflation)
+    if extra == 0:
+        return base_home, base_away
+    for _ in range(_BASE_MAX_ITERATIONS):
+        tie, tied_goals = tie_terms(base_home, base_away, correlation)
+        normaliser = 1 + extra * tie
+        step_home = target_home - (base_home + extra * tied_goals) / normaliser
+        step_away = target_away - (base_away + extra * tied_goals) / normaliser
+        base_home, base_away = base_home + step_home, base_away + step_away
+        if max(np.max(np.abs(step_home)), np.max(np.abs(step_away))) < _BASE_TOLERANCE:
+            return base_home, base_away
+    raise ValueError(f"no bivariate Poisson means reproduce these goals with tie inflation {tie_inflation}")
+
+
+def tie_terms(base_home: ArrayLike, base_away: ArrayLike, correlation: float) -> tuple[np.ndarray, np.ndarray]:
+    """P(tie) and E[home goals; tie] under a bivariate Poisson, in closed form. Works on arrays.
+
+    With home = A + C and away = B + C the scores are level exactly when A = B, so with a, b
+    the means of A and B and r = sqrt(a b): P(tie) = exp(-a - b) I0(2r) and
+    E[A; A = B] = exp(-a - b) r I1(2r). The shared goals C add their mean times P(tie).
+    """
+    home, away = np.asarray(base_home, dtype=float), np.asarray(base_away, dtype=float)
+    shared = correlation * np.sqrt(home * away)
+    a, b = home - shared, away - shared
+    if np.any(a < 0) or np.any(b < 0):
+        raise ValueError(f"correlation {correlation} leaves a team scoring fewer goals than it shares")
+    root = np.sqrt(a * b)
+    scale = np.exp(2 * root - a - b)  # i0e(x) = I0(x) exp(-x), and likewise i1e: they never overflow
+    tie = i0e(2 * root) * scale
+    return tie, i1e(2 * root) * scale * root + shared * tie
 
 
 def shift_leads(p: np.ndarray, shifts: Mapping[int, float]) -> np.ndarray:

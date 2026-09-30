@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import numpy as np
 import pytest
 from scipy.special import expit
@@ -15,7 +17,7 @@ from sports.nhl.game_model import (
 )
 
 LEADS = (1, 2, 3)
-PARAMS = GameParams(0.05, (0.45, 0.65, 0.3), 0.05, 0.5, 0.68, 0.5)
+PARAMS = GameParams(0.05, 0.0, (0.45, 0.65, 0.3), 0.05, 0.5, 0.68, 0.5)
 
 
 def record(home: int, away: int, *, lam=(3.0, 2.7), end="REG", home_won=None, en=(0, 0), playoff=False) -> GameRecord:
@@ -23,15 +25,23 @@ def record(home: int, away: int, *, lam=(3.0, 2.7), end="REG", home_won=None, en
     return GameRecord(lam[0], lam[1], home, away, en[0], en[1], end, won, playoff)
 
 
-def simulate(n: int, rho: float, seed: int = 4) -> list[GameRecord]:
-    """Bivariate Poisson regulation scores; ties split 2:1 between OT and shootout."""
+def simulate(n: int, rho: float, tie_inflation: float = 0.0, seed: int = 4) -> list[GameRecord]:
+    """Bivariate Poisson regulation scores with ties inflated; ties split 2:1 between OT and shootout.
+
+    Inflated ties by rejection: a draw is kept with probability exp(tie_inflation) scaled so the
+    larger of the tie and non-tie weights is 1.
+    """
     rng = np.random.default_rng(seed)
+    keep_tie, keep_other = (1.0, np.exp(-tie_inflation)) if tie_inflation > 0 else (np.exp(tie_inflation), 1.0)
     records = []
     for index in range(n):
         lam_home, lam_away = rng.uniform(2.4, 3.4), rng.uniform(2.2, 3.2)
         shared = rho * np.sqrt(lam_home * lam_away)
-        common = rng.poisson(shared)
-        home, away = rng.poisson(lam_home - shared) + common, rng.poisson(lam_away - shared) + common
+        while True:
+            common = rng.poisson(shared)
+            home, away = rng.poisson(lam_home - shared) + common, rng.poisson(lam_away - shared) + common
+            if rng.uniform() < (keep_tie if home == away else keep_other):
+                break
         end = "REG" if home != away else ("OT" if index % 3 else "SO")
         home_won = home > away if end == "REG" else bool(rng.uniform() < expit(0.1 + 0.8 * (lam_home - lam_away)))
         records.append(record(home, away, lam=(lam_home, lam_away), end=end, home_won=home_won))
@@ -43,8 +53,18 @@ def test_correlation_is_recovered() -> None:
     assert params.correlation == pytest.approx(0.10, abs=0.03)
 
 
-def test_independent_scores_fit_near_zero_correlation() -> None:
-    assert fit_game_params(simulate(6000, rho=0.0), LEADS).correlation < 0.03
+def test_independent_scores_fit_near_zero_correlation_and_no_tie_inflation() -> None:
+    params = fit_game_params(simulate(6000, rho=0.0), LEADS)
+    assert params.correlation < 0.03
+    assert params.tie_inflation == pytest.approx(0.0, abs=0.1)
+
+
+def test_tie_inflation_is_recovered() -> None:
+    params = fit_game_params(simulate(6000, rho=0.02, tie_inflation=0.4), LEADS)
+    assert params.tie_inflation == pytest.approx(0.4, abs=0.1)
+    assert params.correlation == pytest.approx(0.02, abs=0.04)
+
+
 
 
 def test_empty_net_rates_are_frequencies_by_lead() -> None:
@@ -60,7 +80,7 @@ def test_overtime_and_shootout_rates() -> None:
     params = fit_game_params(simulate(6000, rho=0.0), LEADS)
     assert params.ot_slope > 0  # the stronger team wins overtime more often
     assert params.ot_decided == pytest.approx(2 / 3, abs=0.03)
-    assert params.shootout_home == pytest.approx(0.5, abs=0.1)
+    assert params.shootout_home == pytest.approx(0.56, abs=0.08)  # simulated shootouts favour the stronger side
 
 
 def test_fitting_needs_overtime_and_shootouts() -> None:
@@ -74,8 +94,20 @@ def test_playoff_overtime_has_no_shootout() -> None:
     assert p_home_ot_win(3.2, 2.8, PARAMS, playoff=False) == pytest.approx(0.68 * overtime + 0.32 * 0.5)
 
 
+def test_score_distribution_inflates_ties_but_keeps_the_expected_goals() -> None:
+    no_empty_net = {"empty_net": (0.0, 0.0, 0.0)}
+    plain = score_distribution(3.0, 2.8, replace(PARAMS, **no_empty_net), playoff=False, max_goals=10,
+                               empty_net_leads=LEADS)
+    drawn = score_distribution(3.0, 2.8, replace(PARAMS, tie_inflation=0.4, **no_empty_net), playoff=False,
+                               max_goals=10, empty_net_leads=LEADS)
+    assert derived.p_regulation_tie(drawn) > derived.p_regulation_tie(plain) * 1.3
+    # Both lose the same few ten-thousandths to the "10 or more" row and column.
+    assert derived.expected_regulation_goals(drawn) == pytest.approx(derived.expected_regulation_goals(plain), abs=1e-4)
+    assert derived.expected_regulation_goals(drawn) == pytest.approx((3.0, 2.8), abs=1e-3)
+
+
 def test_score_distribution_adds_empty_net_goals_to_leads() -> None:
-    no_empty_net = GameParams(0.05, (0.0, 0.0, 0.0), 0.05, 0.5, 0.68, 0.5)
+    no_empty_net = GameParams(0.05, 0.0, (0.0, 0.0, 0.0), 0.05, 0.5, 0.68, 0.5)
     base = score_distribution(3.0, 2.8, no_empty_net, playoff=False, max_goals=10, empty_net_leads=LEADS)
     with_en = score_distribution(3.0, 2.8, PARAMS, playoff=False, max_goals=10, empty_net_leads=LEADS)
     assert derived.p_regulation_tie(with_en) == pytest.approx(derived.p_regulation_tie(base))  # ties untouched

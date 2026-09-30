@@ -21,8 +21,8 @@ from core.game_model import derived
 from sports.nhl.adapter import ACTUAL, NhlAdapter, RatingsCache
 
 _INSERT_PREDICTION = """
-INSERT INTO predictions (game_id, model_version, created_ts, as_of, home_xg, away_xg, p_home_win, dist_blob)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+INSERT INTO predictions (game_id, model_version, created_ts, as_of, home_xg, away_xg, p_home_win, p_home_pl, dist_blob)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 """
 _INSERT_RATINGS = """
 INSERT OR REPLACE INTO ratings_history (team_id, as_of, off, def, home_adv, model_version) VALUES (?, ?, ?, ?, ?, ?)
@@ -71,12 +71,15 @@ def walk(
 def store(conn: sqlite3.Connection, backtest: Backtest, model_version: str, *, ratings_history: bool = True) -> None:
     """Append the predictions, and optionally each game day's ratings, under `model_version`."""
     created = db.now_ts()
+    handicap = backtest.adapter.config["betting.puck_line"]
     by_season: dict[int, list[GamePrediction]] = {}
     for prediction in backtest.predictions:
         by_season.setdefault(prediction.season, []).append(prediction)
     for predictions in by_season.values():
         with db.transaction(conn):
-            conn.executemany(_INSERT_PREDICTION, [_prediction_row(p, model_version, created) for p in predictions])
+            conn.executemany(
+                _INSERT_PREDICTION, [_prediction_row(p, model_version, created, handicap) for p in predictions]
+            )
             if ratings_history:
                 conn.executemany(_INSERT_RATINGS, _ratings_rows(backtest.adapter, predictions, model_version))
 
@@ -96,7 +99,8 @@ def summarize(conn: sqlite3.Connection, backtest: Backtest) -> list[SeasonSummar
     return [_summary(conn, season, predictions) for season, predictions in by_season.items()]
 
 
-def _prediction_row(prediction: GamePrediction, model_version: str, created: str) -> tuple[object, ...]:
+def _prediction_row(prediction: GamePrediction, model_version: str, created: str, handicap: float) -> tuple[object, ...]:
+    """A backtest knows no market total, so p_over and total_line stay empty."""
     return (
         prediction.game_id,
         model_version,
@@ -105,6 +109,7 @@ def _prediction_row(prediction: GamePrediction, model_version: str, created: str
         prediction.features["lambda_home"],
         prediction.features["lambda_away"],
         derived.p_home_win(prediction.dist),
+        derived.p_home_puck_line(prediction.dist, handicap),
         prediction.dist.to_bytes(),
     )
 

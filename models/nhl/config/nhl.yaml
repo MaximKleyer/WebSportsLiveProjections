@@ -52,6 +52,7 @@ backtest:
   burn_in_seasons: 1            # leading seasons that are predicted but not scored: no prior, no xG, neutral game parameters
   calibration_bins: 10          # equal-count win-probability bins for the calibration plot and ECE (judged on the pooled scored seasons)
   ece_target: 0.03              # the pooled ECE the calibrated model has to stay under
+  total_lines: [5.5, 6.5]       # totals the report checks the model's over probabilities at (half goals)
 
 goalie:
   enabled: true                 # adjust each team's scoring for the goalie it faces
@@ -76,6 +77,7 @@ score_model:
   empty_net_leads: [1, 2, 3]    # leads an empty-net goal extends by one (97% of empty-net goals, 2021-26)
   opening_params:               # first season only, before any game has been predicted: neutral
     correlation: 0.0
+    tie_inflation: 0.0
     empty_net: [0.0, 0.0, 0.0]
     ot_intercept: 0.0
     ot_slope: 0.0
@@ -99,3 +101,12 @@ betting:
   min_edge: 0.025               # flag bets only when model minus no-vig probability >= 2.5 points
   kelly_fraction: 0.25
   max_stake_fraction: 0.02      # per-bet cap, as a fraction of bankroll
+  bankroll: 1.0                 # stakes are written in these units: 1.0 makes them fractions of the bankroll
+  puck_line: 1.5                # the handicap behind predictions.p_home_pl: home -1.5
+
+odds_api:                       # optional live odds; the key comes from the ODDS_API_KEY environment variable
+  base_url: https://api.the-odds-api.com/v4
+  sport: icehockey_nhl
+  regions: us
+  markets: [h2h, spreads, totals]
+  match_window_minutes: 30      # an event is the game between its two teams that starts within this of it

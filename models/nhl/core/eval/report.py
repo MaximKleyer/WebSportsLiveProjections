@@ -53,6 +53,31 @@ def score(forecast: pd.DataFrame, n_bins: int) -> Scores:
     )
 
 
+@dataclass(frozen=True)
+class EventScores:
+    """How well a forecast of one yes-or-no event did: a puck line covered, an over, overtime."""
+
+    games: int
+    mean_predicted: float
+    observed_rate: float
+    log_loss: float
+    ece: float
+    ece_noise: float
+
+
+def score_event(predicted: Sequence[float], happened: Sequence[bool], n_bins: int) -> EventScores:
+    p = pd.Series(predicted, dtype=float).to_numpy()
+    y = pd.Series(happened, dtype=int).to_numpy()
+    return EventScores(
+        games=len(p),
+        mean_predicted=float(p.mean()),
+        observed_rate=float(y.mean()),
+        log_loss=metrics.log_loss(p, y),
+        ece=metrics.expected_calibration_error(p, y, n_bins),
+        ece_noise=metrics.calibration_noise(p, n_bins),
+    )
+
+
 def always_home(outcomes: pd.DataFrame) -> pd.DataFrame:
     """The "always pick home" baseline as a forecast.
 

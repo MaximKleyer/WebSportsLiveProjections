@@ -2,7 +2,10 @@
 
 Regulation goals (excluding empty-net goals) are bivariate Poisson with the game's means (the
 ratings' means after the adapter's goalie and situational adjustment) and a fitted
-shared-scoring correlation. Empty-net goals are a post-adjustment: a team leading by m
+shared-scoring correlation. Tied scores are then inflated by a fitted factor: games finish
+regulation level about 23% of the time where the bivariate Poisson says 17%, because a
+trailing team presses and a leading one sits back. Correlation and tie inflation are fit
+together by maximum likelihood. Empty-net goals are a post-adjustment: a team leading by m
 in `empty_net_leads` scores into the empty net with fitted probability q_m, turning an m-goal
 lead into m + 1. (The spec names 1 -> 2; 2- and 3-goal leads also get extended - 67% and 32% of
 the time in 2021-26 - and leaving them out would short every expected total.)
@@ -20,11 +23,20 @@ from dataclasses import dataclass
 
 import numpy as np
 import statsmodels.api as sm
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize
 from scipy.special import expit, gammaln
 
 from core.eval.calibration import PlattScaling
-from core.game_model.score_dist import ScoreDist, bivariate_poisson, shift_leads
+from core.game_model.score_dist import ScoreDist, regulation_scores, shift_leads, tie_terms, tied_poisson_bases
+
+# Where the regulation-score fit searches: far wider than any fitted value; not model parameters.
+_TIE_INFLATION_BOUNDS = (-2.0, 2.0)
+_CORRELATION_HEADROOM = 0.9  # share of the largest correlation the means allow; tie inflation moves the means
+_START = (0.05, 0.0)  # correlation, tie inflation
+_SIMPLEX_STEPS = ((0.10, 0.0), (0.05, 0.3))  # the other two corners of the starting simplex
+_PARAMETER_TOLERANCE = 1e-5  # far below the estimates' standard errors (about 0.03)
+_LIKELIHOOD_TOLERANCE = 1e-4  # in log-likelihood units
+_OUT_OF_BOUNDS = 1e30  # the objective at a trial point with no valid means
 
 
 class GameModelError(RuntimeError):
@@ -34,6 +46,7 @@ class GameModelError(RuntimeError):
 @dataclass(frozen=True)
 class GameParams:
     correlation: float  # shared-scoring correlation of regulation goals
+    tie_inflation: float  # log of the factor that scales every tied regulation score
     empty_net: tuple[float, ...]  # P(leader scores into the empty net), per lead in empty_net_leads
     ot_intercept: float
     ot_slope: float  # per goal of lambda_home - lambda_away
@@ -66,7 +79,7 @@ def score_distribution(
     empty_net_leads: Sequence[int],
     calibration: PlattScaling = PlattScaling(),
 ) -> ScoreDist:
-    p = bivariate_poisson(lam_home, lam_away, params.correlation, max_goals)
+    p = regulation_scores(lam_home, lam_away, params.correlation, params.tie_inflation, max_goals)
     p = shift_leads(p, dict(zip(empty_net_leads, params.empty_net)))
     ot_win = p_home_ot_win(lam_home, lam_away, params, playoff=playoff)
     return ScoreDist(p, ot_win, calibration.intercept, calibration.slope)
@@ -87,8 +100,10 @@ def fit_game_params(records: Sequence[GameRecord], empty_net_leads: Sequence[int
     if not tied or not shootouts:
         raise GameModelError("need regular-season overtime and shootout games to fit")
     intercept, slope = _fit_overtime([r for r in records if r.end_type == "OT"])
+    correlation, tie_inflation = _fit_regulation_scores(records)
     return GameParams(
-        correlation=_fit_correlation(records),
+        correlation=correlation,
+        tie_inflation=tie_inflation,
         empty_net=tuple(empty_net_rate(records, lead) for lead in empty_net_leads),
         ot_intercept=intercept,
         ot_slope=slope,
@@ -97,20 +112,44 @@ def fit_game_params(records: Sequence[GameRecord], empty_net_leads: Sequence[int
     )
 
 
-def _fit_correlation(records: Sequence[GameRecord]) -> float:
+def _fit_regulation_scores(records: Sequence[GameRecord]) -> tuple[float, float]:
+    """Maximum-likelihood (correlation, tie inflation) for the regulation scores of `records`.
+
+    Each game's expected goals stay at its predicted means whatever the tie inflation: the
+    likelihood is taken under `regulation_scores`, as the predictions are.
+    """
     lam_home = np.array([r.lam_home for r in records])
     lam_away = np.array([r.lam_away for r in records])
     home = np.array([r.home_goals for r in records])
     away = np.array([r.away_goals for r in records])
+    ties = int(np.sum(home == away))
     upper = float(np.min(np.sqrt(np.minimum(lam_home, lam_away) / np.maximum(lam_home, lam_away))))
-    result = minimize_scalar(
-        lambda rho: -_bivariate_log_likelihood(home, away, lam_home, lam_away, rho),
-        bounds=(0.0, upper * (1 - np.finfo(float).eps ** 0.5)),
-        method="bounded",
+
+    def negative_log_likelihood(theta: np.ndarray) -> float:
+        rho, inflation = theta
+        try:
+            base_home, base_away = tied_poisson_bases(lam_home, lam_away, rho, inflation)
+            tie_chance, _ = tie_terms(base_home, base_away, rho)
+        except ValueError:  # no valid means at this trial point: steer the search away
+            return _OUT_OF_BOUNDS
+        return -(
+            _bivariate_log_likelihood(home, away, base_home, base_away, rho)
+            + inflation * ties
+            - np.log1p(np.expm1(inflation) * tie_chance).sum()
+        )
+
+    # Nelder-Mead: a gradient step can land where no valid means exist, and a simplex just backs off.
+    result = minimize(
+        negative_log_likelihood,
+        x0=np.array(_START),
+        bounds=[(0.0, upper * _CORRELATION_HEADROOM), _TIE_INFLATION_BOUNDS],
+        method="Nelder-Mead",
+        options={"initial_simplex": np.array([_START, *_SIMPLEX_STEPS]), "xatol": _PARAMETER_TOLERANCE,
+                 "fatol": _LIKELIHOOD_TOLERANCE},
     )
     if not result.success:
-        raise GameModelError("the score correlation did not converge")
-    return float(result.x)
+        raise GameModelError(f"the regulation-score fit did not converge: {result.message}")
+    return float(result.x[0]), float(result.x[1])
 
 
 def _bivariate_log_likelihood(

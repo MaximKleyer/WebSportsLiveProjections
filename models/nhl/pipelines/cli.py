@@ -10,10 +10,12 @@ from typing import Annotated
 
 import typer
 
+from core.betting import lines as market_lines
+from core.betting import odds_api
 from core.config import PROJECT_ROOT, Config, load_config, model_version
 from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
-from pipelines import backtest_report, backtest_run
+from pipelines import backtest_report, backtest_run, bets_run
 from sports.nhl import ingest as nhl_ingest
 from sports.nhl import verify as nhl_verify
 from sports.nhl import xg as nhl_xg
@@ -30,6 +32,8 @@ Seasons = Annotated[
 ]
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
+lines_app = typer.Typer(no_args_is_help=True, help="Load market lines: a CSV, or live odds.")
+app.add_typer(lines_app, name="lines")
 
 
 @app.callback()
@@ -204,6 +208,97 @@ def report(
     if result.actual_starter_games:
         typer.echo(f"mild leakage: {result.actual_starter_games:,} scored games used the goalie who did start")
     typer.echo(f"report and plot in {outputs}")
+
+
+@lines_app.command("import")
+def import_lines(
+    ctx: typer.Context,
+    path: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="CSV with the market_lines columns.")],
+) -> None:
+    """Import market lines from a CSV, then mark the closing lines of games that have started."""
+    config: Config = ctx.obj
+    try:
+        quotes = market_lines.read_csv(path)
+    except market_lines.LinesError as error:
+        typer.echo(f"{path.name}: {error}", err=True)
+        raise typer.Exit(1) from error
+    with closing(_migrated_db(config)) as conn, db.transaction(conn):
+        unknown = sorted({q.game_id for q in quotes} - {row[0] for row in conn.execute("SELECT game_id FROM games")})
+        if unknown:
+            typer.echo(f"{path.name}: unknown games {unknown[:10]}{' ...' if len(unknown) > 10 else ''}", err=True)
+            raise typer.Exit(1)
+        market_lines.store(conn, quotes)
+        closed = market_lines.mark_closing(conn, db.now_ts())
+    typer.echo(f"{len(quotes):,} quotes imported; {closed:,} closing quotes marked")
+
+
+@lines_app.command("fetch")
+def fetch_lines(ctx: typer.Context) -> None:
+    """Fetch current odds from The Odds API (needs ODDS_API_KEY), then mark closing lines."""
+    config: Config = ctx.obj
+    settings = odds_api.OddsApiSettings(
+        base_url=config["odds_api.base_url"],
+        sport=config["odds_api.sport"],
+        regions=config["odds_api.regions"],
+        markets=tuple(config["odds_api.markets"]),
+        match_window_minutes=config["odds_api.match_window_minutes"],
+    )
+    cache = RawCache(config.path("paths.raw_cache"))
+    try:
+        key = odds_api.api_key()
+        with CachedJsonClient(cache, HttpSettings(**config["ingest.http"])) as client:
+            events = odds_api.fetch(client, settings, key)
+    except odds_api.OddsApiError as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    with closing(_migrated_db(config)) as conn, db.transaction(conn):
+        fetched = odds_api.market_lines(conn, events, settings.match_window_minutes)
+        market_lines.store(conn, fetched.lines)
+        closed = market_lines.mark_closing(conn, db.now_ts())
+    typer.echo(f"{len(events)} events: {len(fetched.lines):,} quotes stored; {closed:,} closing quotes marked")
+    for event in fetched.unmatched:
+        typer.echo(f"  no game for {event}", err=True)
+
+
+@app.command()
+def bets(
+    ctx: typer.Context,
+    date: Annotated[list[str], typer.Option("--date", "-d", help="Game date YYYY-MM-DD; repeatable.")],
+) -> None:
+    """Flag bets on a date's games: their stored predictions against the lines known when they were made."""
+    config: Config = ctx.obj
+    version = model_version(config)
+    with closing(_migrated_db(config)) as conn:
+        marks = ", ".join("?" * len(date))
+        game_ids = [row[0] for row in conn.execute(
+            f"SELECT game_id FROM games WHERE date IN ({marks}) ORDER BY start_ts, game_id", date)]
+        result = bets_run.flag(conn, config, game_ids, version)
+    typer.echo(f"model_version {version}: {len(result.flagged)} bets on {len(game_ids)} games")
+    for bet in result.flagged:
+        quote, candidate = bet.candidate.quote, bet.candidate
+        line = "" if quote.line is None else f" {quote.line:+g}" if quote.market == "puckline" else f" {quote.line:g}"
+        typer.echo(
+            f"  {quote.game_id} {quote.market} {quote.side}{line} {quote.price_american:+d} at {quote.book}:"
+            f" model {candidate.model_probability:.1%} vs market {candidate.market_probability:.1%},"
+            f" edge {candidate.edge:+.1%}, stake {bet.stake:.4g}"
+        )
+    for game_id, reason in result.skipped.items():
+        typer.echo(f"  {game_id}: {reason}")
+
+
+@app.command()
+def settle(ctx: typer.Context) -> None:
+    """Grade bets on finished games; record closing prices and CLV."""
+    config: Config = ctx.obj
+    with closing(_migrated_db(config)) as conn:
+        with db.transaction(conn):
+            market_lines.mark_closing(conn, db.now_ts())
+            changed = bets_run.settle(conn, config)
+        totals = bets_run.ledger(conn)
+    typer.echo(f"{changed} bets updated; {totals.bets} settled, staked {totals.staked:.4g}, profit {totals.profit:+.4g}")
+    if totals.bets:
+        clv_text = "no closing lines yet" if totals.mean_clv is None else f"{totals.mean_clv:+.2%} over {totals.with_clv} bets"
+        typer.echo(f"ROI {totals.profit / totals.staked:+.2%}; mean CLV {clv_text}")
 
 
 def _log_progress() -> None:

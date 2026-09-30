@@ -3,8 +3,10 @@
 import numpy as np
 import pytest
 
+from core.eval.calibration import PlattScaling
 from core.game_model import derived
 from core.game_model.score_dist import ScoreDist
+from sports.nhl.game_model import GameParams, score_distribution
 
 # Rows are home goals 0-2, columns away goals 0-2.
 MATRIX = np.array([
@@ -52,3 +54,142 @@ def test_expected_goals_and_total() -> None:
     # Home: 1 x 0.35 + 2 x 0.45 = 1.25; away: 1 x 0.40 + 2 x 0.20 = 0.80; ties add one goal.
     assert derived.expected_regulation_goals(DIST) == pytest.approx((1.25, 0.80))
     assert derived.expected_total(DIST) == pytest.approx(1.25 + 0.80 + 0.30)
+
+
+# The final scores of DIST, by hand. Ties at 0-0, 1-1 and 2-2 (0.10 each) end one goal apart,
+# 60% for the home team: 1-0 gets 0.20 + 0.06, 0-1 gets 0.05 + 0.04, and so on.
+FINAL = np.array([
+    [0.00, 0.09, 0.05, 0.00],
+    [0.26, 0.00, 0.09, 0.00],
+    [0.10, 0.31, 0.00, 0.04],
+    [0.00, 0.00, 0.06, 0.00],
+])
+# The same, calibrated to a 0.8 moneyline: home wins x 0.8 / 0.73, away wins x 0.2 / 0.27.
+TO_EIGHTY = ScoreDist(MATRIX, p_home_ot_win=0.6, win_intercept=float(np.log(4) - np.log(0.73 / 0.27)))
+HOME_UP, AWAY_UP = 0.8 / 0.73, 0.2 / 0.27
+
+
+def test_final_scores_by_hand() -> None:
+    assert derived.final_scores(DIST) == pytest.approx(FINAL)
+    assert np.tril(derived.final_scores(DIST), k=-1).sum() == pytest.approx(derived.p_home_win(DIST))
+
+
+def test_calibration_rescales_each_sides_wins() -> None:
+    assert derived.p_home_win(TO_EIGHTY) == pytest.approx(0.8)
+    scaled = derived.final_scores(TO_EIGHTY)
+    home_wins = np.tril(np.ones_like(FINAL, dtype=bool), k=-1)
+    assert scaled == pytest.approx(np.where(home_wins, FINAL * HOME_UP, FINAL * AWAY_UP))
+    assert scaled.sum() == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize(
+    ("side", "line", "expected"),
+    [
+        ("home", -1.5, (0.10, 0.0, 0.90)),  # only 2-0 is a two-goal home win
+        ("away", 1.5, (0.90, 0.0, 0.10)),
+        ("home", 1.5, (0.95, 0.0, 0.05)),  # home loses by two only at 0-2
+        ("away", -1.5, (0.05, 0.0, 0.95)),
+        ("home", -1.0, (0.10, 0.63, 0.27)),  # a whole-goal line pushes on 1-0, 2-1 and 3-2
+    ],
+)
+def test_puck_line_by_hand(side: str, line: float, expected: tuple[float, float, float]) -> None:
+    outcome = derived.market_outcome(DIST, "puckline", side, line)
+    assert (outcome.win, outcome.push, outcome.loss) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    ("side", "line", "expected"),
+    [
+        # Final totals: 1 (0.35), 2 (0.15), 3 (0.40), 5 (0.10).
+        ("over", 2.5, (0.50, 0.0, 0.50)),
+        ("under", 2.5, (0.50, 0.0, 0.50)),
+        ("over", 3.0, (0.10, 0.40, 0.50)),  # a whole-number line pushes at 3
+        ("under", 3.0, (0.50, 0.40, 0.10)),
+        ("over", 0.5, (1.00, 0.0, 0.00)),
+    ],
+)
+def test_totals_by_hand(side: str, line: float, expected: tuple[float, float, float]) -> None:
+    outcome = derived.market_outcome(DIST, "total", side, line)
+    assert (outcome.win, outcome.push, outcome.loss) == pytest.approx(expected)
+
+
+def test_calibrated_puck_line_and_total_by_hand() -> None:
+    assert derived.market_outcome(TO_EIGHTY, "puckline", "home", -1.5).win == pytest.approx(0.10 * HOME_UP)
+    # Totals of 3 or more: home wins 3-2 region 0.31 + 0.06, away wins 0.09 + 0.04.
+    over = derived.market_outcome(TO_EIGHTY, "total", "over", 2.5)
+    assert over.win == pytest.approx(0.37 * HOME_UP + 0.13 * AWAY_UP)
+    assert derived.market_outcome(TO_EIGHTY, "ml", "home", None).win == pytest.approx(0.8)
+
+
+def test_moneyline_outcome_is_the_calibrated_moneyline() -> None:
+    home = derived.market_outcome(TO_EIGHTY, "ml", "home", None)
+    away = derived.market_outcome(TO_EIGHTY, "ml", "away", None)
+    assert home.win == pytest.approx(derived.p_home_win(TO_EIGHTY), abs=1e-12)
+    assert (home.push, away.push) == (0.0, 0.0)
+    assert home.win + away.win == pytest.approx(1.0)
+
+
+REALISTIC = [
+    score_distribution(lam_home, lam_away, GameParams(0.03, 0.37, (0.47, 0.65, 0.3), 0.0, 0.5, 0.68, 0.5),
+                       playoff=False, max_goals=10, empty_net_leads=(1, 2, 3), calibration=PlattScaling(-0.02, 1.15))
+    for lam_home, lam_away in ((3.4, 2.4), (2.8, 2.9), (2.2, 3.3))
+]
+
+
+@pytest.mark.parametrize("dist", REALISTIC)
+@pytest.mark.parametrize("line", [1.5, -1.5, 2.5, -2.5, 1.0, -2.0])
+def test_both_sides_of_a_puck_line_sum_to_one(dist: ScoreDist, line: float) -> None:
+    home = derived.market_outcome(dist, "puckline", "home", line)
+    away = derived.market_outcome(dist, "puckline", "away", -line)
+    assert home.win + away.win + home.push == pytest.approx(1.0, abs=1e-12)
+    assert home.push == pytest.approx(away.push, abs=1e-15)
+    assert home.win == pytest.approx(away.loss, abs=1e-12)
+
+
+@pytest.mark.parametrize("dist", REALISTIC)
+@pytest.mark.parametrize("line", [4.5, 5.0, 5.5, 6.0, 6.5, 7.5])
+def test_over_under_and_push_sum_to_one(dist: ScoreDist, line: float) -> None:
+    over = derived.market_outcome(dist, "total", "over", line)
+    under = derived.market_outcome(dist, "total", "under", line)
+    assert over.win + under.win + over.push == pytest.approx(1.0, abs=1e-12)
+    assert (over.push > 0) == float(line).is_integer()
+
+
+@pytest.mark.parametrize("dist", REALISTIC)
+def test_expected_total_is_the_mean_of_the_final_total(dist: ScoreDist) -> None:
+    scores = derived.final_scores(dist)
+    home, away = np.indices(scores.shape)
+    totals = np.bincount((home + away).ravel(), weights=scores.ravel())
+    assert derived.expected_total(dist) == pytest.approx(totals @ np.arange(len(totals)))
+    # P(over x.5) steps down through the same distribution.
+    assert derived.market_outcome(dist, "total", "over", 5.5).win == pytest.approx(totals[6:].sum())
+
+
+def test_puck_line_helper_is_home_giving_the_handicap() -> None:
+    assert derived.p_home_puck_line(DIST, 1.5) == pytest.approx(0.10)
+
+
+def test_a_push_does_not_count_against_the_win_probability() -> None:
+    outcome = derived.market_outcome(DIST, "total", "over", 3.0)
+    assert outcome.win_if_decided == pytest.approx(0.10 / 0.60)
+
+
+@pytest.mark.parametrize(("lam_home", "lam_away"), [(3.6, 2.4), (2.2, 3.3)])
+def test_the_ten_or_more_boundary_does_not_change_how_bets_grade(lam_home: float, lam_away: float) -> None:
+    params = GameParams(0.03, 0.37, (0.47, 0.65, 0.3), 0.0, 0.5, 0.68, 0.5)
+    ten, forty = (
+        score_distribution(lam_home, lam_away, params, playoff=False, max_goals=cap, empty_net_leads=(1, 2, 3))
+        for cap in (10, 40)
+    )
+    assert ten.p_reg[-1, :].sum() + ten.p_reg[:, -1].sum() > 1e-3  # a real tail, read as exactly 10
+    for market, side, line in [("ml", "home", None), ("puckline", "home", -1.5), ("puckline", "away", -1.5),
+                               ("total", "over", 5.5), ("total", "over", 6.0), ("total", "under", 7.5)]:
+        short, long = derived.market_outcome(ten, market, side, line), derived.market_outcome(forty, market, side, line)
+        assert (short.win, short.push) == pytest.approx((long.win, long.push), abs=1e-5)
+    assert derived.expected_total(ten) == pytest.approx(derived.expected_total(forty), abs=0.005)
+
+
+def test_an_uncalibrated_expected_total_is_regulation_goals_plus_the_overtime_goal() -> None:
+    home, away = derived.expected_regulation_goals(REALISTIC[1])
+    plain = ScoreDist(REALISTIC[1].p_reg, REALISTIC[1].p_home_ot_win)
+    assert derived.expected_total(plain) == pytest.approx(home + away + derived.p_regulation_tie(plain))

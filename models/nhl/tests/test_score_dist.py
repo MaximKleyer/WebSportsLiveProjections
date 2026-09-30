@@ -2,7 +2,15 @@ import numpy as np
 import pytest
 from scipy.stats import poisson
 
-from core.game_model.score_dist import ScoreDist, bivariate_poisson, shift_leads
+from core.game_model.score_dist import (
+    ScoreDist,
+    bivariate_poisson,
+    inflate_ties,
+    regulation_scores,
+    shift_leads,
+    tie_terms,
+    tied_poisson_bases,
+)
 
 
 def uniform(size: int = 11) -> np.ndarray:
@@ -101,6 +109,41 @@ def test_correlation_sets_the_covariance() -> None:
 def test_correlation_must_leave_positive_individual_scoring() -> None:
     with pytest.raises(ValueError, match="correlation"):
         bivariate_poisson(3.0, 1.0, correlation=0.9, max_goals=10)
+
+
+def test_inflate_ties_by_hand() -> None:
+    p = np.array([[0.2, 0.1], [0.3, 0.4]])
+    inflated = inflate_ties(p, np.log(2.0))
+    # Ties 0.2 and 0.4 double to 0.4 and 0.8; everything is then divided by 1.6.
+    assert inflated == pytest.approx(np.array([[0.4, 0.1], [0.3, 0.8]]) / 1.6)
+    assert inflated[1, 0] / inflated[0, 1] == pytest.approx(3.0)  # other scores keep their proportions
+    assert inflate_ties(p, 0.0) == pytest.approx(p)
+    assert np.array_equal(p, np.array([[0.2, 0.1], [0.3, 0.4]]))  # the input is not changed
+
+
+@pytest.mark.parametrize("correlation", [0.0, 0.1])
+def test_tie_terms_match_the_matrix(correlation: float) -> None:
+    lam_home, lam_away = np.array([3.1, 2.4]), np.array([2.6, 3.3])
+    tie, tied_home_goals = tie_terms(lam_home, lam_away, correlation)
+    matrices = [bivariate_poisson(h, a, correlation, 40) for h, a in zip(lam_home, lam_away)]
+    assert tie == pytest.approx([np.trace(p) for p in matrices], rel=1e-9)
+    assert tied_home_goals == pytest.approx([np.arange(41) @ np.diag(p) for p in matrices], rel=1e-9)
+
+
+@pytest.mark.parametrize(("correlation", "inflation"), [(0.0, 0.4), (0.05, 0.4), (0.05, -0.3)])
+def test_regulation_scores_inflate_ties_and_keep_both_means(correlation: float, inflation: float) -> None:
+    p = regulation_scores(3.2, 2.7, correlation, inflation, max_goals=40)
+    goals = np.arange(41)
+    assert p.sum() == pytest.approx(1.0)
+    assert (p.sum(axis=1) @ goals, p.sum(axis=0) @ goals) == pytest.approx((3.2, 2.7), abs=1e-9)
+    plain_tie = np.trace(bivariate_poisson(3.2, 2.7, correlation, 40))
+    assert (np.trace(p) > plain_tie) == (inflation > 0)
+
+
+def test_without_inflation_the_bases_are_the_means() -> None:
+    bases = tied_poisson_bases(np.array([3.2, 2.5]), np.array([2.7, 3.0]), 0.05, 0.0)
+    assert [base.tolist() for base in bases] == [[3.2, 2.5], [2.7, 3.0]]
+    assert np.array_equal(regulation_scores(3.2, 2.7, 0.05, 0.0, 10), bivariate_poisson(3.2, 2.7, 0.05, 10))
 
 
 def test_shift_leads_by_hand() -> None:
