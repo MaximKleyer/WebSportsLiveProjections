@@ -38,6 +38,12 @@ def test_migrate_creates_the_database_then_is_a_no_op(config_file: Path, tmp_pat
     assert "applied" not in second.output
 
 
+def test_report_without_data_fails_cleanly(config_file: Path) -> None:
+    result = runner.invoke(app, ["--config", str(config_file), "report"])
+    assert result.exit_code == 1
+    assert "no complete season" in result.output
+
+
 def test_model_version_is_git_hash_plus_config_digest(config_file: Path) -> None:
     result = runner.invoke(app, ["--config", str(config_file), "model-version"])
     assert result.exit_code == 0, result.output

@@ -49,6 +49,8 @@ ratings:
 
 backtest:
   as_of_lead_minutes: 60        # a date's games are predicted this long before its first puck drop
+  burn_in_seasons: 1            # leading seasons that are predicted but not scored: no prior, no xG, neutral game parameters
+  calibration_bins: 10          # equal-count win-probability bins for the calibration plot and ECE (judged on the pooled scored seasons)
 
 goalie:
   gsax_prior_shots: 1500        # shrink GSAx per shot toward 0 as if backed by 1,500 league-average shots

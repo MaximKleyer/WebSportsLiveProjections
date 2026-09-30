@@ -35,9 +35,12 @@ _LABEL_GAP = 16  # end labels closer than this vertically would collide: the leg
 
 
 def reliability_svg(
-    series: Mapping[str, Sequence[ReliabilityBin]], title: str, subtitle: str, x_label: str
+    series: Mapping[str, Sequence[ReliabilityBin]], title: str, subtitle: str, x_label: str, y_label: str, unit: str
 ) -> str:
-    """Reliability diagram: observed rate vs mean prediction per bin, one line per series (max 2)."""
+    """Reliability diagram: observed rate vs mean prediction per bin, one line per series (max 2).
+
+    `unit` names what a bin counts ("shots", "games") in the hover text.
+    """
     if not 1 <= len(series) <= 2:
         raise ValueError("the validated palette covers one or two series")
     top = _axis_max([item for bins in series.values() for item in bins])
@@ -52,10 +55,10 @@ def reliability_svg(
         f'<text class="title" x="{_LEFT}" y="28" font-size="16" font-weight="600">{escape(title)}</text>',
         f'<text class="subtitle" x="{_LEFT}" y="50" font-size="13">{escape(subtitle)}</text>',
         *_legend(series),
-        *_axes(top, x_label),
+        *_axes(top, x_label, y_label),
     ]
     for slot, (name, bins) in enumerate(series.items(), start=1):
-        parts += _series(slot, name, bins, top)
+        parts += _series(slot, name, bins, top, unit)
     parts += _end_labels(series, top)
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
@@ -87,7 +90,7 @@ def _legend(series: Mapping[str, Sequence[ReliabilityBin]]) -> list[str]:
     return parts
 
 
-def _axes(top: float, x_label: str) -> list[str]:
+def _axes(top: float, x_label: str, y_label: str) -> list[str]:
     parts = []
     step = 0.05 if top <= 0.2 else 0.1
     for index in range(round(top / step) + 1):
@@ -107,12 +110,12 @@ def _axes(top: float, x_label: str) -> list[str]:
         f'<text class="label" x="{_LEFT + _PLOT / 2}" y="{_TOP + _PLOT + 42}" font-size="12" text-anchor="middle">'
         f"{escape(x_label)}</text>",
         f'<text class="label" transform="translate(18 {_TOP + _PLOT / 2}) rotate(-90)" font-size="12"'
-        ' text-anchor="middle">Observed goal rate</text>',
+        f' text-anchor="middle">{escape(y_label)}</text>',
     ]
     return parts
 
 
-def _series(slot: int, name: str, bins: Sequence[ReliabilityBin], top: float) -> list[str]:
+def _series(slot: int, name: str, bins: Sequence[ReliabilityBin], top: float, unit: str) -> list[str]:
     points = " ".join(f"{_x(b.mean_predicted, top):.1f},{_y(b.observed_rate, top):.1f}" for b in bins)
     parts = [
         f'<polyline class="stroke-{slot}" points="{points}" fill="none" stroke-width="2"'
@@ -122,7 +125,7 @@ def _series(slot: int, name: str, bins: Sequence[ReliabilityBin], top: float) ->
         cx, cy = _x(item.mean_predicted, top), _y(item.observed_rate, top)
         tip = (
             f"{name}, bin {index} of {len(bins)}: predicted {item.mean_predicted:.1%},"
-            f" observed {item.observed_rate:.1%}, {item.count:,} shots"
+            f" observed {item.observed_rate:.1%}, {item.count:,} {unit}"
         )
         parts.append(
             f"<g><title>{escape(tip)}</title>"

@@ -1,10 +1,18 @@
 import math
 import xml.etree.ElementTree as ET
 
+import numpy as np
 import pytest
 
 from core.eval.calibration import ReliabilityBin, reliability_bins
-from core.eval.metrics import expected_calibration_error, log_loss
+from core.eval.metrics import (
+    accuracy,
+    brier_score,
+    calibration_noise,
+    expected_calibration_error,
+    log_loss,
+    mean_absolute_error,
+)
 from core.eval.plots import reliability_svg
 
 SVG = "{http://www.w3.org/2000/svg}"
@@ -18,10 +26,38 @@ def test_log_loss_is_finite_for_certain_predictions() -> None:
     assert math.isfinite(log_loss([0.0, 1.0], [1, 0]))
 
 
+def test_brier_score_by_hand() -> None:
+    assert brier_score([0.9, 0.2, 0.5], [1, 1, 0]) == pytest.approx((0.01 + 0.64 + 0.25) / 3)
+
+
+def test_accuracy_counts_the_favoured_side_and_half_for_a_coin_flip() -> None:
+    assert accuracy([0.9, 0.6, 0.3, 0.5], [1, 0, 0, 1]) == pytest.approx((1 + 0 + 1 + 0.5) / 4)
+
+
+@pytest.mark.parametrize("metric", [log_loss, brier_score, accuracy])
 @pytest.mark.parametrize(("predicted", "outcome"), [([0.5], [1, 0]), ([1.2], [1]), ([0.5], [2]), ([], [])])
-def test_log_loss_rejects_bad_input(predicted: list[float], outcome: list[int]) -> None:
+def test_probability_metrics_reject_bad_input(metric, predicted: list[float], outcome: list[int]) -> None:
     with pytest.raises(ValueError):
-        log_loss(predicted, outcome)
+        metric(predicted, outcome)
+
+
+def test_mean_absolute_error_by_hand() -> None:
+    assert mean_absolute_error([5.5, 6.0, 6.5], [4, 6, 9]) == pytest.approx((1.5 + 0 + 2.5) / 3)
+    with pytest.raises(ValueError):
+        mean_absolute_error([1.0], [1, 2])
+
+
+def test_calibration_noise_by_hand() -> None:
+    # Two bins of two games: sqrt(2 * 0.2 * 0.8) and sqrt(2 * 0.5 * 0.5), over 4 games, times sqrt(2 / pi).
+    expected = math.sqrt(2 / math.pi) * (math.sqrt(0.32) + math.sqrt(0.5)) / 4
+    assert calibration_noise([0.5, 0.2, 0.5, 0.2], n_bins=2) == pytest.approx(expected)
+
+
+def test_calibration_noise_matches_the_ece_of_simulated_calibrated_forecasts() -> None:
+    rng = np.random.default_rng(7)
+    predicted = rng.uniform(0.3, 0.7, size=1400)
+    simulated = [expected_calibration_error(predicted, rng.uniform(size=1400) < predicted, n_bins=10) for _ in range(400)]
+    assert calibration_noise(predicted, n_bins=10) == pytest.approx(np.mean(simulated), rel=0.05)
 
 
 def test_reliability_bins_are_equal_count_and_ordered() -> None:
@@ -41,7 +77,7 @@ def curve(*points: tuple[float, float]) -> list[ReliabilityBin]:
 def test_reliability_svg_draws_unfilled_lines_with_tooltips() -> None:
     svg = reliability_svg(
         {"Model": curve((0.05, 0.05), (0.2, 0.18)), "Baseline": curve((0.05, 0.07), (0.15, 0.1))},
-        title="Calibration", subtitle="test", x_label="Predicted",
+        title="Calibration", subtitle="test", x_label="Predicted", y_label="Observed", unit="shots",
     )
     root = ET.fromstring(svg)
     lines = root.findall(f".//{SVG}polyline")
@@ -56,7 +92,7 @@ def test_reliability_svg_draws_unfilled_lines_with_tooltips() -> None:
 def test_colliding_end_labels_are_left_to_the_legend() -> None:
     svg = reliability_svg(
         {"Model": curve((0.05, 0.05), (0.2, 0.18)), "Baseline": curve((0.05, 0.07), (0.19, 0.18))},
-        title="Calibration", subtitle="test", x_label="Predicted",
+        title="Calibration", subtitle="test", x_label="Predicted", y_label="Observed", unit="shots",
     )
     labels = [text.text for text in ET.fromstring(svg).iter(f"{SVG}text")]
     assert labels.count("Model") == 1 and labels.count("Baseline") == 1
@@ -64,4 +100,6 @@ def test_colliding_end_labels_are_left_to_the_legend() -> None:
 
 def test_reliability_svg_supports_at_most_two_series() -> None:
     with pytest.raises(ValueError, match="one or two"):
-        reliability_svg({name: curve((0.1, 0.1)) for name in "abc"}, title="t", subtitle="s", x_label="x")
+        reliability_svg(
+            {name: curve((0.1, 0.1)) for name in "abc"}, title="t", subtitle="s", x_label="x", y_label="y", unit="shots"
+        )

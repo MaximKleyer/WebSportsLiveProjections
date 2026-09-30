@@ -295,6 +295,8 @@ def calibration_svg(result: XgRun) -> str:
         title="xG calibration on held-out seasons",
         subtitle=f"{season_label(first)} to {season_label(last)}; each season scored by a model fit on earlier ones",
         x_label=f"Predicted goal probability (mean of each of {len(result.model_bins)} equal-count bins)",
+        y_label="Observed goal rate",
+        unit="shots",
     )
 
 

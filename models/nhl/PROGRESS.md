@@ -4,7 +4,7 @@ Read this after `CLAUDE.md` (the build spec). It records where the build stands,
 machine ready, and what the remaining phases need to know that the code does not say.
 Update it at the end of every phase.
 
-Last updated: 2026-09-30, after Phase 3.
+Last updated: 2026-09-30, after Phase 4.
 
 ## Status
 
@@ -14,10 +14,11 @@ Last updated: 2026-09-30, after Phase 3.
 | 1 | Ingest | done | `phase-1` | `nhl verify`: 30 of 30 acceptance checks pass |
 | 2 | xG model | done | `phase-2` | beats a distance-only baseline on every held-out season; plot saved |
 | 3 | Ratings and Poisson game model | done | `phase-3` | `nhl backtest` runs all 6,993 finished games end to end |
-| 4 | Backtest metrics and baselines | **next** | | |
-| 5-8 | Goalies and calibration, markets, season sim, daily pipeline | not started | | |
+| 4 | Backtest metrics and baselines | done | `phase-4` | `nhl report` compares the model with both baselines; its log loss beats both in every season |
+| 5 | Goalies, situational adjustments, Platt calibration | **next** | | |
+| 6-8 | Markets, season sim, daily pipeline | not started | | |
 
-223 tests pass with `uv run pytest` (about 20 s; they need no network and no data).
+259 tests pass with `uv run pytest` (about 20 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -35,12 +36,15 @@ the backtest needs xG:
 | `uv run nhl ingest` | schedule, results, boxscores, play-by-play, shots; applies migrations | about 20 min the first time (10 requests/s cap), seconds after that (raw cache) |
 | `uv run nhl verify` | Phase 1 acceptance checks against the official game list and boxscores | about 3 min |
 | `uv run nhl xg` | fits the xG models, scores every shot, writes `outputs/xg_report.md` and `outputs/xg_calibration.svg` | about 1 min |
-| `uv run nhl backtest` | walk-forward predictions into `predictions`, daily ratings into `ratings_history` | about 4 min |
+| `uv run nhl backtest` | walk-forward predictions into `predictions`, daily ratings into `ratings_history` | 1 to 4 min |
+| `uv run nhl report` | scores the model against the goals-only and always-home baselines, writes `outputs/backtest_report.md` and `outputs/backtest_calibration.svg` | seconds if both backtests are stored, else two backtests |
 | `uv run nhl model-version` | prints the git short hash plus config digest | instant |
 
 `model_version` includes the git hash of HEAD, so every commit changes it, including a
-documentation-only commit. The backtest stored on the first PC was run just before the Phase 3
-commit and is labelled `a279ba4-dirty+2142e9fe`.
+documentation-only commit. After a commit, run `uv run nhl report` once: it backtests the model
+and the goals-only baseline, stores both under the new clean version, and later runs read them
+back. The backtest stored on the first PC was run just before the Phase 3 commit and is labelled
+`a279ba4-dirty+2142e9fe`.
 
 ## Results so far
 
@@ -70,6 +74,19 @@ opened on 2026-09-29. Every result matches its boxscore and the league's officia
 These beat the spec's targets, so leakage was checked: real games re-predicted after wrecking
 every row from their own day onward changed by at most 2e-15 (round-off), and accuracy never
 exceeds the oracle, which cheats. The strong numbers follow how lopsided each season was.
+
+**Metrics and baselines (Phase 4).** 2022-23 to 2025-26 pooled, 5,592 games, from `nhl report`:
+
+| Forecast | Log loss | Brier | Accuracy | ECE (10 bins) | Totals MAE |
+|---|---:|---:|---:|---:|---:|
+| Model (xG weight 0.6) | 0.6684 | 0.2379 | 58.4% | 1.78% | 1.842 |
+| Goals only (xG weight 0) | 0.6730 | 0.2402 | 57.3% | 2.48% | 1.851 |
+| Always home | 0.6909 | 0.2489 | 53.5% | 2.06% | 1.862 |
+
+The model has the lowest log loss, Brier score and totals MAE in all four seasons. Its pooled ECE
+is at the noise floor: a perfectly calibrated forecast would show about 1.65% here. Per-season
+win numbers are unchanged from Phase 3 (the model did not change). Totals run 0.055 goals low
+overall and 0.157 low in 2025-26.
 
 ## Decisions the spec does not spell out
 
@@ -107,6 +124,27 @@ exceeds the oracle, which cheats. The strong numbers follow how lopsided each se
   shootout rate) are fit on all earlier seasons, using the means predicted for those games on
   their own game days. The first season uses neutral values from config.
 
+**Evaluation**
+- Only complete seasons after `backtest.burn_in_seasons` are scored. 2021-22 is burn-in and
+  2026-27 is in progress, so both are predicted but left out of the report.
+- "Always pick home" is scored as a forecast: every game gets the home win rate and the mean
+  total of all earlier seasons. "Goals only" is a second stored backtest with
+  `ratings.xg_weight: 0`; its model_version differs only in the config digest.
+- ECE is judged on the scored seasons pooled, in `backtest.calibration_bins` (10) equal-count
+  bins. The user decided this on 2026-09-30; it replaces "on a held-out season" wherever the
+  spec's ECE < 0.03 target appears. One season is about 1,400 games, and in 10 bins a perfectly
+  calibrated forecast shows an ECE of about 3.3% from sampling noise alone
+  (`metrics.calibration_noise`, printed in the report), so no model could be held to 3% on one
+  season. Pooled, that floor is about 1.65%. Per-season ECE is still reported.
+- `nhl report` reads predictions back by exact model_version (newest per game). It re-runs a
+  backtest when the version has no complete stored run, or when the version does not pin the
+  code (a dirty working tree, or no git), since predictions stored under such a version may
+  come from different code. Each re-run appends about 7,000 rows per forecast; `predictions`
+  is append-only, so they stay.
+- Totals are scored on the final score: `derived.expected_total` against
+  `home_score + away_score`, so an overtime or shootout winner counts +1.
+- Accuracy gives half credit to a prediction of exactly 50%.
+
 **Tooling**
 - `pyyaml` was added (the spec requires a YAML config) and `hatchling` is the build backend.
   No plotting library: charts are hand-written SVG in `core/eval/plots.py`.
@@ -116,15 +154,30 @@ exceeds the oracle, which cheats. The strong numbers follow how lopsided each se
 
 ## Open items for the remaining phases
 
-**Phase 4 (metrics and baselines)**
-- Evaluate 2022-23 to 2025-26 only. 2021-22 is burn-in: no prior, no xG, neutral game parameters.
-- The goals-only baseline is the same model with `ratings.xg_weight: 0`.
-- 2022-23 accuracy (59.0%) is below the naive points%-to-date pick (60.5%). Look at the prior's
-  strength (`ratings.prior_games`) and home ice before tuning anything else.
-- `core/eval/metrics.py` has log loss and ECE; Brier score, accuracy and totals MAE are missing.
-  `derived.expected_total` already gives the predicted total.
-
 **Phase 5 (goalies, situational, calibration)**
+- Acceptance, with ECE judged on the pooled scored seasons (see Evaluation above): log loss
+  improves on Phase 3 (0.6684 pooled) and pooled ECE stays below 3%. The uncalibrated model is
+  already at 1.78%, so calibration has to hold that, not rescue it. Its per-season ECE is 3.3%
+  to 4.7%, against about 3.3% from noise alone, so single seasons are not the number to judge.
+- The model is mildly under-confident. A logistic recalibration of the stored predictions (an
+  ad hoc check, not in the code) has slope 1.16 +/- 0.08 on the pooled scored seasons and is
+  above 1 in every season, 1.05 to 1.23. The top decile shows it most: predicted 69.7%,
+  observed 74.2%. Platt scaling should stretch probabilities away from 50%. Its intercept is
+  the weak part: fit on one season it has a standard error near 0.06 in logit (1.5 points of
+  win probability), and the per-season values swing from -0.12 to +0.10.
+- Platt scaling for a season is fit on the season before it. For 2022-23 that is the burn-in
+  season, predicted with no prior, no xG and neutral game parameters. Its slope (1.22 +/- 0.14)
+  is in line with the later seasons, so calibrating 2022-23 on it looks workable; the
+  alternative is to leave 2022-23 out of the calibrated pool. Decide before fitting.
+- The ratings settings were checked and left alone. One-at-a-time changes moved pooled log loss
+  by at most 0.0006 either way (0.6682 to 0.6690): `prior_games` 10 or 40, `prior_regression`
+  0.3 or 0.7, `half_life_games` 20 or 45, `xg_weight` 0.8. Only lowering `xg_weight` clearly
+  hurts (0.3 gives 0.6700, 0 gives 0.6730). Home ice is right on average: mean predicted home
+  win 53.7%, actual 53.5%. The 2022-23 gap to the naive points% pick (59.0% against 60.5%) is
+  about one standard error of accuracy over 1,400 games, so it is not evidence of a weak prior.
+  Tuning these on the four scored seasons would be selecting on the test set.
+- Playoff games score worse than regular-season games (log loss 0.681 against 0.668, 344
+  games). Too few games to act on; worth a second look once goalies are in.
 - Take goalie goals and shots against from the `shots` table (`goalie_id` is the goalie in net),
   not from boxscore goalie lines. The boxscore undercounts a goalie's goals against in game
   2021020368.

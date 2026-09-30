@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 import core.config as config_module
-from core.config import PROJECT_ROOT, ConfigError, git_short_hash, load_config, model_version
+from core.config import PROJECT_ROOT, ConfigError, git_short_hash, load_config, model_version, pins_code
 
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "nhl.yaml"
 
@@ -32,6 +32,21 @@ def test_digest_changes_with_any_value(tmp_path: Path) -> None:
     assert a.digest != b.digest
 
 
+def test_override_returns_a_changed_copy_with_a_new_digest() -> None:
+    config = load_config(DEFAULT_CONFIG)
+    changed = config.override({"ratings.xg_weight": 0.0})
+    assert changed["ratings.xg_weight"] == 0.0
+    assert config["ratings.xg_weight"] == 0.6  # the original is untouched
+    assert changed["ratings.half_life_games"] == config["ratings.half_life_games"]
+    assert changed.digest != config.digest
+    assert config.override({}).digest == config.digest
+
+
+def test_override_rejects_unknown_keys() -> None:
+    with pytest.raises(KeyError, match="ratings.no_such_key"):
+        load_config(DEFAULT_CONFIG).override({"ratings.no_such_key": 1})
+
+
 def test_missing_key_is_an_error() -> None:
     with pytest.raises(KeyError, match="ratings.no_such_key"):
         load_config(DEFAULT_CONFIG)["ratings.no_such_key"]
@@ -58,3 +73,11 @@ def test_model_version_is_git_hash_plus_config_digest(monkeypatch: pytest.Monkey
     monkeypatch.setattr(config_module, "git_short_hash", lambda: "abc1234")
     config = load_config(DEFAULT_CONFIG)
     assert model_version(config) == f"abc1234+{config.digest}"
+
+
+@pytest.mark.parametrize(
+    ("version", "pinned"),
+    [("abc1234+cafe0000", True), ("abc1234-dirty+cafe0000", False), ("nogit+cafe0000", False)],
+)
+def test_only_a_clean_commit_pins_the_code(version: str, pinned: bool) -> None:
+    assert pins_code(version) is pinned

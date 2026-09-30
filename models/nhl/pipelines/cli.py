@@ -13,7 +13,7 @@ import typer
 from core.config import PROJECT_ROOT, Config, load_config, model_version
 from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
-from pipelines import backtest_run
+from pipelines import backtest_report, backtest_run
 from sports.nhl import ingest as nhl_ingest
 from sports.nhl import verify as nhl_verify
 from sports.nhl import xg as nhl_xg
@@ -164,6 +164,35 @@ def backtest(ctx: typer.Context, season: Seasons = None) -> None:
             f"{nhl_xg.season_label(s.season)}  games {s.games:>5}  log loss {s.log_loss:.4f}  accuracy {s.accuracy:.1%}"
             f"  total goals predicted {s.mean_predicted_total:.2f} vs actual {s.mean_actual_total:.2f}"
         )
+
+
+@app.command()
+def report(
+    ctx: typer.Context,
+    rerun: Annotated[bool, typer.Option("--rerun", help="Backtest again even if this model_version is stored.")] = False,
+) -> None:
+    """Score the backtest against the always-home and goals-only baselines (Phase 4)."""
+    config: Config = ctx.obj
+    with closing(_migrated_db(config)) as conn:
+        try:
+            result = backtest_report.run(conn, config, rerun=rerun)
+        except backtest_report.NothingToScore as error:
+            typer.echo(f"{error}; run `nhl ingest` and `nhl xg` first", err=True)
+            raise typer.Exit(1) from error
+    outputs = config.path("paths.outputs")
+    outputs.mkdir(parents=True, exist_ok=True)
+    (outputs / "backtest_report.md").write_text(backtest_report.report_markdown(result), encoding="utf-8")
+    (outputs / "backtest_calibration.svg").write_text(backtest_report.calibration_svg(result), encoding="utf-8")
+    for name in result.versions:
+        source = "backtested now" if name in result.backtested else "read from stored predictions"
+        typer.echo(f"{name}: model_version {result.versions[name]}, {source}")
+    for name, s in result.comparison.pooled.items():
+        typer.echo(
+            f"{name:<12} games {s.games:>5,}  log loss {s.log_loss:.4f}  Brier {s.brier:.4f}  accuracy {s.accuracy:.1%}"
+            f"  ECE {s.ece:.2%}  totals MAE {s.totals_mae:.3f}"
+        )
+    verdict = "below" if backtest_report.beats_baselines(result) else "NOT below"
+    typer.echo(f"model log loss is {verdict} both baselines; report and plot in {outputs}")
 
 
 def _log_progress() -> None:
