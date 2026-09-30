@@ -18,6 +18,9 @@ def test_default_config_meets_hard_spec_requirements() -> None:
     assert config["season_sim.n_sims"] >= 10_000  # "at least 10,000 seasons"
     assert config["score_model.max_goals"] == 10  # "0-10 goals each"
     assert config["ingest.game_types"] == [2, 3]  # regular season and playoffs only
+    assert config["goalie.gsax_prior_shots"] == 1500  # "shrinkage equivalent to about 1,500 shots"
+    assert config["backtest.ece_target"] == 0.03  # "ECE < 0.03"
+    assert all(config[f"{part}.enabled"] for part in ("goalie", "situational", "calibration"))
 
 
 def test_digest_ignores_comments_layout_and_key_order(tmp_path: Path) -> None:

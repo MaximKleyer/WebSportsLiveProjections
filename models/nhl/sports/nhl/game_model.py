@@ -1,7 +1,8 @@
 """NHL score distributions: regulation goals, empty-net goals, overtime and the shootout.
 
-Regulation goals (excluding empty-net goals) are bivariate Poisson with the ratings' means and
-a fitted shared-scoring correlation. Empty-net goals are a post-adjustment: a team leading by m
+Regulation goals (excluding empty-net goals) are bivariate Poisson with the game's means (the
+ratings' means after the adapter's goalie and situational adjustment) and a fitted
+shared-scoring correlation. Empty-net goals are a post-adjustment: a team leading by m
 in `empty_net_leads` scores into the empty net with fitted probability q_m, turning an m-goal
 lead into m + 1. (The spec names 1 -> 2; 2- and 3-goal leads also get extended - 67% and 32% of
 the time in 2021-26 - and leaving them out would short every expected total.)
@@ -11,6 +12,7 @@ lambda_home - lambda_away, fit on past overtime games. Regular-season games stil
 overtime go to a shootout, nearly 50/50; playoff games have no shootout.
 
 Every parameter is fit on games from earlier seasons, using the means predicted for them then.
+The distribution also carries the Platt scaling of its moneyline, fit by the adapter.
 """
 
 from collections.abc import Sequence
@@ -21,6 +23,7 @@ import statsmodels.api as sm
 from scipy.optimize import minimize_scalar
 from scipy.special import expit, gammaln
 
+from core.eval.calibration import PlattScaling
 from core.game_model.score_dist import ScoreDist, bivariate_poisson, shift_leads
 
 
@@ -54,11 +57,19 @@ class GameRecord:
 
 
 def score_distribution(
-    lam_home: float, lam_away: float, params: GameParams, *, playoff: bool, max_goals: int, empty_net_leads: Sequence[int]
+    lam_home: float,
+    lam_away: float,
+    params: GameParams,
+    *,
+    playoff: bool,
+    max_goals: int,
+    empty_net_leads: Sequence[int],
+    calibration: PlattScaling = PlattScaling(),
 ) -> ScoreDist:
     p = bivariate_poisson(lam_home, lam_away, params.correlation, max_goals)
     p = shift_leads(p, dict(zip(empty_net_leads, params.empty_net)))
-    return ScoreDist(p, p_home_ot_win(lam_home, lam_away, params, playoff=playoff))
+    ot_win = p_home_ot_win(lam_home, lam_away, params, playoff=playoff)
+    return ScoreDist(p, ot_win, calibration.intercept, calibration.slope)
 
 
 def p_home_ot_win(lam_home: float, lam_away: float, params: GameParams, *, playoff: bool) -> float:

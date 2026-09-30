@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from core.data.store import GameRow, GoalieStartRow, TeamGameStatsRow
+from core.data.store import GameRow, GameVenueRow, GoalieStartRow, TeamGameStatsRow
 from sports.nhl.ingest import (
     GoalieLine,
     IngestError,
@@ -41,6 +41,21 @@ def test_schedule_week_yields_the_seasons_scheduled_games() -> None:
     opener = games[0]
     assert opener.game == GameRow(2021020001, SEASON, 2, "2021-10-12", "2021-10-12T23:30:00Z", TBL, PIT, 2, 6, "REG")
     assert (opener.home.abbrev, opener.home.name) == ("TBL", "Tampa Bay Lightning")
+
+
+def test_schedule_week_gives_each_games_venue() -> None:
+    games = parse_schedule_week(fixture("schedule_2021-10-12"), SEASON, {2, 3})
+    # Tampa is on Eastern time; the second game is in Las Vegas, three hours behind it.
+    assert games[0].venue == GameVenueRow(2021020001, -240, -240, 0)
+    assert games[1].venue == GameVenueRow(2021020002, -420, -240, 0)
+
+
+def test_venue_fields_the_schedule_omits_stay_unknown() -> None:
+    week = fixture("schedule_2021-10-12")
+    opener = week["gameWeek"][0]["games"][0]
+    opener["venueUTCOffset"] = "+05:30"
+    del opener["easternUTCOffset"], opener["neutralSite"]
+    assert parse_schedule_week(week, SEASON, {2})[0].venue == GameVenueRow(2021020001, 330, None, None)
 
 
 def test_schedule_week_skips_other_game_types_seasons_and_postponed_games() -> None:

@@ -22,6 +22,7 @@ from core.data import db
 from core.data.http import CachedJsonClient, never
 from core.data.store import (
     GameRow,
+    GameVenueRow,
     GoalieGameRow,
     GoalieStartRow,
     ShotRow,
@@ -117,6 +118,7 @@ class ScheduledGame:
     state: str
     home: TeamRow
     away: TeamRow
+    venue: GameVenueRow
 
     @property
     def finished(self) -> bool:
@@ -186,7 +188,22 @@ def _scheduled_game(day: str, game: dict[str, Any]) -> ScheduledGame:
         away_score=away["score"] if finished else None,
         end_type=game["gameOutcome"]["lastPeriodType"] if finished else None,
     )
-    return ScheduledGame(row, game["gameState"], _schedule_team(home), _schedule_team(away))
+    venue = GameVenueRow(
+        game_id=game["id"],
+        utc_offset_min=_offset_minutes(game.get("venueUTCOffset")),
+        eastern_utc_offset_min=_offset_minutes(game.get("easternUTCOffset")),
+        neutral_site=None if game.get("neutralSite") is None else int(game["neutralSite"]),
+    )
+    return ScheduledGame(row, game["gameState"], _schedule_team(home), _schedule_team(away), venue)
+
+
+def _offset_minutes(offset: str | None) -> int | None:
+    """'-04:00' -> -240: a UTC offset as minutes east of UTC."""
+    if offset is None:
+        return None
+    hours, minutes = offset.split(":")
+    sign = -1 if hours.startswith("-") else 1
+    return sign * (abs(int(hours)) * 60 + int(minutes))
 
 
 def _schedule_team(team: dict[str, Any]) -> TeamRow:
@@ -413,13 +430,14 @@ def ingest_season(
     workers: int,
     progress_every: int,
 ) -> SeasonResult:
-    """Load one season's teams, games, team stats, goalie games, actual starters and shots."""
+    """Load one season's teams, games, venues, team stats, goalie games, actual starters and shots."""
     schedule = season_schedule(api, season, game_types)
     result = SeasonResult(season, scheduled=len(schedule))
     log.info("%d: %d scheduled games", season, len(schedule))
     with db.transaction(conn):
         upsert(conn, season_teams(api, season, schedule))
         upsert(conn, [scheduled.game for scheduled in schedule])
+        upsert(conn, [scheduled.venue for scheduled in schedule])
         result.pruned, result.kept_unscheduled = prune_unscheduled_games(
             conn, season, game_types, {scheduled.game.game_id for scheduled in schedule}
         )

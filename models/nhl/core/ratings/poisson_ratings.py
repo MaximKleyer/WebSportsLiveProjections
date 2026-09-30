@@ -14,6 +14,7 @@ played since it. The prior sits before the season's first game, so its weight fa
 accumulate.
 """
 
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
@@ -71,6 +72,30 @@ class Ratings:
 
 def decay(age_games: np.ndarray | float, half_life_games: float) -> np.ndarray:
     return np.power(0.5, np.asarray(age_games, dtype=float) / half_life_games)
+
+
+def games_since(game_dates: pd.Series, n_teams: int) -> pd.Series:
+    """Age of each date's games, in team-games played since: 2 x games on later dates / teams.
+
+    `game_dates` holds one date per game; the result is indexed by date.
+    """
+    per_date = game_dates.value_counts().sort_index()
+    later = per_date[::-1].cumsum()[::-1] - per_date
+    return 2 * later / n_teams
+
+
+def goals_share(ratings: Ratings, xg_weight: float) -> float:
+    """How much of a team's rating comes from actual goals rather than from xG.
+
+    A rating is fit to goals and to xG at once, and a Poisson observation informs the fit in
+    proportion to its weight times its mean. So whatever moves goals but not xG, a goalie for
+    one, reaches the rating scaled by this share. Without xG in the fit the share is 1.
+    """
+    if ratings.xg_intercept is None or xg_weight <= 0:
+        return 1.0
+    from_goals = (1 - xg_weight) * math.exp(ratings.intercept)
+    from_xg = xg_weight * math.exp(ratings.xg_intercept)
+    return from_goals / (from_goals + from_xg)
 
 
 def fit_ratings(

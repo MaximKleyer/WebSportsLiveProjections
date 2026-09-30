@@ -41,11 +41,36 @@ def test_invalid_distributions_are_rejected(p_reg: np.ndarray, p_home_ot_win: fl
         ScoreDist(p_reg=p_reg, p_home_ot_win=p_home_ot_win)
 
 
+@pytest.mark.parametrize(("intercept", "slope"), [(0.0, 0.0), (0.0, -1.2), (float("nan"), 1.0), (0.1, float("inf"))])
+def test_win_calibration_needs_a_finite_intercept_and_a_positive_slope(intercept: float, slope: float) -> None:
+    with pytest.raises(ValueError, match="win calibration"):
+        ScoreDist(uniform(), 0.5, win_intercept=intercept, win_slope=slope)
+
+
+def test_win_calibration_defaults_to_none() -> None:
+    dist = ScoreDist(uniform(), 0.5)
+    assert (dist.win_intercept, dist.win_slope) == (0.0, 1.0)
+
+
 def test_bytes_round_trip() -> None:
-    dist = ScoreDist(bivariate_poisson(3.1, 2.6, 0.05, 10), p_home_ot_win=0.53)
+    dist = ScoreDist(bivariate_poisson(3.1, 2.6, 0.05, 10), p_home_ot_win=0.53, win_intercept=-0.04, win_slope=1.15)
     copy = ScoreDist.from_bytes(dist.to_bytes())
     assert np.array_equal(copy.p_reg, dist.p_reg)
-    assert copy.p_home_ot_win == dist.p_home_ot_win
+    assert (copy.p_home_ot_win, copy.win_intercept, copy.win_slope) == (0.53, -0.04, 1.15)
+
+
+def test_bytes_written_before_calibration_existed_still_load() -> None:
+    p_reg = bivariate_poisson(3.1, 2.6, 0.05, 10)
+    legacy = np.concatenate([[0.53], p_reg.ravel()]).astype("<f8").tobytes()  # p_home_ot_win, then the matrix
+    dist = ScoreDist.from_bytes(legacy)
+    assert np.array_equal(dist.p_reg, p_reg)
+    assert (dist.p_home_ot_win, dist.win_intercept, dist.win_slope) == (0.53, 0.0, 1.0)
+
+
+@pytest.mark.parametrize("floats", [0, 1, 3, 6, 120])  # neither 3 + n x n nor the older 1 + n x n
+def test_bytes_of_the_wrong_length_are_rejected(floats: int) -> None:
+    with pytest.raises(ValueError, match="not a serialized ScoreDist"):
+        ScoreDist.from_bytes(np.zeros(floats).astype("<f8").tobytes())
 
 
 def test_independent_goals_are_a_product_of_poissons() -> None:

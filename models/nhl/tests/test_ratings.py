@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from core.ratings.poisson_ratings import Prior, Ratings, RatingsConfig, fit_ratings
+from core.ratings.poisson_ratings import Prior, Ratings, RatingsConfig, fit_ratings, games_since, goals_share
 from core.ratings.priors import opening_prior, season_prior
 
 TEAMS = (1, 2, 3, 4, 5, 6)
@@ -91,6 +91,37 @@ def test_xg_observations_carry_their_weight() -> None:
     assert goals_only.xg_intercept is None
     assert blended.xg_intercept == pytest.approx(math.log(0.7 * 2.8), abs=0.1)
     assert blended.offense[0] > goals_only.offense[0]  # xG still rates team 1's chances
+
+
+def test_games_since_counts_team_games_on_later_dates() -> None:
+    dates = pd.Series(["2024-10-08", "2024-10-08", "2024-10-09", "2024-10-11"])  # one entry per game
+    # Four teams: a game is two team-games, half a game per team. Two games follow the 8th, one follows the 9th.
+    assert games_since(dates, n_teams=4).to_dict() == {"2024-10-08": 1.0, "2024-10-09": 0.5, "2024-10-11": 0.0}
+    assert games_since(pd.Series([], dtype=str), n_teams=4).empty
+
+
+def test_goals_share_weighs_each_source_by_its_weight_times_its_mean() -> None:
+    flat = (0.0,) * len(TEAMS)
+    blended = Ratings(TEAMS, flat, flat, math.log(3.0), 0.0, xg_intercept=math.log(2.0))
+    assert goals_share(blended, xg_weight=0.6) == pytest.approx(0.4 * 3.0 / (0.4 * 3.0 + 0.6 * 2.0))
+    assert goals_share(blended, xg_weight=0.0) == 1.0
+    assert goals_share(Ratings(TEAMS, flat, flat, math.log(3.0), 0.0), xg_weight=0.6) == 1.0  # no xG in the fit
+
+
+def test_goals_share_is_how_much_of_a_goalie_reaches_the_defense_rating() -> None:
+    games = simulate(3000, xg=True)
+    base = fit_ratings(games, TEAMS, LEAGUE_AVERAGE, 0.0, config(xg_weight=0.6))
+    saved = 0.2  # a goalie behind team 1 removes 18% of the goals its defense gives up; xG does not see him
+    helped = games.assign(goals=np.where(games["defender"] == 1, games["goals"] * math.exp(-saved), games["goals"]))
+    with_goalie = fit_ratings(helped, TEAMS, LEAGUE_AVERAGE, 0.0, config(xg_weight=0.6))
+    gain = (with_goalie.defense[0] - with_goalie.defense[1]) - (base.defense[0] - base.defense[1])
+    share = goals_share(base, xg_weight=0.6)
+    assert 0.4 < share < 0.6
+    assert gain == pytest.approx(share * saved, abs=0.01)
+    goals_only = fit_ratings(helped, TEAMS, LEAGUE_AVERAGE, 0.0, config(xg_weight=0.0))
+    goals_only_base = fit_ratings(games, TEAMS, LEAGUE_AVERAGE, 0.0, config(xg_weight=0.0))
+    whole = (goals_only.defense[0] - goals_only.defense[1]) - (goals_only_base.defense[0] - goals_only_base.defense[1])
+    assert whole == pytest.approx(saved, abs=0.01)  # without xG the rating absorbs all of him
 
 
 def test_warm_start_changes_nothing() -> None:

@@ -1,7 +1,10 @@
-"""`nhl backtest`: walk-forward predictions for every finished game, stored with the model version.
+"""`nhl backtest`: walk-forward predictions for every finished game.
 
-Predictions are appended to `predictions` (the database rejects any whose as_of is not before
-puck drop) and each game day's ratings go to `ratings_history`.
+`walk` predicts and keeps nothing. `store` appends the predictions to `predictions` (the database
+rejects any whose as_of is not before puck drop) and writes each game day's ratings to
+`ratings_history`. A backtest is stored only under a model_version that pins the code, a clean
+commit: predictions made from an uncommitted tree could never be told apart from later ones
+under the same label, and nothing reads them back.
 """
 
 import sqlite3
@@ -10,12 +13,12 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from core.config import Config
+from core.config import Config, pins_code
 from core.data import db
 from core.eval.backtest import GamePrediction, walk_forward
 from core.eval.metrics import log_loss
 from core.game_model import derived
-from sports.nhl.adapter import NhlAdapter
+from sports.nhl.adapter import ACTUAL, NhlAdapter, RatingsCache
 
 _INSERT_PREDICTION = """
 INSERT INTO predictions (game_id, model_version, created_ts, as_of, home_xg, away_xg, p_home_win, dist_blob)
@@ -24,6 +27,19 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 _INSERT_RATINGS = """
 INSERT OR REPLACE INTO ratings_history (team_id, as_of, off, def, home_adv, model_version) VALUES (?, ?, ?, ?, ?, ?)
 """
+
+
+@dataclass(frozen=True)
+class Backtest:
+    adapter: NhlAdapter
+    predictions: list[GamePrediction]
+
+    @property
+    def actual_starters(self) -> int:
+        """Games predicted with a starter known only at puck drop (the flagged leak)."""
+        return sum(
+            ACTUAL in (p.features["home_starter_source"], p.features["away_starter_source"]) for p in self.predictions
+        )
 
 
 @dataclass(frozen=True)
@@ -36,16 +52,47 @@ class SeasonSummary:
     mean_actual_total: float
 
 
-def run(conn: sqlite3.Connection, config: Config, seasons: Sequence[int], model_version: str) -> list[SeasonSummary]:
-    adapter = NhlAdapter(conn, config)
+@dataclass(frozen=True)
+class BacktestRun:
+    summaries: list[SeasonSummary]
+    stored: bool
+    actual_starters: int
+
+
+def walk(
+    conn: sqlite3.Connection, config: Config, seasons: Sequence[int], ratings_cache: RatingsCache | None = None
+) -> Backtest:
+    """Predict every finished game of `seasons`, each as of its own day. Nothing is stored."""
+    adapter = NhlAdapter(conn, config, ratings_cache)
+    as_of_for_date = lambda day: db.parse_ts(adapter.day_snapshot(day).as_of)  # noqa: E731
+    return Backtest(adapter, list(walk_forward(adapter, seasons, as_of_for_date)))
+
+
+def store(conn: sqlite3.Connection, backtest: Backtest, model_version: str, *, ratings_history: bool = True) -> None:
+    """Append the predictions, and optionally each game day's ratings, under `model_version`."""
     created = db.now_ts()
     by_season: dict[int, list[GamePrediction]] = {}
-    for prediction in walk_forward(adapter, seasons, lambda date: db.parse_ts(adapter.day_snapshot(date).as_of)):
+    for prediction in backtest.predictions:
         by_season.setdefault(prediction.season, []).append(prediction)
-    for season, predictions in by_season.items():
+    for predictions in by_season.values():
         with db.transaction(conn):
             conn.executemany(_INSERT_PREDICTION, [_prediction_row(p, model_version, created) for p in predictions])
-            conn.executemany(_INSERT_RATINGS, _ratings_rows(adapter, predictions, model_version))
+            if ratings_history:
+                conn.executemany(_INSERT_RATINGS, _ratings_rows(backtest.adapter, predictions, model_version))
+
+
+def run(conn: sqlite3.Connection, config: Config, seasons: Sequence[int], model_version: str) -> BacktestRun:
+    backtest = walk(conn, config, seasons)
+    stored = pins_code(model_version)
+    if stored:
+        store(conn, backtest, model_version)
+    return BacktestRun(summarize(conn, backtest), stored, backtest.actual_starters)
+
+
+def summarize(conn: sqlite3.Connection, backtest: Backtest) -> list[SeasonSummary]:
+    by_season: dict[int, list[GamePrediction]] = {}
+    for prediction in backtest.predictions:
+        by_season.setdefault(prediction.season, []).append(prediction)
     return [_summary(conn, season, predictions) for season, predictions in by_season.items()]
 
 

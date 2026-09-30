@@ -148,7 +148,7 @@ def xg(ctx: typer.Context) -> None:
 
 @app.command()
 def backtest(ctx: typer.Context, season: Seasons = None) -> None:
-    """Walk-forward predictions for every finished game, stored with the model version."""
+    """Walk-forward predictions for every finished game; stored when the model version is a clean commit."""
     config: Config = ctx.obj
     version = model_version(config)
     with closing(_migrated_db(config)) as conn:
@@ -157,13 +157,16 @@ def backtest(ctx: typer.Context, season: Seasons = None) -> None:
         unknown = sorted(set(season or []) - set(finished))
         if unknown:
             raise typer.BadParameter(f"no finished games in seasons {unknown}", param_hint="--season")
-        summaries = backtest_run.run(conn, config, sorted(season or finished), version)
-    typer.echo(f"model_version {version}")
-    for s in summaries:
+        result = backtest_run.run(conn, config, sorted(season or finished), version)
+    stored = "predictions stored" if result.stored else "nothing stored: the working tree has uncommitted changes or no git"
+    typer.echo(f"model_version {version} ({stored})")
+    for s in result.summaries:
         typer.echo(
             f"{nhl_xg.season_label(s.season)}  games {s.games:>5}  log loss {s.log_loss:.4f}  accuracy {s.accuracy:.1%}"
             f"  total goals predicted {s.mean_predicted_total:.2f} vs actual {s.mean_actual_total:.2f}"
         )
+    if result.actual_starters:
+        typer.echo(f"mild leakage: {result.actual_starters:,} games used the goalie who did start (none was on record before)")
 
 
 @app.command()
@@ -171,7 +174,7 @@ def report(
     ctx: typer.Context,
     rerun: Annotated[bool, typer.Option("--rerun", help="Backtest again even if this model_version is stored.")] = False,
 ) -> None:
-    """Score the backtest against the always-home and goals-only baselines (Phase 4)."""
+    """Score the backtest against its baselines: no starters, ratings only, goals only, always home."""
     config: Config = ctx.obj
     with closing(_migrated_db(config)) as conn:
         try:
@@ -188,11 +191,19 @@ def report(
         typer.echo(f"{name}: model_version {result.versions[name]}, {source}")
     for name, s in result.comparison.pooled.items():
         typer.echo(
-            f"{name:<12} games {s.games:>5,}  log loss {s.log_loss:.4f}  Brier {s.brier:.4f}  accuracy {s.accuracy:.1%}"
+            f"{name:<16} games {s.games:>5,}  log loss {s.log_loss:.4f}  Brier {s.brier:.4f}  accuracy {s.accuracy:.1%}"
             f"  ECE {s.ece:.2%}  totals MAE {s.totals_mae:.3f}"
         )
-    verdict = "below" if backtest_report.beats_baselines(result) else "NOT below"
-    typer.echo(f"model log loss is {verdict} both baselines; report and plot in {outputs}")
+    pooled = result.comparison.pooled
+    typer.echo(
+        f"log loss vs ratings only: {pooled[backtest_report.MODEL].log_loss:.4f} vs"
+        f" {pooled[backtest_report.RATINGS_ONLY].log_loss:.4f};"
+        f" pooled ECE {pooled[backtest_report.MODEL].ece:.2%} (target {result.ece_target:.0%}):"
+        f" {'PASS' if backtest_report.beats_baselines(result) and backtest_report.calibrated(result) else 'FAIL'}"
+    )
+    if result.actual_starter_games:
+        typer.echo(f"mild leakage: {result.actual_starter_games:,} scored games used the goalie who did start")
+    typer.echo(f"report and plot in {outputs}")
 
 
 def _log_progress() -> None:

@@ -12,24 +12,36 @@ from scipy.stats import poisson
 
 # Numerical tolerance for "probabilities sum to one"; not a model parameter.
 SUM_TOLERANCE = 1e-9
+_HEADER = 3  # floats before the matrix in a serialized ScoreDist
+_LEGACY_HEADER = 1  # before win calibration existed: p_home_ot_win only
 
 
 @dataclass(frozen=True, eq=False)
 class ScoreDist:
-    """P[home_goals, away_goals] in regulation, and P(home wins | tied after regulation).
+    """P[home_goals, away_goals] in regulation, P(home wins | tied after regulation), and the
+    calibration of the win probability.
 
     Goals run 0..max_goals for each team (0-10 for the NHL); the last row and column hold
     "max_goals or more". The matrix is copied and made read-only on construction.
+
+    The calibration is Platt scaling of the moneyline derived from the matrix and the overtime
+    split: logit(p) becomes win_intercept + win_slope * logit(p). The defaults leave it as is.
     """
 
     p_reg: np.ndarray
     p_home_ot_win: float
+    win_intercept: float = 0.0
+    win_slope: float = 1.0
 
     def __post_init__(self) -> None:
         p_reg = np.array(self.p_reg, dtype=float)
         _validate_matrix(p_reg)
         if not 0.0 <= self.p_home_ot_win <= 1.0:
             raise ValueError(f"p_home_ot_win must be in [0, 1], got {self.p_home_ot_win}")
+        if not math.isfinite(self.win_intercept) or not (math.isfinite(self.win_slope) and self.win_slope > 0):
+            raise ValueError(
+                f"win calibration needs a finite intercept and a positive slope, got {self.win_intercept}, {self.win_slope}"
+            )
         p_reg.flags.writeable = False
         object.__setattr__(self, "p_reg", p_reg)
 
@@ -38,14 +50,21 @@ class ScoreDist:
         return self.p_reg.shape[0] - 1
 
     def to_bytes(self) -> bytes:
-        """p_home_ot_win followed by the matrix, row by row, as float64."""
-        return np.concatenate([[self.p_home_ot_win], self.p_reg.ravel()]).astype("<f8").tobytes()
+        """p_home_ot_win, win_intercept and win_slope, then the matrix row by row, as float64."""
+        header = [self.p_home_ot_win, self.win_intercept, self.win_slope]
+        return np.concatenate([header, self.p_reg.ravel()]).astype("<f8").tobytes()
 
     @classmethod
     def from_bytes(cls, blob: bytes) -> "ScoreDist":
+        """Also reads the older layout without calibration (two squares never differ by two)."""
         values = np.frombuffer(blob, dtype="<f8")
-        size = math.isqrt(len(values) - 1)
-        return cls(values[1:].reshape(size, size), float(values[0]))
+        size = math.isqrt(max(len(values) - _HEADER, 0))
+        if size and size * size == len(values) - _HEADER:
+            return cls(values[_HEADER:].reshape(size, size), *(float(value) for value in values[:_HEADER]))
+        size = math.isqrt(max(len(values) - _LEGACY_HEADER, 0))
+        if size and size * size == len(values) - _LEGACY_HEADER:
+            return cls(values[_LEGACY_HEADER:].reshape(size, size), float(values[0]))
+        raise ValueError(f"not a serialized ScoreDist: {len(values)} values")
 
 
 def _validate_matrix(p_reg: np.ndarray) -> None:

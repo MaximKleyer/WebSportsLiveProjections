@@ -33,8 +33,9 @@ SPEC_COLUMNS = {
         "closing_price", "result", "clv",
     ],
 }
-# Tables beyond the spec, each added deliberately: migration bookkeeping and the xG model's inputs.
-EXTENSION_TABLES = {"schema_migrations", "shots", "xg_models"}
+# Tables beyond the spec, each added deliberately: migration bookkeeping, the xG model's inputs,
+# and where each game is played (for travel).
+EXTENSION_TABLES = {"schema_migrations", "shots", "xg_models", "game_venues"}
 
 GAME_ID = 2024020001
 START_TS = "2024-10-08T23:00:00Z"

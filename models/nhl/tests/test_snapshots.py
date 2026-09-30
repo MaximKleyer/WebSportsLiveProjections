@@ -5,7 +5,7 @@ import sqlite3
 import pytest
 
 from core.data.snapshots import LeakageError, Snapshot
-from core.data.store import GameRow, TeamRow, upsert
+from core.data.store import GameRow, GoalieStartRow, TeamRow, upsert
 
 SNAPSHOT = Snapshot(as_of="2024-10-10T22:00:00Z", before_date="2024-10-10")
 
@@ -50,6 +50,41 @@ def test_rows_must_carry_their_timestamps(conn: sqlite3.Connection) -> None:
     seed(conn)
     with pytest.raises(ValueError, match="need `date`"):
         SNAPSHOT.read(conn, "SELECT game_id FROM games WHERE date < :before_date AND start_ts < :as_of")
+
+
+def seed_announcements(conn: sqlite3.Connection) -> None:
+    """Starter news for game 3, which SNAPSHOT predicts: two items before the snapshot, one after."""
+    seed(conn)
+    upsert(conn, [
+        GoalieStartRow(3, 1, 31, "projected", "2024-10-09T15:00:00Z"),
+        GoalieStartRow(3, 1, 30, "confirmed", "2024-10-10T16:30:00Z"),  # the morning of the game: usable
+        GoalieStartRow(3, 1, 30, "actual", "2024-10-10T23:00:00Z"),  # puck drop: not knowable at 22:00Z
+    ])
+
+
+def test_known_facts_may_come_from_the_game_day_itself(conn: sqlite3.Connection) -> None:
+    seed_announcements(conn)
+    rows = SNAPSHOT.read_known(
+        conn,
+        "SELECT goalie_id, status, snapshot_ts FROM goalie_starts WHERE game_id = :game AND snapshot_ts < :as_of"
+        " ORDER BY snapshot_ts",
+        game=3,
+    )
+    assert rows["status"].tolist() == ["projected", "confirmed"]
+
+
+def test_a_fact_known_only_later_raises(conn: sqlite3.Connection) -> None:
+    seed_announcements(conn)
+    with pytest.raises(LeakageError, match="1 facts"):
+        SNAPSHOT.read_known(conn, "SELECT goalie_id, snapshot_ts FROM goalie_starts WHERE :as_of <> ''")
+
+
+def test_known_fact_queries_must_filter_and_carry_their_stamp(conn: sqlite3.Connection) -> None:
+    seed_announcements(conn)
+    with pytest.raises(ValueError, match=":as_of"):
+        SNAPSHOT.read_known(conn, "SELECT goalie_id, snapshot_ts FROM goalie_starts")
+    with pytest.raises(ValueError, match="snapshot_ts"):
+        SNAPSHOT.read_known(conn, "SELECT goalie_id FROM goalie_starts WHERE snapshot_ts < :as_of")
 
 
 def test_day_snapshot_is_lead_minutes_before_first_puck_drop(conn: sqlite3.Connection) -> None:

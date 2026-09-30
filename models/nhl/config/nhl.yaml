@@ -51,9 +51,24 @@ backtest:
   as_of_lead_minutes: 60        # a date's games are predicted this long before its first puck drop
   burn_in_seasons: 1            # leading seasons that are predicted but not scored: no prior, no xG, neutral game parameters
   calibration_bins: 10          # equal-count win-probability bins for the calibration plot and ECE (judged on the pooled scored seasons)
+  ece_target: 0.03              # the pooled ECE the calibrated model has to stay under
 
 goalie:
-  gsax_prior_shots: 1500        # shrink GSAx per shot toward 0 as if backed by 1,500 league-average shots
+  enabled: true                 # adjust each team's scoring for the goalie it faces
+  gsax_prior_shots: 1500        # shrink GSAx per shot toward 0 as if backed by 1,500 league-average shots on goal
+  use_actual_starters: true     # a game with no projected or confirmed starter on record uses the one who did start:
+                                # mild leakage in backtests (flagged in reports); live games have no such row to use
+  coefficient_prior_sd: 0.5     # the goalie term's fitted coefficient starts at face value (-1); prior sd around it
+
+situational:
+  enabled: true                 # fitted back-to-back, rest and travel terms
+  rest_cap_days: 3              # days off beyond this many count the same
+  travel_cap_hours: 3           # time zones crossed since the previous game, capped at coast to coast
+  coefficient_prior_sd: 0.05    # ridge prior on each fitted coefficient: an effect on scoring of about 5% is one sd
+
+calibration:
+  enabled: true                 # Platt-scale the win probability, fit on earlier seasons' predictions
+  train_seasons: all            # how many earlier seasons the fit uses: "all", or a count (1 = only the season before)
 
 score_model:
   max_goals: 10                 # ScoreDist covers 0..max_goals regulation goals per team

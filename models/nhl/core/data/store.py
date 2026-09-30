@@ -30,6 +30,16 @@ class GameRow:
 
 
 @dataclass(frozen=True)
+class GameVenueRow:
+    """Where a game is played. Offsets are minutes east of UTC at puck drop."""
+
+    game_id: int
+    utc_offset_min: int | None
+    eastern_utc_offset_min: int | None
+    neutral_site: int | None
+
+
+@dataclass(frozen=True)
 class TeamGameStatsRow:
     """Boxscore and special-teams columns. The xG columns are written by the xG model."""
 
@@ -87,19 +97,21 @@ class ShotRow:
     prev_event_type: str | None
 
 
-Row = TeamRow | GameRow | TeamGameStatsRow | GoalieGameRow | GoalieStartRow | ShotRow
+Row = TeamRow | GameRow | GameVenueRow | TeamGameStatsRow | GoalieGameRow | GoalieStartRow | ShotRow
 
 # Row type -> (table, conflict key).
 _TABLES: dict[type, tuple[str, tuple[str, ...]]] = {
     TeamRow: ("teams", ("team_id",)),
     GameRow: ("games", ("game_id",)),
+    GameVenueRow: ("game_venues", ("game_id",)),
     TeamGameStatsRow: ("team_game_stats", ("game_id", "team_id")),
     GoalieGameRow: ("goalie_games", ("game_id", "goalie_id")),
     GoalieStartRow: ("goalie_starts", ("game_id", "team_id", "status", "snapshot_ts")),
     ShotRow: ("shots", ("game_id", "event_id")),
 }
 
-# Tables that reference games; a game referenced by any of them is never deleted.
+# Tables that reference games; a game referenced by any of them is never deleted. (game_venues is
+# not among them: a venue row describes the scheduled game and is deleted with it.)
 _GAME_REFERENCES = ("team_game_stats", "goalie_games", "goalie_starts", "shots", "market_lines", "predictions")
 
 

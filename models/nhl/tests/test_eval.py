@@ -3,8 +3,9 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 import pytest
+from scipy.special import expit, logit
 
-from core.eval.calibration import ReliabilityBin, reliability_bins
+from core.eval.calibration import CalibrationError, PlattScaling, ReliabilityBin, fit_platt, reliability_bins
 from core.eval.metrics import (
     accuracy,
     brier_score,
@@ -58,6 +59,64 @@ def test_calibration_noise_matches_the_ece_of_simulated_calibrated_forecasts() -
     predicted = rng.uniform(0.3, 0.7, size=1400)
     simulated = [expected_calibration_error(predicted, rng.uniform(size=1400) < predicted, n_bins=10) for _ in range(400)]
     assert calibration_noise(predicted, n_bins=10) == pytest.approx(np.mean(simulated), rel=0.05)
+
+
+def forecasts(n: int, intercept: float, slope: float, seed: int = 9) -> tuple[np.ndarray, np.ndarray]:
+    """Forecasts whose true win probability is their own Platt scaling by (intercept, slope)."""
+    rng = np.random.default_rng(seed)
+    predicted = expit(rng.normal(0.15, 0.4, size=n))
+    truth = expit(intercept + slope * logit(predicted))
+    return predicted, (rng.uniform(size=n) < truth).astype(int)
+
+
+def test_platt_scaling_by_hand() -> None:
+    scaled = PlattScaling(intercept=0.1, slope=1.2).apply([0.6, 0.5])
+    assert scaled == pytest.approx([expit(0.1 + 1.2 * math.log(1.5)), expit(0.1)])
+
+
+def test_default_platt_scaling_changes_nothing_at_all() -> None:
+    predicted = np.array([0.0, 0.123456789, 0.5, 1.0])
+    assert np.array_equal(PlattScaling().apply(predicted), predicted)  # exactly, not up to round-off
+
+
+def test_certain_outcomes_stay_certain() -> None:
+    assert PlattScaling(-0.3, 1.4).apply([0.0, 1.0]).tolist() == [0.0, 1.0]
+
+
+def test_fit_platt_recovers_the_scaling_of_underconfident_forecasts() -> None:
+    predicted, outcome = forecasts(200_000, intercept=-0.1, slope=1.3)
+    fitted = fit_platt(predicted, outcome)
+    assert (fitted.intercept, fitted.slope) == pytest.approx((-0.1, 1.3), abs=0.03)
+    assert log_loss(fitted.apply(predicted), outcome) < log_loss(predicted, outcome)
+
+
+def test_fit_platt_leaves_calibrated_forecasts_alone() -> None:
+    fitted = fit_platt(*forecasts(200_000, intercept=0.0, slope=1.0))
+    assert (fitted.intercept, fitted.slope) == pytest.approx((0.0, 1.0), abs=0.03)
+
+
+def test_fit_platt_takes_boolean_outcomes() -> None:
+    predicted, outcome = forecasts(5000, intercept=0.0, slope=1.0)
+    assert fit_platt(predicted, outcome.astype(bool)) == fit_platt(predicted, outcome)
+
+
+@pytest.mark.parametrize(
+    ("predicted", "outcome"),
+    [
+        ([0.4, 0.6, 0.7], [1, 1, 1]),  # one outcome only
+        ([0.6, 0.6, 0.6], [1, 0, 1]),  # one prediction only
+        ([0.3, 0.4, 0.6, 0.7] * 50, [1, 1, 0, 0] * 50),  # the forecasts point the wrong way
+    ],
+)
+def test_fit_platt_refuses_forecasts_it_cannot_scale(predicted: list[float], outcome: list[int]) -> None:
+    with pytest.raises(CalibrationError):
+        fit_platt(predicted, outcome)
+
+
+@pytest.mark.parametrize(("predicted", "outcome"), [([0.5, 1.0], [0, 1]), ([0.5], [0, 1]), ([0.4, 0.6], [0, 2])])
+def test_fit_platt_rejects_bad_input(predicted: list[float], outcome: list[int]) -> None:
+    with pytest.raises(ValueError):
+        fit_platt(predicted, outcome)
 
 
 def test_reliability_bins_are_equal_count_and_ordered() -> None:

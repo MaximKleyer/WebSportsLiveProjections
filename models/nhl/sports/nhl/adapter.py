@@ -1,13 +1,23 @@
 """NhlAdapter: the SportAdapter implementation for the NHL.
 
+A game's scoring means start from the team ratings and are multiplied by a fitted adjustment for
+the goalie in the opposing net (sports.nhl.goalies) and each team's situation
+(sports.nhl.features). They drive the score distribution (sports.nhl.game_model), whose moneyline
+is Platt-scaled.
+
 Reads that feed a prediction go through core.data.snapshots (rule 1) and exclude the predicted
-game's own day (rule 2). Ratings are refit per snapshot and cached; a season's prior comes from
-the previous season's final ratings; game-model parameters for a season are fit on every earlier
-season's games, using the means that were predicted for them on their own game days.
+game's own day (rule 2). The one exception is a backtest's actual starting goalie: see
+`_actual_starter`. Everything that is fit is fit on the past: ratings per snapshot, a season's
+prior from the previous season's final ratings, and a season's adjustment coefficients,
+game-model parameters and win calibration on earlier seasons' games, using what was predicted
+for those games on their own game days.
 """
 
+import math
 import sqlite3
-from datetime import datetime
+from collections.abc import Hashable, Mapping
+from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta
 from typing import Any
 
 import pandas as pd
@@ -15,28 +25,47 @@ import pandas as pd
 from core.config import Config
 from core.data import db
 from core.data.snapshots import Snapshot
+from core.eval.calibration import PlattScaling, fit_platt
+from core.game_model import derived
+from core.game_model.adjustments import RateAdjustment, fit_rate_adjustment, prior_adjustment
 from core.game_model.score_dist import ScoreDist
-from core.ratings.poisson_ratings import Prior, Ratings, RatingsConfig, fit_ratings
+from core.ratings.poisson_ratings import Prior, Ratings, RatingsConfig, decay, fit_ratings, games_since, goals_share
 from core.ratings.priors import opening_prior, season_prior
 from core.season.standings import PlayoffSpec, StandingsRules
 from sports.base import SportAdapter
-from sports.nhl import game_model
+from sports.nhl import game_model, goalies
+from sports.nhl.features import (
+    AWAY_ATTACKING,
+    HOME_ATTACKING,
+    NO_TERMS,
+    SITUATION_TERMS,
+    TERMS,
+    coefficient_priors,
+    situation_terms,
+    team_situation,
+)
 from sports.nhl.game_model import GameParams, GameRecord, fit_game_params
+from sports.nhl.goalies import GoalieRatings, TeamGoaltending
 
 PLAYOFFS = 3
+ACTUAL = "actual"  # a starter known only at puck drop: the backtest's flagged leak
+SIDES = (HOME_ATTACKING, AWAY_ATTACKING)  # pairs below are (home, away)
 
-# One row per team per completed game: regulation goals excluding empty-net goals, and 5v5 xG.
+# One row per team per completed game: regulation goals excluding empty-net goals, 5v5 xG, and
+# the venue's clock relative to Eastern time.
 _OBSERVATIONS_SQL = """
 WITH done AS (
-    SELECT game_id, date, start_ts, home_id, away_id FROM games
-    WHERE season = :season AND home_score IS NOT NULL AND date < :before_date AND start_ts < :as_of
+    SELECT g.game_id, g.date, g.start_ts, g.home_id, g.away_id,
+           v.utc_offset_min - v.eastern_utc_offset_min AS zone_min
+    FROM games g LEFT JOIN game_venues v ON v.game_id = g.game_id
+    WHERE g.season = :season AND g.home_score IS NOT NULL AND g.date < :before_date AND g.start_ts < :as_of
 ), regulation AS (
     SELECT s.game_id, s.team_id, count(*) AS goals
     FROM done CROSS JOIN shots s ON s.game_id = done.game_id
     WHERE s.event_type = 'goal' AND s.period <= :regulation_periods AND s.empty_net = 0
     GROUP BY s.game_id, s.team_id
 )
-SELECT d.game_id, d.date, d.start_ts, t.team_id AS attacker,
+SELECT d.game_id, d.date, d.start_ts, d.zone_min, t.team_id AS attacker,
        CASE WHEN t.team_id = d.home_id THEN d.away_id ELSE d.home_id END AS defender,
        t.team_id = d.home_id AS is_home, coalesce(r.goals, 0) AS goals, t.xg_5v5 AS xg
 FROM done d JOIN team_game_stats t ON t.game_id = d.game_id
@@ -64,9 +93,96 @@ LEFT JOIN goals a ON a.game_id = d.game_id AND a.team_id = d.away_id
 ORDER BY d.start_ts, d.game_id
 """
 
+# One row per goalie per completed game (goalies.APPEARANCE_COLUMNS), for the games inside this
+# snapshot but outside the one already held (:have_before_date, :have_as_of).
+_APPEARANCES_SQL = """
+WITH done AS (
+    SELECT game_id, season, date, start_ts, home_id, away_id FROM games
+    WHERE home_score IS NOT NULL AND date < :before_date AND start_ts < :as_of
+      AND NOT (date < :have_before_date AND start_ts < :have_as_of)
+)
+SELECT d.game_id, d.season, d.date, d.start_ts,
+       CASE WHEN s.team_id = d.home_id THEN d.away_id ELSE d.home_id END AS team_id, s.goalie_id,
+       sum(s.event_type <> 'missed-shot') AS shots,
+       sum(s.xg IS NOT NULL AND s.event_type <> 'missed-shot') AS rated_shots,
+       total(s.xg) AS xg,
+       sum(s.xg IS NOT NULL AND s.event_type = 'goal') AS goals
+FROM done d CROSS JOIN shots s ON s.game_id = d.game_id
+WHERE s.goalie_id IS NOT NULL
+GROUP BY d.game_id, team_id, s.goalie_id
+ORDER BY d.start_ts, d.game_id, s.goalie_id
+"""
+
+_PREGAME_STARTERS_SQL = """
+SELECT team_id, goalie_id, status, snapshot_ts FROM goalie_starts
+WHERE game_id = :game_id AND status IN ('projected', 'confirmed') AND snapshot_ts < :as_of
+ORDER BY snapshot_ts
+"""
+
+
+@dataclass(frozen=True)
+class GoalieSettings:
+    enabled: bool
+    prior_shots: float
+    use_actual_starters: bool
+    coefficient_prior_sd: float
+
+
+@dataclass(frozen=True)
+class SituationalSettings:
+    enabled: bool
+    rest_cap_days: int
+    travel_cap_hours: float
+    coefficient_prior_sd: float
+
+
+@dataclass(frozen=True)
+class SeasonState:
+    """A season as of a snapshot: its ratings, and where and when each team last played."""
+
+    ratings: Ratings
+    games_played: int
+    last_game: Mapping[int, tuple[str, float | None]]  # team -> (date, venue zone: minutes from Eastern time)
+
+
+@dataclass(frozen=True)
+class GoalieState:
+    ratings: GoalieRatings
+    teams: Mapping[int, TeamGoaltending]
+
+
+@dataclass(frozen=True)
+class GameInputs:
+    """What one game's means are built from, as of a snapshot. Pairs are (home, away)."""
+
+    base: tuple[float, float]  # the ratings' means
+    starters: tuple[int | None, int | None]
+    starter_sources: tuple[str | None, str | None]  # 'confirmed', 'projected' or 'actual' (a leak)
+    terms: tuple[tuple[float, ...], tuple[float, ...]]  # features.TERMS for each team's scoring
+
+
+@dataclass
+class _RatingsStore:
+    states: dict[tuple[int, Snapshot], SeasonState] = field(default_factory=dict)
+    latest: dict[int, Ratings] = field(default_factory=dict)  # per season: warm start for the next fit
+
+
+class RatingsCache:
+    """Ratings fits shared between adapters on the same database whose ratings settings match.
+
+    A backtest of the model and of a baseline that differs only after the ratings (no goalie
+    adjustment, say) then fits the ratings once.
+    """
+
+    def __init__(self) -> None:
+        self._stores: dict[Hashable, _RatingsStore] = {}
+
+    def store(self, settings: Hashable) -> _RatingsStore:
+        return self._stores.setdefault(settings, _RatingsStore())
+
 
 class NhlAdapter(SportAdapter):
-    def __init__(self, conn: sqlite3.Connection, config: Config) -> None:
+    def __init__(self, conn: sqlite3.Connection, config: Config, ratings_cache: RatingsCache | None = None) -> None:
         self.conn = conn
         self.config = config
         self.ratings_config = RatingsConfig(
@@ -76,6 +192,26 @@ class NhlAdapter(SportAdapter):
             tolerance=config["ratings.solver_tolerance"],
             max_iterations=config["ratings.solver_max_iterations"],
         )
+        self.prior_regression = config["ratings.prior_regression"]
+        self.predecessors = {int(team): int(source) for team, source in config["ratings.predecessors"].items()}
+        self.opening = (config["ratings.opening_goals_per_game"], config["ratings.opening_home_advantage"])
+        self.goalie = GoalieSettings(
+            enabled=config["goalie.enabled"],
+            prior_shots=config["goalie.gsax_prior_shots"],
+            use_actual_starters=config["goalie.use_actual_starters"],
+            coefficient_prior_sd=config["goalie.coefficient_prior_sd"],
+        )
+        self.situational = SituationalSettings(
+            enabled=config["situational.enabled"],
+            rest_cap_days=config["situational.rest_cap_days"],
+            travel_cap_hours=config["situational.travel_cap_hours"],
+            coefficient_prior_sd=config["situational.coefficient_prior_sd"],
+        )
+        self.coefficient_priors = coefficient_priors(
+            self.situational.coefficient_prior_sd, self.goalie.coefficient_prior_sd
+        )
+        self.calibrate = config["calibration.enabled"]
+        self.calibration_seasons = _season_window(config["calibration.train_seasons"])
         self.lead_minutes = config["backtest.as_of_lead_minutes"]
         self.max_goals = config["score_model.max_goals"]
         self.regulation_periods = config["score_model.regulation_periods"]
@@ -84,11 +220,24 @@ class NhlAdapter(SportAdapter):
         self.opening_params = GameParams(**{**opening, "empty_net": tuple(opening["empty_net"])})
         if len(self.opening_params.empty_net) != len(self.empty_net_leads):
             raise ValueError("score_model.opening_params.empty_net needs one rate per empty_net_leads entry")
-        self._ratings: dict[tuple[int, Snapshot], Ratings] = {}
-        self._latest: dict[int, Ratings] = {}  # per season: warm start for the next fit
-        self._final: dict[int, Ratings] = {}
+        store = (ratings_cache or RatingsCache()).store((
+            self.ratings_config, self.prior_regression, tuple(sorted(self.predecessors.items())), self.opening,
+            self.regulation_periods,
+        ))
+        self._states = store.states
+        self._latest = store.latest
+        self._games: dict[int, sqlite3.Row] = {}
+        self._day_snapshots: dict[str, Snapshot] = {}
+        self._inputs: dict[tuple[int, Snapshot], GameInputs] = {}
+        self._day_win: dict[int, float] = {}  # uncalibrated home win probability as of the game's own day
+        self._outcomes: dict[int, pd.DataFrame] = {}
+        self._adjustments: dict[int, RateAdjustment] = {}
         self._params: dict[int, GameParams] = {}
-        self._means: dict[int, tuple[float, float]] = {}
+        self._calibrations: dict[int, PlattScaling] = {}
+        self._appearances: tuple[Snapshot, pd.DataFrame] | None = None  # the latest cumulative read
+        self._goalie_states: dict[tuple[int, Snapshot], GoalieState] = {}
+        self._final_shares: dict[int, pd.DataFrame] = {}
+        self._played_yesterday: dict[Snapshot, frozenset[int]] = {}
 
     # --- SportAdapter ---------------------------------------------------------------------------
 
@@ -97,8 +246,19 @@ class NhlAdapter(SportAdapter):
 
     def build_features(self, game_id: int, as_of: datetime) -> dict[str, Any]:
         game = self._game(game_id)
-        lam_home, lam_away = self._expected_goals(game, self._snapshot_for(game, db.format_ts(as_of)))
-        return {"lambda_home": lam_home, "lambda_away": lam_away, "playoff": game["game_type"] == PLAYOFFS}
+        inputs = self._game_inputs(game, self._snapshot_for(game, db.format_ts(as_of)))
+        lam_home, lam_away = self._means(game["season"], inputs)
+        return {
+            "lambda_home": lam_home,
+            "lambda_away": lam_away,
+            "ratings_lambda_home": inputs.base[0],
+            "ratings_lambda_away": inputs.base[1],
+            "home_starter": inputs.starters[0],
+            "away_starter": inputs.starters[1],
+            "home_starter_source": inputs.starter_sources[0],
+            "away_starter_source": inputs.starter_sources[1],
+            "playoff": game["game_type"] == PLAYOFFS,
+        }
 
     def team_ratings(self, as_of: datetime) -> pd.DataFrame:
         """Ratings for the season of the next game after `as_of`, from earlier days' games."""
@@ -108,20 +268,15 @@ class NhlAdapter(SportAdapter):
         ).fetchone()
         if upcoming is None:
             raise ValueError(f"no game after {stamp}")
-        return self._season_ratings(upcoming["season"], Snapshot(stamp, upcoming["date"])).frame()
+        return self._season_state(upcoming["season"], Snapshot(stamp, upcoming["date"])).ratings.frame()
 
     def score_distribution(self, game_id: int, as_of: datetime) -> ScoreDist:
         game = self._game(game_id)
         snapshot = self._snapshot_for(game, db.format_ts(as_of))
-        lam_home, lam_away = self._expected_goals(game, snapshot)
-        return game_model.score_distribution(
-            lam_home,
-            lam_away,
-            self._game_params(game["season"]),
-            playoff=game["game_type"] == PLAYOFFS,
-            max_goals=self.max_goals,
-            empty_net_leads=self.empty_net_leads,
-        )
+        dist = self._distribution(game, self._game_inputs(game, snapshot), self._calibration(game["season"]))
+        if snapshot == self.day_snapshot(game["date"]):  # later seasons' calibration fits will ask for this
+            self._day_win.setdefault(game_id, derived.p_home_win_uncalibrated(dist))
+        return dist
 
     def standings_rules(self) -> StandingsRules:
         return StandingsRules(self.config["standings.points_win"], self.config["standings.points_otl"])
@@ -131,15 +286,19 @@ class NhlAdapter(SportAdapter):
 
     # --- Snapshots and games --------------------------------------------------------------------
 
-    def day_snapshot(self, date: str) -> Snapshot:
-        """The standard snapshot for predicting `date`'s games."""
-        return Snapshot.before_first_game(self.conn, date, self.lead_minutes)
+    def day_snapshot(self, day: str) -> Snapshot:
+        """The standard snapshot for predicting the games of `day` (YYYY-MM-DD)."""
+        if day not in self._day_snapshots:
+            self._day_snapshots[day] = Snapshot.before_first_game(self.conn, day, self.lead_minutes)
+        return self._day_snapshots[day]
 
     def _game(self, game_id: int) -> sqlite3.Row:
-        game = self.conn.execute("SELECT * FROM games WHERE game_id = ?", (game_id,)).fetchone()
-        if game is None:
-            raise KeyError(f"unknown game {game_id}")
-        return game
+        if game_id not in self._games:
+            game = self.conn.execute("SELECT * FROM games WHERE game_id = ?", (game_id,)).fetchone()
+            if game is None:
+                raise KeyError(f"unknown game {game_id}")
+            self._games[game_id] = game
+        return self._games[game_id]
 
     def _snapshot_for(self, game: sqlite3.Row, as_of: str) -> Snapshot:
         if as_of >= game["start_ts"]:
@@ -162,15 +321,19 @@ class NhlAdapter(SportAdapter):
         ).fetchone()
         return Snapshot(first["start_ts"], first["date"])
 
+    def _outcomes_before(self, season: int) -> pd.DataFrame:
+        """Every completed game of earlier seasons, as known before `season` opens."""
+        if season not in self._outcomes:
+            self._outcomes[season] = self._season_start(season).read(
+                self.conn, _OUTCOMES_SQL, season=season, regulation_periods=self.regulation_periods
+            )
+        return self._outcomes[season]
+
     # --- Ratings --------------------------------------------------------------------------------
 
-    def _expected_goals(self, game: sqlite3.Row, snapshot: Snapshot) -> tuple[float, float]:
-        ratings = self._season_ratings(game["season"], snapshot)
-        return ratings.expected_goals(game["home_id"], game["away_id"])
-
-    def _season_ratings(self, season: int, snapshot: Snapshot) -> Ratings:
+    def _season_state(self, season: int, snapshot: Snapshot) -> SeasonState:
         key = (season, snapshot)
-        if key not in self._ratings:
+        if key not in self._states:
             teams = self._teams(season)
             observations = self._observations(season, snapshot, len(teams))
             games_played = observations["game_id"].nunique()
@@ -182,38 +345,246 @@ class NhlAdapter(SportAdapter):
                 self.ratings_config,
                 start=self._latest.get(season),
             )
-            self._ratings[key] = self._latest[season] = ratings
-        return self._ratings[key]
+            latest = observations.drop_duplicates("attacker", keep="last")
+            last_game = {
+                int(team): (day, None if pd.isna(zone) else float(zone))
+                for team, day, zone in zip(latest["attacker"], latest["date"], latest["zone_min"])
+            }
+            self._states[key] = SeasonState(ratings, games_played, last_game)
+            self._latest[season] = ratings
+        return self._states[key]
 
     def _observations(self, season: int, snapshot: Snapshot, n_teams: int) -> pd.DataFrame:
         rows = snapshot.read(
             self.conn, _OBSERVATIONS_SQL, season=season, regulation_periods=self.regulation_periods
         )
-        games_per_date = rows.groupby("date")["game_id"].nunique().sort_index()
-        games_after = games_per_date[::-1].cumsum()[::-1] - games_per_date  # games on later dates
-        rows["age_games"] = rows["date"].map(2 * games_after / n_teams).astype(float)
+        ages = games_since(rows.drop_duplicates("game_id")["date"], n_teams)
+        rows["age_games"] = rows["date"].map(ages).astype(float)
         rows["xg"] = pd.to_numeric(rows["xg"], errors="coerce")
         return rows
 
     def _prior(self, season: int) -> Prior:
         earlier = self._seasons_before(season)
         if not earlier:
-            return opening_prior(self.config["ratings.opening_goals_per_game"], self.config["ratings.opening_home_advantage"])
-        predecessors = {int(team): int(source) for team, source in self.config["ratings.predecessors"].items()}
+            return opening_prior(*self.opening)
         return season_prior(
-            self._final_ratings(earlier[-1], season),
-            self._teams(season),
-            self.config["ratings.prior_regression"],
-            predecessors,
+            self._final_ratings(earlier[-1], season), self._teams(season), self.prior_regression, self.predecessors
         )
 
     def _final_ratings(self, season: int, following: int) -> Ratings:
         """`season`'s ratings after its last game, as known before `following` opens."""
-        if season not in self._final:
-            self._final[season] = self._season_ratings(season, self._season_start(following))
-        return self._final[season]
+        return self._season_state(season, self._season_start(following)).ratings
 
-    # --- Game model -----------------------------------------------------------------------------
+    # --- Goalies --------------------------------------------------------------------------------
+
+    def _goalie_appearances(self, snapshot: Snapshot) -> pd.DataFrame:
+        """Every goalie appearance inside `snapshot`, extending the previous read when it can."""
+        held = self._appearances
+        if held is not None and held[0] == snapshot:
+            return held[1]
+        extends = held is not None and held[0].before_date <= snapshot.before_date and held[0].as_of <= snapshot.as_of
+        have = held[0] if extends else Snapshot(as_of="", before_date="")  # nothing held: read from the start
+        rows = snapshot.read(self.conn, _APPEARANCES_SQL, have_before_date=have.before_date, have_as_of=have.as_of)
+        if extends and not held[1].empty:
+            rows = held[1] if rows.empty else pd.concat([held[1], rows], ignore_index=True)
+        self._appearances = (snapshot, rows)
+        return rows
+
+    def _goalie_state(self, season: int, snapshot: Snapshot, state: SeasonState) -> GoalieState:
+        key = (season, snapshot)
+        if key not in self._goalie_states:
+            appearances = self._goalie_appearances(snapshot)
+            ratings = goalies.rate_goalies(appearances, self.goalie.prior_shots)
+            n_teams = len(self._teams(season))
+            half_life, xg_weight = self.ratings_config.half_life_games, self.ratings_config.xg_weight
+            earlier = self._seasons_before(season)
+            previous = self._final_net_shares(earlier[-1], season, appearances) if earlier else _no_shares()
+            previous_share = goals_share(self._final_ratings(earlier[-1], season), xg_weight) if earlier else 1.0
+            teams = goalies.team_goaltending(
+                self._net_shares(appearances, season, n_teams),
+                previous,
+                ratings,
+                goals_share=goals_share(state.ratings, xg_weight),
+                previous_goals_share=previous_share,
+                prior_weight=self.ratings_config.prior_games * float(decay(2 * state.games_played / n_teams, half_life)),
+                prior_keep=1 - self.prior_regression,
+            )
+            self._goalie_states[key] = GoalieState(ratings, teams)
+        return self._goalie_states[key]
+
+    def _in_net_the_day_before(self, snapshot: Snapshot) -> frozenset[int]:
+        """Goalies who played on the day before the snapshot's game day."""
+        if snapshot not in self._played_yesterday:
+            yesterday = (date.fromisoformat(snapshot.before_date) - timedelta(days=1)).isoformat()
+            appearances = self._goalie_appearances(snapshot)
+            goalie_ids = appearances.loc[appearances["date"] == yesterday, "goalie_id"]
+            self._played_yesterday[snapshot] = frozenset(int(goalie) for goalie in goalie_ids)
+        return self._played_yesterday[snapshot]
+
+    def _net_shares(self, appearances: pd.DataFrame, season: int, n_teams: int) -> pd.DataFrame:
+        """Who was in net for each team in `season`'s games so far, weighted as the ratings weight those games."""
+        rows = appearances[appearances["season"] == season]
+        ages = games_since(rows.drop_duplicates("game_id")["date"], n_teams)
+        weights = pd.Series(decay(ages.to_numpy(), self.ratings_config.half_life_games), index=ages.index)
+        return goalies.net_shares(rows, weights)
+
+    def _final_net_shares(self, season: int, following: int, appearances: pd.DataFrame) -> pd.DataFrame:
+        """`season`'s net shares at its end, under the team ids of the `following` season."""
+        if season not in self._final_shares:
+            shares = self._net_shares(appearances, season, len(self._teams(season)))
+            now = set(self._teams(following))
+            successor = {old: new for new, old in self.predecessors.items() if new in now and old not in now}
+            shares["team_id"] = shares["team_id"].replace(successor)
+            self._final_shares[season] = shares
+        return self._final_shares[season]
+
+    def _starters(self, game: sqlite3.Row, snapshot: Snapshot) -> list[tuple[int, str] | None]:
+        """(goalie, source) for the home and away team: announced before the snapshot, else the fallback."""
+        announced = snapshot.read_known(self.conn, _PREGAME_STARTERS_SQL, game_id=game["game_id"])
+        starters = []
+        for team in (game["home_id"], game["away_id"]):
+            starter = None if announced.empty else goalies.pregame_starter(announced[announced["team_id"] == team])
+            if starter is None and self.goalie.use_actual_starters:
+                starter = self._actual_starter(game["game_id"], team)
+            starters.append(starter)
+        return starters
+
+    def _actual_starter(self, game_id: int, team_id: int) -> tuple[int, str] | None:
+        """The goalie who did start. It is known only at puck drop, so this read is outside the
+        snapshot on purpose: the one leak, used for games with no starter announcement on record
+        (every backtested game) when `goalie.use_actual_starters` is on, and flagged in reports.
+        """
+        row = self.conn.execute(
+            "SELECT goalie_id FROM goalie_starts WHERE game_id = ? AND team_id = ? AND status = ?",
+            (game_id, team_id, ACTUAL),
+        ).fetchone()
+        return None if row is None else (row[0], ACTUAL)
+
+    # --- Game inputs and means ------------------------------------------------------------------
+
+    def day_inputs(self, game_id: int, day: str) -> GameInputs:
+        """The game's inputs as of the standard snapshot of its own game day."""
+        return self._game_inputs(self._game(game_id), self.day_snapshot(day))
+
+    def day_means(self, game_id: int, day: str) -> tuple[float, float]:
+        """The game's (home, away) means as predicted on its own game day."""
+        game = self._game(game_id)
+        return self._means(game["season"], self._game_inputs(game, self.day_snapshot(day)))
+
+    def _game_inputs(self, game: sqlite3.Row, snapshot: Snapshot) -> GameInputs:
+        key = (game["game_id"], snapshot)
+        if key not in self._inputs:
+            self._inputs[key] = self._build_inputs(game, snapshot)
+        return self._inputs[key]
+
+    def _build_inputs(self, game: sqlite3.Row, snapshot: Snapshot) -> GameInputs:
+        state = self._season_state(game["season"], snapshot)
+        teams = (game["home_id"], game["away_id"])
+        base = state.ratings.expected_goals(*teams)
+        if not (self.goalie.enabled or self.situational.enabled):
+            return GameInputs(base, (None, None), (None, None), (NO_TERMS, NO_TERMS))
+        starters = self._starters(game, snapshot)
+        unknown = (math.nan,) * len(SITUATION_TERMS)  # a part that is switched off leaves its terms unknown
+        situations, edges = (unknown, unknown), (math.nan, math.nan)
+        if self.situational.enabled:
+            situations = self._situation_terms(game, snapshot, state, teams, starters)
+        if self.goalie.enabled:
+            edges = self._goalie_edges(game["season"], snapshot, state, teams, starters)
+        return GameInputs(
+            base,
+            tuple(None if starter is None else starter[0] for starter in starters),
+            tuple(None if starter is None else starter[1] for starter in starters),
+            ((*situations[0], edges[0]), (*situations[1], edges[1])),
+        )
+
+    def _goalie_edges(
+        self,
+        season: int,
+        snapshot: Snapshot,
+        state: SeasonState,
+        teams: tuple[int, int],
+        starters: list[tuple[int, str] | None],
+    ) -> tuple[float, float]:
+        """The edge of the goalie the home team shoots on, and of the one the away team shoots on."""
+        goalie_state = self._goalie_state(season, snapshot, state)
+        edges = []
+        for defending in (1, 0):  # the home team shoots on the away goalie, and the other way round
+            team = goalie_state.teams.get(teams[defending], TeamGoaltending(0.0, 0.0))
+            starter = starters[defending]
+            rating = team.expected if starter is None else goalie_state.ratings.of(starter[0])
+            edges.append(goalies.goalie_edge(rating, team, goalie_state.ratings.goals_per_shot))
+        return edges[0], edges[1]
+
+    def _situation_terms(
+        self,
+        game: sqlite3.Row,
+        snapshot: Snapshot,
+        state: SeasonState,
+        teams: tuple[int, int],
+        starters: list[tuple[int, str] | None],
+    ) -> tuple[tuple[float, ...], tuple[float, ...]]:
+        """Situational terms for the home team's scoring and for the away team's."""
+        zone = self.conn.execute(
+            "SELECT utc_offset_min - eastern_utc_offset_min FROM game_venues WHERE game_id = ?", (game["game_id"],)
+        ).fetchone()
+        in_net_yesterday = self._in_net_the_day_before(snapshot)
+        home, away = (
+            team_situation(
+                game["date"],
+                None if zone is None else zone[0],
+                state.last_game.get(team),
+                None if starter is None else starter[0] in in_net_yesterday,
+            )
+            for team, starter in zip(teams, starters)
+        )
+        caps = (self.situational.rest_cap_days, self.situational.travel_cap_hours)
+        return situation_terms(home, away, *caps), situation_terms(away, home, *caps)
+
+    def _means(self, season: int, inputs: GameInputs) -> tuple[float, float]:
+        """(home, away) scoring means: the ratings' means after the fitted adjustment."""
+        adjustment = self._adjustment(season)
+        home, away = (
+            inputs.base[side] * math.exp(adjustment.log_factor(inputs.terms[side], SIDES[side])) for side in (0, 1)
+        )
+        return home, away
+
+    def _adjustment(self, season: int) -> RateAdjustment:
+        """The adjustment coefficients for `season`, fit on every earlier season's games.
+
+        With nothing earlier, or nothing switched on, it is the priors alone: the goalie term at
+        face value and no situational effect.
+        """
+        if season not in self._adjustments:
+            prior_mean, prior_sd = self.coefficient_priors
+            if not (self.goalie.enabled or self.situational.enabled) or not self._seasons_before(season):
+                self._adjustments[season] = prior_adjustment(TERMS, prior_mean)
+            else:
+                goals, expected, terms, groups = [], [], [], []
+                for game in self._outcomes_before(season).itertuples(index=False):
+                    inputs = self.day_inputs(game.game_id, game.date)
+                    for side, scored in enumerate((game.home_goals, game.away_goals)):
+                        goals.append(scored)
+                        expected.append(inputs.base[side])
+                        terms.append(inputs.terms[side])
+                        groups.append(SIDES[side])
+                self._adjustments[season] = fit_rate_adjustment(
+                    TERMS, goals, expected, terms, groups, prior_mean, prior_sd
+                )
+        return self._adjustments[season]
+
+    # --- Game model and calibration -------------------------------------------------------------
+
+    def _distribution(self, game: sqlite3.Row, inputs: GameInputs, calibration: PlattScaling) -> ScoreDist:
+        lam_home, lam_away = self._means(game["season"], inputs)
+        return game_model.score_distribution(
+            lam_home,
+            lam_away,
+            self._game_params(game["season"]),
+            playoff=game["game_type"] == PLAYOFFS,
+            max_goals=self.max_goals,
+            empty_net_leads=self.empty_net_leads,
+            calibration=calibration,
+        )
 
     def _game_params(self, season: int) -> GameParams:
         if season not in self._params:
@@ -226,11 +597,8 @@ class NhlAdapter(SportAdapter):
 
     def _records_before(self, season: int) -> list[GameRecord]:
         """Every earlier-season game with the means predicted for it on its own game day."""
-        outcomes = self._season_start(season).read(
-            self.conn, _OUTCOMES_SQL, season=season, regulation_periods=self.regulation_periods
-        )
         records = []
-        for game in outcomes.itertuples(index=False):
+        for game in self._outcomes_before(season).itertuples(index=False):
             lam_home, lam_away = self.day_means(game.game_id, game.date)
             records.append(GameRecord(
                 lam_home, lam_away, int(game.home_goals), int(game.away_goals), int(game.home_empty_net),
@@ -238,9 +606,36 @@ class NhlAdapter(SportAdapter):
             ))
         return records
 
-    def day_means(self, game_id: int, date: str) -> tuple[float, float]:
-        """The game's (home, away) means as predicted on its own game day (the standard snapshot)."""
-        if game_id not in self._means:
-            game = self._game(game_id)
-            self._means[game_id] = self._expected_goals(game, self.day_snapshot(date))
-        return self._means[game_id]
+    def _calibration(self, season: int) -> PlattScaling:
+        """Platt scaling for `season`, fit on earlier seasons: their uncalibrated win probabilities,
+        as predicted on each game day, against who won. No earlier games, no scaling."""
+        if season not in self._calibrations:
+            earlier = self._seasons_before(season)[-self.calibration_seasons:] if self.calibrate else []
+            outcomes = self._outcomes_before(season) if earlier else pd.DataFrame()
+            games = outcomes[outcomes["season"].isin(earlier)] if len(outcomes) else outcomes
+            if games.empty:
+                self._calibrations[season] = PlattScaling()
+            else:
+                uncalibrated = [self._day_win_probability(game.game_id, game.date) for game in games.itertuples(index=False)]
+                self._calibrations[season] = fit_platt(uncalibrated, games["home_score"] > games["away_score"])
+        return self._calibrations[season]
+
+    def _day_win_probability(self, game_id: int, day: str) -> float:
+        """The game's uncalibrated home win probability as predicted on its own game day."""
+        if game_id not in self._day_win:
+            dist = self._distribution(self._game(game_id), self.day_inputs(game_id, day), PlattScaling())
+            self._day_win[game_id] = derived.p_home_win_uncalibrated(dist)
+        return self._day_win[game_id]
+
+
+def _no_shares() -> pd.DataFrame:
+    return pd.DataFrame(columns=list(goalies.SHARE_COLUMNS))
+
+
+def _season_window(setting: int | str) -> int:
+    """`calibration.train_seasons` as a slice length: "all" keeps every earlier season."""
+    if setting == "all":
+        return 0  # seasons[-0:] is the whole list
+    if isinstance(setting, bool) or not isinstance(setting, int) or setting < 1:
+        raise ValueError(f'calibration.train_seasons must be "all" or a positive whole number, got {setting!r}')
+    return setting

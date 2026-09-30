@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 from scipy.special import expit
 
+from core.eval.calibration import PlattScaling
 from core.game_model import derived
 from sports.nhl.game_model import (
     GameModelError,
@@ -82,3 +83,15 @@ def test_score_distribution_adds_empty_net_goals_to_leads() -> None:
     one_goal = lambda d: sum(d.p_reg[i + 1, i] + d.p_reg[i, i + 1] for i in range(10))  # noqa: E731
     # Leads already at the "10 or more" boundary stay put, a ~1e-6 exception.
     assert one_goal(with_en) == pytest.approx(one_goal(base) * (1 - 0.45), rel=1e-4)
+
+
+def test_score_distribution_carries_the_win_calibration() -> None:
+    plain = score_distribution(3.0, 2.8, PARAMS, playoff=False, max_goals=10, empty_net_leads=LEADS)
+    scaled = score_distribution(
+        3.0, 2.8, PARAMS, playoff=False, max_goals=10, empty_net_leads=LEADS, calibration=PlattScaling(-0.05, 1.2)
+    )
+    assert (plain.win_intercept, plain.win_slope) == (0.0, 1.0)
+    assert (scaled.win_intercept, scaled.win_slope) == (-0.05, 1.2)
+    assert np.array_equal(scaled.p_reg, plain.p_reg)  # calibration moves the moneyline, not the scores
+    assert derived.p_home_win_uncalibrated(scaled) == derived.p_home_win(plain)
+    assert derived.p_home_win(scaled) != derived.p_home_win(plain)

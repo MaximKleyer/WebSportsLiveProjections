@@ -2,7 +2,15 @@ import sqlite3
 
 import pytest
 
-from core.data.store import GameRow, TeamGameStatsRow, TeamRow, prune_unscheduled_games, update_rest_days, upsert
+from core.data.store import (
+    GameRow,
+    GameVenueRow,
+    TeamGameStatsRow,
+    TeamRow,
+    prune_unscheduled_games,
+    update_rest_days,
+    upsert,
+)
 
 SEASON = 20242025
 TEAMS = [
@@ -68,6 +76,28 @@ def test_rest_days(conn: sqlite3.Connection) -> None:
     rest = {row[0]: (row[1], row[2]) for row in conn.execute("SELECT game_id, home_rest_days, away_rest_days FROM games")}
     # First games have no rest value; NJD plays on consecutive days (0); PHI 3 and PIT 2 days off.
     assert rest == {1: (None, None), 2: (None, 0), 3: (3, 2)}
+
+
+def test_venues_are_upserted_and_deleted_with_their_game(conn: sqlite3.Connection) -> None:
+    upsert(conn, TEAMS)
+    upsert(conn, [game(1, "2024-10-08", score=(3, 2), end_type="REG"), game(2, "2024-10-10")])
+    upsert(conn, [GameVenueRow(1, -240, -240, 0), GameVenueRow(2, 120, -240, 1)])
+    upsert(conn, [GameVenueRow(2, 60, None, None)])  # a changed offset is taken, a NULL changes nothing
+    venues = {row[0]: tuple(row)[1:] for row in conn.execute("SELECT * FROM game_venues")}
+    assert venues == {1: (-240, -240, 0), 2: (60, -240, 1)}
+    assert prune_unscheduled_games(conn, SEASON, [2, 3], scheduled=set()) == ([2], [])  # a venue keeps no game alive
+    assert [row[0] for row in conn.execute("SELECT game_id FROM game_venues")] == [1]
+
+
+@pytest.mark.parametrize(
+    "venue",
+    [GameVenueRow(1, -240, -180, 0), GameVenueRow(1, 900, -240, 0), GameVenueRow(1, -240, -240, 2)],
+)
+def test_impossible_venues_are_rejected(conn: sqlite3.Connection, venue: GameVenueRow) -> None:
+    upsert(conn, TEAMS)
+    upsert(conn, [game(1, "2024-10-08")])
+    with pytest.raises(sqlite3.IntegrityError, match="CHECK"):
+        upsert(conn, [venue])
 
 
 def test_prune_deletes_only_unplayed_unreferenced_games(conn: sqlite3.Connection) -> None:
