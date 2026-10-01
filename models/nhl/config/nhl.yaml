@@ -76,11 +76,13 @@ calibration:
 score_model:
   max_goals: 10                 # ScoreDist covers 0..max_goals regulation goals per team
   regulation_periods: 3
-  empty_net_leads: [1, 2, 3]    # leads an empty-net goal extends by one (97% of empty-net goals, 2021-26)
+  empty_net_leads: [0, 1, 2, 3, 4]  # leads in other goals that empty-net goals extend, by one or two (0: level);
+                                # 99.8% of the empty-net goals of 2021-26
   opening_params:               # first season only, before any game has been predicted: neutral
     correlation: 0.0
     tie_inflation: 0.0
-    empty_net: [0.0, 0.0, 0.0]
+    empty_net: [0.0, 0.0, 0.0, 0.0, 0.0]        # P(the leader scores into the empty net), per lead
+    empty_net_twice: [0.0, 0.0, 0.0, 0.0, 0.0]  # P(it scores two or more)
     ot_intercept: 0.0
     ot_slope: 0.0
     ot_decided: 0.5
@@ -125,3 +127,5 @@ odds_api:                       # optional live odds; the key comes from the ODD
   regions: us
   markets: [h2h, spreads, totals]
   match_window_minutes: 30      # an event is the game between its two teams that starts within this of it
+  quota_reset_day: 1            # day of the month the account's credits reset (the API does not say; the
+                                # free plan's 500 a month), for the usage shown after each request

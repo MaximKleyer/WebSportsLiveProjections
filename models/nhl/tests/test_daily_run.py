@@ -3,6 +3,7 @@
 import re
 import sqlite3
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,7 @@ import yaml
 from typer.testing import CliRunner
 
 from core.betting import lines as market_lines
+from core.betting import odds_api
 from core.config import load_config
 from core.data import db
 from pipelines import daily_run, display
@@ -61,10 +63,13 @@ def test_the_day_is_predicted_bet_and_reported(league: tuple[Path, list[str]], t
     config = load_config(config_file)
     day = days[PLAYED_DAYS]
     now = f"{day}T12:00:00Z"
+    settings = odds_api.OddsApiSettings("https://example.test/v4", "icehockey_nhl", "us", ("h2h", "spreads", "totals"), 30)
+    quota = odds_api.quota_status(odds_api.Usage(48, 452, 3), settings, 1, date.fromisoformat(day), calls=1)
     with closing(db.connect(config.path("paths.db"))) as conn:
         game = first_game(conn, day)
         lines_csv, starters_csv = csvs(tmp_path, game)
-        result = daily_run.run(conn, config, day, clock=lambda: now, starters_csv=starters_csv, lines_csv=lines_csv)
+        result = daily_run.run(conn, config, day, clock=lambda: now, starters_csv=starters_csv, lines_csv=lines_csv,
+                               odds_quota=quota)
         rows = conn.execute("SELECT game_id, as_of, created_ts, total_line, p_over, p_home_pl FROM predictions"
                             " ORDER BY pred_id").fetchall()
         bets = conn.execute("SELECT count(*) FROM bets").fetchone()[0]
@@ -91,12 +96,14 @@ def test_the_day_is_predicted_bet_and_reported(league: tuple[Path, list[str]], t
     assert "O 5.5" in printed and "O 6.5" in printed and "Market total" in printed
     assert "6.5: over" in printed and "777 (confirmed)" in printed
     assert re.search(r"^Bets\s*$", printed, re.MULTILINE) and re.search(r"\sml (home|away)\s+\+400\s", printed)
+    assert "Odds API" in printed and "1 call this run, 3 credits" in printed and "48 of 500 credits used" in printed
     assert projected.away_goals + projected.home_goals == pytest.approx(projected.total)
     assert [line for line, _ in projected.overs] == [5.5, 6.5] and projected.overs[0][1] > projected.overs[1][1]
 
     report = paths[0].read_text(encoding="utf-8")
     for heading in ("# NHL daily: " + day, "## Games", "## Bets", "## Record", "## Season odds"):
         assert heading in report
+    assert "The Odds API: 1 call (3 credits); 48 of 500 credits used this quota month, 452 left" in report
     assert f"{game['game_id']}" in paths[2].read_text(encoding="utf-8")  # the bets table
     table = paths[1].read_text(encoding="utf-8")
     assert table.count("\n") == 9  # a header and eight games

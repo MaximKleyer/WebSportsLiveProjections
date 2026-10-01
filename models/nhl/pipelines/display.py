@@ -24,7 +24,7 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from core.betting import markets
+from core.betting import markets, odds_api
 from core.betting.lines import MarketLine
 from core.config import pins_code
 from pipelines import backtest_report, backtest_run, bets_run, daily_run, season_run
@@ -306,6 +306,22 @@ def starters_imported(stored: int) -> Text:
     return Text.assemble((f"{stored:,}", "bold"), " starter announcements imported")
 
 
+def odds_usage(status: odds_api.QuotaStatus) -> Facts:
+    """The Odds API credits a run spent, and where the account stands in its quota month: green
+    while at least one odds request a day is left, yellow below that, red when none is."""
+    usage = status.usage
+    day, days = (status.today - status.start).days + 1, (status.reset - status.start).days
+    per_day = status.calls_left / status.days_left if status.days_left else float(status.calls_left)
+    style = BAD if usage.remaining < status.call_cost else WARN if status.calls_left < status.days_left else GOOD
+    return Facts(
+        f"{_count(status.calls, 'call')} this run, {_count(status.credits, 'credit')}" if status.calls else "",
+        f"day {day} of {days} of the quota month: {usage.used:,} of {usage.quota:,} credits used"
+        + (f" ({usage.used / usage.quota:.0%})" if usage.quota else "") + f", {usage.remaining:,} left",
+        Text(f"about {status.calls_left:,} more odds calls at {status.call_cost} credits, {per_day:.1f} a day until"
+             f" the reset on {status.reset:%b} {status.reset.day}", style=style),
+    )
+
+
 def bets_view(version: str, flags: bets_run.FlagRun, games: Mapping[int, str]) -> Group:
     """`nhl bets`: the bets flagged on a date's games, and why any game had none looked for."""
     header = Text.assemble("model_version ", (version, "bold"),
@@ -418,6 +434,8 @@ def _daily_header(result: daily_run.DailyRun, predicted: int) -> Panel:
                  + ("" if pulled.season is None else f"; goalie lists of {_count(pulled.rosters, 'team')} fetched"))
     grid.add_row("Lines", f"{_count(pulled.quotes, 'quote')} stored (live odds: {pulled.odds});"
                  f" {_count(pulled.closing_marked, 'closing quote')} marked, {_count(pulled.settled, 'bet')} settled")
+    if pulled.odds_quota is not None:
+        grid.add_row("Odds API", odds_usage(pulled.odds_quota))
     return Panel(grid, title=Text(f"NHL daily: {_long_date(result.day)}", style="bold"), title_align="left",
                  expand=False, border_style=DIM, padding=(0, 1))
 

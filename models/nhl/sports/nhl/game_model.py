@@ -5,10 +5,15 @@ ratings' means after the adapter's goalie and situational adjustment) and a fitt
 shared-scoring correlation. Tied scores are then inflated by a fitted factor: games finish
 regulation level about 23% of the time where the bivariate Poisson says 17%, because a
 trailing team presses and a leading one sits back. Correlation and tie inflation are fit
-together by maximum likelihood. Empty-net goals are a post-adjustment: a team leading by m
-in `empty_net_leads` scores into the empty net with fitted probability q_m, turning an m-goal
-lead into m + 1. (The spec names 1 -> 2; 2- and 3-goal leads also get extended - 67% and 32% of
-the time in 2021-26 - and leaving them out would short every expected total.)
+together by maximum likelihood. Empty-net goals are a post-adjustment: a team leading by m in
+other goals, for m in `empty_net_leads`, scores one empty-net goal or two with fitted
+frequencies, turning the m-goal lead into m + 1 or m + 2. (The spec names 1 -> 2. In 2021-26 a
+leader extended 2- and 3-goal leads 67% and 32% of the time; an extended 1-goal lead averaged
+1.17 empty-net goals; and 4% of games level in other goals were decided in regulation by an
+empty-net goal. Leaving any of it out shorts every expected total: one goal at leads 1-3
+reaches 88% of the empty-net goals, up to two at leads 0-4 reaches 99.8%.) A level score's
+empty-net goals go to the home team with its overtime chance, so they decide the game as
+overtime would have and leave the moneyline as it was.
 
 A game tied after regulation goes to overtime. P(home wins OT) is a logistic function of
 lambda_home - lambda_away, fit on past overtime games. Regular-season games still tied after
@@ -47,11 +52,12 @@ class GameModelError(RuntimeError):
 class GameParams:
     correlation: float  # shared-scoring correlation of regulation goals
     tie_inflation: float  # log of the factor that scales every tied regulation score
-    empty_net: tuple[float, ...]  # P(leader scores into the empty net), per lead in empty_net_leads
+    empty_net: tuple[float, ...]  # P(the leader scores into the empty net), per lead in empty_net_leads
     ot_intercept: float
     ot_slope: float  # per goal of lambda_home - lambda_away
     ot_decided: float  # regular season: share of tied games settled in overtime rather than a shootout
     shootout_home: float  # P(home wins a shootout)
+    empty_net_twice: tuple[float, ...] = ()  # P(it scores two or more), per lead; empty for never
 
 
 @dataclass(frozen=True)
@@ -80,8 +86,10 @@ def score_distribution(
     calibration: PlattScaling = PlattScaling(),
 ) -> ScoreDist:
     p = regulation_scores(lam_home, lam_away, params.correlation, params.tie_inflation, max_goals)
-    p = shift_leads(p, dict(zip(empty_net_leads, params.empty_net)))
     ot_win = p_home_ot_win(lam_home, lam_away, params, playoff=playoff)
+    twice = params.empty_net_twice or (0.0,) * len(params.empty_net)
+    shifts = {lead: (once - two, two) for lead, once, two in zip(empty_net_leads, params.empty_net, twice, strict=True)}
+    p = shift_leads(p, shifts, level_home=ot_win)
     return ScoreDist(p, ot_win, calibration.intercept, calibration.slope)
 
 
@@ -109,6 +117,7 @@ def fit_game_params(records: Sequence[GameRecord], empty_net_leads: Sequence[int
         ot_slope=slope,
         ot_decided=sum(r.end_type == "OT" for r in tied) / len(tied),
         shootout_home=sum(r.home_won for r in shootouts) / len(shootouts),
+        empty_net_twice=tuple(empty_net_rate(records, lead, at_least=2) for lead in empty_net_leads),
     )
 
 
@@ -180,14 +189,16 @@ def _log_pmf(k: np.ndarray | int, lam: np.ndarray | float) -> np.ndarray:
         return np.where(lam > 0, k * np.log(np.where(lam > 0, lam, 1.0)) - lam - gammaln(k + 1), np.where(k == 0, 0.0, -np.inf))
 
 
-def empty_net_rate(records: Sequence[GameRecord], lead: int) -> float:
-    """Share of games with a regulation lead of `lead` (before empty-net goals) the leader extended."""
-    leaders = [
-        r.home_empty_net > 0 if r.home_goals > r.away_goals else r.away_empty_net > 0
-        for r in records
-        if abs(r.home_goals - r.away_goals) == lead
-    ]
-    return sum(leaders) / len(leaders) if leaders else 0.0
+def empty_net_rate(records: Sequence[GameRecord], lead: int, *, at_least: int = 1) -> float:
+    """Share of games with a regulation lead of `lead` in other goals in which the leader scored at
+    least `at_least` empty-net goals. Level (lead 0), it is whoever scored them."""
+    def scored(r: GameRecord) -> int:
+        if lead == 0:
+            return r.home_empty_net + r.away_empty_net
+        return r.home_empty_net if r.home_goals > r.away_goals else r.away_empty_net
+
+    games = [scored(r) >= at_least for r in records if abs(r.home_goals - r.away_goals) == lead]
+    return sum(games) / len(games) if games else 0.0
 
 
 def _fit_overtime(games: Sequence[GameRecord]) -> tuple[float, float]:

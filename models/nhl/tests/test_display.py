@@ -3,10 +3,12 @@
 import io
 import re
 import sys
+from datetime import date
 
 import pytest
 from rich.console import Console, RenderableType
 
+from core.betting import odds_api
 from pipelines import display, season_run
 from sports.nhl.verify import Check
 
@@ -88,6 +90,17 @@ def test_standings_mark_the_playoff_places() -> None:
     assert body[4].split()[4:10] == ["0", "0", "0", "0", "0", "-"]  # no game yet: no points percentage
     assert any(line.split()[:2] == ["WC1", "DDD"] for line in lines)
     assert lines[-1].startswith("Lines mark the playoff places: the top 3 of each division, then 2 wild cards")
+
+
+@pytest.mark.parametrize(("remaining", "style"), [(452, display.GOOD), (60, display.WARN), (2, display.BAD)])
+def test_the_odds_api_usage_line(remaining: int, style: str) -> None:
+    settings = odds_api.OddsApiSettings("https://example.test/v4", "icehockey_nhl", "us", ("h2h", "spreads", "totals"), 30)
+    status = odds_api.quota_status(odds_api.Usage(500 - remaining, remaining, 3), settings, 1, date(2026, 10, 1), calls=1)
+    line = display.odds_usage(status)
+    if remaining == 452:
+        assert render(line) == ("1 call this run, 3 credits · day 1 of 31 of the quota month: 48 of 500 credits used (10%),"
+                                " 452 left · about 150 more odds calls at 3 credits, 4.8 a day until the reset on Nov 1")
+    assert line.facts[-1].style == style  # green with a call a day left; yellow below that; red with none
 
 
 def test_status_words() -> None:

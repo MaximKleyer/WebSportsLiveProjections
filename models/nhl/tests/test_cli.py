@@ -8,6 +8,7 @@ from typer.testing import CliRunner
 
 import core.config as core_config
 from core.betting import lines as market_lines
+from core.betting import odds_api
 from core.data import db
 from pipelines.cli import DEFAULT_CONFIG, app
 from test_nhl_adapter import SEASONS, late_game, seed_league
@@ -124,8 +125,18 @@ def test_importing_lines_for_unknown_games_or_bad_rows_fails(config_file: Path, 
 
 def test_fetching_live_odds_needs_a_key(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ODDS_API_KEY", raising=False)
-    result = runner.invoke(app, ["--config", str(config_file), "lines", "fetch"])
-    assert result.exit_code == 1 and "ODDS_API_KEY" in result.output
+    for command in ("fetch", "usage"):
+        result = runner.invoke(app, ["--config", str(config_file), "lines", command])
+        assert result.exit_code == 1 and "ODDS_API_KEY" in result.output
+
+
+def test_the_odds_api_usage_check(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ODDS_API_KEY", "test-key")
+    monkeypatch.setattr(odds_api, "check_usage", lambda client, settings, key: odds_api.Usage(48, 452, 0))
+    result = runner.invoke(app, ["--config", str(config_file), "lines", "usage"])
+    assert result.exit_code == 0, result.output
+    assert "48 of 500 credits used (10%), 452 left" in result.output and "about 150 more odds calls" in result.output
+    assert "this run" not in result.output  # the check itself costs nothing
 
 
 def test_model_version_is_git_hash_plus_config_digest(config_file: Path) -> None:

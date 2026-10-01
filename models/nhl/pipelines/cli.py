@@ -205,28 +205,58 @@ def import_lines(
 def fetch_lines(ctx: typer.Context) -> None:
     """Fetch current odds from The Odds API (needs ODDS_API_KEY), then mark closing lines."""
     config: Config = ctx.obj
-    settings = odds_api.OddsApiSettings(
+    settings = _odds_settings(config)
+    try:
+        key = odds_api.api_key()
+        with _odds_client(config) as client:
+            odds = odds_api.fetch(client, settings, key)
+    except odds_api.OddsApiError as error:
+        _error(str(error))
+        raise typer.Exit(1) from error
+    with closing(_migrated_db(config)) as conn, db.transaction(conn):
+        fetched = odds_api.market_lines(conn, odds.events, settings.match_window_minutes)
+        market_lines.store(conn, fetched.lines)
+        closed = market_lines.mark_closing(conn, db.now_ts())
+    out = display.console()
+    out.print(display.lines_fetched(len(odds.events), len(fetched.lines), closed))
+    if odds.usage is not None:
+        out.print(display.odds_usage(_quota(config, settings, odds.usage, calls=1)))
+    for event in fetched.unmatched:
+        display.console(stderr=True).print(Text(f"  no game for {event}", style=display.WARN))
+
+
+@lines_app.command("usage")
+def lines_usage(ctx: typer.Context) -> None:
+    """Show The Odds API credits used and left this quota month; the check costs none."""
+    config: Config = ctx.obj
+    settings = _odds_settings(config)
+    try:
+        key = odds_api.api_key()
+        with _odds_client(config) as client:
+            usage = odds_api.check_usage(client, settings, key)
+    except odds_api.OddsApiError as error:
+        _error(str(error))
+        raise typer.Exit(1) from error
+    display.console().print(display.odds_usage(_quota(config, settings, usage, calls=0)))
+
+
+def _odds_settings(config: Config) -> odds_api.OddsApiSettings:
+    return odds_api.OddsApiSettings(
         base_url=config["odds_api.base_url"],
         sport=config["odds_api.sport"],
         regions=config["odds_api.regions"],
         markets=tuple(config["odds_api.markets"]),
         match_window_minutes=config["odds_api.match_window_minutes"],
     )
-    cache = RawCache(config.path("paths.raw_cache"))
-    try:
-        key = odds_api.api_key()
-        with CachedJsonClient(cache, HttpSettings(**config["ingest.http"])) as client:
-            events = odds_api.fetch(client, settings, key)
-    except odds_api.OddsApiError as error:
-        _error(str(error))
-        raise typer.Exit(1) from error
-    with closing(_migrated_db(config)) as conn, db.transaction(conn):
-        fetched = odds_api.market_lines(conn, events, settings.match_window_minutes)
-        market_lines.store(conn, fetched.lines)
-        closed = market_lines.mark_closing(conn, db.now_ts())
-    display.console().print(display.lines_fetched(len(events), len(fetched.lines), closed))
-    for event in fetched.unmatched:
-        display.console(stderr=True).print(Text(f"  no game for {event}", style=display.WARN))
+
+
+def _odds_client(config: Config) -> CachedJsonClient:
+    return CachedJsonClient(RawCache(config.path("paths.raw_cache")), HttpSettings(**config["ingest.http"]))
+
+
+def _quota(config: Config, settings: odds_api.OddsApiSettings, usage: odds_api.Usage, *, calls: int) -> odds_api.QuotaStatus:
+    today = datetime.now(timezone.utc).date()
+    return odds_api.quota_status(usage, settings, config["odds_api.quota_reset_day"], today, calls)
 
 
 @starters_app.command("import")
@@ -266,14 +296,14 @@ def daily(
     with closing(_migrated_db(config)) as conn:
         day = _day(date) if date else daily_run.next_game_day(conn, db.now_ts())
         try:
-            events, note = ([], "offline") if offline else _live_odds(config)
+            events, note, quota = ([], "offline", None) if offline else _live_odds(config)
             if offline:
                 result = daily_run.run(conn, config, day, clock=db.now_ts, odds_note=note, starters_csv=starters,
                                        lines_csv=lines)
             else:
                 with _nhl_api(config) as api:
                     result = daily_run.run(conn, config, day, clock=db.now_ts, api=api, odds_events=events,
-                                           odds_note=note, starters_csv=starters, lines_csv=lines)
+                                           odds_note=note, odds_quota=quota, starters_csv=starters, lines_csv=lines)
         except (market_lines.LinesError, nhl_starters.StartersError) as error:
             _error(str(error))
             raise typer.Exit(1) from error
@@ -281,22 +311,21 @@ def daily(
     display.console().print(display.daily_view(result, paths))
 
 
-def _live_odds(config: Config) -> tuple[list[dict], str]:
-    """The Odds API's current odds, or none (and why) without a key."""
+def _live_odds(config: Config) -> tuple[list[dict], str, odds_api.QuotaStatus | None]:
+    """The Odds API's current odds and the account's standing after the request, or no odds (and
+    why) without a key."""
     try:
         key = odds_api.api_key()
     except odds_api.OddsApiError:
-        return [], f"{odds_api.API_KEY_VARIABLE} not set"
-    settings = odds_api.OddsApiSettings(
-        base_url=config["odds_api.base_url"], sport=config["odds_api.sport"], regions=config["odds_api.regions"],
-        markets=tuple(config["odds_api.markets"]), match_window_minutes=config["odds_api.match_window_minutes"],
-    )
+        return [], f"{odds_api.API_KEY_VARIABLE} not set", None
+    settings = _odds_settings(config)
     try:
-        with CachedJsonClient(RawCache(config.path("paths.raw_cache")), HttpSettings(**config["ingest.http"])) as client:
-            events = odds_api.fetch(client, settings, key)
+        with _odds_client(config) as client:
+            odds = odds_api.fetch(client, settings, key)
     except odds_api.OddsApiError as error:
-        return [], f"The Odds API failed: {error}"
-    return events, f"The Odds API, {len(events)} events"
+        return [], f"The Odds API failed: {error}", None
+    quota = None if odds.usage is None else _quota(config, settings, odds.usage, calls=1)
+    return odds.events, f"The Odds API, {len(odds.events)} events", quota
 
 
 @app.command()

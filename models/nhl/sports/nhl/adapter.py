@@ -291,9 +291,11 @@ class NhlAdapter(SportAdapter):
         self.regulation_periods = config["score_model.regulation_periods"]
         self.empty_net_leads = tuple(config["score_model.empty_net_leads"])
         opening = dict(config["score_model.opening_params"])
-        self.opening_params = GameParams(**{**opening, "empty_net": tuple(opening["empty_net"])})
-        if len(self.opening_params.empty_net) != len(self.empty_net_leads):
-            raise ValueError("score_model.opening_params.empty_net needs one rate per empty_net_leads entry")
+        self.opening_params = GameParams(**{**opening, "empty_net": tuple(opening["empty_net"]),
+                                            "empty_net_twice": tuple(opening["empty_net_twice"])})
+        for name in ("empty_net", "empty_net_twice"):
+            if len(getattr(self.opening_params, name)) != len(self.empty_net_leads):
+                raise ValueError(f"score_model.opening_params.{name} needs one rate per empty_net_leads entry")
         store = (ratings_cache or RatingsCache()).store((
             self.ratings_config, self.prior_regression, tuple(sorted(self.predecessors.items())), self.opening,
             self.regulation_periods,

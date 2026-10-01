@@ -148,7 +148,7 @@ def test_without_inflation_the_bases_are_the_means() -> None:
 
 def test_shift_leads_by_hand() -> None:
     p = np.full((3, 3), 1 / 9)
-    shifted = shift_leads(p, {1: 0.5})
+    shifted = shift_leads(p, {1: (0.5,)})
     # 1-0 and 0-1 give half their mass to 2-0 and 0-2; 2-1 and 1-2 are already at the last row/column.
     expected = np.full((3, 3), 1 / 9)
     expected[1, 0] -= 1 / 18
@@ -162,6 +162,30 @@ def test_shift_leads_by_hand() -> None:
 def test_shift_leads_does_not_cascade() -> None:
     p = np.zeros((5, 5))
     p[1, 0] = 1.0
-    shifted = shift_leads(p, {1: 1.0, 2: 1.0})  # a 1-goal lead becomes 2, and stops there
+    shifted = shift_leads(p, {1: (1.0,), 2: (1.0,)})  # a 1-goal lead becomes 2, and stops there
     assert shifted[2, 0] == pytest.approx(1.0)
     assert shifted[3, 0] == 0.0
+
+
+def test_a_lead_can_grow_by_two() -> None:
+    p = np.zeros((6, 6))
+    p[1, 0] = p[2, 4] = 0.5  # home leads 1-0; away leads 4-2
+    shifted = shift_leads(p, {1: (0.5, 0.25), 2: (0.2, 0.1)})
+    assert (shifted[1, 0], shifted[2, 0], shifted[3, 0]) == pytest.approx((0.125, 0.25, 0.125))
+    assert (shifted[2, 4], shifted[2, 5]) == pytest.approx((0.35, 0.15))  # 4-2 to 5-2 and 6-2: both "5 or more"
+    assert shifted.sum() == pytest.approx(1.0)
+
+
+def test_a_level_score_goes_to_home_or_away() -> None:
+    p = np.zeros((4, 4))
+    p[1, 1] = 1.0
+    shifted = shift_leads(p, {0: (0.3, 0.1)}, level_home=0.75)
+    assert shifted[1, 1] == pytest.approx(0.6)
+    assert (shifted[2, 1], shifted[3, 1]) == pytest.approx((0.225, 0.075))  # home wins 2-1, 3-1
+    assert (shifted[1, 2], shifted[1, 3]) == pytest.approx((0.075, 0.025))
+
+
+@pytest.mark.parametrize("shares", [(0.7, 0.4), (-0.1,)])
+def test_shift_shares_must_be_probabilities(shares: tuple[float, ...]) -> None:
+    with pytest.raises(ValueError, match="shares"):
+        shift_leads(np.full((3, 3), 1 / 9), {1: shares})

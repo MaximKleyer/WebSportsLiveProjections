@@ -21,7 +21,7 @@ using it would be the backtest's leak.
 
 import sqlite3
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
@@ -77,6 +77,7 @@ class Pulled:
     odds: str  # what happened with live odds
     closing_marked: int
     settled: int
+    odds_quota: odds_api.QuotaStatus | None = None  # the Odds API credits spent and left, if it was asked
 
 
 @dataclass(frozen=True)
@@ -128,6 +129,7 @@ def run(
     api: nhl_ingest.NhlApi | None = None,
     odds_events: Sequence[dict[str, Any]] | None = None,
     odds_note: str = "none fetched",
+    odds_quota: odds_api.QuotaStatus | None = None,
     starters_csv: Path | None = None,
     lines_csv: Path | None = None,
     season_odds: bool = True,
@@ -135,10 +137,12 @@ def run(
     """The whole day's run. `api` None is offline: the database as it is, plus the CSVs.
 
     `clock` tells the time. The predictions are made as of its reading once the pull is over, and
-    after the last goalie list fetched, so that they see it.
+    after the last goalie list fetched, so that they see it. `odds_quota` is the Odds API account's
+    standing after the request that fetched `odds_events`, for the report.
     """
     version = model_version(config)
     pulled, fetched, names = _pull(conn, config, day, clock, api, odds_events, odds_note, starters_csv, lines_csv)
+    pulled = replace(pulled, odds_quota=odds_quota)
     now = clock() if fetched is None else max(clock(), db.format_ts(db.parse_ts(fetched) + timedelta(seconds=1)))
     adapter = NhlAdapter(conn, config)
     games = _predict(conn, config, adapter, day, now, version)
@@ -318,7 +322,8 @@ def report_markdown(result: DailyRun) -> str:
                       f"the {season_label(pulled.season)} schedule and results from the NHL")
         + f"; {pulled.new_results} games gained a result" + ("; xG brought up to date" if pulled.xg_rescored else "")
         + f". Starters: {pulled.starters} announcements imported. Lines: {pulled.quotes} quotes stored"
-        + f" (live odds: {pulled.odds}). {pulled.closing_marked} closing quotes marked, {pulled.settled} bets settled.",
+        + f" (live odds: {pulled.odds}). {pulled.closing_marked} closing quotes marked, {pulled.settled} bets settled."
+        + ("" if pulled.odds_quota is None else " " + _quota_sentence(pulled.odds_quota)),
     ]
     lines += ["", "## Games", ""]
     if predicted:
@@ -354,6 +359,12 @@ def report_markdown(result: DailyRun) -> str:
     if result.season is not None:
         lines += ["", "## Season odds", "", season_odds_markdown(result.season)]
     return "\n".join(lines) + "\n"
+
+
+def _quota_sentence(quota: odds_api.QuotaStatus) -> str:
+    usage = quota.usage
+    return (f"The Odds API: {quota.calls} call{'s' * (quota.calls != 1)} ({quota.credits} credits); {usage.used:,} of"
+            f" {usage.quota:,} credits used this quota month, {usage.remaining:,} left until {quota.reset.isoformat()}.")
 
 
 PROJECTION_NOTE = (

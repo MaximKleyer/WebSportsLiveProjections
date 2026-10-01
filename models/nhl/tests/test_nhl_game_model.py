@@ -76,6 +76,34 @@ def test_empty_net_rates_are_frequencies_by_lead() -> None:
     assert [empty_net_rate(records, lead) for lead in LEADS] == pytest.approx([0.5, 2 / 3, 0.0])
 
 
+def test_second_empty_net_goals_and_level_scores_are_counted() -> None:
+    records = [
+        record(3, 2, en=(2, 0)), record(2, 3, en=(0, 1)), record(4, 3),  # one-goal leads: 2, 1 and 0 empty-netters
+        record(2, 2, en=(1, 0)), record(1, 1, en=(0, 2)), record(2, 2, end="OT"), record(0, 0, end="SO"),
+    ]
+    assert [empty_net_rate(records, 1, at_least=k) for k in (1, 2)] == pytest.approx([2 / 3, 1 / 3])
+    assert [empty_net_rate(records, 0, at_least=k) for k in (1, 2)] == pytest.approx([0.5, 0.25])  # either team
+    games = simulate(2000, rho=0.0) + records
+    params = fit_game_params(games, (0, 1))
+    assert params.empty_net == pytest.approx(tuple(empty_net_rate(games, lead) for lead in (0, 1)))
+    assert params.empty_net_twice == pytest.approx(tuple(empty_net_rate(games, lead, at_least=2) for lead in (0, 1)))
+    assert 0 < params.empty_net_twice[1] < params.empty_net[1]
+
+
+def test_empty_net_goals_add_goals_but_never_change_the_winner() -> None:
+    leads = (0, 1, 2, 3, 4)
+    none = replace(PARAMS, empty_net=(0.0,) * 5, empty_net_twice=(0.0,) * 5)
+    some = replace(PARAMS, empty_net=(0.04, 0.47, 0.67, 0.32, 0.05), empty_net_twice=(0.01, 0.08, 0.02, 0.0, 0.0))
+    for playoff in (False, True):
+        base = score_distribution(3.1, 2.7, none, playoff=playoff, max_goals=10, empty_net_leads=leads)
+        with_en = score_distribution(3.1, 2.7, some, playoff=playoff, max_goals=10, empty_net_leads=leads)
+        assert derived.p_home_win(with_en) == pytest.approx(derived.p_home_win(base), abs=1e-12)
+        assert derived.p_regulation_tie(with_en) == pytest.approx(derived.p_regulation_tie(base) * 0.96)
+        # Every lead (and level score) adds its expected empty-net goals, once + twice; a level
+        # score's goal replaces the overtime goal it would have got, so it adds only the second.
+        assert derived.expected_total(with_en) > derived.expected_total(base) + 0.3
+
+
 def test_overtime_and_shootout_rates() -> None:
     params = fit_game_params(simulate(6000, rho=0.0), LEADS)
     assert params.ot_slope > 0  # the stronger team wins overtime more often

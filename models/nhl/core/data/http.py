@@ -114,12 +114,17 @@ class CachedJsonClient:
             payload = json.loads(cached)
             if reuse(payload):
                 return payload
-        body = self._fetch(url, params)
-        payload = json.loads(body)  # only valid JSON reaches the cache
-        self.cache.write(url, params, body)
+        payload, _ = self.fetch_json(url, params)
         return payload
 
-    def _fetch(self, url: str, params: Params | None) -> bytes:
+    def fetch_json(self, url: str, params: Params | None = None) -> tuple[Any, httpx.Headers]:
+        """GET JSON afresh, never from the cache but into it, with the response's headers."""
+        response = self._fetch(url, params)
+        payload = json.loads(response.content)  # only valid JSON reaches the cache
+        self.cache.write(url, params, response.content)
+        return payload, response.headers
+
+    def _fetch(self, url: str, params: Params | None) -> httpx.Response:
         for attempt in itertools.count():
             self._throttle()
             try:
@@ -133,7 +138,7 @@ class CachedJsonClient:
                 self._sleep(self._retry_after(response) or self._backoff(attempt))
                 continue
             response.raise_for_status()
-            return response.content
+            return response
         raise AssertionError("unreachable")
 
     def _backoff(self, attempt: int) -> float:

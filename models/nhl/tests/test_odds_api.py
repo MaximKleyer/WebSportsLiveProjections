@@ -5,6 +5,7 @@ they are written for the test, not recorded, since no API key was available to r
 """
 
 import sqlite3
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -119,8 +120,8 @@ def test_fetch_asks_for_american_odds_on_the_configured_markets(tmp_path: Path) 
         return httpx.Response(200, json=[EVENT])
 
     with client(tmp_path, handler) as http:
-        assert odds_api.fetch(http, SETTINGS, "secret-key") == [EVENT]
-        assert odds_api.fetch(http, SETTINGS, "secret-key") == [EVENT]
+        assert odds_api.fetch(http, SETTINGS, "secret-key").events == [EVENT]
+        assert odds_api.fetch(http, SETTINGS, "secret-key").events == [EVENT]
     assert len(requests) == 2  # odds are never served from the cache
     params = dict(requests[0].url.params)
     assert requests[0].url.path == "/v4/sports/icehockey_nhl/odds"
@@ -129,11 +130,58 @@ def test_fetch_asks_for_american_odds_on_the_configured_markets(tmp_path: Path) 
     assert not any("secret-key" in path.name for path in tmp_path.rglob("*"))
 
 
+@pytest.mark.parametrize("check", [False, True])
 @pytest.mark.parametrize("status", [401, 429])
-def test_errors_never_show_the_key(tmp_path: Path, status: int) -> None:
+def test_errors_never_show_the_key(tmp_path: Path, status: int, check: bool) -> None:
     with client(tmp_path, lambda request: httpx.Response(status)) as http:
         with pytest.raises(odds_api.OddsApiError) as caught:
-            odds_api.fetch(http, SETTINGS, "secret-key")
+            (odds_api.check_usage if check else odds_api.fetch)(http, SETTINGS, "secret-key")
     assert str(status) in str(caught.value)
     assert "secret-key" not in str(caught.value)
     assert caught.value.__cause__ is None and caught.value.__suppress_context__
+
+
+USAGE_HEADERS = {"x-requests-used": "48", "x-requests-remaining": "452", "x-requests-last": "3"}
+
+
+def test_each_response_reports_the_account_s_usage(tmp_path: Path) -> None:
+    with client(tmp_path, lambda request: httpx.Response(200, json=[EVENT], headers=USAGE_HEADERS)) as http:
+        usage = odds_api.fetch(http, SETTINGS, "secret-key").usage
+    assert usage == odds_api.Usage(used=48, remaining=452, last=3) and usage.quota == 500
+    assert odds_api.call_cost(SETTINGS) == 3  # three markets in one region
+    assert odds_api.usage({}) is None and odds_api.usage({"x-requests-used": "1", "x-requests-remaining": "x"}) is None
+
+
+def test_the_usage_check_reads_the_free_sports_list(tmp_path: Path) -> None:
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, json=[], headers={**USAGE_HEADERS, "x-requests-last": "0"})
+
+    with client(tmp_path, handler) as http:
+        assert odds_api.check_usage(http, SETTINGS, "secret-key") == odds_api.Usage(48, 452, 0)
+    assert requests[0].url.path == "/v4/sports" and dict(requests[0].url.params) == {"apiKey": "secret-key"}
+    with client(tmp_path, lambda request: httpx.Response(200, json=[])) as http:
+        with pytest.raises(odds_api.OddsApiError, match="usage"):
+            odds_api.check_usage(http, SETTINGS, "secret-key")
+
+
+@pytest.mark.parametrize(("today", "reset_day", "month"), [
+    (date(2026, 10, 1), 1, (date(2026, 10, 1), date(2026, 11, 1))),
+    (date(2026, 10, 15), 20, (date(2026, 9, 20), date(2026, 10, 20))),
+    (date(2026, 12, 25), 15, (date(2026, 12, 15), date(2027, 1, 15))),
+    (date(2027, 1, 5), 10, (date(2026, 12, 10), date(2027, 1, 10))),
+    (date(2027, 2, 10), 31, (date(2027, 1, 31), date(2027, 2, 28))),  # a short month resets on its last day
+    (date(2027, 3, 1), 31, (date(2027, 2, 28), date(2027, 3, 31))),
+])
+def test_the_quota_month(today: date, reset_day: int, month: tuple[date, date]) -> None:
+    assert odds_api.quota_month(today, reset_day) == month
+
+
+def test_quota_status_counts_calls_left_and_days_left() -> None:
+    status = odds_api.quota_status(odds_api.Usage(48, 452, 3), SETTINGS, 1, date(2026, 10, 1), calls=1)
+    assert (status.calls, status.credits, status.call_cost) == (1, 3, 3)
+    assert (status.calls_left, status.days_left, status.reset) == (150, 31, date(2026, 11, 1))
+    with pytest.raises(ValueError, match="quota_reset_day"):
+        odds_api.quota_month(date(2026, 10, 1), 0)

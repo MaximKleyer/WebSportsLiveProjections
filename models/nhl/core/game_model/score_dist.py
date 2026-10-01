@@ -4,7 +4,7 @@ Every market probability is derived from a ScoreDist in derived.py.
 """
 
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -184,22 +184,35 @@ def tie_terms(base_home: ArrayLike, base_away: ArrayLike, correlation: float) ->
     return tie, i1e(2 * root) * scale * root + shared * tie
 
 
-def shift_leads(p: np.ndarray, shifts: Mapping[int, float]) -> np.ndarray:
-    """Move `shifts[m]` of each m-goal lead's probability to the (m + 1)-goal lead.
+def shift_leads(p: np.ndarray, shifts: Mapping[int, Sequence[float]], level_home: float = 0.5) -> np.ndarray:
+    """Move each m-goal lead's probability further: `shifts[m][k - 1]` of it to the (m + k)-goal lead.
 
-    The leader scores into an empty net. Amounts come from the input matrix, so a shifted lead is
-    not shifted again; a leader already at the last row or column stays put.
+    The leader scores k goals into an empty net. A level score (m = 0) has no leader: what moves
+    goes to the home team with probability `level_home`, to the away team otherwise. Amounts come
+    from the input matrix, so a shifted lead is not shifted again. A lead pushed past the last row
+    or column (which holds "max_goals or more") lands on it; a leader already there stays put.
     """
-    out = p.copy()
+    out = np.array(p, dtype=float)
     last = p.shape[0] - 1
-    for lead, share in shifts.items():
+    for lead, shares in shifts.items():
+        if lead < 0 or min(shares, default=0.0) < 0 or sum(shares) > 1 + SUM_TOLERANCE:
+            raise ValueError(f"lead {lead}: shares {tuple(shares)} must be non-negative and sum to at most 1")
         for low in range(last + 1 - lead):
             high = low + lead
-            if high < last:
+            if high == last:
+                continue
+            for goals, share in enumerate(shares, start=1):
+                to = min(high + goals, last)
+                if lead == 0:
+                    moved = share * p[low, low]
+                    out[low, low] -= moved
+                    out[to, low] += level_home * moved
+                    out[low, to] += (1 - level_home) * moved
+                    continue
                 moved = share * p[high, low]  # home leads
                 out[high, low] -= moved
-                out[high + 1, low] += moved
+                out[to, low] += moved
                 moved = share * p[low, high]  # away leads
                 out[low, high] -= moved
-                out[low, high + 1] += moved
+                out[low, to] += moved
     return out

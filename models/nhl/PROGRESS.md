@@ -4,7 +4,8 @@ Read this after `CLAUDE.md` (the build spec). It records where the build stands,
 machine ready, and what anyone changing it needs to know that the code does not say.
 Update it with every change of substance.
 
-Last updated: 2026-10-01, after the terminal output rework (tables and colours for every command).
+Last updated: 2026-10-01: the totals fix (empty-net goals), The Odds API usage indicator, and the
+plan for backtesting bets on past seasons (Next, below).
 
 ## Status
 
@@ -20,7 +21,7 @@ Last updated: 2026-10-01, after the terminal output rework (tables and colours f
 | 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
 | 8 | Daily pipeline | done | `phase-8` | `nhl daily` pulls games, goalie lists, starters and lines, predicts the day's games, flags bets and writes `outputs/daily/`; run live for 2026-09-30, and end to end offline by test |
 
-626 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
+647 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -42,7 +43,8 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl report` | scores the model against four baselines (starters unknown, ratings only, goals only, always home), writes `outputs/backtest_report.md` and `outputs/backtest_calibration.svg` | seconds if the four backtests are stored, else about 2 min |
 | `uv run nhl model-version` | prints the git short hash plus config digest | instant |
 | `uv run nhl lines import FILE` | market lines from a CSV with the `market_lines` columns; marks closing lines of started games | seconds |
-| `uv run nhl lines fetch` | current odds from The Odds API; needs `ODDS_API_KEY` in the environment | seconds |
+| `uv run nhl lines fetch` | current odds from The Odds API; needs `ODDS_API_KEY` in the environment; prints the credits used and left | seconds |
+| `uv run nhl lines usage` | The Odds API credits used and left this quota month, and the calls a day that leaves; costs no credit | seconds |
 | `uv run nhl bets --date D` | flags bets on D's games: stored predictions against the lines known when they were made | seconds |
 | `uv run nhl settle` | grades bets on finished games, records closing prices and CLV, prints profit and mean CLV | seconds |
 | `uv run nhl simulate [--date D]` | season and playoff odds: plays the season out 10,000 times from D (default today); prints each team's projected record and points; writes `outputs/season_sim.md` and `.csv` | about 80 s for 2026-27 |
@@ -200,6 +202,56 @@ scores 0.6671 against 0.6671 with the recent mix (ECE 1.96% against 1.85%). The 
 back-to-back rate is about 0.1: the goalie who started a back-to-back's first game started the
 second 9.5% of the time in 2021-26.
 
+**Totals fix (2026-10-01).** Splitting the totals bias into its parts on the stored backtest
+showed regulation goals unbiased (+0.006 a game) and overtime close (+0.007): it was empty-net
+goals, predicted 0.310 a game against 0.369. The model had only one empty-net goal a game, only
+at leads 1-3, and none in games level in other goals. Now it adds one or two at leads 0-4 (see
+the decision under Ratings and game model). Same games, same walk-forward:
+
+| | Before | After | Observed |
+|---|---:|---:|---:|
+| Totals bias (goals a game) | -0.044 | -0.010 | |
+| Over 5.5 (ECE) | 55.6% (1.60%) | 55.8% (1.34%) | 57.0% |
+| Over 6.5 (ECE) | 44.1% (2.09%) | 45.0% (1.70%) | 45.7% |
+| Overtime (ECE) | 23.1% (0.99%) | 22.2% (0.91%) | 22.4% |
+| Win log loss, Brier, ECE | 0.6671, 0.2374, 1.41% | the same, to the digit | |
+
+Totals MAE went from 1.841 to 1.842: a mean nearer the truth costs MAE when totals skew high.
+The -1.5 puck lines got 0.2 points dearer, where they were already high (see Open items).
+
+## Next: backtest the betting on past seasons (historical odds)
+
+The spec's last target, positive CLV on flagged bets, is unmeasured: no lines exist for past
+games. The stored walk-forward predictions can be bet against historical lines to measure ROI
+and CLV over 2022-23 to 2025-26 now, instead of waiting a season. What exists: the CSV importer
+(`nhl lines import`, the `market_lines` columns), `nhl bets --date D` (flags bets on stored
+predictions against the lines known when they were made, through `Snapshot.read_known`),
+`nhl settle` (grades bets, marks closing lines, records CLV), and a parser of The Odds API's
+event list (`odds_api.market_lines`).
+
+Data. The Odds API's historical endpoint, `/v4/historical/sports/icehockey_nhl/odds?date=...`,
+returns the same event list (in `data`, with the snapshot's `timestamp`), so the parser works
+as it is. It is on paid plans only, costs 10 credits per market per region a request (30 for
+our three), and has snapshots back to June 2020, every 5 minutes since September 2022. Any other
+archive works too once converted to the `market_lines` CSV, with game ids from `games` and an
+honest `snapshot_ts` for each quote (when it was the price, not when it was downloaded).
+
+To build (about 1,000-1,100 snapshots a season):
+1. `nhl lines history --season S`: for each game day, a snapshot at the predictions' as-of time
+   (`backtest.as_of_lead_minutes` before the day's first puck drop), the lines the bets are
+   priced on; and one just before each distinct puck drop, the closing lines for CLV. Store
+   through `market_lines.store` and `mark_closing`. Print the credits it will spend and ask
+   first: all four seasons are about 129,000 credits for three markets, 43,000 for the
+   moneyline alone.
+2. `nhl bets --season S` (or a date range): flag bets on every game day of a season.
+3. `nhl settle`, then a betting section in the report: ROI and mean CLV by market, by edge
+   bucket and by season, with the number of bets.
+4. Run it twice: with the model's stored predictions and with "starters unknown"
+   (`goalie.use_actual_starters: false` in a copy of the config, so `model_version` picks that
+   stored run). The model's own backtest knows the starter at puck drop, a mild leak that
+   could flatter its edges; the starters-unknown run is the honest one. Its stored version must
+   exist: run `nhl report` from the commit first.
+
 ## Decisions the spec does not spell out
 
 **Data and time**
@@ -230,8 +282,16 @@ second 9.5% of the time in 2021-26.
 - The preseason prior enters as 20 pseudo-games per team that decay like real games.
   `ratings.predecessors` carries ratings across team-id changes: Arizona 53, Utah HC 59,
   Utah Mammoth 68.
-- The empty-net adjustment extends leads of 1, 2 and 3 goals, not just 1 as the spec says: 51% of
-  empty-net goals come at 2- and 3-goal leads, and leaving them out shorts every expected total.
+- The empty-net adjustment extends leads of 0 to 4 goals in other goals, by one empty-net goal or
+  two, not just 1 -> 2 as the spec says (since 2026-10-01; before, one goal at leads 1-3). In
+  2021-26 a leader extended 2- and 3-goal leads 67% and 32% of the time, an extended 1-goal lead
+  averaged 1.17 empty-net goals, and 4% of games level in other goals were decided in regulation
+  by an empty-netter: one goal at leads 1-3 reached 88% of the empty-net goals, the new shift
+  reaches 99.8%. A level score's empty-net goals go to the home team with its overtime chance, so
+  the moneyline is exactly what it was without them (`score_distribution`, tested): only totals,
+  margins and overtime move. The rates are plain frequencies over all earlier seasons; weighting
+  recent seasons or updating them within a season changed the bias by under 0.002 a game in a
+  check on 2022-26, so neither is in.
 - Game-model parameters for a season (score correlation, tie inflation, empty-net rates,
   overtime logistic, shootout rate) are fit on all earlier seasons, using the means predicted
   for those games on their own game days. The first season uses neutral values from config.
@@ -356,6 +416,16 @@ second 9.5% of the time in 2021-26.
   team names (compared without accents, case or punctuation) and a start within
   `odds_api.match_window_minutes`. Its test uses events written in the documented v4 format,
   not a recorded response: there was no key to record one with.
+- Usage (2026-10-01): every response reports the account's credits (x-requests-used,
+  -remaining, -last). `nhl daily` and `nhl lines fetch` print the calls the run made and what
+  they cost, where the account stands in its quota month, and how many more odds requests that
+  leaves a day until the reset: green while at least one a day is left, yellow below that, red
+  when none is; the daily report says it in a sentence. `nhl lines usage` reads it from the
+  sports list, which costs nothing. An odds request costs one credit per market per region (3
+  as configured); the free plan has 500 a month. The API does not say when the quota resets, so
+  `odds_api.quota_reset_day` (the 1st) does.
+- The key belongs in the environment only (`setx ODDS_API_KEY "..."` on Windows, then a new
+  terminal). `API_KEY_VARIABLE` in `core/betting/odds_api.py` is the variable's name, not the key.
 
 **Standings and playoff format (Phase 7)**
 - Sources are cited in `sports/nhl/tiebreakers.py`: NHL.com's tie-breaking procedure and playoff
@@ -518,13 +588,16 @@ second 9.5% of the time in 2021-26.
   selecting on the test set.
 
 **Left open by Phase 6**
-- No market lines exist for past games, so neither CLV nor ROI has been measured. The CSV
-  importer takes historical odds in the `market_lines` format; with them, `nhl bets` over past
-  dates and `nhl settle` would give both from the stored backtest predictions.
-- Totals run 0.044 goals low. Empty-net goals are 0.026 of it: they rose from 0.33 a game in
-  2022-23 to about 0.40 in 2024-26, and their rates are plain frequencies over all earlier
-  seasons. Weighting recent seasons more, or fitting the rates as-of within the season, are the
-  options.
+- No market lines exist for past games, so neither CLV nor ROI has been measured: see "Next:
+  backtest the betting on past seasons" below.
+- Totals ran 0.044 goals low; fixed on 2026-10-01 to 0.010 (see the empty-net decision under
+  Ratings and game model, and Results). What is left swings by season with the empty-net rates
+  (+0.10 in 2023-24, -0.10 in 2025-26 with the fix), which rose in 2024-25.
+- The puck line is priced high: home -1.5 at 34.2% against 32.5% observed, away -1.5 at 28.2%
+  against 27.3% (ECE 1.75% and 1.45%, noise floor about 1.6%). Empty-net goals are not the cause
+  (they move a 1-goal lead to 2 exactly as often as games show). The regulation score
+  distribution likely has too few one-goal margins; a one-goal inflation like the tie inflation
+  is the obvious candidate. It matters before betting puck lines.
 
 **Left open by Phase 7**
 - A past season's schedule is its final one: games postponed during it (many in 2021-22) sit at
