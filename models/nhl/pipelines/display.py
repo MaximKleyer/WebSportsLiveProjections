@@ -493,8 +493,9 @@ def simulate_view(result: season_run.SeasonRun, outputs: Path) -> Group:
     team_width = max(_team(abbrev, name).cell_len for abbrev, name in zip(table["abbrev"], table["name"]))
     tables = [_odds_table(conference, rows, result.simulation.rounds, team_width)
               for conference, rows in table.groupby("conference")]
-    note = Text("Projected: mean points, and the 10th to 90th percentile. Playoffs: the chance of making them;"
-                " Division: of winning the division; Cup: of winning the Stanley Cup.", style=DIM)
+    note = Text("Proj. record: the mean final record in whole games. Proj. pts: the mean final points, and"
+                " the 10th to 90th percentile. Playoffs: the chance of making them; Division: of winning the"
+                " division; Cup: of winning the Stanley Cup.", style=DIM)
     return _spaced(header, *tables, note, _written(outputs, "season_sim.md", "season_sim.csv"))
 
 
@@ -502,15 +503,17 @@ def _odds_table(conference: str, rows: pd.DataFrame, rounds: int, team_width: in
     table = _table(f"{conference} Conference")
     table.add_column("", justify="right", style=DIM, no_wrap=True, min_width=2)
     table.add_column("Team", no_wrap=True, min_width=team_width)
-    for name, width in (("GP", 2), ("Record", 8), ("Pts", 3), ("Projected", 9), ("10-90%", 7), ("Playoffs", 8),
-                        ("Division", 8), ("Cup", 6)):
-        table.add_column(name, justify="right", no_wrap=True, min_width=width)
+    for name, width in (("GP", 2), ("Record", 8), ("Pts", 3), ("Proj. record", 12), ("Proj. pts", 9), ("10-90%", 7),
+                        ("Playoffs", 8), ("Division", 8), ("Cup", 6)):
+        table.add_column(name, justify="right", no_wrap=True, min_width=width,
+                         style="bold" if name in ("Proj. record", "Proj. pts") else None)
     for place, row in enumerate(rows.to_dict("records"), start=1):
         table.add_row(
             str(place), _team(row["abbrev"], row["name"]), str(row["games_played"]),
-            f"{row['wins']}-{row['losses']}-{row['ot_losses']}", str(row["points"]), f"{row['points_mean']:.1f}",
-            f"{row['points_p10']:.0f}-{row['points_p90']:.0f}", _odds(row["playoffs"]), _odds(row[DIVISION_TITLE]),
-            _odds(row[f"series_{rounds}"]),
+            f"{row['wins']}-{row['losses']}-{row['ot_losses']}", str(row["points"]),
+            season_run.projected_record(row["wins_mean"], row["losses_mean"], row["ot_losses_mean"]),
+            f"{row['points_mean']:.1f}", f"{row['points_p10']:.0f}-{row['points_p90']:.0f}", _odds(row["playoffs"]),
+            _odds(row[DIVISION_TITLE]), _odds(row[f"series_{rounds}"]),
         )
     return table
 

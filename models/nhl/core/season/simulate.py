@@ -116,8 +116,9 @@ class Simulation:
     uncertainty_scale: float  # the posterior's spread was multiplied by this
 
     def summary(self) -> pd.DataFrame:
-        """Per team: where it stands, its projected points and its odds of every title and round."""
-        points = self.final.points
+        """Per team: where it stands, its projected record and points, and its odds of every title and round."""
+        final = self.final
+        points = final.points
         low, high = np.percentile(points, [10, 90], axis=0)
         table = pd.DataFrame({
             "team_id": self.league.teams,
@@ -128,6 +129,9 @@ class Simulation:
             "losses": self.current.losses,
             "ot_losses": self.current.ot_losses,
             "points": self.current.points,
+            "wins_mean": final.wins.mean(axis=0),
+            "losses_mean": final.losses.mean(axis=0),
+            "ot_losses_mean": final.ot_losses.mean(axis=0),
             "points_mean": points.mean(axis=0),
             "points_p10": low,
             "points_p90": high,

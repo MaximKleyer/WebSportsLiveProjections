@@ -284,21 +284,23 @@ def report_markdown(result: SeasonRun) -> str:
         f" {result.snapshot.as_of}, the rest are played out by the game model, then the playoffs.",
         f"Each simulated season draws every team's rating once from the ratings' posterior, {spread}.",
         "",
-        "Projected points are the mean and the 10th to 90th percentile. Playoff columns are the"
-        " chance of reaching at least that round; Division is the chance of winning it.",
+        "The projected record is the mean final record in whole games: wins and overtime losses rounded,"
+        " losses the rest of the schedule. Projected points are the mean, and the 10th to 90th percentile."
+        " Playoff columns are the chance of reaching at least that round; Division is the chance of winning it.",
     ]
     for conference in sorted(table["conference"].unique()):
         lines += ["", f"## {conference} Conference"]
         for division in sorted(table.loc[table["conference"] == conference, "division"].unique()):
             rows = table[table["division"] == division].sort_values(["points_mean", "points"], ascending=False)
             lines += ["", f"### {division}", "",
-                      "| Team | GP | W-L-OTL | Pts | Projected | 10-90% | Playoffs | Division | "
+                      "| Team | GP | W-L-OTL | Pts | Projected W-L-OTL | Projected pts | 10-90% | Playoffs | Division | "
                       + " | ".join(ROUND_NAMES) + " |",
-                      "|---|---:|---|---:|---:|---|---:|---:|" + "---:|" * len(ROUND_NAMES)]
+                      "|---|---:|---|---:|---|---:|---|---:|---:|" + "---:|" * len(ROUND_NAMES)]
             for row in rows.itertuples(index=False):
                 rounds = [_percent(getattr(row, f"series_{k}")) for k in range(1, len(ROUND_NAMES) + 1)]
                 lines.append(
                     f"| {row.abbrev} | {row.games_played} | {row.wins}-{row.losses}-{row.ot_losses} | {row.points}"
+                    f" | {projected_record(row.wins_mean, row.losses_mean, row.ot_losses_mean)}"
                     f" | {row.points_mean:.1f} | {row.points_p10:.0f}-{row.points_p90:.0f}"
                     f" | {_percent(row.playoffs)} | {_percent(getattr(row, DIVISION_TITLE))} | {' | '.join(rounds)} |"
                 )
@@ -306,6 +308,14 @@ def report_markdown(result: SeasonRun) -> str:
     lines += ["", "Presidents' Trophy (best record): "
               + ", ".join(f"{row.abbrev} {_percent(getattr(row, PRESIDENTS_TROPHY))}" for row in best.itertuples()), ""]
     return "\n".join(lines)
+
+
+def projected_record(wins: float, losses: float, ot_losses: float) -> str:
+    """A mean final record in whole games, W-L-OTL. Wins and overtime losses are rounded and losses
+    take the rest of the schedule, so it adds up to the season's games and its points come within
+    1.5 of the mean points (rounding each of the three would not add up)."""
+    games, won, lost_late = round(wins + losses + ot_losses), round(wins), round(ot_losses)
+    return f"{won}-{games - won - lost_late}-{lost_late}"
 
 
 def _percent(p: float) -> str:

@@ -20,7 +20,7 @@ Last updated: 2026-10-01, after the terminal output rework (tables and colours f
 | 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
 | 8 | Daily pipeline | done | `phase-8` | `nhl daily` pulls games, goalie lists, starters and lines, predicts the day's games, flags bets and writes `outputs/daily/`; run live for 2026-09-30, and end to end offline by test |
 
-622 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
+626 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -45,7 +45,7 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl lines fetch` | current odds from The Odds API; needs `ODDS_API_KEY` in the environment | seconds |
 | `uv run nhl bets --date D` | flags bets on D's games: stored predictions against the lines known when they were made | seconds |
 | `uv run nhl settle` | grades bets on finished games, records closing prices and CLV, prints profit and mean CLV | seconds |
-| `uv run nhl simulate [--date D]` | season and playoff odds: plays the season out 10,000 times from D (default today); writes `outputs/season_sim.md` and `.csv` | about 80 s for 2026-27 |
+| `uv run nhl simulate [--date D]` | season and playoff odds: plays the season out 10,000 times from D (default today); prints each team's projected record and points; writes `outputs/season_sim.md` and `.csv` | about 80 s for 2026-27 |
 | `uv run nhl simulate --backtest` | the simulation walk-forward on every complete season: fixed ratings, the posterior, the fitted scale; writes `outputs/season_sim_backtest.md` | about 5 min |
 | `uv run nhl standings [--date D]` | standings from results, ranked by the NHL tiebreakers | seconds |
 | `uv run nhl daily [--date D]` | the day's pipeline: pulls the season's games and results (then xG), each team's goalies and live odds, predicts D's games not yet started, flags bets, settles finished ones, writes `outputs/daily/D.md` and CSVs; `--starters F` and `--lines F` import CSVs first, `--offline` skips the network; D defaults to the next game day | about 80 s |
@@ -414,6 +414,11 @@ second 9.5% of the time in 2021-26.
   not depend on how many are simulated, and a rerun gives the same odds.
 - Titles reported: each division, the best record in each conference and in the league
   (Presidents' Trophy), and each playoff round.
+- The projected record (2026-10-01) is the mean final W, L and OTL in whole games: wins and
+  overtime losses rounded, losses the rest of the schedule, so it adds up to the season's games
+  and its points come within 1.5 of the mean points. Rounding each of the three need not add
+  up (46.6-28.6-8.8 would be 47-29-9, 85 games). The means are in `season_sim.csv`
+  (`wins_mean`, `losses_mean`, `ot_losses_mean`).
 - `scipy.stats.poisson.pmf` was the bulk of building a score distribution; `score_dist` now calls
   the same formula directly (bit-identical, 14 times faster).
 

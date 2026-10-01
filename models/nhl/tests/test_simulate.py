@@ -165,6 +165,13 @@ def test_simulated_standings_total_the_right_points(season_run: sim.Simulation) 
     assert 0.18 < final.ot_losses.sum(axis=1).mean() / games < 0.30  # about as many ties as the model's
 
 
+def test_the_projected_record_covers_the_schedule_and_gives_the_points(season_run: sim.Simulation) -> None:
+    table = season_run.summary()
+    assert (table["wins_mean"] + table["losses_mean"] + table["ot_losses_mean"]).to_numpy() == pytest.approx(38)
+    projected = 2 * table["wins_mean"] + table["ot_losses_mean"]  # RULES: 2 points a win, 1 an overtime loss
+    assert projected.to_numpy() == pytest.approx(table["points_mean"].to_numpy())
+
+
 def test_every_season_seeds_sixteen_clubs_and_crowns_one(season_run: sim.Simulation) -> None:
     made = season_run.series_won >= 0
     assert (made.sum(axis=1) == 16).all()

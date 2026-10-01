@@ -85,12 +85,25 @@ def test_simulate_writes_the_odds(seeded: tuple[Path, list[str]], tmp_path: Path
     assert result.exit_code == 0, result.output
     assert "2024-25 season odds from" in result.output and "200 simulated seasons" in result.output
     assert "128 of 240 games played" in result.output and "rating spread x1.00" in result.output
-    assert "Eastern Conference" in result.output and re.search(r"^ 1\s+T\d\d\s+Team \d+\s", result.output, re.MULTILINE)
+    assert "Eastern Conference" in result.output and "Proj. record" in result.output
+    # The leader's row: GP, record and points now, then its projected record over all 30 games.
+    leader = re.search(r"^ 1\s+T\d\d\s+Team \d+\s+\d+\s+\d+-\d+-\d+\s+\d+\s+(\d+)-(\d+)-(\d+)\s+\d+\.\d\s",
+                       result.output, re.MULTILINE)
+    assert leader and sum(int(games) for games in leader.groups()) == 30
     report = (tmp_path / "outputs" / "season_sim.md").read_text(encoding="utf-8")
     assert report.startswith("# Season simulation: 2024-25")
-    assert "### Metropolitan" in report and "| T05 |" in report
+    assert "### Metropolitan" in report and "| T05 |" in report and "| Projected W-L-OTL |" in report
     table = (tmp_path / "outputs" / "season_sim.csv").read_text(encoding="utf-8").splitlines()
     assert len(table) == 17 and table[0].startswith("abbrev,name,team_id")
+
+
+@pytest.mark.parametrize(("means", "record"), [
+    ((46.6, 28.7, 8.7), "47-28-9"),
+    ((46.6, 28.6, 8.8), "47-28-9"),  # each rounded alone: 47-29-9, 85 games
+    ((40.4, 32.2, 9.4), "40-33-9"),  # each rounded alone: 40-32-9, 81 games
+])
+def test_a_projected_record_adds_up_to_the_season(means: tuple[float, float, float], record: str) -> None:
+    assert season_run.projected_record(*means) == record
 
 
 def test_simulate_rejects_a_bad_date(seeded: tuple[Path, list[str]]) -> None:
