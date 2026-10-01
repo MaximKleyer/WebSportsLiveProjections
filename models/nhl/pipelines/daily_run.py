@@ -326,7 +326,8 @@ def report_markdown(result: DailyRun) -> str:
         lines += ["| " + " | ".join(header) + " |", "|" + "|".join("---" if i < 2 else "---:" for i in range(len(header))) + "|"]
         lines += ["| " + " | ".join(row) + " |" for row in rows]
         lines += ["", PROJECTION_NOTE, "", "Goalies (away / home):", ""]
-        lines += [f"- {game.away} @ {game.home}: {_goalies(game, result.goalie_names)}" for game in predicted]
+        lines += [f"- {game.away} @ {game.home}: {' / '.join(goalie_texts(game, result.goalie_names))}"
+                  for game in predicted]
     else:
         lines.append("No game left to predict on this date.")
     lines += ["", "## Bets", ""]
@@ -405,11 +406,11 @@ def projection_rows(result: DailyRun) -> tuple[list[str], list[list[str]]]:
     for game in predicted:
         projected = project(game, result)
         row = [
-            _eastern(game),
+            eastern_time(game),
             f"{game.away} @ {game.home}",
             f"{projected.away_goals:.1f}-{projected.home_goals:.1f}",
             f"{1 - projected.p_home:.1%} - {projected.p_home:.1%}",
-            f"{_fair(1 - projected.p_home)} / {_fair(projected.p_home)}",
+            f"{fair_odds(1 - projected.p_home)} / {fair_odds(projected.p_home)}",
             f"{projected.favourite} {projected.favourite_minus:.0%}",
             f"{projected.total:.2f}",
             *(f"{chance:.0%}" for _, chance in projected.overs),
@@ -421,45 +422,20 @@ def projection_rows(result: DailyRun) -> tuple[list[str], list[list[str]]]:
     return header, rows
 
 
-def summary_text(result: DailyRun) -> str:
-    """The run for a terminal: every predicted game's numbers, goalies and bets."""
-    predicted = [game for game in result.games if game.prediction is not None]
-    started = len(result.games) - len(predicted)
-    lines = [f"{result.day}: {len(predicted)} of {len(result.games)} games predicted as of {result.now}"
-             f" (model_version {result.model_version})" + (f"; {started} had started" if started else "")]
-    if not predicted:
-        return "\n".join(lines)
-    header, rows = projection_rows(result)
-    widths = [max(len(cell) for cell in column) for column in zip(header, *rows)]
-    for cells in (header, *rows):
-        lines.append("  ".join(cell.ljust(width) if i < 2 else cell.rjust(width)
-                               for i, (cell, width) in enumerate(zip(cells, widths))).rstrip())
-    lines += ["", "Goalies (away / home):"]
-    lines += [f"  {game.away} @ {game.home}: {_goalies(game, result.goalie_names)}" for game in predicted]
-    if result.flags.flagged:
-        lines += ["", "Bets:"]
-        for row in bets_table(result).itertuples(index=False):
-            line = "" if pd.isna(row.line) else f" {row.line:+g}" if row.market == markets.PUCK_LINE else f" {row.line:g}"
-            lines.append(f"  {row.game}: {row.market} {row.side}{line} {row.price:+d} at {row.book}, model"
-                         f" {row.model_probability:.1%} vs market {row.market_probability:.1%}, edge {row.edge:+.1%},"
-                         f" stake {row.stake:.4g}")
-    else:
-        lines += ["", "No bets flagged" + ("" if not result.flags.skipped else
-                                           ": " + "; ".join(sorted(set(result.flags.skipped.values()))))]
-    return "\n".join(lines)
-
-
-def _fair(probability: float) -> str:
+def fair_odds(probability: float) -> str:
     """A probability as American odds without a margin."""
     if not 0 < probability < 1:
         return "-"
     return f"{american_odds(1 / probability):+d}"
 
 
-def _goalies(game: DailyGame, names: dict[int, str]) -> str:
+def goalie_texts(game: DailyGame, names: dict[int, str]) -> tuple[str, str]:
+    """Who starts in goal for the away and the home team: the starter on record, or each likely
+    goalie's chance."""
     features = game.prediction.features
-    return " / ".join(_starters_text(features[f"{side}_starter_odds"], features[f"{side}_starter_source"], names)
-                      for side in ("away", "home"))
+    away, home = (_starters_text(features[f"{side}_starter_odds"], features[f"{side}_starter_source"], names)
+                  for side in ("away", "home"))
+    return away, home
 
 
 def season_odds_markdown(season: season_run.SeasonRun) -> str:
@@ -485,7 +461,8 @@ def _starters_text(odds: Sequence[tuple[int, float]], source: str | None, names:
     return ", ".join(f"{names.get(goalie, goalie)} {chance:.0%}" for goalie, chance in odds)
 
 
-def _eastern(game: DailyGame) -> str:
+def eastern_time(game: DailyGame) -> str:
+    """The game's start, US Eastern time (UTC if the venue's offset is unknown)."""
     if game.eastern_offset is None:
         return game.start_ts[11:16] + " UTC"
     moment = db.parse_ts(game.start_ts) + timedelta(minutes=game.eastern_offset)

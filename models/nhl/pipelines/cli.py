@@ -1,4 +1,4 @@
-"""The `nhl` command-line interface."""
+"""The `nhl` command-line interface. What it prints is laid out in pipelines.display."""
 
 import logging
 import sqlite3
@@ -10,13 +10,16 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from rich.highlighter import NullHighlighter
+from rich.logging import RichHandler
+from rich.text import Text
 
 from core.betting import lines as market_lines
 from core.betting import odds_api
 from core.config import PROJECT_ROOT, Config, load_config, model_version
 from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
-from pipelines import backtest_report, backtest_run, bets_run, daily_run, season_run
+from pipelines import backtest_report, backtest_run, bets_run, daily_run, display, season_run
 from sports.nhl import ingest as nhl_ingest
 from sports.nhl import starters as nhl_starters
 from sports.nhl import verify as nhl_verify
@@ -60,9 +63,7 @@ def migrate(ctx: typer.Context) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(db.connect(path)) as conn:
         applied = db.migrate(conn)
-    for migration in applied:
-        typer.echo(f"applied {migration.filename}")
-    typer.echo(f"database up to date: {path}")
+    display.console().print(display.migrate_view([migration.filename for migration in applied], path))
 
 
 @app.command("model-version")
@@ -76,6 +77,7 @@ def ingest(ctx: typer.Context, season: Seasons = None) -> None:
     """Load schedules, results, boxscores, play-by-play and goalies; raw JSON is cached."""
     config: Config = ctx.obj
     _log_progress()
+    out = display.console()
     failures = 0
     with _nhl_api(config) as api, closing(_migrated_db(config)) as conn:
         current = max(api.seasons())
@@ -89,14 +91,11 @@ def ingest(ctx: typer.Context, season: Seasons = None) -> None:
                 workers=config["ingest.workers"],
                 progress_every=config["ingest.progress_every"],
             )
-            typer.echo(
-                f"{season_id}: {result.scheduled} games, {result.finished} finished loaded, "
-                f"{len(result.pruned)} unscheduled removed, {len(result.failed)} failed"
-            )
+            out.print(display.ingest_line(result))
             if result.kept_unscheduled:
-                typer.echo(f"  no longer scheduled but referenced, kept: {result.kept_unscheduled}")
+                out.print(Text(f"  no longer scheduled but referenced, kept: {result.kept_unscheduled}", style=display.WARN))
             for game_id, error in sorted(result.failed.items()):
-                typer.echo(f"  failed {game_id}: {error}", err=True)
+                _error(f"  failed {game_id}: {error}")
             failures += len(result.failed)
     if failures:
         raise typer.Exit(1)
@@ -120,12 +119,8 @@ def verify(ctx: typer.Context, season: Seasons = None) -> None:
                 series_best_of=config["playoffs.series_best_of"],
             )
         ]
-    for check in checks:
-        status = "PASS" if check.passed else ("FAIL" if check.acceptance else "WARN")
-        typer.echo(f"{check.season}  {status}  {check.name:<34} {check.detail}")
-    failed = [check for check in checks if check.acceptance and not check.passed]
-    typer.echo(f"acceptance: {len(failed)} of {sum(check.acceptance for check in checks)} checks failed")
-    if failed:
+    display.console().print(display.checks_view(checks))
+    if any(check.acceptance and not check.passed for check in checks):
         raise typer.Exit(1)
 
 
@@ -138,18 +133,13 @@ def xg(ctx: typer.Context) -> None:
     with closing(_migrated_db(config)) as conn:
         result = nhl_xg.run(conn, spec, model_version=version, n_bins=config["xg.calibration_bins"])
     if not result.evaluations:
-        typer.echo("no season has an earlier season to train on; ingest at least two seasons", err=True)
+        _error("no season has an earlier season to train on; ingest at least two seasons")
         raise typer.Exit(1)
     outputs = config.path("paths.outputs")
     outputs.mkdir(parents=True, exist_ok=True)
     (outputs / "xg_report.md").write_text(nhl_xg.report_markdown(result, version), encoding="utf-8")
     (outputs / "xg_calibration.svg").write_text(nhl_xg.calibration_svg(result), encoding="utf-8")
-    for e in result.evaluations:
-        typer.echo(
-            f"{nhl_xg.season_label(e.season)}  shots {e.shots:>7,}  log loss {e.log_loss:.4f}"
-            f"  distance-only {e.baseline_log_loss:.4f}  ECE {e.ece:.2%}"
-        )
-    typer.echo(f"acceptance: {'PASS' if nhl_xg.passed(result) else 'FAIL'}; report and plot in {outputs}")
+    display.console().print(display.xg_view(result, outputs))
     if not nhl_xg.passed(result):
         raise typer.Exit(1)
 
@@ -166,15 +156,7 @@ def backtest(ctx: typer.Context, season: Seasons = None) -> None:
         if unknown:
             raise typer.BadParameter(f"no finished games in seasons {unknown}", param_hint="--season")
         result = backtest_run.run(conn, config, sorted(season or finished), version)
-    stored = "predictions stored" if result.stored else "nothing stored: the working tree has uncommitted changes or no git"
-    typer.echo(f"model_version {version} ({stored})")
-    for s in result.summaries:
-        typer.echo(
-            f"{nhl_xg.season_label(s.season)}  games {s.games:>5}  log loss {s.log_loss:.4f}  accuracy {s.accuracy:.1%}"
-            f"  total goals predicted {s.mean_predicted_total:.2f} vs actual {s.mean_actual_total:.2f}"
-        )
-    if result.actual_starters:
-        typer.echo(f"mild leakage: {result.actual_starters:,} games used the goalie who did start (none was on record before)")
+    display.console().print(display.backtest_view(version, result))
 
 
 @app.command()
@@ -188,30 +170,13 @@ def report(
         try:
             result = backtest_report.run(conn, config, rerun=rerun)
         except backtest_report.NothingToScore as error:
-            typer.echo(f"{error}; run `nhl ingest` and `nhl xg` first", err=True)
+            _error(f"{error}; run `nhl ingest` and `nhl xg` first")
             raise typer.Exit(1) from error
     outputs = config.path("paths.outputs")
     outputs.mkdir(parents=True, exist_ok=True)
     (outputs / "backtest_report.md").write_text(backtest_report.report_markdown(result), encoding="utf-8")
     (outputs / "backtest_calibration.svg").write_text(backtest_report.calibration_svg(result), encoding="utf-8")
-    for name in result.versions:
-        source = "backtested now" if name in result.backtested else "read from stored predictions"
-        typer.echo(f"{name}: model_version {result.versions[name]}, {source}")
-    for name, s in result.comparison.pooled.items():
-        typer.echo(
-            f"{name:<16} games {s.games:>5,}  log loss {s.log_loss:.4f}  Brier {s.brier:.4f}  accuracy {s.accuracy:.1%}"
-            f"  ECE {s.ece:.2%}  totals MAE {s.totals_mae:.3f}"
-        )
-    pooled = result.comparison.pooled
-    typer.echo(
-        f"log loss vs ratings only: {pooled[backtest_report.MODEL].log_loss:.4f} vs"
-        f" {pooled[backtest_report.RATINGS_ONLY].log_loss:.4f};"
-        f" pooled ECE {pooled[backtest_report.MODEL].ece:.2%} (target {result.ece_target:.0%}):"
-        f" {'PASS' if backtest_report.beats_baselines(result) and backtest_report.calibrated(result) else 'FAIL'}"
-    )
-    if result.actual_starter_games:
-        typer.echo(f"mild leakage: {result.actual_starter_games:,} scored games used the goalie who did start")
-    typer.echo(f"report and plot in {outputs}")
+    display.console().print(display.report_view(result, outputs))
 
 
 @lines_app.command("import")
@@ -224,16 +189,16 @@ def import_lines(
     try:
         quotes = market_lines.read_csv(path)
     except market_lines.LinesError as error:
-        typer.echo(f"{path.name}: {error}", err=True)
+        _error(f"{path.name}: {error}")
         raise typer.Exit(1) from error
     with closing(_migrated_db(config)) as conn, db.transaction(conn):
         unknown = sorted({q.game_id for q in quotes} - {row[0] for row in conn.execute("SELECT game_id FROM games")})
         if unknown:
-            typer.echo(f"{path.name}: unknown games {unknown[:10]}{' ...' if len(unknown) > 10 else ''}", err=True)
+            _error(f"{path.name}: unknown games {unknown[:10]}{' ...' if len(unknown) > 10 else ''}")
             raise typer.Exit(1)
         market_lines.store(conn, quotes)
         closed = market_lines.mark_closing(conn, db.now_ts())
-    typer.echo(f"{len(quotes):,} quotes imported; {closed:,} closing quotes marked")
+    display.console().print(display.lines_imported(len(quotes), closed))
 
 
 @lines_app.command("fetch")
@@ -253,15 +218,15 @@ def fetch_lines(ctx: typer.Context) -> None:
         with CachedJsonClient(cache, HttpSettings(**config["ingest.http"])) as client:
             events = odds_api.fetch(client, settings, key)
     except odds_api.OddsApiError as error:
-        typer.echo(str(error), err=True)
+        _error(str(error))
         raise typer.Exit(1) from error
     with closing(_migrated_db(config)) as conn, db.transaction(conn):
         fetched = odds_api.market_lines(conn, events, settings.match_window_minutes)
         market_lines.store(conn, fetched.lines)
         closed = market_lines.mark_closing(conn, db.now_ts())
-    typer.echo(f"{len(events)} events: {len(fetched.lines):,} quotes stored; {closed:,} closing quotes marked")
+    display.console().print(display.lines_fetched(len(events), len(fetched.lines), closed))
     for event in fetched.unmatched:
-        typer.echo(f"  no game for {event}", err=True)
+        display.console(stderr=True).print(Text(f"  no game for {event}", style=display.WARN))
 
 
 @starters_app.command("import")
@@ -278,9 +243,9 @@ def import_starters(
             with db.transaction(conn):
                 stored = nhl_starters.store(conn, announcements)
         except nhl_starters.StartersError as error:
-            typer.echo(f"{path.name}: {error}", err=True)
+            _error(f"{path.name}: {error}")
             raise typer.Exit(1) from error
-    typer.echo(f"{stored} starter announcements imported")
+    display.console().print(display.starters_imported(stored))
 
 
 @app.command()
@@ -310,11 +275,10 @@ def daily(
                     result = daily_run.run(conn, config, day, clock=db.now_ts, api=api, odds_events=events,
                                            odds_note=note, starters_csv=starters, lines_csv=lines)
         except (market_lines.LinesError, nhl_starters.StartersError) as error:
-            typer.echo(str(error), err=True)
+            _error(str(error))
             raise typer.Exit(1) from error
     paths = daily_run.write(result, config.path("paths.outputs"))
-    typer.echo(daily_run.summary_text(result))
-    typer.echo(f"\nreport in {paths[0]}; the table also in {paths[1].name}")
+    display.console().print(display.daily_view(result, paths))
 
 
 def _live_odds(config: Config) -> tuple[list[dict], str]:
@@ -345,20 +309,11 @@ def bets(
     version = model_version(config)
     with closing(_migrated_db(config)) as conn:
         marks = ", ".join("?" * len(date))
-        game_ids = [row[0] for row in conn.execute(
-            f"SELECT game_id FROM games WHERE date IN ({marks}) ORDER BY start_ts, game_id", date)]
-        result = bets_run.flag(conn, config, game_ids, version)
-    typer.echo(f"model_version {version}: {len(result.flagged)} bets on {len(game_ids)} games")
-    for bet in result.flagged:
-        quote, candidate = bet.candidate.quote, bet.candidate
-        line = "" if quote.line is None else f" {quote.line:+g}" if quote.market == "puckline" else f" {quote.line:g}"
-        typer.echo(
-            f"  {quote.game_id} {quote.market} {quote.side}{line} {quote.price_american:+d} at {quote.book}:"
-            f" model {candidate.model_probability:.1%} vs market {candidate.market_probability:.1%},"
-            f" edge {candidate.edge:+.1%}, stake {bet.stake:.4g}"
-        )
-    for game_id, reason in result.skipped.items():
-        typer.echo(f"  {game_id}: {reason}")
+        games = {row[0]: f"{row[1]} @ {row[2]}" for row in conn.execute(
+            "SELECT g.game_id, a.abbrev, h.abbrev FROM games g JOIN teams a ON a.team_id = g.away_id"
+            f" JOIN teams h ON h.team_id = g.home_id WHERE g.date IN ({marks}) ORDER BY g.start_ts, g.game_id", date)}
+        result = bets_run.flag(conn, config, list(games), version)
+    display.console().print(display.bets_view(version, result, games))
 
 
 @app.command()
@@ -370,10 +325,7 @@ def settle(ctx: typer.Context) -> None:
             market_lines.mark_closing(conn, db.now_ts())
             changed = bets_run.settle(conn, config)
         totals = bets_run.ledger(conn)
-    typer.echo(f"{changed} bets updated; {totals.bets} settled, staked {totals.staked:.4g}, profit {totals.profit:+.4g}")
-    if totals.bets:
-        clv_text = "no closing lines yet" if totals.mean_clv is None else f"{totals.mean_clv:+.2%} over {totals.with_clv} bets"
-        typer.echo(f"ROI {totals.profit / totals.staked:+.2%}; mean CLV {clv_text}")
+    display.console().print(display.settle_view(changed, totals))
 
 
 @app.command()
@@ -400,40 +352,20 @@ def simulate(
     outputs.mkdir(parents=True, exist_ok=True)
     (outputs / "season_sim.md").write_text(season_run.report_markdown(result), encoding="utf-8")
     result.table.to_csv(outputs / "season_sim.csv", index=False)
-    fit = f", fit on {result.scale.checks} moments of earlier seasons" if result.scale.checks else ""
-    typer.echo(
-        f"{nhl_xg.season_label(result.season)} from {day}: {result.n_sims:,} seasons, {result.played:,} of"
-        f" {result.scheduled:,} games played; rating spread x{result.scale.value:.2f}{fit}"
-    )
-    for row in result.table.sort_values(["conference", "points_mean"], ascending=[True, False]).itertuples(index=False):
-        typer.echo(
-            f"  {row.conference[:4]} {row.abbrev:<4} {row.points:>4} pts now, {row.points_mean:5.1f} projected"
-            f"  playoffs {row.playoffs:6.1%}  Cup {row.series_4:5.1%}"
-        )
-    typer.echo(f"report in {outputs / 'season_sim.md'}")
+    display.console().print(display.simulate_view(result, outputs))
 
 
 def _simulate_backtest(config: Config, n_sims: int) -> None:
     with closing(_migrated_db(config)) as conn:
         result = season_run.backtest(conn, config, n_sims)
     if not result.rows:
-        typer.echo("no complete season after the burn-in to check", err=True)
+        _error("no complete season after the burn-in to check")
         raise typer.Exit(1)
     outputs = config.path("paths.outputs")
     outputs.mkdir(parents=True, exist_ok=True)
     path = outputs / "season_sim_backtest.md"
     path.write_text(season_run.backtest_markdown(result, model_version(config)), encoding="utf-8")
-    for season, scale in result.scales.items():
-        typer.echo(f"{nhl_xg.season_label(season)}: scale {scale.value:.2f} fit on {scale.checks} moments of earlier seasons")
-    for variant in season_run.UNCERTAINTY_VARIANTS:
-        rows = [row for row in result.rows if row.variant == variant]
-        teams = sum(row.teams for row in rows)
-        typer.echo(
-            f"{variant:<9} outside 10-90% {sum(row.outside for row in rows) / teams:6.1%}"
-            f"  playoffs Brier {sum(row.brier for row in rows) / teams:.4f}"
-            f"  log loss {sum(row.log_loss for row in rows) / teams:.4f}"
-        )
-    typer.echo(f"report in {path}")
+    display.console().print(display.simulate_backtest_view(result, path))
 
 
 @app.command()
@@ -447,21 +379,18 @@ def standings(
 ) -> None:
     """Standings from results by the NHL tiebreakers; --check is the Phase 7 acceptance check."""
     config: Config = ctx.obj
+    out = display.console()
     if check:
         with _nhl_api(config) as api, closing(_migrated_db(config)) as conn:
             checks = season_run.check_standings(conn, api, config, season)
-        for item in checks:
-            status = "PASS" if item.passed else ("FAIL" if item.acceptance else "WARN")
-            typer.echo(f"{item.season}  {status}  {item.name:<26} {item.detail}")
-        failed = [item for item in checks if item.acceptance and not item.passed]
-        typer.echo(f"acceptance: {len(failed)} of {sum(item.acceptance for item in checks)} checks failed")
-        if failed or not checks:
+        out.print(display.checks_view(checks))
+        if not checks or any(item.acceptance and not item.passed for item in checks):
             raise typer.Exit(1)
         return
     day = _day(date)
     with closing(_migrated_db(config)) as conn:
         for season_id in season or [season_run.season_of(conn, day)]:
-            typer.echo(season_run.standings_text(conn, config, season_id, day))
+            out.print(display.standings_view(season_run.standings_tables(conn, config, season_id, day)))
 
 
 def _day(text: str | None) -> str:
@@ -474,8 +403,14 @@ def _day(text: str | None) -> str:
         raise typer.BadParameter(f"not a YYYY-MM-DD date: {text}", param_hint="--date") from error
 
 
+def _error(message: str) -> None:
+    display.console(stderr=True).print(Text(message, style=display.BAD))
+
+
 def _log_progress() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    handler = RichHandler(console=display.console(stderr=True), show_level=False, show_path=False, markup=False,
+                          highlighter=NullHighlighter(), log_time_format="%H:%M:%S")
+    logging.basicConfig(level=logging.INFO, format="%(message)s", handlers=[handler])
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per request is noise
 
 

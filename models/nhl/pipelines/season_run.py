@@ -10,9 +10,9 @@ their teams' final points strayed from simulated means, against the spread the s
 
 `simulate --backtest` checks the simulation walk-forward on the complete seasons (`backtest`).
 
-`standings` prints standings from results. `standings --check` is the Phase 7 acceptance check
-(sports.nhl.standings_check): each finished season's standings and playoff bracket, rebuilt from
-its results, against NHL.com's.
+`standings` prints standings from results (`standings_tables`). `standings --check` is the
+Phase 7 acceptance check (sports.nhl.standings_check): each finished season's standings and
+playoff bracket, rebuilt from its results, against NHL.com's.
 """
 
 import sqlite3
@@ -318,31 +318,68 @@ def _percent(p: float) -> str:
     return f"{p:.0%}"
 
 
-def standings_text(conn: sqlite3.Connection, config: Config, season: int, day: str) -> str:
+@dataclass(frozen=True)
+class TeamStanding:
+    abbrev: str
+    name: str
+    games_played: int
+    wins: int
+    losses: int
+    ot_losses: int
+    points: int
+    points_pct: float | None  # of the points its games could have brought; None before its first game
+    regulation_wins: int
+    regulation_ot_wins: int
+    goals_for: int
+    goals_against: int
+
+
+@dataclass(frozen=True)
+class ConferenceStandings:
+    name: str
+    divisions: list[tuple[str, list[TeamStanding]]]  # each division's teams in order
+    wild_card: list[TeamStanding]  # the conference's other teams in order, once each division's qualifiers are out
+
+
+@dataclass(frozen=True)
+class StandingsTables:
+    season: int
+    day: str
+    played: int  # games played before `day`
+    division_qualifiers: int  # the playoff places of each division (playoffs.division_qualifiers)
+    wildcards: int  # and of each conference's wild-card race
+    conferences: list[ConferenceStandings]
+
+
+def standings_tables(conn: sqlite3.Connection, config: Config, season: int, day: str) -> StandingsTables:
     """The standings on the morning of `day`, by division, and each conference's wild-card race."""
     adapter = NhlAdapter(conn, config)
     standings = adapter.standings(season, Snapshot.before_day(conn, day, config["backtest.as_of_lead_minutes"]))
     rules = adapter.standings_rules()
-    abbrevs = _abbrevs(conn, standings)
+    qualifiers = config["playoffs.division_qualifiers"]
+    names = {row[0]: (row[1], row[2]) for row in conn.execute("SELECT team_id, abbrev, name FROM teams")}
     league, record = standings.league, standings.record
 
-    def lines_for(teams: list[int]) -> list[str]:
-        return [f"  {abbrevs[t]:<4} {record.games_played[t]:>3} {record.wins[t]:>3} {record.losses[t]:>3}"
-                f" {record.ot_losses[t]:>3} {record.points[t]:>4} {record.regulation_wins[t]:>3}"
-                f" {record.regulation_ot_wins[t]:>4} {record.goals_for[t]:>4} {record.goals_against[t]:>4}"
-                for t in rank(teams, standings, rules, draw=sorted)]
+    def team(t: int) -> TeamStanding:
+        games = int(record.games_played[t])
+        return TeamStanding(
+            *names[league.teams[t]], games, int(record.wins[t]), int(record.losses[t]), int(record.ot_losses[t]),
+            int(record.points[t]), float(record.points[t]) / (rules.points_win * games) if games else None,
+            int(record.regulation_wins[t]), int(record.regulation_ot_wins[t]), int(record.goals_for[t]),
+            int(record.goals_against[t]),
+        )
 
-    header = "       GP   W   L OTL  PTS  RW  ROW   GF   GA"
-    out = [f"{season_label(season)} standings before {day} ({int((standings.end >= 0).sum())} games played)"]
+    conferences = []
     for conference in sorted(set(league.conference)):
         divisions = sorted({league.division[t] for t in league.members(conference=conference)})
-        for division in divisions:
-            out += ["", f"{division}", header, *lines_for(league.members(conference=conference, division=division))]
-        out += ["", f"{conference} wild card (after the top three of each division)", header]
-        placed = {t for d in divisions
-                  for t in rank(league.members(conference=conference, division=d), standings, rules, draw=sorted)[:3]}
-        out += lines_for([t for t in league.members(conference=conference) if t not in placed])
-    return "\n".join(out)
+        order = {d: rank(league.members(conference=conference, division=d), standings, rules, draw=sorted)
+                 for d in divisions}
+        placed = {t for teams in order.values() for t in teams[:qualifiers]}
+        wild = rank([t for t in league.members(conference=conference) if t not in placed], standings, rules, draw=sorted)
+        conferences.append(ConferenceStandings(conference, [(d, [team(t) for t in order[d]]) for d in divisions],
+                                               [team(t) for t in wild]))
+    return StandingsTables(season, day, int((standings.end >= 0).sum()), qualifiers,
+                           config["playoffs.wildcards_per_conference"], conferences)
 
 
 def _abbrevs(conn: sqlite3.Connection, standings: Standings) -> list[str]:

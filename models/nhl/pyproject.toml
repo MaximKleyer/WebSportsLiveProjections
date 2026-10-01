@@ -9,6 +9,9 @@ dependencies = [
     "pandas>=2.2",
     # Not in the CLAUDE.md stack: config/nhl.yaml is mandated and nothing listed parses YAML.
     "pyyaml>=6.0",
+    # Not in the CLAUDE.md stack: the CLI's tables and colours (pipelines/display.py). typer installs
+    # it already; it is listed because the code now imports it directly.
+    "rich>=13.0",
     "scikit-learn>=1.5",
     "scipy>=1.13",
     "statsmodels>=0.14.2",

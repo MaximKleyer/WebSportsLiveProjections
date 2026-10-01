@@ -1,5 +1,6 @@
 """`nhl daily` (Phase 8) offline on a small league: predictions, bets and the report."""
 
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -11,9 +12,10 @@ from typer.testing import CliRunner
 from core.betting import lines as market_lines
 from core.config import load_config
 from core.data import db
-from pipelines import daily_run
+from pipelines import daily_run, display
 from pipelines.cli import DEFAULT_CONFIG, app
 from sports.nhl import starters
+from test_display import render
 from test_season_run import PLAYED_DAYS, seed_nhl_league
 
 runner = CliRunner()
@@ -82,15 +84,16 @@ def test_the_day_is_predicted_bet_and_reported(league: tuple[Path, list[str]], t
     assert all(flag.game_id == game["game_id"] for flag in result.flags.flagged)
     assert result.season is not None and result.season.n_sims == 200
 
-    printed = daily_run.summary_text(result)
+    paths = daily_run.write(result, tmp_path / "outputs")
+    printed = render(display.daily_view(result, paths))
     projected = daily_run.project(first, result)
-    assert f"{projected.away_goals:.1f}-{projected.home_goals:.1f}" in printed
-    assert "Over 5.5" in printed and "Over 6.5" in printed and "Market total" in printed
-    assert "6.5: over" in printed and "777 (confirmed)" in printed and "Bets:" in printed
+    assert f"{projected.away_goals:.1f} - {projected.home_goals:.1f}" in printed
+    assert "O 5.5" in printed and "O 6.5" in printed and "Market total" in printed
+    assert "6.5: over" in printed and "777 (confirmed)" in printed
+    assert re.search(r"^Bets\s*$", printed, re.MULTILINE) and re.search(r"\sml (home|away)\s+\+400\s", printed)
     assert projected.away_goals + projected.home_goals == pytest.approx(projected.total)
     assert [line for line, _ in projected.overs] == [5.5, 6.5] and projected.overs[0][1] > projected.overs[1][1]
 
-    paths = daily_run.write(result, tmp_path / "outputs")
     report = paths[0].read_text(encoding="utf-8")
     for heading in ("# NHL daily: " + day, "## Games", "## Bets", "## Record", "## Season odds"):
         assert heading in report
@@ -101,7 +104,7 @@ def test_the_day_is_predicted_bet_and_reported(league: tuple[Path, list[str]], t
     assert {"away_goals", "home_goals", "p_over_5.5", "p_over_6.5", "p_away_minus_1.5"} <= columns
 
 
-def test_games_that_have_started_are_not_predicted(league: tuple[Path, list[str]]) -> None:
+def test_games_that_have_started_are_not_predicted(league: tuple[Path, list[str]], tmp_path: Path) -> None:
     config_file, days = league
     config = load_config(config_file)
     day = days[PLAYED_DAYS]
@@ -110,6 +113,8 @@ def test_games_that_have_started_are_not_predicted(league: tuple[Path, list[str]
         assert conn.execute("SELECT count(*) FROM predictions").fetchone()[0] == 0
     assert len(result.games) == 8 and all(game.prediction is None for game in result.games)
     assert "No game left to predict" in daily_run.report_markdown(result)
+    printed = render(display.daily_view(result, daily_run.write(result, tmp_path / "outputs")))
+    assert "No game left to predict" in printed and "Started before the run, so not predicted: " in printed
 
 
 def test_the_default_day_is_the_next_to_have_a_game(league: tuple[Path, list[str]]) -> None:
@@ -130,8 +135,8 @@ def test_nhl_daily_offline(league: tuple[Path, list[str]], tmp_path: Path, monke
     result = runner.invoke(app, ["--config", str(config_file), "daily", "--offline", "--date", day,
                                  "--lines", str(lines_csv), "--starters", str(starters_csv)])
     assert result.exit_code == 0, result.output
-    assert f"{day}: 8 of 8 games predicted" in result.output and "Bets:" in result.output
-    assert "Score (away-home)" in result.output and "Over 6.5" in result.output
+    assert "8 of 8 games predicted at 12:00 UTC" in result.output and re.search(r"^Bets\s*$", result.output, re.MULTILINE)
+    assert "Score" in result.output and "O 6.5" in result.output and "Starting goalies" in result.output
     assert (tmp_path / "outputs" / "daily" / f"{day}.md").exists()
     assert (tmp_path / "outputs" / "daily" / f"{day}_predictions.csv").exists()
 

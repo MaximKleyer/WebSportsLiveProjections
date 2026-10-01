@@ -4,7 +4,7 @@ Read this after `CLAUDE.md` (the build spec). It records where the build stands,
 machine ready, and what anyone changing it needs to know that the code does not say.
 Update it with every change of substance.
 
-Last updated: 2026-09-30, after Phase 8.
+Last updated: 2026-10-01, after the terminal output rework (tables and colours for every command).
 
 ## Status
 
@@ -20,7 +20,7 @@ Last updated: 2026-09-30, after Phase 8.
 | 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
 | 8 | Daily pipeline | done | `phase-8` | `nhl daily` pulls games, goalie lists, starters and lines, predicts the day's games, flags bets and writes `outputs/daily/`; run live for 2026-09-30, and end to end offline by test |
 
-611 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
+622 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -425,7 +425,8 @@ second 9.5% of the time in 2021-26.
   `outputs/daily/D.md`, `D_predictions.csv` and `D_bets.csv`. D defaults to the date of the
   next game to start. It also prints each game: the expected final score, win probabilities with their
   fair odds, the favourite's -1.5, the expected total and P(over) at `daily.total_lines` (5.5
-  and 6.5, priced whether or not lines are known), then the market's numbers when they are.
+  and 6.5, priced whether or not lines are known), then the market's numbers when they are; then
+  the starting goalies, the bets and the record (see Terminal output).
 - The predictions are made as of the moment the pull finished, at least a second after the last
   goalie list fetched, so they see everything pulled. A game that has started is never
   predicted: its actual starter may be on record by then, which would be the backtest's leak.
@@ -464,12 +465,27 @@ second 9.5% of the time in 2021-26.
   `home_score + away_score`, so an overtime or shootout winner counts +1.
 - Accuracy gives half credit to a prediction of exactly 50%.
 
+**Terminal output (2026-10-01)**
+- What every command prints is laid out in `pipelines/display.py`: views that take a command's
+  result and return rich tables and panels. The markdown reports and CSVs are unchanged.
+- On a terminal: colour, with PASS green, FAIL red (a failed acceptance check), WARN yellow (a
+  failed data-quality check); the away team orange and the home team blue (the daily win-%
+  bar); gains green, losses red. `standings` puts the conferences side by side when the window
+  is wide enough (about 180 columns), else one under the other, with a dashed line under each
+  division's top three and the second wild card.
+- Piped or redirected: no colour, 160 columns unless `COLUMNS` says otherwise, and plain text
+  (no bars). On a stream that is not UTF-8 (a Windows pipe is cp1252) the table rules are ASCII,
+  and a character the code page lacks prints as "?" instead of stopping the command.
+- Progress lines (`ingest`, `daily`) go to stderr through rich's log handler; errors print red
+  on stderr. `model-version` stays bare text for scripts.
+
 **Tooling**
 - `pyyaml` was added (the spec requires a YAML config) and `hatchling` is the build backend.
+  `rich` is listed too: typer installs it anyway, and `pipelines/display.py` imports it.
   No plotting library: charts are hand-written SVG in `core/eval/plots.py`.
 - Beyond the spec's layout: `core/config.py`, `core/data/http.py`, `core/data/store.py`,
   `core/eval/plots.py`, `core/eval/report.py`, `core/game_model/adjustments.py`,
-  `pipelines/cli.py`, `pipelines/backtest_report.py`, and `shots.py`, `xg.py`, `game_model.py`,
+  `pipelines/cli.py`, `pipelines/display.py`, `pipelines/backtest_report.py`, and `shots.py`, `xg.py`, `game_model.py`,
   `goalies.py`, `verify.py`, `tiebreakers.py`, `standings_check.py`, `starters.py` in
   `sports/nhl/`. Tables beyond the spec: `shots` and `xg_models` (migration 0002),
   `game_venues` (0003) and `goalie_rosters` (0005). Migration 0004 adds an index on goal rows.

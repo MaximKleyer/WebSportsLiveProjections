@@ -61,14 +61,14 @@ def test_backtest_and_report_on_a_seeded_league(config_file: Path, tmp_path: Pat
     backtest = runner.invoke(app, ["--config", str(config_file), "backtest"])
     assert backtest.exit_code == 0, backtest.output
     assert "nothing stored" in backtest.output
-    assert "2022-23  games    72" in backtest.output
-    assert "mild leakage: 144 games" in backtest.output
+    assert re.search(r"^2022-23\s+72\s", backtest.output, re.MULTILINE)  # the season's row: 72 games
+    assert "Mild leakage: 144 games" in backtest.output
 
     report = runner.invoke(app, ["--config", str(config_file), "report"])
     assert report.exit_code == 0, report.output
-    assert "Model: model_version abc1234-dirty+" in report.output and "backtested now" in report.output
+    assert re.search(r"^Model\s+abc1234-dirty\+[0-9a-f]{8}\s+backtested now", report.output, re.MULTILINE)
     assert "log loss vs ratings only" in report.output
-    assert "mild leakage: 72 scored games" in report.output
+    assert "Mild leakage: 72 scored games" in report.output
     written = (tmp_path / "outputs" / "backtest_report.md").read_text(encoding="utf-8")
     assert written.startswith("# Walk-forward backtest")
     assert (tmp_path / "outputs" / "backtest_calibration.svg").exists()
@@ -100,11 +100,13 @@ def test_lines_bets_and_settle_on_a_seeded_league(config_file: Path, tmp_path: P
 
     flagged = runner.invoke(app, ["--config", str(config_file), "bets", "--date", day])
     assert flagged.exit_code == 0, flagged.output
-    assert "1 bets on 2 games" in flagged.output and f"{game_id} ml " in flagged.output
+    assert "1 bet flagged on 2 games" in flagged.output
+    assert re.search(rf"^{game_id}\s+\S+ @ \S+\s+ml (home|away)\s+\+400\s", flagged.output, re.MULTILINE)
 
     settled = runner.invoke(app, ["--config", str(config_file), "settle"])
     assert settled.exit_code == 0, settled.output
-    assert "1 bets updated; 1 settled" in settled.output and "mean CLV +" in settled.output
+    assert "1 bet updated" in settled.output and re.search(r"^Settled\s+1 bet\s*$", settled.output, re.MULTILINE)
+    assert re.search(r"^Mean CLV\s+\+", settled.output, re.MULTILINE)
 
 
 def test_importing_lines_for_unknown_games_or_bad_rows_fails(config_file: Path, tmp_path: Path) -> None:

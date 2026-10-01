@@ -1,6 +1,7 @@
 """`nhl simulate` and `nhl standings` on a small league in the NHL's format, and the NHL.com check."""
 
 import itertools
+import re
 import sqlite3
 from contextlib import closing
 from datetime import date, timedelta
@@ -82,7 +83,9 @@ def test_simulate_writes_the_odds(seeded: tuple[Path, list[str]], tmp_path: Path
     config_file, days = seeded
     result = runner.invoke(app, ["--config", str(config_file), "simulate", "--date", days[PLAYED_DAYS], "--sims", "200"])
     assert result.exit_code == 0, result.output
-    assert f"2024-25 from {days[PLAYED_DAYS]}: 200 seasons, 128 of 240 games played; rating spread x1.00" in result.output
+    assert "2024-25 season odds from" in result.output and "200 simulated seasons" in result.output
+    assert "128 of 240 games played" in result.output and "rating spread x1.00" in result.output
+    assert "Eastern Conference" in result.output and re.search(r"^ 1\s+T\d\d\s+Team \d+\s", result.output, re.MULTILINE)
     report = (tmp_path / "outputs" / "season_sim.md").read_text(encoding="utf-8")
     assert report.startswith("# Season simulation: 2024-25")
     assert "### Metropolitan" in report and "| T05 |" in report
@@ -101,7 +104,8 @@ def test_standings_prints_divisions_and_the_wild_card_race(seeded: tuple[Path, l
     result = runner.invoke(app, ["--config", str(config_file), "standings", "--date", days[PLAYED_DAYS]])
     assert result.exit_code == 0, result.output
     assert "2024-25 standings before" in result.output and "(128 games played)" in result.output
-    assert "Pacific" in result.output and "Western wild card" in result.output
+    assert "WESTERN CONFERENCE" in result.output and "Pacific" in result.output and "Wild card" in result.output
+    assert re.search(r"^WC1\s+T\d\d\s", result.output, re.MULTILINE)
 
 
 def test_a_fixed_uncertainty_scale_needs_no_fit(seeded: tuple[Path, list[str]]) -> None:
@@ -228,10 +232,10 @@ def test_the_backtest_scores_every_complete_season(tmp_path: Path) -> None:
             seed_nhl_league(conn, played_days=30, season=season)  # every game played
     result = runner.invoke(app, ["--config", str(config_file), "simulate", "--backtest", "--sims", "40"])
     assert result.exit_code == 0, result.output
-    assert "2023-24: scale 1.00 fit on 0 moments" in result.output
-    assert "2024-25: scale" in result.output and "fit on 4 moments" in result.output
+    assert re.search(r"^2023-24\s+1\.00\s+nothing earlier to fit on", result.output, re.MULTILINE)
+    assert re.search(r"^2024-25\s+\d+\.\d\d\s+4 moments of earlier seasons", result.output, re.MULTILINE)
     for variant in ("fixed", "posterior", "fitted"):
-        assert f"{variant:<9} outside 10-90%" in result.output
+        assert re.search(rf"^{variant}\s+\d+\.\d%\s+\d+\.\d\d\s+\d\.\d{{4}}\s+\d\.\d{{4}}", result.output, re.MULTILINE)
     report = (tmp_path / "outputs" / "season_sim_backtest.md").read_text(encoding="utf-8")
     assert report.startswith("# Season simulation backtest")
     assert "## The seasons with a scale fit on earlier ones" in report and "| pooled | fitted |" in report
