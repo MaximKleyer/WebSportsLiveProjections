@@ -198,6 +198,13 @@ def expected_regulation_goals(dist: ScoreDist) -> tuple[float, float]:
     return float(dist.p_reg.sum(axis=1) @ goals), float(dist.p_reg.sum(axis=0) @ goals)
 
 
+def expected_score(dist: ScoreDist) -> tuple[float, float]:
+    """Expected (home, away) goals in the final score, calibrated: an overtime or shootout winner gets one more."""
+    scores = final_scores(dist)
+    home, away = np.indices(scores.shape)
+    return float((scores * home).sum()), float((scores * away).sum())
+
+
 def expected_total(dist: ScoreDist) -> float:
     """Expected goals in the final score, calibrated: overtime and shootout winners get one more."""
     scores = final_scores(dist)

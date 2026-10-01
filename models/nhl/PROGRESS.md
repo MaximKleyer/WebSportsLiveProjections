@@ -20,7 +20,7 @@ Last updated: 2026-09-30, after Phase 8.
 | 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
 | 8 | Daily pipeline | done | `phase-8` | `nhl daily` pulls games, goalie lists, starters and lines, predicts the day's games, flags bets and writes `outputs/daily/`; run live for 2026-09-30, and end to end offline by test |
 
-610 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
+611 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -423,7 +423,9 @@ second 9.5% of the time in 2021-26.
   Odds API's odds when `ODDS_API_KEY` is set), marks closing lines and settles finished bets,
   then predicts every game of D that has not started, flags bets and writes
   `outputs/daily/D.md`, `D_predictions.csv` and `D_bets.csv`. D defaults to the date of the
-  next game to start.
+  next game to start. It also prints each game: the expected final score, win probabilities with their
+  fair odds, the favourite's -1.5, the expected total and P(over) at `daily.total_lines` (5.5
+  and 6.5, priced whether or not lines are known), then the market's numbers when they are.
 - The predictions are made as of the moment the pull finished, at least a second after the last
   goalie list fetched, so they see everything pulled. A game that has started is never
   predicted: its actual starter may be on record by then, which would be the backtest's leak.

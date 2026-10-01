@@ -116,6 +116,9 @@ betting:
   bankroll: 1.0                 # stakes are written in these units: 1.0 makes them fractions of the bankroll
   puck_line: 1.5                # the handicap behind predictions.p_home_pl: home -1.5
 
+daily:
+  total_lines: [5.5, 6.5]       # totals `nhl daily` prices every game at, whether or not the market's line is known
+
 odds_api:                       # optional live odds; the key comes from the ODDS_API_KEY environment variable
   base_url: https://api.the-odds-api.com/v4
   sport: icehockey_nhl

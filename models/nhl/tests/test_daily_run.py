@@ -82,12 +82,23 @@ def test_the_day_is_predicted_bet_and_reported(league: tuple[Path, list[str]], t
     assert all(flag.game_id == game["game_id"] for flag in result.flags.flagged)
     assert result.season is not None and result.season.n_sims == 200
 
+    printed = daily_run.summary_text(result)
+    projected = daily_run.project(first, result)
+    assert f"{projected.away_goals:.1f}-{projected.home_goals:.1f}" in printed
+    assert "Over 5.5" in printed and "Over 6.5" in printed and "Market total" in printed
+    assert "6.5: over" in printed and "777 (confirmed)" in printed and "Bets:" in printed
+    assert projected.away_goals + projected.home_goals == pytest.approx(projected.total)
+    assert [line for line, _ in projected.overs] == [5.5, 6.5] and projected.overs[0][1] > projected.overs[1][1]
+
     paths = daily_run.write(result, tmp_path / "outputs")
     report = paths[0].read_text(encoding="utf-8")
     for heading in ("# NHL daily: " + day, "## Games", "## Bets", "## Record", "## Season odds"):
         assert heading in report
     assert f"{game['game_id']}" in paths[2].read_text(encoding="utf-8")  # the bets table
-    assert paths[1].read_text(encoding="utf-8").count("\n") == 9  # a header and eight games
+    table = paths[1].read_text(encoding="utf-8")
+    assert table.count("\n") == 9  # a header and eight games
+    columns = set(table.splitlines()[0].split(","))
+    assert {"away_goals", "home_goals", "p_over_5.5", "p_over_6.5", "p_away_minus_1.5"} <= columns
 
 
 def test_games_that_have_started_are_not_predicted(league: tuple[Path, list[str]]) -> None:
@@ -119,7 +130,8 @@ def test_nhl_daily_offline(league: tuple[Path, list[str]], tmp_path: Path, monke
     result = runner.invoke(app, ["--config", str(config_file), "daily", "--offline", "--date", day,
                                  "--lines", str(lines_csv), "--starters", str(starters_csv)])
     assert result.exit_code == 0, result.output
-    assert f"{day}: 8 of 8 games predicted" in result.output and "bets flagged" in result.output
+    assert f"{day}: 8 of 8 games predicted" in result.output and "Bets:" in result.output
+    assert "Score (away-home)" in result.output and "Over 6.5" in result.output
     assert (tmp_path / "outputs" / "daily" / f"{day}.md").exists()
     assert (tmp_path / "outputs" / "daily" / f"{day}_predictions.csv").exists()
 

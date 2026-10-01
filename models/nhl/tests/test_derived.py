@@ -56,6 +56,13 @@ def test_expected_goals_and_total() -> None:
     assert derived.expected_total(DIST) == pytest.approx(1.25 + 0.80 + 0.30)
 
 
+def test_expected_final_score_by_hand() -> None:
+    # From FINAL below: home rows sum to 0.14, 0.35, 0.45, 0.06 (0-3 goals), away columns to 0.36, 0.40, 0.20, 0.04.
+    home, away = derived.expected_score(DIST)
+    assert (home, away) == pytest.approx((0.35 + 2 * 0.45 + 3 * 0.06, 0.40 + 2 * 0.20 + 3 * 0.04))
+    assert home + away == pytest.approx(derived.expected_total(DIST))
+
+
 # The final scores of DIST, by hand. Ties at 0-0, 1-1 and 2-2 (0.10 each) end one goal apart,
 # 60% for the home team: 1-0 gets 0.20 + 0.06, 0-1 gets 0.05 + 0.04, and so on.
 FINAL = np.array([

@@ -16,7 +16,6 @@ from core.betting import odds_api
 from core.config import PROJECT_ROOT, Config, load_config, model_version
 from core.data import db
 from core.data.http import CachedJsonClient, HttpSettings, RawCache
-from core.game_model import derived
 from pipelines import backtest_report, backtest_run, bets_run, daily_run, season_run
 from sports.nhl import ingest as nhl_ingest
 from sports.nhl import starters as nhl_starters
@@ -314,13 +313,8 @@ def daily(
             typer.echo(str(error), err=True)
             raise typer.Exit(1) from error
     paths = daily_run.write(result, config.path("paths.outputs"))
-    predicted = [game for game in result.games if game.prediction is not None]
-    typer.echo(f"{day}: {len(predicted)} of {len(result.games)} games predicted as of {result.now} (model_version"
-               f" {result.model_version}); {len(result.flags.flagged)} bets flagged")
-    for game in predicted:
-        typer.echo(f"  {game.away} @ {game.home}: home {derived.p_home_win(game.prediction.dist):.1%}"
-                   + ("" if game.market_home is None else f" (market {game.market_home:.1%})"))
-    typer.echo(f"report in {paths[0]}")
+    typer.echo(daily_run.summary_text(result))
+    typer.echo(f"\nreport in {paths[0]}; the table also in {paths[1].name}")
 
 
 def _live_odds(config: Config) -> tuple[list[dict], str]:
