@@ -22,7 +22,6 @@ from dataclasses import asdict, dataclass, fields
 
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
 from scipy.special import expit
 
 from core.config import Config
@@ -139,6 +138,8 @@ def fit(features: pd.DataFrame, goals: np.ndarray, weights: np.ndarray, min_term
         if column == "intercept"
         or (features[column].nunique() > 1 and (features[column] != 0).sum() >= min_term_shots)
     ]
+    import statsmodels.api as sm  # here, not at the top: it takes half a second to load
+
     result = sm.GLM(goals, features[used], family=sm.families.Binomial(), freq_weights=weights).fit()
     if not result.converged:
         raise XgError("the logistic fit did not converge")

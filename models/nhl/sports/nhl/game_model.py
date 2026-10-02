@@ -27,7 +27,6 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
-import statsmodels.api as sm
 from scipy.optimize import minimize
 from scipy.special import expit, gammaln
 
@@ -203,6 +202,8 @@ def empty_net_rate(records: Sequence[GameRecord], lead: int, *, at_least: int = 
 
 def _fit_overtime(games: Sequence[GameRecord]) -> tuple[float, float]:
     """Logistic P(home wins in OT) on lambda_home - lambda_away."""
+    import statsmodels.api as sm  # here, not at the top: it takes half a second to load
+
     outcome = np.array([r.home_won for r in games], dtype=float)
     difference = np.array([r.lam_home - r.lam_away for r in games])
     result = sm.Logit(outcome, sm.add_constant(difference, has_constant="add")).fit(disp=False)

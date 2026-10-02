@@ -29,6 +29,7 @@ import pandas as pd
 
 from core.config import Config
 from core.data import db
+from core.data.fit_cache import FitCache
 from core.data.snapshots import Snapshot
 from core.eval.calibration import PlattScaling, fit_platt
 from core.game_model import derived
@@ -52,6 +53,7 @@ from sports.base import SportAdapter
 from sports.nhl import game_model, goalies, tiebreakers
 from sports.nhl.features import (
     AWAY_ATTACKING,
+    GOALIE_TERM,
     HOME_ATTACKING,
     NO_TERMS,
     SITUATION_TERMS,
@@ -64,6 +66,8 @@ from sports.nhl.game_model import GameParams, GameRecord, fit_game_params
 from sports.nhl.goalies import GoalieRatings, TeamGoaltending
 
 REGULAR_SEASON, PLAYOFFS = 2, 3
+# Config sections no season-level fit reads: changing them keeps the fits kept on disk.
+_NOT_FIT_SETTINGS = ("paths", "ingest", "odds_api", "betting", "daily", "power_rankings")
 ACTUAL = "actual"  # a starter known only at puck drop: the backtest's flagged leak
 LIKELY = "likely"  # no starter on record: the team's likeliest goalies, weighed by their chances
 SIDES = (HOME_ATTACKING, AWAY_ATTACKING)  # pairs below are (home, away)
@@ -308,6 +312,8 @@ class NhlAdapter(SportAdapter):
         self._inputs: dict[tuple[int, Snapshot], GameInputs] = {}
         self._day_win: dict[int, float] = {}  # uncalibrated home win probability as of the game's own day
         self._outcomes: dict[int, pd.DataFrame] = {}
+        # Season-level fits, kept on disk between runs too (core.data.fit_cache)
+        self.fits = FitCache(conn, {name: value for name, value in config.values.items() if name not in _NOT_FIT_SETTINGS})
         self._adjustments: dict[int, RateAdjustment] = {}
         self._params: dict[int, GameParams] = {}
         self._calibrations: dict[int, PlattScaling] = {}
@@ -351,6 +357,56 @@ class NhlAdapter(SportAdapter):
         if upcoming is None:
             raise ValueError(f"no game after {stamp}")
         return self._season_state(upcoming["season"], Snapshot(stamp, upcoming["date"])).ratings.frame()
+
+    def team_strengths(self, season: int, snapshot: Snapshot) -> pd.DataFrame:
+        """How the model rates each team at `snapshot`, against a league-average opponent at a
+        neutral site, in log goals, higher better:
+
+          * offense: its scoring;
+          * defense: what it allows, less the goaltending its rating has absorbed;
+          * goalies: what its likeliest starters save, at the fitted goalie coefficient.
+
+        They add up to `net`: they are its scoring and conceding rates before a game's situation
+        moves them (sports.nhl.goalies explains the absorbed part). Also its means against that
+        opponent (`goals_for`, `goals_against`: regulation goals before empty-net goals) and the
+        chance it beats it (`p_win`, from the score model, averaged over who is listed at home).
+        """
+        state = self._season_state(season, snapshot)
+        ratings = state.ratings
+        offense = np.array(ratings.offense, dtype=float)
+        defense = np.array(ratings.defense, dtype=float)
+        goaltending = np.zeros(len(ratings.teams))
+        goalie_state = self._goalie_state(season, snapshot, state) if self.goalie.enabled else None
+        if goalie_state is not None and goalie_state.ratings.goals_per_shot > 0:
+            per_shot = goalie_state.ratings.goals_per_shot
+            weight = -self._adjustment(season).coefficients[TERMS.index(GOALIE_TERM)]  # saves remove goals
+            for index, team in enumerate(ratings.teams):
+                held = goalie_state.teams.get(team, TeamGoaltending(0.0, 0.0))
+                starters = (goalies.likely_starters(self._usual_shares(season, snapshot, state, team), None, None,
+                                                    self.goalie.likely_starters) if self.goalie.likely_starters > 0 else ())
+                rating = sum(chance * goalie_state.ratings.of(goalie) for goalie, chance in starters) if starters \
+                    else held.expected
+                defense[index] -= weight * held.absorbed / per_shot
+                goaltending[index] = weight * rating / per_shot
+        goals_for = np.exp(ratings.intercept + offense)
+        goals_against = np.exp(ratings.intercept - defense - goaltending)
+        return pd.DataFrame({
+            "team_id": ratings.teams, "offense": offense, "defense": defense, "goalies": goaltending,
+            "net": offense + defense + goaltending, "goals_for": goals_for, "goals_against": goals_against,
+            "p_win": [self._neutral_win(season, scored, conceded) for scored, conceded in zip(goals_for, goals_against)],
+        })
+
+    def _neutral_win(self, season: int, scoring: float, conceding: float) -> float:
+        """P(a team with these regulation means beats its opponent), averaged over which is listed
+        at home so that neither the overtime split nor the calibration favours it."""
+        params, calibration = self._game_params(season), self._calibration(season)
+
+        def first_wins(home: float, away: float) -> float:
+            return derived.p_home_win(game_model.score_distribution(
+                home, away, params, playoff=False, max_goals=self.max_goals, empty_net_leads=self.empty_net_leads,
+                calibration=calibration))
+
+        return (first_wins(scoring, conceding) + 1 - first_wins(conceding, scoring)) / 2
 
     def score_distribution(self, game_id: int, as_of: datetime) -> ScoreDist:
         game = self._game(game_id)
@@ -560,12 +616,8 @@ class NhlAdapter(SportAdapter):
                 odds.append(((starter[0], 1.0),))
                 sources.append(starter[1])
             elif self.goalie.enabled and self.goalie.likely_starters > 0:
-                start_odds = self._goalie_state(season, snapshot, state).start_odds
-                usual = start_odds.get(team, {})
-                roster = self._rosters(snapshot).get(team)
-                if roster:  # the goalies the team has now, including any signed or traded for
-                    usual = goalies.on_roster(usual, roster, goalies.workloads(start_odds))
-                likely = goalies.likely_starters(usual, self._started_yesterday(snapshot).get(team),
+                likely = goalies.likely_starters(self._usual_shares(season, snapshot, state, team),
+                                                 self._started_yesterday(snapshot).get(team),
                                                  self._repeat_rate(season), self.goalie.likely_starters)
                 odds.append(likely)
                 sources.append(LIKELY if likely else None)
@@ -573,6 +625,14 @@ class NhlAdapter(SportAdapter):
                 odds.append(())
                 sources.append(None)
         return (odds[0], odds[1]), (sources[0], sources[1])
+
+    def _usual_shares(self, season: int, snapshot: Snapshot, state: SeasonState, team: int) -> Mapping[int, float]:
+        """The team's goalies' usual shares of its starts, among the goalies it lists now when a
+        list is known (including any signed or traded for)."""
+        start_odds = self._goalie_state(season, snapshot, state).start_odds
+        usual = start_odds.get(team, {})
+        roster = self._rosters(snapshot).get(team)
+        return goalies.on_roster(usual, roster, goalies.workloads(start_odds)) if roster else usual
 
     def _in_net_the_day_before(self, snapshot: Snapshot) -> frozenset[int]:
         """Goalies who played on the day before the snapshot's game day."""
@@ -730,18 +790,25 @@ class NhlAdapter(SportAdapter):
             if not (self.goalie.enabled or self.situational.enabled) or not self._seasons_before(season):
                 self._adjustments[season] = prior_adjustment(TERMS, prior_mean)
             else:
-                goals, expected, terms, groups = [], [], [], []
-                for game in self._outcomes_before(season).itertuples(index=False):
-                    inputs = self.day_inputs(game.game_id, game.date)
-                    for side, scored in enumerate((game.home_goals, game.away_goals)):
-                        goals.append(scored)
-                        expected.append(inputs.base[side])
-                        terms.append(inputs.terms[side])
-                        groups.append(SIDES[side])
-                self._adjustments[season] = fit_rate_adjustment(
-                    TERMS, goals, expected, terms, groups, prior_mean, prior_sd
+                self._adjustments[season] = self.fits.get(
+                    "adjustment", season,
+                    lambda: fit_rate_adjustment(TERMS, *self._adjustment_rows(season), prior_mean, prior_sd),
+                    _encode_adjustment, _decode_adjustment,
                 )
         return self._adjustments[season]
+
+    def _adjustment_rows(self, season: int) -> tuple[list[float], list[float], list[tuple[float, ...]], list[str]]:
+        """Every earlier-season game's goals, ratings means, terms and group, side by side, as
+        predicted on its own game day: what the adjustment is fit on."""
+        goals, expected, terms, groups = [], [], [], []
+        for game in self._outcomes_before(season).itertuples(index=False):
+            inputs = self.day_inputs(game.game_id, game.date)
+            for side, scored in enumerate((game.home_goals, game.away_goals)):
+                goals.append(scored)
+                expected.append(inputs.base[side])
+                terms.append(inputs.terms[side])
+                groups.append(SIDES[side])
+        return goals, expected, terms, groups
 
     # --- Game model and calibration -------------------------------------------------------------
 
@@ -762,8 +829,10 @@ class NhlAdapter(SportAdapter):
             if not self._seasons_before(season):
                 self._params[season] = self.opening_params
             else:
-                records = self._records_before(season)
-                self._params[season] = fit_game_params(records, self.empty_net_leads)
+                self._params[season] = self.fits.get(
+                    "game_params", season, lambda: fit_game_params(self._records_before(season), self.empty_net_leads),
+                    _encode_game_params, _decode_game_params,
+                )
         return self._params[season]
 
     def _records_before(self, season: int) -> list[GameRecord]:
@@ -782,14 +851,19 @@ class NhlAdapter(SportAdapter):
         as predicted on each game day, against who won. No earlier games, no scaling."""
         if season not in self._calibrations:
             earlier = self._seasons_before(season)[-self.calibration_seasons:] if self.calibrate else []
-            outcomes = self._outcomes_before(season) if earlier else pd.DataFrame()
-            games = outcomes[outcomes["season"].isin(earlier)] if len(outcomes) else outcomes
-            if games.empty:
-                self._calibrations[season] = PlattScaling()
-            else:
-                uncalibrated = [self._day_win_probability(game.game_id, game.date) for game in games.itertuples(index=False)]
-                self._calibrations[season] = fit_platt(uncalibrated, games["home_score"] > games["away_score"])
+            self._calibrations[season] = PlattScaling() if not earlier else self.fits.get(
+                "calibration", season, lambda: self._fit_calibration(season, earlier),
+                lambda platt: [platt.intercept, platt.slope], lambda kept: PlattScaling(*map(float, kept)),
+            )
         return self._calibrations[season]
+
+    def _fit_calibration(self, season: int, earlier: list[int]) -> PlattScaling:
+        outcomes = self._outcomes_before(season)
+        games = outcomes[outcomes["season"].isin(earlier)]
+        if games.empty:
+            return PlattScaling()
+        uncalibrated = [self._day_win_probability(game.game_id, game.date) for game in games.itertuples(index=False)]
+        return fit_platt(uncalibrated, games["home_score"] > games["away_score"])
 
     def _day_win_probability(self, game_id: int, day: str) -> float:
         """The game's uncalibrated home win probability as predicted on its own game day."""
@@ -966,3 +1040,27 @@ def _season_window(setting: int | str) -> int:
     if isinstance(setting, bool) or not isinstance(setting, int) or setting < 1:
         raise ValueError(f'calibration.train_seasons must be "all" or a positive whole number, got {setting!r}')
     return setting
+
+
+# --- Fits kept between runs (core.data.fit_cache): to JSON and back, exactly ----------------------------
+
+
+def _encode_adjustment(adjustment: RateAdjustment) -> dict[str, Any]:
+    return {"names": list(adjustment.names), "coefficients": list(adjustment.coefficients),
+            "typical": {group: list(values) for group, values in adjustment.typical.items()}}
+
+
+def _decode_adjustment(kept: dict[str, Any]) -> RateAdjustment:
+    if tuple(kept["names"]) != TERMS:
+        raise ValueError("kept for other terms")
+    return RateAdjustment(tuple(kept["names"]), tuple(map(float, kept["coefficients"])),
+                          {group: tuple(map(float, values)) for group, values in kept["typical"].items()})
+
+
+def _encode_game_params(params: GameParams) -> dict[str, Any]:
+    return {name: list(value) if isinstance(value, tuple) else value for name, value in params.__dict__.items()}
+
+
+def _decode_game_params(kept: dict[str, Any]) -> GameParams:
+    return GameParams(**{name: tuple(map(float, value)) if isinstance(value, list) else float(value)
+                         for name, value in kept.items()})

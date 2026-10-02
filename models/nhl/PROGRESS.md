@@ -4,8 +4,10 @@ Read this after `CLAUDE.md` (the build spec). It records where the build stands,
 machine ready, and what anyone changing it needs to know that the code does not say.
 Update it with every change of substance.
 
-Last updated: 2026-10-01: the totals fix (empty-net goals), The Odds API usage indicator, and the
-plan for backtesting bets on past seasons (Next, below).
+Last updated: 2026-10-02: power rankings (`nhl power`), and speed: commands start in half a
+second and keep season-level fits between runs (Open items, Speed). Before that, 2026-10-01: the totals fix
+(empty-net goals), The Odds API usage indicator, and the plan for backtesting bets on past
+seasons (Next, below).
 
 ## Status
 
@@ -21,7 +23,7 @@ plan for backtesting bets on past seasons (Next, below).
 | 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
 | 8 | Daily pipeline | done | `phase-8` | `nhl daily` pulls games, goalie lists, starters and lines, predicts the day's games, flags bets and writes `outputs/daily/`; run live for 2026-09-30, and end to end offline by test |
 
-647 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
+660 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
 
 ## Setting up a machine
 
@@ -47,10 +49,11 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl lines usage` | The Odds API credits used and left this quota month, and the calls a day that leaves; costs no credit | seconds |
 | `uv run nhl bets --date D` | flags bets on D's games: stored predictions against the lines known when they were made | seconds |
 | `uv run nhl settle` | grades bets on finished games, records closing prices and CLV, prints profit and mean CLV | seconds |
-| `uv run nhl simulate [--date D]` | season and playoff odds: plays the season out 10,000 times from D (default today); prints each team's projected record and points; writes `outputs/season_sim.md` and `.csv` | about 80 s for 2026-27 |
+| `uv run nhl simulate [--date D]` | season and playoff odds: plays the season out 10,000 times from D (default today); prints each team's projected record and points; writes `outputs/season_sim.md` and `.csv` | about 20 s, 1-2 min after a change (see Speed) |
 | `uv run nhl simulate --backtest` | the simulation walk-forward on every complete season: fixed ratings, the posterior, the fitted scale; writes `outputs/season_sim_backtest.md` | about 5 min |
 | `uv run nhl standings [--date D]` | standings from results, ranked by the NHL tiebreakers | seconds |
-| `uv run nhl daily [--date D]` | the day's pipeline: pulls the season's games and results (then xG), each team's goalies and live odds, predicts D's games not yet started, flags bets, settles finished ones, writes `outputs/daily/D.md` and CSVs; `--starters F` and `--lines F` import CSVs first, `--offline` skips the network; D defaults to the next game day | about 80 s |
+| `uv run nhl power [--date D]` | power rankings: overall, offense, defense and goalies as the model rates each team, with 5v5 play, power play, penalty kill and discipline, each 0-100, and the numbers behind them; writes `outputs/power_rankings.md` and `.csv` | about 5 s, 2 min after a change |
+| `uv run nhl daily [--date D]` | the day's pipeline: pulls the season's games and results (then xG), each team's goalies and live odds, predicts D's games not yet started, flags bets, settles finished ones, writes `outputs/daily/D.md` and CSVs; `--starters F` and `--lines F` import CSVs first, `--offline` skips the network; D defaults to the next game day | about 20 s, 2-4 min after a change |
 | `uv run nhl starters import FILE` | projected and confirmed starters from a CSV: `game_id,side,goalie_id,status,snapshot_ts` | seconds |
 | `uv run nhl standings --check` | Phase 7 acceptance: each finished season's standings and playoff bracket, rebuilt from its results, against NHL.com's (fetches the standings calendar; standings are cached) | seconds |
 
@@ -516,6 +519,26 @@ To build (about 1,000-1,100 snapshots a season):
 - The day's season odds (`season_run.run`) share the predictions' adapter, so the earlier
   seasons are replayed once.
 
+**Power rankings (2026-10-02)**
+- `nhl power` shows how the model sees each team (`NhlAdapter.team_strengths`), against a
+  league-average opponent at a neutral site, in log goals: offense (its rating), defense (its
+  rating less the goaltending the rating has absorbed, at the fitted goalie coefficient) and
+  goalies (its likeliest starters' shrunk GSAx per shot, at that coefficient, over league goals
+  per shot). The three add up to the overall rating: exactly the scoring and conceding rates a
+  game starts from before its situation moves them. Win % vs avg is the score model's chance of
+  beating an average team, calibrated, averaged over who is listed at home.
+- Context the model does not use: 5v5 xG share, power play %, penalty kill %, and times
+  shorthanded a game. Each counts some league-average games before the team's own, fit rather
+  than set: n (1 - R) / R, with R the full-season reliability from the split-half (odd and even
+  games) correlation over the earlier complete seasons, stepped up by Spearman-Brown. On 2021-26
+  that is 7 games for 5v5, 69 for the power play, 97 for the penalty kill and 31 for discipline.
+- Scores are 100 x Phi(z) against the team-seasons of every complete season before the one
+  ranked, at the end of each regular season: 50 is average, 99 among the best since 2021-22
+  (the data goes no further back, so "of all time" means of these seasons). Early in a season
+  the model's ratings still lean on last season, so scores sit nearer 50. A rating with no
+  spread in the reference (a league without goalie data, say) gets no score. Trend: the overall
+  score's change over `power_rankings.trend_days` (14).
+
 **Evaluation**
 - Only complete seasons after `backtest.burn_in_seasons` are scored. 2021-22 is burn-in and
   2026-27 is in progress, so both are predicted but left out of the report.
@@ -559,8 +582,8 @@ To build (about 1,000-1,100 snapshots a season):
   `rich` is listed too: typer installs it anyway, and `pipelines/display.py` imports it.
   No plotting library: charts are hand-written SVG in `core/eval/plots.py`.
 - Beyond the spec's layout: `core/config.py`, `core/data/http.py`, `core/data/store.py`,
-  `core/eval/plots.py`, `core/eval/report.py`, `core/game_model/adjustments.py`,
-  `pipelines/cli.py`, `pipelines/display.py`, `pipelines/backtest_report.py`, and `shots.py`, `xg.py`, `game_model.py`,
+  `core/eval/plots.py`, `core/eval/report.py`, `core/game_model/adjustments.py`, `core/data/fit_cache.py`,
+  `pipelines/cli.py`, `pipelines/display.py`, `pipelines/power_run.py`, `pipelines/backtest_report.py`, and `shots.py`, `xg.py`, `game_model.py`,
   `goalies.py`, `verify.py`, `tiebreakers.py`, `standings_check.py`, `starters.py` in
   `sports/nhl/`. Tables beyond the spec: `shots` and `xg_models` (migration 0002),
   `game_venues` (0003) and `goalie_rosters` (0005). Migration 0004 adds an index on goal rows.
@@ -603,20 +626,40 @@ To build (about 1,000-1,100 snapshots a season):
 - A past season's schedule is its final one: games postponed during it (many in 2021-22) sit at
   their new dates, so a simulation from a date inside a past season knows about moves made after
   it. The current season's schedule is as ingested.
-- `nhl simulate` refits the scale on every run (about 30 of its 80 seconds for 2026-27). It
-  changes only when a season completes, so it could be stored.
+- `nhl simulate` refit the scale on every run; it is now kept between runs (see Speed).
 
 **Left open by Phase 8**
 - No historical odds, so CLV and ROI are still unmeasured, and no live odds without a key.
-- A fresh process replays every earlier season to fit the adjustment coefficients, game
-  parameters and calibration (about 45 seconds of the daily run). Storing the fitted values per
-  season and model_version would remove it.
+- A fresh process replayed every earlier season to fit the adjustment coefficients, game
+  parameters and calibration; they are now kept between runs (see Speed).
 - Goalie names come from NHL.com, so an `--offline` report shows goalie ids.
 - The season simulation still weighs unknown starters by the team's recent mix, which after an
   offseason is last season's goalies; the goalie lists fix this only for the day's games.
 - `nhl daily` writes no `ratings_history`; the backtest does.
 
-**Performance, if it starts to matter**
+**Speed (2026-10-02)**
+- Every command used to load pandas, scipy, statsmodels and scikit-learn before starting:
+  about 2.8 s, `--help` included. The CLI now imports each command's modules when it runs, and
+  statsmodels and scikit-learn load inside the two fits that use them: `--help` and
+  `model-version` 0.5 s, `standings` 1.7 s (from 2.9).
+- Season-level fits (situational and goalie coefficients, score-model parameters, calibration,
+  the season simulation's spread) come from earlier seasons only, and fitting them replays every
+  earlier game day. `core/data/fit_cache.py` keeps each in a JSON file in `data/fits/` (beside
+  the database; git-ignored) under a digest of the code they run (`core/`, `sports/`,
+  `pipelines/season_run.py`), the library versions, the settings (the config less `paths`,
+  `ingest`, `odds_api`, `betting`, `daily`, `power_rankings`) and a checksum of the earlier
+  seasons' data. Any change to those refits; new games of the current season do not. A kept fit
+  is the fitted value itself, so predictions do not change (by test). Deleting `data/fits/`
+  forces a refit. Measured on the first PC: `daily --offline` 214 s cold, 21 s kept; `power`
+  134 s and 5 s; `simulate` 97 s and 23 s (the 10,000 seasons themselves).
+- numpy runs single-threaded under the CLI (set in `pipelines/cli.py`, before numpy loads;
+  the usual environment variables override it): its matrices are small and thread start-up
+  cost more than it gave, more so with other programs busy. A cold replay: 217 s with numpy's
+  12 threads, 133 s with one; the xG fit 176 s and 162 s.
+- Run times swung between about 1 and 4 minutes for the same cold work on the first PC, with
+  other programs running. A cold replay is about 45,000 small SQL reads and per-day pandas
+  frames; batching the per-game reads (starters, venues) per season is the next lever, if the
+  first run after a change ever matters.
 - A full-model backtest takes about 40 s: some 1,100 rating fits at roughly 5 ms of Newton and
   8 ms of snapshot SQL each (migration 0004's index cut the SQL from 33 ms), then the goalie
   state, about 10 ms per game day in pandas.

@@ -129,6 +129,14 @@ def uncertainty_scale(conn: sqlite3.Connection, config: Config, adapter: NhlAdap
         if isinstance(setting, bool) or not isinstance(setting, int | float) or setting < 0:
             raise ValueError(f'season_sim.uncertainty_scale must be "{FITTED}" or a number >= 0, got {setting!r}')
         return Scale(float(setting), 0, ())
+    return adapter.fits.get(  # kept between runs: core.data.fit_cache
+        "uncertainty_scale", season, lambda: _fit_uncertainty_scale(conn, config, adapter, season),
+        lambda scale: [scale.value, scale.checks, list(scale.seasons)],
+        lambda kept: Scale(float(kept[0]), int(kept[1]), tuple(int(s) for s in kept[2])),
+    )
+
+
+def _fit_uncertainty_scale(conn: sqlite3.Connection, config: Config, adapter: NhlAdapter, season: int) -> Scale:
     burn_in = config["backtest.burn_in_seasons"]
     all_seasons = [row[0] for row in conn.execute("SELECT DISTINCT season FROM games ORDER BY season")]
     complete = set(complete_seasons(conn))

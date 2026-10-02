@@ -5,7 +5,6 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import ArrayLike
 from scipy.special import logit
-from sklearn.linear_model import LogisticRegression
 
 from core.game_model.derived import platt_scale
 
@@ -50,6 +49,8 @@ def fit_platt(predicted: ArrayLike, outcome: ArrayLike) -> PlattScaling:
         raise ValueError("probabilities must lie strictly inside (0, 1) and outcomes must be 0 or 1")
     if len(np.unique(y)) < 2 or np.ptp(p) == 0:
         raise CalibrationError("Platt scaling needs both outcomes and more than one distinct prediction")
+    from sklearn.linear_model import LogisticRegression  # here, not at the top: it takes most of a second to load
+
     model = LogisticRegression(C=np.inf, tol=_SOLVER_TOLERANCE, max_iter=_SOLVER_MAX_ITERATIONS)
     model.fit(logit(p).reshape(-1, 1), y.astype(int))
     slope = float(model.coef_[0, 0])

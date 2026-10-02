@@ -13,6 +13,9 @@ data/raw/*
 data/*.sqlite
 data/*.sqlite-*
 
+# Season-level fits kept between runs (core/data/fit_cache.py); refit when missing
+data/fits/
+
 # Generated predictions, simulations and reports
 outputs/*
 !outputs/.gitkeep

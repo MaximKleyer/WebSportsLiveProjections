@@ -1,4 +1,22 @@
-"""The `nhl` command-line interface. What it prints is laid out in pipelines.display."""
+"""The `nhl` command-line interface. What it prints is laid out in pipelines.display.
+
+Each command imports what it needs when it runs: loading every pipeline, with pandas, scipy,
+statsmodels and scikit-learn behind them, took nearly three seconds before any command
+(`--help` included) could start.
+
+numpy's linear algebra runs on one thread unless the environment says otherwise: its matrices
+here are small (a ratings fit is 66 by 66) and starting threads cost more than they gave, the
+more so with other programs busy. On the first PC, with 12 threads available, a full replay of
+the earlier seasons took 217 s with numpy's default threads and 133 s with one; the xG fit, the
+largest matrices, 176 s and 162 s.
+"""
+
+from __future__ import annotations
+
+import os
+
+for _threads in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):  # before numpy loads
+    os.environ.setdefault(_threads, "1")
 
 import logging
 import sqlite3
@@ -7,23 +25,16 @@ from contextlib import closing, contextmanager
 from datetime import date as date_type
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 import typer
-from rich.highlighter import NullHighlighter
-from rich.logging import RichHandler
-from rich.text import Text
 
-from core.betting import lines as market_lines
-from core.betting import odds_api
 from core.config import PROJECT_ROOT, Config, load_config, model_version
-from core.data import db
-from core.data.http import CachedJsonClient, HttpSettings, RawCache
-from pipelines import backtest_report, backtest_run, bets_run, daily_run, display, season_run
-from sports.nhl import ingest as nhl_ingest
-from sports.nhl import starters as nhl_starters
-from sports.nhl import verify as nhl_verify
-from sports.nhl import xg as nhl_xg
+
+if TYPE_CHECKING:
+    from core.betting import odds_api
+    from core.data.http import CachedJsonClient
+    from sports.nhl import ingest as nhl_ingest
 
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "nhl.yaml"
 
@@ -58,6 +69,9 @@ def main(
 @app.command()
 def migrate(ctx: typer.Context) -> None:
     """Create the database, or apply any pending migrations to it."""
+    from core.data import db
+    from pipelines import display
+
     config: Config = ctx.obj
     path = config.path("paths.db")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -75,6 +89,11 @@ def show_model_version(ctx: typer.Context) -> None:
 @app.command()
 def ingest(ctx: typer.Context, season: Seasons = None) -> None:
     """Load schedules, results, boxscores, play-by-play and goalies; raw JSON is cached."""
+    from rich.text import Text
+
+    from pipelines import display
+    from sports.nhl import ingest as nhl_ingest
+
     config: Config = ctx.obj
     _log_progress()
     out = display.console()
@@ -104,6 +123,9 @@ def ingest(ctx: typer.Context, season: Seasons = None) -> None:
 @app.command()
 def verify(ctx: typer.Context, season: Seasons = None) -> None:
     """Check ingested games against the official schedule and the boxscores (Phase 1 acceptance)."""
+    from pipelines import display
+    from sports.nhl import verify as nhl_verify
+
     config: Config = ctx.obj
     with _nhl_api(config) as api, closing(_migrated_db(config)) as conn:
         current = max(api.seasons())
@@ -127,6 +149,9 @@ def verify(ctx: typer.Context, season: Seasons = None) -> None:
 @app.command()
 def xg(ctx: typer.Context) -> None:
     """Fit walk-forward xG models, score every shot, and report held-out log loss vs a distance-only baseline."""
+    from pipelines import display
+    from sports.nhl import xg as nhl_xg
+
     config: Config = ctx.obj
     version = model_version(config)
     spec = nhl_xg.XgSpec.from_config(config)
@@ -147,6 +172,8 @@ def xg(ctx: typer.Context) -> None:
 @app.command()
 def backtest(ctx: typer.Context, season: Seasons = None) -> None:
     """Walk-forward predictions for every finished game; stored when the model version is a clean commit."""
+    from pipelines import backtest_run, display
+
     config: Config = ctx.obj
     version = model_version(config)
     with closing(_migrated_db(config)) as conn:
@@ -165,6 +192,8 @@ def report(
     rerun: Annotated[bool, typer.Option("--rerun", help="Backtest again even if this model_version is stored.")] = False,
 ) -> None:
     """Score the backtest against its baselines: no starters, ratings only, goals only, always home."""
+    from pipelines import backtest_report, display
+
     config: Config = ctx.obj
     with closing(_migrated_db(config)) as conn:
         try:
@@ -185,6 +214,10 @@ def import_lines(
     path: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="CSV with the market_lines columns.")],
 ) -> None:
     """Import market lines from a CSV, then mark the closing lines of games that have started."""
+    from core.betting import lines as market_lines
+    from core.data import db
+    from pipelines import display
+
     config: Config = ctx.obj
     try:
         quotes = market_lines.read_csv(path)
@@ -204,6 +237,13 @@ def import_lines(
 @lines_app.command("fetch")
 def fetch_lines(ctx: typer.Context) -> None:
     """Fetch current odds from The Odds API (needs ODDS_API_KEY), then mark closing lines."""
+    from rich.text import Text
+
+    from core.betting import lines as market_lines
+    from core.betting import odds_api
+    from core.data import db
+    from pipelines import display
+
     config: Config = ctx.obj
     settings = _odds_settings(config)
     try:
@@ -228,6 +268,9 @@ def fetch_lines(ctx: typer.Context) -> None:
 @lines_app.command("usage")
 def lines_usage(ctx: typer.Context) -> None:
     """Show The Odds API credits used and left this quota month; the check costs none."""
+    from core.betting import odds_api
+    from pipelines import display
+
     config: Config = ctx.obj
     settings = _odds_settings(config)
     try:
@@ -241,6 +284,8 @@ def lines_usage(ctx: typer.Context) -> None:
 
 
 def _odds_settings(config: Config) -> odds_api.OddsApiSettings:
+    from core.betting import odds_api
+
     return odds_api.OddsApiSettings(
         base_url=config["odds_api.base_url"],
         sport=config["odds_api.sport"],
@@ -251,10 +296,14 @@ def _odds_settings(config: Config) -> odds_api.OddsApiSettings:
 
 
 def _odds_client(config: Config) -> CachedJsonClient:
+    from core.data.http import CachedJsonClient, HttpSettings, RawCache
+
     return CachedJsonClient(RawCache(config.path("paths.raw_cache")), HttpSettings(**config["ingest.http"]))
 
 
 def _quota(config: Config, settings: odds_api.OddsApiSettings, usage: odds_api.Usage, *, calls: int) -> odds_api.QuotaStatus:
+    from core.betting import odds_api
+
     today = datetime.now(timezone.utc).date()
     return odds_api.quota_status(usage, settings, config["odds_api.quota_reset_day"], today, calls)
 
@@ -266,6 +315,10 @@ def import_starters(
         exists=True, dir_okay=False, help="CSV: game_id,side,goalie_id,status,snapshot_ts.")],
 ) -> None:
     """Import projected and confirmed starters (the NHL publishes none before puck drop)."""
+    from core.data import db
+    from pipelines import display
+    from sports.nhl import starters as nhl_starters
+
     config: Config = ctx.obj
     with closing(_migrated_db(config)) as conn:
         try:
@@ -291,6 +344,11 @@ def daily(
         "--offline", help="Skip the NHL API and The Odds API: use the database as it is.")] = False,
 ) -> None:
     """The day's pipeline: pull games, starters and lines; predict; flag bets; write a report."""
+    from core.betting import lines as market_lines
+    from core.data import db
+    from pipelines import daily_run, display
+    from sports.nhl import starters as nhl_starters
+
     config: Config = ctx.obj
     _log_progress()
     with closing(_migrated_db(config)) as conn:
@@ -314,6 +372,8 @@ def daily(
 def _live_odds(config: Config) -> tuple[list[dict], str, odds_api.QuotaStatus | None]:
     """The Odds API's current odds and the account's standing after the request, or no odds (and
     why) without a key."""
+    from core.betting import odds_api
+
     try:
         key = odds_api.api_key()
     except odds_api.OddsApiError:
@@ -334,6 +394,8 @@ def bets(
     date: Annotated[list[str], typer.Option("--date", "-d", help="Game date YYYY-MM-DD; repeatable.")],
 ) -> None:
     """Flag bets on a date's games: their stored predictions against the lines known when they were made."""
+    from pipelines import bets_run, display
+
     config: Config = ctx.obj
     version = model_version(config)
     with closing(_migrated_db(config)) as conn:
@@ -348,6 +410,10 @@ def bets(
 @app.command()
 def settle(ctx: typer.Context) -> None:
     """Grade bets on finished games; record closing prices and CLV."""
+    from core.betting import lines as market_lines
+    from core.data import db
+    from pipelines import bets_run, display
+
     config: Config = ctx.obj
     with closing(_migrated_db(config)) as conn:
         with db.transaction(conn):
@@ -370,6 +436,8 @@ def simulate(
         "--backtest", help="Instead, check the simulation walk-forward on every complete season.")] = False,
 ) -> None:
     """Season and playoff odds: play out the rest of the season thousands of times."""
+    from pipelines import display, season_run
+
     config: Config = ctx.obj
     if backtest:
         _simulate_backtest(config, sims or config["season_sim.backtest_sims"])
@@ -385,6 +453,8 @@ def simulate(
 
 
 def _simulate_backtest(config: Config, n_sims: int) -> None:
+    from pipelines import display, season_run
+
     with closing(_migrated_db(config)) as conn:
         result = season_run.backtest(conn, config, n_sims)
     if not result.rows:
@@ -398,6 +468,30 @@ def _simulate_backtest(config: Config, n_sims: int) -> None:
 
 
 @app.command()
+def power(
+    ctx: typer.Context,
+    date: Annotated[str | None, typer.Option(
+        "--date", "-d", help="Rankings before this date's games (YYYY-MM-DD). Default: today.")] = None,
+    season: Annotated[int | None, typer.Option(
+        "--season", "-s", help="NHL season id such as 20262027. Default: that of the first game from --date on.")] = None,
+) -> None:
+    """Power rankings: overall, offense, defense and goalies as the model rates each team, with 5v5 play,
+    special teams and discipline, each scored 0-100 against earlier seasons' teams."""
+    from pipelines import display, power_run
+
+    config: Config = ctx.obj
+    day = _day(date)
+    with closing(_migrated_db(config)) as conn:
+        try:
+            result = power_run.run(conn, config, day, season=season)
+        except power_run.NoReference as error:
+            _error(f"{error}; ingest an earlier season first")
+            raise typer.Exit(1) from error
+    paths = power_run.write(result, config.path("paths.outputs"))
+    display.console().print(display.power_view(result, paths))
+
+
+@app.command()
 def standings(
     ctx: typer.Context,
     season: Seasons = None,
@@ -407,6 +501,8 @@ def standings(
         "--check", help="Rebuild each finished season's standings and bracket; compare with NHL.com.")] = False,
 ) -> None:
     """Standings from results by the NHL tiebreakers; --check is the Phase 7 acceptance check."""
+    from pipelines import display, season_run
+
     config: Config = ctx.obj
     out = display.console()
     if check:
@@ -433,10 +529,19 @@ def _day(text: str | None) -> str:
 
 
 def _error(message: str) -> None:
+    from rich.text import Text
+
+    from pipelines import display
+
     display.console(stderr=True).print(Text(message, style=display.BAD))
 
 
 def _log_progress() -> None:
+    from rich.highlighter import NullHighlighter
+    from rich.logging import RichHandler
+
+    from pipelines import display
+
     handler = RichHandler(console=display.console(stderr=True), show_level=False, show_path=False, markup=False,
                           highlighter=NullHighlighter(), log_time_format="%H:%M:%S")
     logging.basicConfig(level=logging.INFO, format="%(message)s", handlers=[handler])
@@ -445,6 +550,9 @@ def _log_progress() -> None:
 
 @contextmanager
 def _nhl_api(config: Config) -> Iterator[nhl_ingest.NhlApi]:
+    from core.data.http import CachedJsonClient, HttpSettings, RawCache
+    from sports.nhl import ingest as nhl_ingest
+
     cache = RawCache(config.path("paths.raw_cache"))
     with CachedJsonClient(cache, HttpSettings(**config["ingest.http"])) as client:
         today = datetime.now(timezone.utc).date()
@@ -452,6 +560,8 @@ def _nhl_api(config: Config) -> Iterator[nhl_ingest.NhlApi]:
 
 
 def _migrated_db(config: Config) -> sqlite3.Connection:
+    from core.data import db
+
     path = config.path("paths.db")
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = db.connect(path)
@@ -460,6 +570,8 @@ def _migrated_db(config: Config) -> sqlite3.Connection:
 
 
 def _seasons(api: nhl_ingest.NhlApi, config: Config, requested: list[int] | None) -> list[int]:
+    from sports.nhl import ingest as nhl_ingest
+
     if not requested:
         return nhl_ingest.seasons_from(api, config["ingest.first_season"])
     unknown = sorted(set(requested) - set(api.seasons()))

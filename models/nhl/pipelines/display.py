@@ -27,7 +27,7 @@ from rich.text import Text
 from core.betting import markets, odds_api
 from core.betting.lines import MarketLine
 from core.config import pins_code
-from pipelines import backtest_report, backtest_run, bets_run, daily_run, season_run
+from pipelines import backtest_report, backtest_run, bets_run, daily_run, power_run, season_run
 from sports.nhl import xg as nhl_xg
 from sports.nhl.ingest import SeasonResult
 from sports.nhl.tiebreakers import DIVISION_TITLE
@@ -493,6 +493,65 @@ def _daily_bets(result: daily_run.DailyRun) -> RenderableType:
         return Text.assemble(("Bets  ", "bold"), ("none flagged" + (f": {reasons}" if reasons else ""), DIM))
     table = _bets_table(result.flags.flagged, matchups, ids=False, title="Bets")
     return Group(table, Text(f"Games without bets: {reasons}", style=DIM)) if reasons else table
+
+
+# --- Power rankings -----------------------------------------------------------------------------------
+
+
+def power_view(result: power_run.PowerRankings, paths: Sequence[Path]) -> Group:
+    """`nhl power`: the teams by overall rating, every rating 0-100, then the numbers behind them."""
+    table, seasons = result.table, result.reference
+    header = Group(
+        Text.assemble((f"{season_label(result.season)} power rankings", "bold"), f" before {_long_date(result.day)}"),
+        Facts(f"{result.played:,} games played", f"0-100 against every team-season of {_span(seasons)}, 50 average",
+              f"trend since {result.trend_from}"),
+    )
+    width = max(_team(row.abbrev, row.name).cell_len for row in table.itertuples(index=False))
+    rankings = _table(caption="Overall, offense, defense and goalies are the model's ratings; they add up to the"
+                              " overall. 5v5 (share of 5v5 xG), PP, PK and discipline are context it does not use.")
+    rankings.add_column("", justify="right", style=DIM, no_wrap=True, min_width=2)
+    rankings.add_column("Team", no_wrap=True, min_width=width)
+    for name in ("Overall", "Win % vs avg", "Offense", "Defense", "Goalies", "5v5", "PP", "PK", "Discipline", "Trend"):
+        rankings.add_column(name, justify="right", no_wrap=True)
+    for row in table.itertuples(index=False):
+        rankings.add_row(
+            str(row.rank), _team(row.abbrev, row.name), _rating(row.overall_score, bold=True), f"{row.p_win:.1%}",
+            *(_rating(getattr(row, f"{name}_score")) for name in ("offense", "defense", "goalies", "five", "pp", "pk",
+                                                                   "discipline")),
+            _signed(round(row.trend), f"{row.trend:+.0f}") if round(row.trend) else Text("0", style=DIM),
+        )
+    numbers = _table("Behind the numbers", caption="Against a league-average team at a neutral site: goals scored and"
+                     " allowed a game (regulation, before empty-net goals), and how much better than average each part"
+                     " makes the team. Defense is its skaters: its rating less the goaltending the rating has absorbed;"
+                     " goalies are its likeliest starters' goals saved above expected, at the weight the model gives"
+                     " them. Each context value counts some league-average games before the team's own, as many as"
+                     f" its game-to-game reliability calls for: {power_run.prior_note(result.prior_games)}.")
+    numbers.add_column("", justify="right", style=DIM, no_wrap=True, min_width=2)
+    numbers.add_column("Team", no_wrap=True)
+    for name in ("Scores", "Allows", "Offense", "Defense", "Goalies", "5v5 xG", "PP %", "PK %", "Shorthanded"):
+        numbers.add_column(name, justify="right", no_wrap=True)
+    for row in table.itertuples(index=False):
+        numbers.add_row(
+            str(row.rank), Text(row.abbrev, style="bold"), f"{row.goals_for:.2f}", f"{row.goals_against:.2f}",
+            _better(power_run.percent_better(row.offense)), _better(power_run.percent_better(row.defense, conceding=True)),
+            _better(power_run.percent_better(row.goalies, conceding=True)),
+            "-" if pd.isna(row.five_share) else f"{row.five_share:.1%}", f"{row.pp_pct:.1%}", f"{row.pk_pct:.1%}",
+            f"{row.shorthanded:.2f}",
+        )
+    return _spaced(header, rankings, numbers, _written(paths[0].parent, *(path.name for path in paths)))
+
+
+def _rating(value: float, *, bold: bool = False) -> Text:
+    """A 0-100 score, coloured by where it stands: green toward the top, red toward the bottom."""
+    if pd.isna(value):
+        return Text("-", style=DIM)
+    style = (f"bold {GOOD}" if value >= 85 else GOOD if value >= 65 else f"bold {BAD}" if value <= 15
+             else BAD if value <= 35 else "")
+    return Text(f"{value:.0f}", style=f"{style} bold".strip() if bold else style)
+
+
+def _better(percent: float) -> Text:
+    return _signed(round(percent, 1), f"{percent:+.1f}%")
 
 
 # --- Season -----------------------------------------------------------------------------------------

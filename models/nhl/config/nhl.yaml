@@ -121,6 +121,9 @@ betting:
 daily:
   total_lines: [5.5, 6.5]       # totals `nhl daily` prices every game at, whether or not the market's line is known
 
+power_rankings:                 # `nhl power`: scores are percentiles against earlier complete seasons' team-seasons
+  trend_days: 14                # the trend: change in the overall score over this many days
+
 odds_api:                       # optional live odds; the key comes from the ODDS_API_KEY environment variable
   base_url: https://api.the-odds-api.com/v4
   sport: icehockey_nhl
