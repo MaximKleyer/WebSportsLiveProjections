@@ -185,9 +185,9 @@ def _pull(
         starters = nhl_starters.store(conn, nhl_starters.read_csv(starters_csv)) if starters_csv else 0
         quotes = market_lines.read_csv(lines_csv) if lines_csv else []
         if odds_events:
-            fetched = odds_api.market_lines(conn, odds_events, config["odds_api.match_window_minutes"])
-            quotes += fetched.lines
-            odds_note += f"; {len(fetched.unmatched)} events matched no game" if fetched.unmatched else ""
+            matched = odds_api.market_lines(conn, odds_events, config["odds_api.match_window_minutes"])
+            quotes += matched.lines
+            odds_note += f"; {len(matched.unmatched)} events matched no game" if matched.unmatched else ""
         market_lines.store(conn, quotes)
         closing = market_lines.mark_closing(conn, now)
         settled = bets_run.settle(conn, config)

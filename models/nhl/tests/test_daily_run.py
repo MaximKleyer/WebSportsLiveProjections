@@ -200,3 +200,41 @@ def test_online_the_day_s_goalie_lists_are_stored_before_predicting(
     assert stored[0] == 2 * len(games) and stored[1] < result.now  # every list is known to the predictions
     assert result.goalie_names[500 + games[0]["home_id"]] == f"G. {500 + games[0]['home_id']}"
     assert all(game.prediction is not None for game in result.games)
+
+
+def odds_event(game: sqlite3.Row) -> dict:
+    """Live odds on `game` in The Odds API's v4 format (as in test_odds_api), quoted that morning."""
+    home, away, quoted = f"Team {game['home_id']}", f"Team {game['away_id']}", f"{game['date']}T11:00:00Z"
+    return {"id": f"event-{game['game_id']}", "sport_key": "icehockey_nhl", "commence_time": game["start_ts"],
+            "home_team": home, "away_team": away, "bookmakers": [{
+                "key": "draftkings", "title": "DraftKings", "last_update": quoted, "markets": [
+                    {"key": "h2h", "last_update": quoted,
+                     "outcomes": [{"name": home, "price": -135}, {"name": away, "price": 114}]},
+                    {"key": "totals", "last_update": quoted,
+                     "outcomes": [{"name": "Over", "price": -108, "point": 6.0},
+                                  {"name": "Under", "price": -112, "point": 6.0}]},
+                ]}]}
+
+
+def test_online_with_live_odds_the_predictions_follow_the_goalie_lists(
+    league: tuple[Path, list[str]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Goalie lists and live odds in one run: the odds' matching once took the place of the time of
+    the last list fetched, and the run crashed reading it as a timestamp."""
+    config_file, days = league
+    config = load_config(config_file)
+    day = days[PLAYED_DAYS]
+    monkeypatch.setattr(daily_run.nhl_ingest, "ingest_season", lambda *args, **kwargs: None)
+    ticks = iter(range(100))
+    with closing(db.connect(config.path("paths.db"))) as conn:
+        games = conn.execute("SELECT * FROM games WHERE date = ? ORDER BY start_ts, game_id", (day,)).fetchall()
+        pages = {game["game_id"]: page(game, [500 + game["home_id"]], [500 + game["away_id"]]) for game in games}
+        result = daily_run.run(conn, config, day, clock=lambda: f"{day}T12:00:{next(ticks):02d}Z",
+                               api=StandInApi(pages), odds_events=[odds_event(games[0])],  # type: ignore[arg-type]
+                               season_odds=False)
+        last_list = conn.execute("SELECT max(snapshot_ts) FROM goalie_rosters").fetchone()[0]
+    assert result.pulled.quotes == 4  # both moneyline sides, over and under
+    assert last_list < result.now  # every list is known to the predictions
+    first = result.games[0]
+    assert first.market_home is not None and first.total_line == 6.0
+    assert all(game.prediction is not None for game in result.games)
