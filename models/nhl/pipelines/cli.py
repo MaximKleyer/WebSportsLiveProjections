@@ -236,31 +236,38 @@ def import_lines(
 
 @lines_app.command("fetch")
 def fetch_lines(ctx: typer.Context) -> None:
-    """Fetch current odds from The Odds API (needs ODDS_API_KEY), then mark closing lines."""
+    """Fetch current odds from the `odds_source` (ESPN, free: the next game day's games; or The Odds
+    API, with ODDS_API_KEY), then mark closing lines."""
     from rich.text import Text
 
+    from core.betting import espn_odds, odds_api
     from core.betting import lines as market_lines
-    from core.betting import odds_api
     from core.data import db
-    from pipelines import display
+    from pipelines import daily_run, display
 
     config: Config = ctx.obj
     settings = _odds_settings(config)
-    try:
-        key = odds_api.api_key()
-        with _odds_client(config) as client:
-            odds = odds_api.fetch(client, settings, key)
-    except odds_api.OddsApiError as error:
-        _error(str(error))
-        raise typer.Exit(1) from error
-    with closing(_migrated_db(config)) as conn, db.transaction(conn):
-        fetched = odds_api.market_lines(conn, odds.events, settings.match_window_minutes)
-        market_lines.store(conn, fetched.lines)
-        closed = market_lines.mark_closing(conn, db.now_ts())
+    usage = None
+    with closing(_migrated_db(config)) as conn:
+        try:
+            if _odds_source(config) == "espn":
+                events = _espn_events(config, daily_run.next_game_day(conn, db.now_ts()))
+            else:
+                key = odds_api.api_key()
+                with _odds_client(config) as client:
+                    odds = odds_api.fetch(client, settings, key)
+                events, usage = odds.events, odds.usage
+        except (odds_api.OddsApiError, espn_odds.EspnOddsError) as error:
+            _error(str(error))
+            raise typer.Exit(1) from error
+        with db.transaction(conn):
+            fetched = odds_api.market_lines(conn, events, settings.match_window_minutes)
+            market_lines.store(conn, fetched.lines)
+            closed = market_lines.mark_closing(conn, db.now_ts())
     out = display.console()
-    out.print(display.lines_fetched(len(odds.events), len(fetched.lines), closed))
-    if odds.usage is not None:
-        out.print(display.odds_usage(_quota(config, settings, odds.usage, calls=1)))
+    out.print(display.lines_fetched(len(events), len(fetched.lines), closed))
+    if usage is not None:
+        out.print(display.odds_usage(_quota(config, settings, usage, calls=1)))
     for event in fetched.unmatched:
         display.console(stderr=True).print(Text(f"  no game for {event}", style=display.WARN))
 
@@ -281,6 +288,28 @@ def lines_usage(ctx: typer.Context) -> None:
         _error(str(error))
         raise typer.Exit(1) from error
     display.console().print(display.odds_usage(_quota(config, settings, usage, calls=0)))
+
+
+ODDS_SOURCES = ("espn", "the_odds_api")
+
+
+def _odds_source(config: Config) -> str:
+    """Where live odds come from (`odds_source`): ESPN's public scoreboard or The Odds API."""
+    source = config["odds_source"]
+    if source not in ODDS_SOURCES:
+        _error(f"odds_source must be one of {', '.join(ODDS_SOURCES)}, not {source!r}")
+        raise typer.Exit(1)
+    return source
+
+
+def _espn_events(config: Config, day: date_type) -> list[dict]:
+    """The day's games with odds on ESPN's scoreboard, as The Odds API's v4 events."""
+    from core.betting import espn_odds
+    from core.data import db
+
+    settings = espn_odds.EspnSettings(base_url=config["espn_odds.base_url"])
+    with _odds_client(config) as client:
+        return espn_odds.fetch(client, settings, [day], db.now_ts())
 
 
 def _odds_settings(config: Config) -> odds_api.OddsApiSettings:
@@ -341,7 +370,7 @@ def daily(
     lines: Annotated[Path | None, typer.Option(
         "--lines", exists=True, dir_okay=False, help="CSV of market lines to import first.")] = None,
     offline: Annotated[bool, typer.Option(
-        "--offline", help="Skip the NHL API and The Odds API: use the database as it is.")] = False,
+        "--offline", help="Skip the NHL API and live odds: use the database as it is.")] = False,
 ) -> None:
     """The day's pipeline: pull games, starters and lines; predict; flag bets; write a report."""
     from core.betting import lines as market_lines
@@ -354,7 +383,7 @@ def daily(
     with closing(_migrated_db(config)) as conn:
         day = _day(date) if date else daily_run.next_game_day(conn, db.now_ts())
         try:
-            events, note, quota = ([], "offline", None) if offline else _live_odds(config)
+            events, note, quota = ([], "offline", None) if offline else _live_odds(config, day)
             if offline:
                 result = daily_run.run(conn, config, day, clock=db.now_ts, odds_note=note, starters_csv=starters,
                                        lines_csv=lines)
@@ -369,11 +398,18 @@ def daily(
     display.console().print(display.daily_view(result, paths))
 
 
-def _live_odds(config: Config) -> tuple[list[dict], str, odds_api.QuotaStatus | None]:
-    """The Odds API's current odds and the account's standing after the request, or no odds (and
-    why) without a key."""
-    from core.betting import odds_api
+def _live_odds(config: Config, day: date_type) -> tuple[list[dict], str, odds_api.QuotaStatus | None]:
+    """Current odds from the `odds_source`, or no odds and why (the day's run goes on without them):
+    ESPN's for the day's games, or The Odds API's with the account's standing after the request."""
+    from core.betting import espn_odds, odds_api
 
+    if _odds_source(config) == "espn":
+        try:
+            events = _espn_events(config, day)
+        except espn_odds.EspnOddsError as error:
+            return [], f"ESPN failed: {error}", None
+        books = sorted({book["title"] for event in events for book in event["bookmakers"]})
+        return events, f"ESPN ({', '.join(books) or 'no lines yet'}), {len(events)} games", None
     try:
         key = odds_api.api_key()
     except odds_api.OddsApiError:

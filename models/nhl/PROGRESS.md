@@ -4,7 +4,9 @@ Read this after `CLAUDE.md` (the build spec). It records where the build stands,
 machine ready, and what anyone changing it needs to know that the code does not say.
 Update it with every change of substance.
 
-Last updated: 2026-10-02: power rankings (`nhl power`), and speed: commands start in half a
+Last updated: 2026-10-08: live odds come from ESPN's public scoreboard by default (free, no key;
+`odds_source`), The Odds API is the option that spends credits (Decisions, Betting). Before that,
+2026-10-02: power rankings (`nhl power`), and speed: commands start in half a
 second and keep season-level fits between runs (Open items, Speed). Before that, 2026-10-01: the totals fix
 (empty-net goals), The Odds API usage indicator, and the plan for backtesting bets on past
 seasons (Next, below).
@@ -23,7 +25,8 @@ seasons (Next, below).
 | 7 | Season simulation | done | `phase-7` | `nhl standings --check`: 45 of 45 acceptance checks pass on 2021-22 to 2025-26; points totals and every tiebreak step unit-tested; a finished season fed its results reproduces NHL.com's standings in every simulated season |
 | 8 | Daily pipeline | done | `phase-8` | `nhl daily` pulls games, goalie lists, starters and lines, predicts the day's games, flags bets and writes `outputs/daily/`; run live for 2026-09-30, and end to end offline by test |
 
-660 tests pass with `uv run pytest` (about 110 s; they need no network and no data).
+690 tests pass with `uv run pytest` (about 140 s; they need no network and no data). One of them,
+the win bar's colours, needs a colour terminal: it fails where NO_COLOR is set.
 
 ## Setting up a machine
 
@@ -45,7 +48,7 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl report` | scores the model against four baselines (starters unknown, ratings only, goals only, always home), writes `outputs/backtest_report.md` and `outputs/backtest_calibration.svg` | seconds if the four backtests are stored, else about 2 min |
 | `uv run nhl model-version` | prints the git short hash plus config digest | instant |
 | `uv run nhl lines import FILE` | market lines from a CSV with the `market_lines` columns; marks closing lines of started games | seconds |
-| `uv run nhl lines fetch` | current odds from The Odds API; needs `ODDS_API_KEY` in the environment; prints the credits used and left | seconds |
+| `uv run nhl lines fetch` | current odds from the `odds_source`: ESPN's scoreboard for the next game day (free), or The Odds API (needs `ODDS_API_KEY`; prints the credits used and left) | seconds |
 | `uv run nhl lines usage` | The Odds API credits used and left this quota month, and the calls a day that leaves; costs no credit | seconds |
 | `uv run nhl bets --date D` | flags bets on D's games: stored predictions against the lines known when they were made | seconds |
 | `uv run nhl settle` | grades bets on finished games, records closing prices and CLV, prints profit and mean CLV | seconds |
@@ -429,6 +432,17 @@ To build (about 1,000-1,100 snapshots a season):
   `odds_api.quota_reset_day` (the 1st) does.
 - The key belongs in the environment only (`setx ODDS_API_KEY "..."` on Windows, then a new
   terminal). `API_KEY_VARIABLE` in `core/betting/odds_api.py` is the variable's name, not the key.
+- Live odds come from `odds_source` (2026-10-08): `espn` by default, `the_odds_api` to spend
+  credits. ESPN's public scoreboard (`espn_odds.base_url`, no key, nothing to pay) shows one
+  book's lines on each game it lists - DraftKings in 2026-27: moneyline, puck line and total, at
+  the opening and current price. `core/betting/espn_odds.py` reads the scoreboard of the day being
+  predicted and returns each game with odds as an Odds API v4 event with that one bookmaker, so
+  `odds_api.market_lines` matches and stores it exactly as before (team names and start within
+  the match window; the book key is `draftkings`, as The Odds API names it). ESPN gives no
+  update time, so a quote is stamped when it was fetched; a game's odds leave the scoreboard at
+  puck drop, so the last pull before then is its closing quote. One book is enough: edges and CLV
+  are taken book by book, without a consensus. Checked live on 2026-10-08: all ten of the day's
+  games matched, 60 quotes. Its tests use a scoreboard event cut down from a real response.
 
 **Standings and playoff format (Phase 7)**
 - Sources are cited in `sports/nhl/tiebreakers.py`: NHL.com's tie-breaking procedure and playoff
@@ -629,7 +643,8 @@ To build (about 1,000-1,100 snapshots a season):
 - `nhl simulate` refit the scale on every run; it is now kept between runs (see Speed).
 
 **Left open by Phase 8**
-- No historical odds, so CLV and ROI are still unmeasured, and no live odds without a key.
+- No historical odds, so CLV and ROI are still unmeasured. Live odds need no key since
+  2026-10-08 (ESPN), but only one book's: there is no line shopping across books.
 - A fresh process replayed every earlier season to fit the adjustment coefficients, game
   parameters and calibration; they are now kept between runs (see Speed).
 - Goalie names come from NHL.com, so an `--offline` report shows goalie ids.

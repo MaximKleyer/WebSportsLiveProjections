@@ -124,11 +124,18 @@ daily:
 power_rankings:                 # `nhl power`: scores are percentiles against earlier complete seasons' team-seasons
   trend_days: 14                # the trend: change in the overall score over this many days
 
-odds_api:                       # optional live odds; the key comes from the ODDS_API_KEY environment variable
+odds_source: espn               # live odds for `nhl daily` and `nhl lines fetch`: espn (ESPN's public scoreboard:
+                                # one book's lines, DraftKings; free, no key) or the_odds_api (needs ODDS_API_KEY;
+                                # every request spends credits)
+
+espn_odds:                      # odds_source: espn
+  base_url: https://site.api.espn.com/apis/site/v2/sports/hockey/nhl
+
+odds_api:                       # odds_source: the_odds_api; the key comes from the ODDS_API_KEY environment variable
   base_url: https://api.the-odds-api.com/v4
   sport: icehockey_nhl
   regions: us
   markets: [h2h, spreads, totals]
-  match_window_minutes: 30      # an event is the game between its two teams that starts within this of it
+  match_window_minutes: 30      # an event is the game between its two teams that starts within this of it (either source)
   quota_reset_day: 1            # day of the month the account's credits reset (the API does not say; the
                                 # free plan's 500 a month), for the usage shown after each request

@@ -1,5 +1,6 @@
 import re
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -7,9 +8,12 @@ import yaml
 from typer.testing import CliRunner
 
 import core.config as core_config
+import test_espn_odds
+import test_odds_api
+from core.betting import espn_odds, odds_api
 from core.betting import lines as market_lines
-from core.betting import odds_api
 from core.data import db
+from pipelines import daily_run
 from pipelines.cli import DEFAULT_CONFIG, app
 from test_nhl_adapter import SEASONS, late_game, seed_league
 
@@ -123,11 +127,44 @@ def test_importing_lines_for_unknown_games_or_bad_rows_fails(config_file: Path, 
     assert result.exit_code == 1 and "unknown games [99]" in result.output
 
 
-def test_fetching_live_odds_needs_a_key(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def use_odds_source(config_file: Path, source: str) -> None:
+    values = yaml.safe_load(config_file.read_text(encoding="utf-8"))
+    values["odds_source"] = source
+    config_file.write_text(yaml.safe_dump(values), encoding="utf-8")
+
+
+def test_fetching_from_the_odds_api_needs_a_key(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    use_odds_source(config_file, "the_odds_api")
     monkeypatch.delenv("ODDS_API_KEY", raising=False)
     for command in ("fetch", "usage"):
         result = runner.invoke(app, ["--config", str(config_file), "lines", command])
         assert result.exit_code == 1 and "ODDS_API_KEY" in result.output
+
+
+def test_fetching_from_espn_needs_no_key(config_file: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("ODDS_API_KEY", raising=False)
+    assert runner.invoke(app, ["--config", str(config_file), "migrate"]).exit_code == 0
+    with closing(db.connect(tmp_path / "nhl.sqlite")) as conn, db.transaction(conn):
+        test_odds_api.seed(conn)
+    asked = []
+
+    def fetch(client, settings, days, fetched_at):
+        asked.append((settings.base_url, list(days)))
+        return espn_odds.scoreboard_events(test_espn_odds.board(test_espn_odds.GAME), fetched_at)
+
+    monkeypatch.setattr(espn_odds, "fetch", fetch)
+    monkeypatch.setattr(daily_run, "next_game_day", lambda conn, now: date(2026, 10, 10))
+    result = runner.invoke(app, ["--config", str(config_file), "lines", "fetch"])
+    assert result.exit_code == 0, result.output
+    assert asked == [("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl", [date(2026, 10, 10)])]
+    with closing(db.connect(tmp_path / "nhl.sqlite")) as conn:
+        assert conn.execute("SELECT count(*) FROM market_lines WHERE book = 'draftkings'").fetchone()[0] == 6
+
+
+def test_an_unknown_odds_source_fails_cleanly(config_file: Path) -> None:
+    use_odds_source(config_file, "fanduel")
+    result = runner.invoke(app, ["--config", str(config_file), "lines", "fetch"])
+    assert result.exit_code == 1 and "odds_source must be one of espn, the_odds_api" in result.output
 
 
 def test_the_odds_api_usage_check(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
