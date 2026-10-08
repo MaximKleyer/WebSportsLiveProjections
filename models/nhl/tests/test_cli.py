@@ -153,7 +153,7 @@ def test_fetching_from_espn_needs_no_key(config_file: Path, tmp_path: Path, monk
         return espn_odds.scoreboard_events(test_espn_odds.board(test_espn_odds.GAME), fetched_at)
 
     monkeypatch.setattr(espn_odds, "fetch", fetch)
-    monkeypatch.setattr(daily_run, "next_game_day", lambda conn, now: date(2026, 10, 10))
+    monkeypatch.setattr(daily_run, "next_game_day", lambda conn, now: "2026-10-10")  # YYYY-MM-DD, as it returns
     result = runner.invoke(app, ["--config", str(config_file), "lines", "fetch"])
     assert result.exit_code == 0, result.output
     assert asked == [("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl", [date(2026, 10, 10)])]

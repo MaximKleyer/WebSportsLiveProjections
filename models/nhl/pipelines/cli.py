@@ -302,14 +302,14 @@ def _odds_source(config: Config) -> str:
     return source
 
 
-def _espn_events(config: Config, day: date_type) -> list[dict]:
-    """The day's games with odds on ESPN's scoreboard, as The Odds API's v4 events."""
+def _espn_events(config: Config, day: str) -> list[dict]:
+    """The day's games (YYYY-MM-DD) with odds on ESPN's scoreboard, as The Odds API's v4 events."""
     from core.betting import espn_odds
     from core.data import db
 
     settings = espn_odds.EspnSettings(base_url=config["espn_odds.base_url"])
     with _odds_client(config) as client:
-        return espn_odds.fetch(client, settings, [day], db.now_ts())
+        return espn_odds.fetch(client, settings, [date_type.fromisoformat(day)], db.now_ts())
 
 
 def _odds_settings(config: Config) -> odds_api.OddsApiSettings:
@@ -398,7 +398,7 @@ def daily(
     display.console().print(display.daily_view(result, paths))
 
 
-def _live_odds(config: Config, day: date_type) -> tuple[list[dict], str, odds_api.QuotaStatus | None]:
+def _live_odds(config: Config, day: str) -> tuple[list[dict], str, odds_api.QuotaStatus | None]:
     """Current odds from the `odds_source`, or no odds and why (the day's run goes on without them):
     ESPN's for the day's games, or The Odds API's with the account's standing after the request."""
     from core.betting import espn_odds, odds_api
