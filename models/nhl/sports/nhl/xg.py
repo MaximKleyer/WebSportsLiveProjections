@@ -13,6 +13,9 @@ rose 42%, so an equal-weight fit over-predicts rebounds in later seasons.
 
 Each season with shots is also a held-out test: the model's log loss against a distance-only
 logistic baseline fit on the same seasons with the same weights.
+
+`run` refits every model and rescores every shot (`nhl xg`). `bring_up_to_date` (`nhl daily`)
+scores only shots that lack xG, with the stored models, whenever that gives what `run` would.
 """
 
 import json
@@ -24,7 +27,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit
 
-from core.config import Config
+from core.config import Config, pins_code
 from core.data import db
 from core.eval.calibration import ReliabilityBin, reliability_bins
 from core.eval.metrics import expected_calibration_error, log_loss
@@ -65,13 +68,14 @@ class XgSpec:
 _SHOTS_SQL = """
 SELECT s.game_id, s.event_id, g.season, s.event_type = 'goal' AS goal, s.x, s.y, s.shot_type,
        s.shooter_skaters, s.defender_skaters, s.empty_net, s.prev_shot_gap_s, s.prev_event_gap_s,
-       s.prev_event_x, s.prev_event_type
+       s.prev_event_x, s.prev_event_type{xg}
 FROM shots s JOIN games g USING (game_id)
 """
 
 
-def load_shots(conn: sqlite3.Connection) -> pd.DataFrame:
-    cursor = conn.execute(_SHOTS_SQL)
+def load_shots(conn: sqlite3.Connection, *, with_xg: bool = False) -> pd.DataFrame:
+    """Every shot; `with_xg` adds each one's stored xG (None where it has none)."""
+    cursor = conn.execute(_SHOTS_SQL.format(xg=", s.xg" if with_xg else ""))
     columns = [column[0] for column in cursor.description]
     return pd.DataFrame([tuple(row) for row in cursor], columns=columns)
 
@@ -220,6 +224,62 @@ def run(conn: sqlite3.Connection, spec: XgSpec, *, model_version: str, n_bins: i
     )
 
 
+@dataclass(frozen=True)
+class XgUpdate:
+    refit: bool  # every model refit and every shot rescored (`run`), or only the shots that lacked xG
+    scored: int  # shots that lacked xG and now have it (all scored shots after a refit)
+
+
+def bring_up_to_date(conn: sqlite3.Connection, spec: XgSpec, *, model_version: str, n_bins: int) -> XgUpdate:
+    """xG for the shots that should have it and don't: those of games played since the last fit.
+
+    Season S's model is fit only on seasons before S, so a night of games changes no model, and
+    each season's stored coefficients score its new shots exactly as `run` would - without
+    refitting every model and rewriting every shot. That holds while each stored model was fit
+    under this spec, by code pinned to a commit (`model_version`), on exactly the training shots
+    there are now. Otherwise (a new season, an edited earlier season, a new spec or commit, or
+    no stored models) this is `run`.
+    """
+    shots = load_shots(conn, with_xg=True)
+    scope = in_scope(shots, spec)
+    stored = {row[0]: row[1:] for row in conn.execute(
+        "SELECT season, train_seasons, spec, coefficients, n_train, model_version FROM xg_models")}
+    # Every model `run` would fit - not only those with shots to score: a late game in an
+    # earlier season changes the models of the seasons after it.
+    trains = {}
+    for (season,) in conn.execute("SELECT DISTINCT season FROM games ORDER BY season"):
+        train = scope & (shots["season"] < season)
+        if train.any():  # else nothing earlier to learn from: no model, and its shots keep no xG
+            trains[season] = train
+    current = pins_code(model_version) and set(stored) == set(trains) and all(
+        stored[season][4] == model_version
+        and stored[season][1] == json.dumps(asdict(spec))
+        and stored[season][3] == int(train.sum())
+        and json.loads(stored[season][0]) == sorted(int(value) for value in shots.loc[train, "season"].unique())
+        for season, train in trains.items()
+    )
+    if not current:
+        result = run(conn, spec, model_version=model_version, n_bins=n_bins)
+        return XgUpdate(refit=True, scored=sum(e.shots for e in result.evaluations))
+    to_score = []
+    for season in trains:
+        test = shots[scope & (shots["season"] == season)]
+        lacking = test["xg"].isna().to_numpy()
+        if lacking.any():
+            # The whole season through the model, as `run` scores it: the numeric library rounds a
+            # product by the matrix's size, so only the same matrix gives the same last digit.
+            predicted = predict(design(test, spec), json.loads(stored[season][2]))
+            to_score.append((test[lacking], predicted[lacking]))
+    with db.transaction(conn):
+        for test, predicted in to_score:
+            conn.executemany(
+                "UPDATE shots SET xg = ? WHERE game_id = ? AND event_id = ?",
+                zip(predicted.tolist(), test["game_id"].tolist(), test["event_id"].tolist()),
+            )
+        _write_totals(conn)
+    return XgUpdate(refit=False, scored=sum(len(test) for test, _ in to_score))
+
+
 _TEAM_XG = """
 UPDATE team_game_stats AS t SET xg = a.xg, xg_5v5 = a.xg_5v5
 FROM (
@@ -236,9 +296,12 @@ UPDATE team_game_stats AS t SET xga_5v5 = o.xg_5v5
 FROM team_game_stats AS o
 WHERE o.game_id = t.game_id AND o.team_id <> t.team_id AND o.xg_5v5 IS NOT NULL
 """
+# `+s.goalie_id` keeps SQLite on the shots' primary key (a game's ~90 shots) rather than the
+# goalie index (a goalie's whole career, up to ~14,000 shots, once per game played): 192 s -> 0.5 s
+# on 2026-10's database, with the same sums.
 _GOALIE_XGA = """
 UPDATE goalie_games AS gg
-SET xg_against = (SELECT total(s.xg) FROM shots s WHERE s.game_id = gg.game_id AND s.goalie_id = gg.goalie_id)
+SET xg_against = (SELECT total(s.xg) FROM shots s WHERE s.game_id = gg.game_id AND +s.goalie_id = gg.goalie_id)
 WHERE gg.game_id IN (SELECT game_id FROM games WHERE season IN (SELECT season FROM xg_models))
 """
 
@@ -270,10 +333,15 @@ def _write(
             "UPDATE shots SET xg = ? WHERE game_id = ? AND event_id = ?",
             zip(xg[scored].tolist(), shots.loc[scored, "game_id"].tolist(), shots.loc[scored, "event_id"].tolist()),
         )
-        conn.execute("UPDATE team_game_stats SET xg = NULL, xg_5v5 = NULL, xga_5v5 = NULL")
-        conn.execute("UPDATE goalie_games SET xg_against = NULL")
-        for statement in (_TEAM_XG, _TEAM_XGA, _GOALIE_XGA):
-            conn.execute(statement)
+        _write_totals(conn)
+
+
+def _write_totals(conn: sqlite3.Connection) -> None:
+    """Rebuild the per-game sums from the shots' xG (inside the caller's transaction)."""
+    conn.execute("UPDATE team_game_stats SET xg = NULL, xg_5v5 = NULL, xga_5v5 = NULL")
+    conn.execute("UPDATE goalie_games SET xg_against = NULL")
+    for statement in (_TEAM_XG, _TEAM_XGA, _GOALIE_XGA):
+        conn.execute(statement)
 
 
 # --- Report -----------------------------------------------------------------------------------

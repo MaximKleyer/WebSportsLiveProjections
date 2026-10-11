@@ -1,5 +1,6 @@
 """xG features, fitting, and the walk-forward rule: a season is scored only by earlier seasons."""
 
+import dataclasses
 import json
 import sqlite3
 
@@ -178,6 +179,74 @@ def test_first_season_totals_stay_empty(conn: sqlite3.Connection) -> None:
         "SELECT count(*) FROM team_game_stats t JOIN games g USING (game_id) WHERE g.season = 20212022 AND t.xg IS NOT NULL"
     ).fetchone()
     assert row[0] == 0
+
+
+PINNED = "abc1234+cafe0000"  # a model_version that names a commit
+
+
+def add_games(conn: sqlite3.Connection, season: int, first: int, count: int, rng_seed: int = 5) -> None:
+    """Games played since the last fit, as ingest leaves them: shots and stat rows, no xG."""
+    rng = np.random.default_rng(rng_seed)
+    year = season // 10000
+    for number in range(first, first + count):
+        game_id = year * 1_000_000 + 20_000 + number
+        day = f"{year}-12-{number % 28 + 1:02d}"
+        upsert(conn, [GameRow(game_id, season, 2, day, f"{day}T00:00:00Z", 1, 2, 3, 2, "REG")])
+        upsert(conn, [_shot(rng, game_id, event_id, team=1 + event_id % 2) for event_id in range(60)])
+        for team, goalie in ((1, 100), (2, 200)):
+            upsert(conn, [TeamGameStatsRow(game_id, team, 0, 0, None, None, None, None)])
+            upsert(conn, [GoalieGameRow(game_id, team, goalie, 1, 3600, 0, 0)])
+
+
+def xg_state(conn: sqlite3.Connection) -> list[list[tuple]]:
+    """Every shot's xG and every per-game sum built from them."""
+    return [[tuple(row) for row in conn.execute(sql)] for sql in (
+        "SELECT game_id, event_id, xg FROM shots ORDER BY game_id, event_id",
+        "SELECT game_id, team_id, xg, xg_5v5, xga_5v5 FROM team_game_stats ORDER BY game_id, team_id",
+        "SELECT game_id, goalie_id, xg_against FROM goalie_games ORDER BY game_id, goalie_id",
+    )]
+
+
+def test_new_games_are_scored_as_a_full_refit_would_score_them(conn: sqlite3.Connection) -> None:
+    seed(conn)
+    xg.run(conn, SPEC, model_version=PINNED, n_bins=5)
+    add_games(conn, 20232024, first=31, count=4)
+    assert xg.bring_up_to_date(conn, SPEC, model_version=PINNED, n_bins=5) == xg.XgUpdate(refit=False, scored=240)
+    scored = xg_state(conn)
+    xg.run(conn, SPEC, model_version=PINNED, n_bins=5)
+    assert xg_state(conn) == scored  # to the last bit: every shot and every per-game sum
+
+
+def test_with_nothing_new_nothing_is_refit(conn: sqlite3.Connection) -> None:
+    seed(conn)
+    xg.run(conn, SPEC, model_version=PINNED, n_bins=5)
+    before, fitted = xg_state(conn), conn.execute("SELECT season, created_ts FROM xg_models").fetchall()
+    assert xg.bring_up_to_date(conn, SPEC, model_version=PINNED, n_bins=5) == xg.XgUpdate(refit=False, scored=0)
+    assert xg_state(conn) == before
+    assert conn.execute("SELECT season, created_ts FROM xg_models").fetchall() == fitted  # the models stay as stored
+
+
+@pytest.mark.parametrize("change", ["spec", "commit", "uncommitted code", "late game in a training season",
+                                    "no stored models"])
+def test_anything_that_could_change_a_model_refits_them_all(conn: sqlite3.Connection, change: str) -> None:
+    seed(conn)
+    xg.run(conn, SPEC, model_version=PINNED, n_bins=5)
+    spec, version = SPEC, PINNED
+    if change == "spec":
+        spec = dataclasses.replace(SPEC, season_half_life=2.0)
+    elif change == "commit":
+        version = "def5678+cafe0000"
+    elif change == "uncommitted code":
+        version = "abc1234-dirty+cafe0000"
+    elif change == "late game in a training season":  # 2023-24's model learns from 2022-23
+        add_games(conn, 20222023, first=31, count=1)
+    else:
+        conn.execute("DELETE FROM xg_models")
+    add_games(conn, 20232024, first=31, count=2, rng_seed=6)
+    assert xg.bring_up_to_date(conn, spec, model_version=version, n_bins=5).refit
+    refit = xg_state(conn)
+    xg.run(conn, spec, model_version=version, n_bins=5)
+    assert xg_state(conn) == refit
 
 
 def test_report_and_plot(conn: sqlite3.Connection) -> None:

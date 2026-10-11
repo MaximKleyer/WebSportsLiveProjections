@@ -56,7 +56,7 @@ rebuild it. Run these in order, because xG needs shots and the backtest needs xG
 | `uv run nhl simulate --backtest` | the simulation walk-forward on every complete season: fixed ratings, the posterior, the fitted scale; writes `outputs/season_sim_backtest.md` | about 5 min |
 | `uv run nhl standings [--date D]` | standings from results, ranked by the NHL tiebreakers | seconds |
 | `uv run nhl power [--date D]` | power rankings: overall, offense, defense and goalies as the model rates each team, with 5v5 play, power play, penalty kill and discipline, each 0-100, and the numbers behind them; writes `outputs/power_rankings.md` and `.csv` | about 5 s, 2 min after a change |
-| `uv run nhl daily [--date D]` | the day's pipeline: pulls the season's games and results (then xG), each team's goalies and live odds, predicts D's games not yet started, flags bets, settles finished ones, writes `outputs/daily/D.md` and CSVs; `--starters F` and `--lines F` import CSVs first, `--offline` skips the network; D defaults to the next game day | about 20 s, 2-4 min after a change |
+| `uv run nhl daily [--date D]` | the day's pipeline: pulls the season's games and results (then xG), each team's goalies and live odds, predicts D's games not yet started, flags bets, settles finished ones, writes `outputs/daily/D.md` and CSVs; `--starters F` and `--lines F` import CSVs first, `--offline` skips the network; D defaults to the next game day; new games' xG come from the stored models | about 20 s, 2-4 min after a change |
 | `uv run nhl starters import FILE` | projected and confirmed starters from a CSV: `game_id,side,goalie_id,status,snapshot_ts` | seconds |
 | `uv run nhl standings --check` | Phase 7 acceptance: each finished season's standings and playoff bracket, rebuilt from its results, against NHL.com's (fetches the standings calendar; standings are cached) | seconds |
 
@@ -532,6 +532,15 @@ To build (about 1,000-1,100 snapshots a season):
   uncommitted changes. Run from a clean commit for predictions and bets to keep.
 - The day's season odds (`season_run.run`) share the predictions' adapter, so the earlier
   seasons are replayed once.
+- xG for the games played since the last run (`xg.bring_up_to_date`, 2026-10-11): season S's
+  model is fit only on seasons before S, so new games change no model, and the stored
+  coefficients score just the shots without xG - the whole season's matrix, as `nhl xg` scores
+  it, so every shot and per-game sum is bit-identical to a full refit (checked on 2026-10's
+  database: 612,345 shots, 14,152 team-games, 15,046 goalie-games). Anything that could change
+  a model - a new season, an edited earlier season, another spec, another commit or uncommitted
+  code - refits them all, as `nhl xg`. The goalie sums now read shots by game, not by goalie
+  (192 s -> 0.5 s, same sums). xG after a night of games (1,131 new shots): a full refit 404 s
+  -> 3.7 s; a full refit itself, now 70 s.
 
 **Power rankings (2026-10-02)**
 - `nhl power` shows how the model sees each team (`NhlAdapter.team_strengths`), against a

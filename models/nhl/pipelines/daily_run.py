@@ -1,7 +1,8 @@
 """`nhl daily --date YYYY-MM-DD` (Phase 8): pull the day's data, predict its games, flag bets, report.
 
 1. Pull. The current season's schedule and results from the NHL API (as `nhl ingest`), then xG
-   for finished games that lack it (as `nhl xg`), and each team's goalies from the page of the
+   for finished games that lack it (their shots scored by the stored models, or as `nhl xg` when
+   those no longer hold: xg.bring_up_to_date), and each team's goalies from the page of the
    day's games (`goalie_rosters`). Starters: announcements from a CSV (sports.nhl.starters),
    since the NHL publishes none before puck drop. Lines: a CSV, and The Odds API's current odds
    when ODDS_API_KEY is set. Then the closing lines of games that have started are marked and
@@ -177,8 +178,8 @@ def _pull(
     new_results = conn.execute("SELECT count(*) FROM games WHERE home_score IS NOT NULL").fetchone()[0] - results_before
     rescore = conn.execute(_MISSING_XG_SQL).fetchone()[0] > 0
     if rescore:
-        nhl_xg.run(conn, nhl_xg.XgSpec.from_config(config), model_version=model_version(config),
-                   n_bins=config["xg.calibration_bins"])
+        nhl_xg.bring_up_to_date(conn, nhl_xg.XgSpec.from_config(config), model_version=model_version(config),
+                                n_bins=config["xg.calibration_bins"])
     rosters, fetched, names = _goalie_lists(conn, api, day, clock) if api is not None else ({}, None, {})
     now = clock()
     with db.transaction(conn):
