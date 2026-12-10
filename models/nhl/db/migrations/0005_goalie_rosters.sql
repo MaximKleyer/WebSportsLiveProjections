@@ -1,6 +1,6 @@
 -- Each team's goalies, as the NHL's game centre listed them when the daily run looked.
 --
--- A table beyond the SPEC.md schema, like game_venues. The NHL names no starter before puck
+-- A table beyond the CLAUDE.md schema, like game_venues. The NHL names no starter before puck
 -- drop, but the page of a game not yet played lists each side's goalies, which is how the model
 -- learns of an offseason signing or a trade before the goalie has played for his new team. With
 -- no starter on record, the likely starters come from the team's latest list known before a
