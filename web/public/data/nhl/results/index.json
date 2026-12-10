@@ -2,31 +2,31 @@
   "season": 2026,
   "label": "2026\u201327 Season",
   "unit": "day",
-  "latest": "2026-12-08.json",
+  "latest": "2026-12-09.json",
   "summary": {
-    "title": "2026\u201327 season to date \u00b7 331 games graded",
+    "title": "2026\u201327 season to date \u00b7 334 games graded",
     "stats": [
       {
         "label": "Straight up",
-        "value": "196\u2013135",
-        "detail": "59.2%",
+        "value": "199\u2013135",
+        "detail": "59.6%",
         "tone": "good"
       },
       {
         "label": "Log loss",
-        "value": "0.671",
+        "value": "0.668",
         "detail": "coin flip 0.693",
         "tone": "good"
       },
       {
         "label": "Brier score",
-        "value": "0.239",
+        "value": "0.238",
         "detail": "coin flip 0.250",
         "tone": "good"
       },
       {
         "label": "Totals MAE",
-        "value": "1.79",
+        "value": "1.80",
         "detail": "avg miss, goals"
       },
       {
@@ -283,6 +283,11 @@
       "id": "2026-12-08",
       "label": "Tue Dec 8",
       "file": "2026-12-08.json"
+    },
+    {
+      "id": "2026-12-09",
+      "label": "Wed Dec 9",
+      "file": "2026-12-09.json"
     }
   ]
 }

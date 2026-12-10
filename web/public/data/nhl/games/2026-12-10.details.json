@@ -1,0 +1,2316 @@
+{
+  "games": {
+    "2026020499": {
+      "title": "EDM @ BUF",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Edmonton Oilers",
+        "abbr": "EDM",
+        "note": "22\u20137\u20134 \u00b7 In net: D. Levi (57% to start)"
+      },
+      "home": {
+        "name": "Buffalo Sabres",
+        "abbr": "BUF",
+        "note": "13\u201312\u20135 \u00b7 In net: U. Luukkonen (68% to start)"
+      },
+      "score": {
+        "away": "3.15",
+        "home": "3.19",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.4926,
+        "home": 0.5074,
+        "note": "Fair odds: EDM +103, BUF -103 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects EDM 2.85 goals to BUF's 2.90. With overtime and the shootout that makes BUF 51% to win.",
+            "EDM's offense rates 39 against BUF's defense at 32; BUF's offense rates 67 against EDM's defense at 72 (percentiles: 50 = an average team).",
+            "In net: D. Levi for EDM (57% to start), U. Luukkonen for BUF (68% to start). Goaltending rates 37 for EDM and 33 for BUF.",
+            "The widest gap in what the model leaves out: power play, EDM 95 to BUF 18.",
+            "The market (1 book, margin removed) gives BUF 48% to win; the model 51%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 55.0,
+              "home": 46.0,
+              "max": 100,
+              "awayText": "55",
+              "homeText": "46"
+            },
+            {
+              "label": "Offense",
+              "away": 39.0,
+              "home": 67.0,
+              "max": 100,
+              "awayText": "39",
+              "homeText": "67"
+            },
+            {
+              "label": "Defense",
+              "away": 72.0,
+              "home": 32.0,
+              "max": 100,
+              "awayText": "72",
+              "homeText": "32"
+            },
+            {
+              "label": "Goaltending",
+              "away": 37.0,
+              "home": 33.0,
+              "max": 100,
+              "awayText": "37",
+              "homeText": "33"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 22.0,
+              "home": 44.0,
+              "max": 100,
+              "awayText": "22",
+              "homeText": "44"
+            },
+            {
+              "label": "Power play",
+              "away": 95.0,
+              "home": 18.0,
+              "max": 100,
+              "awayText": "95",
+              "homeText": "18"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 59.0,
+              "home": 15.0,
+              "max": 100,
+              "awayText": "59",
+              "homeText": "15"
+            },
+            {
+              "label": "Discipline",
+              "away": 91.0,
+              "home": 80.0,
+              "max": 100,
+              "awayText": "91",
+              "homeText": "80"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "EDM to win",
+              "49%",
+              "52%"
+            ],
+            [
+              "BUF to win",
+              "51%",
+              "48%"
+            ],
+            [
+              "EDM \u22121.5",
+              "30%",
+              "\u2014"
+            ],
+            [
+              "BUF \u22121.5",
+              "31%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "58%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "47%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.34 goals."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 106.2,
+              "home": 88.6,
+              "awayText": "106",
+              "homeText": "89"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.9765,
+              "home": 0.281,
+              "awayText": "98%",
+              "homeText": "28%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0171,
+              "home": 0.0038,
+              "awayText": "2%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020500": {
+      "title": "ANA @ MTL",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Anaheim Ducks",
+        "abbr": "ANA",
+        "note": "14\u201316\u20132 \u00b7 In net: L. Dostal (71% to start)"
+      },
+      "home": {
+        "name": "Montr\u00e9al Canadiens",
+        "abbr": "MTL",
+        "note": "15\u201312\u20135 \u00b7 In net: J. Fowler (52% to start)"
+      },
+      "score": {
+        "away": "2.97",
+        "home": "3.60",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.3981,
+        "home": 0.6019,
+        "note": "Fair odds: ANA +151, MTL -151 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects ANA 2.73 goals to MTL's 3.25. With overtime and the shootout that makes MTL 60% to win.",
+            "ANA's offense rates 79 against MTL's defense at 66; MTL's offense rates 41 against ANA's defense at 8 (percentiles: 50 = an average team).",
+            "In net: L. Dostal for ANA (71% to start), J. Fowler for MTL (52% to start). Goaltending rates 22 for ANA and 91 for MTL.",
+            "The widest gap in what the model leaves out: power play, ANA 98 to MTL 17.",
+            "The market (1 book, margin removed) gives MTL 59% to win; the model 60%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 31.0,
+              "home": 63.0,
+              "max": 100,
+              "awayText": "31",
+              "homeText": "63"
+            },
+            {
+              "label": "Offense",
+              "away": 79.0,
+              "home": 41.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "41"
+            },
+            {
+              "label": "Defense",
+              "away": 8.0,
+              "home": 66.0,
+              "max": 100,
+              "awayText": "8",
+              "homeText": "66"
+            },
+            {
+              "label": "Goaltending",
+              "away": 22.0,
+              "home": 91.0,
+              "max": 100,
+              "awayText": "22",
+              "homeText": "91"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 24.0,
+              "home": 63.0,
+              "max": 100,
+              "awayText": "24",
+              "homeText": "63"
+            },
+            {
+              "label": "Power play",
+              "away": 98.0,
+              "home": 17.0,
+              "max": 100,
+              "awayText": "98",
+              "homeText": "17"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 29.0,
+              "home": 54.0,
+              "max": 100,
+              "awayText": "29",
+              "homeText": "54"
+            },
+            {
+              "label": "Discipline",
+              "away": 65.0,
+              "home": 77.0,
+              "max": 100,
+              "awayText": "65",
+              "homeText": "77"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "ANA to win",
+              "40%",
+              "41%"
+            ],
+            [
+              "MTL to win",
+              "60%",
+              "59%"
+            ],
+            [
+              "ANA \u22121.5",
+              "23%",
+              "\u2014"
+            ],
+            [
+              "MTL \u22121.5",
+              "40%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "62%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "51%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.57 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 UNDER 6.5",
+              "+114",
+              "DraftKings",
+              "49%",
+              "45%",
+              {
+                "v": "+4.2%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 83.7,
+              "home": 97.2,
+              "awayText": "84",
+              "homeText": "97"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.2296,
+              "home": 0.6588,
+              "awayText": "23%",
+              "homeText": "66%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.002,
+              "home": 0.0145,
+              "awayText": "0%",
+              "homeText": "1%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020501": {
+      "title": "VGK @ OTT",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Vegas Golden Knights",
+        "abbr": "VGK",
+        "note": "19\u20137\u20136 \u00b7 In net: C. Hart (57% to start)"
+      },
+      "home": {
+        "name": "Ottawa Senators",
+        "abbr": "OTT",
+        "note": "21\u20139\u20133 \u00b7 In net: L. Ullmark (71% to start)"
+      },
+      "score": {
+        "away": "2.72",
+        "home": "3.07",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.4405,
+        "home": 0.5595,
+        "note": "Fair odds: VGK +127, OTT -127 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects VGK 2.45 goals to OTT's 2.73. With overtime and the shootout that makes OTT 56% to win.",
+            "VGK's offense rates 70 against OTT's defense at 95; OTT's offense rates 63 against VGK's defense at 79 (percentiles: 50 = an average team).",
+            "In net: C. Hart for VGK (57% to start), L. Ullmark for OTT (71% to start). Goaltending rates 46 for VGK and 63 for OTT.",
+            "The widest gap in what the model leaves out: power play, VGK 76 to OTT 9.",
+            "The market (1 book, margin removed) gives OTT 53% to win; the model 56%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 76.0,
+              "home": 88.0,
+              "max": 100,
+              "awayText": "76",
+              "homeText": "88"
+            },
+            {
+              "label": "Offense",
+              "away": 70.0,
+              "home": 63.0,
+              "max": 100,
+              "awayText": "70",
+              "homeText": "63"
+            },
+            {
+              "label": "Defense",
+              "away": 79.0,
+              "home": 95.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "95"
+            },
+            {
+              "label": "Goaltending",
+              "away": 46.0,
+              "home": 63.0,
+              "max": 100,
+              "awayText": "46",
+              "homeText": "63"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 78.0,
+              "home": 84.0,
+              "max": 100,
+              "awayText": "78",
+              "homeText": "84"
+            },
+            {
+              "label": "Power play",
+              "away": 76.0,
+              "home": 9.0,
+              "max": 100,
+              "awayText": "76",
+              "homeText": "9"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 45.0,
+              "home": 40.0,
+              "max": 100,
+              "awayText": "45",
+              "homeText": "40"
+            },
+            {
+              "label": "Discipline",
+              "away": 99.0,
+              "home": 90.0,
+              "max": 100,
+              "awayText": "99",
+              "homeText": "90"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "VGK to win",
+              "44%",
+              "47%"
+            ],
+            [
+              "OTT to win",
+              "56%",
+              "53%"
+            ],
+            [
+              "VGK \u22121.5",
+              "25%",
+              "\u2014"
+            ],
+            [
+              "OTT \u22121.5",
+              "35%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "49%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "38%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 5.79 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 UNDER 5.5",
+              "+105",
+              "DraftKings",
+              "51%",
+              "47%",
+              {
+                "v": "+4.5%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 OTT ML",
+              "-125",
+              "DraftKings",
+              "56%",
+              "53%",
+              {
+                "v": "+2.7%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 109.6,
+              "home": 111.1,
+              "awayText": "110",
+              "homeText": "111"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.99,
+              "home": 0.9825,
+              "awayText": "99%",
+              "homeText": "98%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0587,
+              "home": 0.0722,
+              "awayText": "6%",
+              "homeText": "7%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020502": {
+      "title": "BOS @ TBL",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Boston Bruins",
+        "abbr": "BOS",
+        "note": "17\u201311\u20131 \u00b7 In net: J. Swayman (81% to start)"
+      },
+      "home": {
+        "name": "Tampa Bay Lightning",
+        "abbr": "TBL",
+        "note": "17\u20139\u20133 \u00b7 In net: A. Vasilevskiy (82% to start)"
+      },
+      "score": {
+        "away": "2.80",
+        "home": "3.34",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.4099,
+        "home": 0.5901,
+        "note": "Fair odds: BOS +144, TBL -144 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects BOS 2.55 goals to TBL's 2.99. With overtime and the shootout that makes TBL 59% to win.",
+            "BOS's offense rates 58 against TBL's defense at 80; TBL's offense rates 71 against BOS's defense at 40 (percentiles: 50 = an average team).",
+            "In net: J. Swayman for BOS (81% to start), A. Vasilevskiy for TBL (82% to start). Goaltending rates 84 for BOS and 74 for TBL.",
+            "The widest gap in what the model leaves out: penalty kill, BOS 61 to TBL 26.",
+            "The market (1 book, margin removed) gives TBL 58% to win; the model 59%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 56.0,
+              "home": 81.0,
+              "max": 100,
+              "awayText": "56",
+              "homeText": "81"
+            },
+            {
+              "label": "Offense",
+              "away": 58.0,
+              "home": 71.0,
+              "max": 100,
+              "awayText": "58",
+              "homeText": "71"
+            },
+            {
+              "label": "Defense",
+              "away": 40.0,
+              "home": 80.0,
+              "max": 100,
+              "awayText": "40",
+              "homeText": "80"
+            },
+            {
+              "label": "Goaltending",
+              "away": 84.0,
+              "home": 74.0,
+              "max": 100,
+              "awayText": "84",
+              "homeText": "74"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 58.0,
+              "home": 90.0,
+              "max": 100,
+              "awayText": "58",
+              "homeText": "90"
+            },
+            {
+              "label": "Power play",
+              "away": 41.0,
+              "home": 46.0,
+              "max": 100,
+              "awayText": "41",
+              "homeText": "46"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 61.0,
+              "home": 26.0,
+              "max": 100,
+              "awayText": "61",
+              "homeText": "26"
+            },
+            {
+              "label": "Discipline",
+              "away": 79.0,
+              "home": 99.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "99"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "BOS to win",
+              "41%",
+              "42%"
+            ],
+            [
+              "TBL to win",
+              "59%",
+              "58%"
+            ],
+            [
+              "BOS \u22121.5",
+              "24%",
+              "\u2014"
+            ],
+            [
+              "TBL \u22121.5",
+              "38%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "55%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "44%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.14 goals."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 95.7,
+              "home": 106.1,
+              "awayText": "96",
+              "homeText": "106"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.5975,
+              "home": 0.9277,
+              "awayText": "60%",
+              "homeText": "93%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.01,
+              "home": 0.0489,
+              "awayText": "1%",
+              "homeText": "5%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020503": {
+      "title": "PIT @ FLA",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Pittsburgh Penguins",
+        "abbr": "PIT",
+        "note": "12\u201317\u20132 \u00b7 In net: A. Silovs (63% to start)"
+      },
+      "home": {
+        "name": "Florida Panthers",
+        "abbr": "FLA",
+        "note": "18\u201310\u20133 \u00b7 In net: J. Markstrom (59% to start)"
+      },
+      "score": {
+        "away": "3.02",
+        "home": "3.31",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.4521,
+        "home": 0.5479,
+        "note": "Fair odds: PIT +121, FLA -121 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects PIT 2.75 goals to FLA's 2.99. With overtime and the shootout that makes FLA 55% to win.",
+            "PIT's offense rates 67 against FLA's defense at 67; FLA's offense rates 46 against PIT's defense at 39 (percentiles: 50 = an average team).",
+            "In net: A. Silovs for PIT (63% to start), J. Markstrom for FLA (59% to start). Goaltending rates 11 for PIT and 46 for FLA.",
+            "The widest gap in what the model leaves out: discipline, PIT 99 to FLA 39.",
+            "The market (1 book, margin removed) gives FLA 62% to win; the model 55%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 46.0,
+              "home": 57.0,
+              "max": 100,
+              "awayText": "46",
+              "homeText": "57"
+            },
+            {
+              "label": "Offense",
+              "away": 67.0,
+              "home": 46.0,
+              "max": 100,
+              "awayText": "67",
+              "homeText": "46"
+            },
+            {
+              "label": "Defense",
+              "away": 39.0,
+              "home": 67.0,
+              "max": 100,
+              "awayText": "39",
+              "homeText": "67"
+            },
+            {
+              "label": "Goaltending",
+              "away": 11.0,
+              "home": 46.0,
+              "max": 100,
+              "awayText": "11",
+              "homeText": "46"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 79.0,
+              "home": 42.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "42"
+            },
+            {
+              "label": "Power play",
+              "away": 45.0,
+              "home": 71.0,
+              "max": 100,
+              "awayText": "45",
+              "homeText": "71"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 48.0,
+              "home": 83.0,
+              "max": 100,
+              "awayText": "48",
+              "homeText": "83"
+            },
+            {
+              "label": "Discipline",
+              "away": 99.0,
+              "home": 39.0,
+              "max": 100,
+              "awayText": "99",
+              "homeText": "39"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "PIT to win",
+              "45%",
+              "38%"
+            ],
+            [
+              "FLA to win",
+              "55%",
+              "62%"
+            ],
+            [
+              "PIT \u22121.5",
+              "27%",
+              "\u2014"
+            ],
+            [
+              "FLA \u22121.5",
+              "35%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "58%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "47%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.33 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 PIT ML",
+              "+150",
+              "DraftKings",
+              "45%",
+              "38%",
+              {
+                "v": "+6.9%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 PIT +1.5",
+              "-162",
+              "DraftKings",
+              "65%",
+              "59%",
+              {
+                "v": "+6.1%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 UNDER 6.5",
+              "-105",
+              "DraftKings",
+              "53%",
+              "49%",
+              {
+                "v": "+4.0%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 82.1,
+              "home": 98.4,
+              "awayText": "82",
+              "homeText": "98"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.0985,
+              "home": 0.7204,
+              "awayText": "10%",
+              "homeText": "72%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0011,
+              "home": 0.0104,
+              "awayText": "0%",
+              "homeText": "1%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020504": {
+      "title": "CGY @ NYI",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Calgary Flames",
+        "abbr": "CGY",
+        "note": "13\u201317\u20132 \u00b7 In net: D. Wolf (58% to start)"
+      },
+      "home": {
+        "name": "New York Islanders",
+        "abbr": "NYI",
+        "note": "14\u201310\u20136 \u00b7 In net: I. Sorokin (76% to start)"
+      },
+      "score": {
+        "away": "2.72",
+        "home": "3.41",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.3863,
+        "home": 0.6137,
+        "note": "Fair odds: CGY +159, NYI -159 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects CGY 2.49 goals to NYI's 3.05. With overtime and the shootout that makes NYI 61% to win.",
+            "CGY's offense rates 18 against NYI's defense at 42; NYI's offense rates 40 against CGY's defense at 17 (percentiles: 50 = an average team).",
+            "In net: D. Wolf for CGY (58% to start), I. Sorokin for NYI (76% to start). Goaltending rates 46 for CGY and 92 for NYI.",
+            "The widest gap in what the model leaves out: power play, CGY 72 to NYI 35.",
+            "The market (1 book, margin removed) gives NYI 61% to win; the model 61%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 15.0,
+              "home": 49.0,
+              "max": 100,
+              "awayText": "15",
+              "homeText": "49"
+            },
+            {
+              "label": "Offense",
+              "away": 18.0,
+              "home": 40.0,
+              "max": 100,
+              "awayText": "18",
+              "homeText": "40"
+            },
+            {
+              "label": "Defense",
+              "away": 17.0,
+              "home": 42.0,
+              "max": 100,
+              "awayText": "17",
+              "homeText": "42"
+            },
+            {
+              "label": "Goaltending",
+              "away": 46.0,
+              "home": 92.0,
+              "max": 100,
+              "awayText": "46",
+              "homeText": "92"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 35.0,
+              "home": 37.0,
+              "max": 100,
+              "awayText": "35",
+              "homeText": "37"
+            },
+            {
+              "label": "Power play",
+              "away": 72.0,
+              "home": 35.0,
+              "max": 100,
+              "awayText": "72",
+              "homeText": "35"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 70.0,
+              "home": 65.0,
+              "max": 100,
+              "awayText": "70",
+              "homeText": "65"
+            },
+            {
+              "label": "Discipline",
+              "away": 95.0,
+              "home": 88.0,
+              "max": 100,
+              "awayText": "95",
+              "homeText": "88"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "CGY to win",
+              "39%",
+              "39%"
+            ],
+            [
+              "NYI to win",
+              "61%",
+              "61%"
+            ],
+            [
+              "CGY \u22121.5",
+              "22%",
+              "\u2014"
+            ],
+            [
+              "NYI \u22121.5",
+              "40%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "55%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "44%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.13 goals."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 76.2,
+              "home": 91.7,
+              "awayText": "76",
+              "homeText": "92"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.0484,
+              "home": 0.4208,
+              "awayText": "5%",
+              "homeText": "42%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0003,
+              "home": 0.0041,
+              "awayText": "0%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020505": {
+      "title": "MIN @ CBJ",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Minnesota Wild",
+        "abbr": "MIN",
+        "note": "21\u20136\u20136 \u00b7 In net: J. Wallstedt (77% to start)"
+      },
+      "home": {
+        "name": "Columbus Blue Jackets",
+        "abbr": "CBJ",
+        "note": "13\u201314\u20131 \u00b7 In net: J. Greaves (59% to start)"
+      },
+      "score": {
+        "away": "3.09",
+        "home": "2.68",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.5702,
+        "home": 0.4298,
+        "note": "Fair odds: MIN -133, CBJ +133 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects MIN 2.73 goals to CBJ's 2.42. With overtime and the shootout that makes MIN 57% to win.",
+            "MIN's offense rates 58 against CBJ's defense at 56; CBJ's offense rates 27 against MIN's defense at 84 (percentiles: 50 = an average team).",
+            "In net: J. Wallstedt for MIN (77% to start), J. Greaves for CBJ (59% to start). Goaltending rates 71 for MIN and 74 for CBJ.",
+            "The widest gap in what the model leaves out: 5v5 play, MIN 75 to CBJ 32.",
+            "The market (1 book, margin removed) gives CBJ 43% to win; the model 43%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 78.0,
+              "home": 44.0,
+              "max": 100,
+              "awayText": "78",
+              "homeText": "44"
+            },
+            {
+              "label": "Offense",
+              "away": 58.0,
+              "home": 27.0,
+              "max": 100,
+              "awayText": "58",
+              "homeText": "27"
+            },
+            {
+              "label": "Defense",
+              "away": 84.0,
+              "home": 56.0,
+              "max": 100,
+              "awayText": "84",
+              "homeText": "56"
+            },
+            {
+              "label": "Goaltending",
+              "away": 71.0,
+              "home": 74.0,
+              "max": 100,
+              "awayText": "71",
+              "homeText": "74"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 75.0,
+              "home": 32.0,
+              "max": 100,
+              "awayText": "75",
+              "homeText": "32"
+            },
+            {
+              "label": "Power play",
+              "away": 72.0,
+              "home": 37.0,
+              "max": 100,
+              "awayText": "72",
+              "homeText": "37"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 52.0,
+              "home": 25.0,
+              "max": 100,
+              "awayText": "52",
+              "homeText": "25"
+            },
+            {
+              "label": "Discipline",
+              "away": 96.0,
+              "home": 97.0,
+              "max": 100,
+              "awayText": "96",
+              "homeText": "97"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "MIN to win",
+              "57%",
+              "57%"
+            ],
+            [
+              "CBJ to win",
+              "43%",
+              "43%"
+            ],
+            [
+              "MIN \u22121.5",
+              "36%",
+              "\u2014"
+            ],
+            [
+              "CBJ \u22121.5",
+              "25%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "48%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "38%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 5.77 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 UNDER 5.5",
+              "+105",
+              "DraftKings",
+              "52%",
+              "47%",
+              {
+                "v": "+4.9%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 110.9,
+              "home": 87.3,
+              "awayText": "111",
+              "homeText": "87"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.9666,
+              "home": 0.2409,
+              "awayText": "97%",
+              "homeText": "24%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0479,
+              "home": 0.0038,
+              "awayText": "5%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020506": {
+      "title": "CHI @ WPG",
+      "subtitle": "Thu Dec 10 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Chicago Blackhawks",
+        "abbr": "CHI",
+        "note": "12\u201318\u20132 \u00b7 In net: S. Knight (84% to start)"
+      },
+      "home": {
+        "name": "Winnipeg Jets",
+        "abbr": "WPG",
+        "note": "15\u201313\u20135 \u00b7 In net: S. Skinner (69% to start)"
+      },
+      "score": {
+        "away": "2.69",
+        "home": "3.47",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.3726,
+        "home": 0.6274,
+        "note": "Fair odds: CHI +168, WPG -168 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects CHI 2.47 goals to WPG's 3.10. With overtime and the shootout that makes WPG 63% to win.",
+            "CHI's offense rates 5 against WPG's defense at 26; WPG's offense rates 47 against CHI's defense at 15 (percentiles: 50 = an average team).",
+            "In net: S. Knight for CHI (84% to start), S. Skinner for WPG (69% to start). Goaltending rates 54 for CHI and 59 for WPG.",
+            "The widest gap in what the model leaves out: penalty kill, CHI 54 to WPG 21.",
+            "The market (1 book, margin removed) gives WPG 67% to win; the model 63%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 7.0,
+              "home": 36.0,
+              "max": 100,
+              "awayText": "7",
+              "homeText": "36"
+            },
+            {
+              "label": "Offense",
+              "away": 5.0,
+              "home": 47.0,
+              "max": 100,
+              "awayText": "5",
+              "homeText": "47"
+            },
+            {
+              "label": "Defense",
+              "away": 15.0,
+              "home": 26.0,
+              "max": 100,
+              "awayText": "15",
+              "homeText": "26"
+            },
+            {
+              "label": "Goaltending",
+              "away": 54.0,
+              "home": 59.0,
+              "max": 100,
+              "awayText": "54",
+              "homeText": "59"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 4.0,
+              "home": 16.0,
+              "max": 100,
+              "awayText": "4",
+              "homeText": "16"
+            },
+            {
+              "label": "Power play",
+              "away": 52.0,
+              "home": 64.0,
+              "max": 100,
+              "awayText": "52",
+              "homeText": "64"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 54.0,
+              "home": 21.0,
+              "max": 100,
+              "awayText": "54",
+              "homeText": "21"
+            },
+            {
+              "label": "Discipline",
+              "away": 77.0,
+              "home": 98.0,
+              "max": 100,
+              "awayText": "77",
+              "homeText": "98"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "CHI to win",
+              "37%",
+              "33%"
+            ],
+            [
+              "WPG to win",
+              "63%",
+              "67%"
+            ],
+            [
+              "CHI \u22121.5",
+              "21%",
+              "\u2014"
+            ],
+            [
+              "WPG \u22121.5",
+              "41%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "55%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "44%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.16 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 CHI ML",
+              "+190",
+              "DraftKings",
+              "37%",
+              "33%",
+              {
+                "v": "+4.2%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 CHI +1.5",
+              "-135",
+              "DraftKings",
+              "59%",
+              "55%",
+              {
+                "v": "+3.6%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 70.4,
+              "home": 89.3,
+              "awayText": "70",
+              "homeText": "89"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.0031,
+              "home": 0.2409,
+              "awayText": "0%",
+              "homeText": "24%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0,
+              "home": 0.0022,
+              "awayText": "0%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020507": {
+      "title": "STL @ UTA",
+      "subtitle": "Thu Dec 10 \u00b7 9:00 PM ET",
+      "away": {
+        "name": "St. Louis Blues",
+        "abbr": "STL",
+        "note": "17\u201311\u20133 \u00b7 In net: J. Hofer (67% to start)"
+      },
+      "home": {
+        "name": "Utah Mammoth",
+        "abbr": "UTA",
+        "note": "16\u201313\u20133 \u00b7 In net: K. Vejmelka (72% to start)"
+      },
+      "score": {
+        "away": "3.21",
+        "home": "3.48",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.4559,
+        "home": 0.5441,
+        "note": "Fair odds: STL +119, UTA -119 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects STL 2.94 goals to UTA's 3.17. With overtime and the shootout that makes UTA 54% to win.",
+            "STL's offense rates 64 against UTA's defense at 46; UTA's offense rates 81 against STL's defense at 42 (percentiles: 50 = an average team).",
+            "In net: J. Hofer for STL (67% to start), K. Vejmelka for UTA (72% to start). Goaltending rates 58 for STL and 33 for UTA.",
+            "The widest gap in what the model leaves out: power play, UTA 94 to STL 40.",
+            "The market (1 book, margin removed) gives UTA 54% to win; the model 54%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 55.0,
+              "home": 64.0,
+              "max": 100,
+              "awayText": "55",
+              "homeText": "64"
+            },
+            {
+              "label": "Offense",
+              "away": 64.0,
+              "home": 81.0,
+              "max": 100,
+              "awayText": "64",
+              "homeText": "81"
+            },
+            {
+              "label": "Defense",
+              "away": 42.0,
+              "home": 46.0,
+              "max": 100,
+              "awayText": "42",
+              "homeText": "46"
+            },
+            {
+              "label": "Goaltending",
+              "away": 58.0,
+              "home": 33.0,
+              "max": 100,
+              "awayText": "58",
+              "homeText": "33"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 46.0,
+              "home": 96.0,
+              "max": 100,
+              "awayText": "46",
+              "homeText": "96"
+            },
+            {
+              "label": "Power play",
+              "away": 40.0,
+              "home": 94.0,
+              "max": 100,
+              "awayText": "40",
+              "homeText": "94"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 48.0,
+              "home": 17.0,
+              "max": 100,
+              "awayText": "48",
+              "homeText": "17"
+            },
+            {
+              "label": "Discipline",
+              "away": 99.0,
+              "home": 79.0,
+              "max": 100,
+              "awayText": "99",
+              "homeText": "79"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "STL to win",
+              "46%",
+              "46%"
+            ],
+            [
+              "UTA to win",
+              "54%",
+              "54%"
+            ],
+            [
+              "STL \u22121.5",
+              "28%",
+              "\u2014"
+            ],
+            [
+              "UTA \u22121.5",
+              "35%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "63%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "53%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.69 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 OVER 6.5",
+              "-102",
+              "DraftKings",
+              "53%",
+              "48%",
+              {
+                "v": "+4.7%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 98.6,
+              "home": 96.4,
+              "awayText": "99",
+              "homeText": "96"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.6758,
+              "home": 0.5641,
+              "awayText": "68%",
+              "homeText": "56%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0125,
+              "home": 0.0166,
+              "awayText": "1%",
+              "homeText": "2%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020508": {
+      "title": "NSH @ VAN",
+      "subtitle": "Thu Dec 10 \u00b7 9:00 PM ET",
+      "away": {
+        "name": "Nashville Predators",
+        "abbr": "NSH",
+        "note": "15\u20139\u20137 \u00b7 In net: J. Saros (71% to start)"
+      },
+      "home": {
+        "name": "Vancouver Canucks",
+        "abbr": "VAN",
+        "note": "6\u201325\u20132 \u00b7 In net: L. Meril\u00e4inen (57% to start)"
+      },
+      "score": {
+        "away": "3.94",
+        "home": "2.62",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.707,
+        "home": 0.293,
+        "note": "Fair odds: NSH -241, VAN +241 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects NSH 3.53 goals to VAN's 2.47. With overtime and the shootout that makes NSH 71% to win.",
+            "NSH's offense rates 60 against VAN's defense at 3; VAN's offense rates 3 against NSH's defense at 37 (percentiles: 50 = an average team).",
+            "In net: J. Saros for NSH (71% to start), L. Meril\u00e4inen for VAN (57% to start). Goaltending rates 55 for NSH and 5 for VAN.",
+            "The widest gap in what the model leaves out: penalty kill, NSH 88 to VAN 1.",
+            "The market (1 book, margin removed) gives VAN 32% to win; the model 29%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 49.0,
+              "home": 1.0,
+              "max": 100,
+              "awayText": "49",
+              "homeText": "1"
+            },
+            {
+              "label": "Offense",
+              "away": 60.0,
+              "home": 3.0,
+              "max": 100,
+              "awayText": "60",
+              "homeText": "3"
+            },
+            {
+              "label": "Defense",
+              "away": 37.0,
+              "home": 3.0,
+              "max": 100,
+              "awayText": "37",
+              "homeText": "3"
+            },
+            {
+              "label": "Goaltending",
+              "away": 55.0,
+              "home": 5.0,
+              "max": 100,
+              "awayText": "55",
+              "homeText": "5"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 33.0,
+              "home": 0.0,
+              "max": 100,
+              "awayText": "33",
+              "homeText": "0"
+            },
+            {
+              "label": "Power play",
+              "away": 70.0,
+              "home": 47.0,
+              "max": 100,
+              "awayText": "70",
+              "homeText": "47"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 88.0,
+              "home": 1.0,
+              "max": 100,
+              "awayText": "88",
+              "homeText": "1"
+            },
+            {
+              "label": "Discipline",
+              "away": 97.0,
+              "home": 88.0,
+              "max": 100,
+              "awayText": "97",
+              "homeText": "88"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "NSH to win",
+              "71%",
+              "68%"
+            ],
+            [
+              "VAN to win",
+              "29%",
+              "32%"
+            ],
+            [
+              "NSH \u22121.5",
+              "50%",
+              "\u2014"
+            ],
+            [
+              "VAN \u22121.5",
+              "16%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "62%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "51%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.56 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 NSH -1.5",
+              "+110",
+              "DraftKings",
+              "50%",
+              "46%",
+              {
+                "v": "+3.8%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 NSH ML",
+              "-238",
+              "DraftKings",
+              "71%",
+              "68%",
+              {
+                "v": "+3.2%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 97.2,
+              "home": 50.5,
+              "awayText": "97",
+              "homeText": "50"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.5989,
+              "home": 0.0,
+              "awayText": "60%",
+              "homeText": "0%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.0101,
+              "home": 0.0,
+              "awayText": "1%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "2026020509": {
+      "title": "WSH @ SEA",
+      "subtitle": "Thu Dec 10 \u00b7 9:30 PM ET",
+      "away": {
+        "name": "Washington Capitals",
+        "abbr": "WSH",
+        "note": "15\u201313\u20130 \u00b7 In net: L. Thompson (93% to start)"
+      },
+      "home": {
+        "name": "Seattle Kraken",
+        "abbr": "SEA",
+        "note": "14\u201312\u20133 \u00b7 In net: J. Daccord (81% to start)"
+      },
+      "score": {
+        "away": "3.80",
+        "home": "2.82",
+        "label": "Expected goals"
+      },
+      "win": {
+        "away": 0.6557,
+        "home": 0.3443,
+        "note": "Fair odds: WSH -190, SEA +190 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "In regulation the model expects WSH 3.42 goals to SEA's 2.64. With overtime and the shootout that makes WSH 66% to win.",
+            "WSH's offense rates 89 against SEA's defense at 16; SEA's offense rates 25 against WSH's defense at 40 (percentiles: 50 = an average team).",
+            "In net: L. Thompson for WSH (93% to start), J. Daccord for SEA (81% to start). Goaltending rates 92 for WSH and 40 for SEA.",
+            "The widest gap in what the model leaves out: 5v5 play, WSH 82 to SEA 10.",
+            "The market (1 book, margin removed) gives SEA 38% to win; the model 34%."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 78.0,
+              "home": 17.0,
+              "max": 100,
+              "awayText": "78",
+              "homeText": "17"
+            },
+            {
+              "label": "Offense",
+              "away": 89.0,
+              "home": 25.0,
+              "max": 100,
+              "awayText": "89",
+              "homeText": "25"
+            },
+            {
+              "label": "Defense",
+              "away": 40.0,
+              "home": 16.0,
+              "max": 100,
+              "awayText": "40",
+              "homeText": "16"
+            },
+            {
+              "label": "Goaltending",
+              "away": 92.0,
+              "home": 40.0,
+              "max": 100,
+              "awayText": "92",
+              "homeText": "40"
+            }
+          ],
+          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
+        },
+        {
+          "title": "Context",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "5v5 play",
+              "away": 82.0,
+              "home": 10.0,
+              "max": 100,
+              "awayText": "82",
+              "homeText": "10"
+            },
+            {
+              "label": "Power play",
+              "away": 47.0,
+              "home": 50.0,
+              "max": 100,
+              "awayText": "47",
+              "homeText": "50"
+            },
+            {
+              "label": "Penalty kill",
+              "away": 36.0,
+              "home": 6.0,
+              "max": 100,
+              "awayText": "36",
+              "homeText": "6"
+            },
+            {
+              "label": "Discipline",
+              "away": 89.0,
+              "home": 99.0,
+              "max": 100,
+              "awayText": "89",
+              "homeText": "99"
+            }
+          ],
+          "note": "Shown for context: the model doesn't use these."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "WSH to win",
+              "66%",
+              "62%"
+            ],
+            [
+              "SEA to win",
+              "34%",
+              "38%"
+            ],
+            [
+              "WSH \u22121.5",
+              "45%",
+              "\u2014"
+            ],
+            [
+              "SEA \u22121.5",
+              "20%",
+              "\u2014"
+            ],
+            [
+              "Over 5.5",
+              "63%",
+              "\u2014"
+            ],
+            [
+              "Over 6.5",
+              "52%",
+              "\u2014"
+            ]
+          ],
+          "note": "Expected total: 6.62 goals."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 WSH ML",
+              "-180",
+              "DraftKings",
+              "66%",
+              "62%",
+              {
+                "v": "+3.9%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 WSH -1.5",
+              "+130",
+              "DraftKings",
+              "45%",
+              "42%",
+              {
+                "v": "+2.9%",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. points",
+              "away": 99.0,
+              "home": 81.6,
+              "awayText": "99",
+              "homeText": "82"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.756,
+              "home": 0.1686,
+              "awayText": "76%",
+              "homeText": "17%",
+              "max": 1
+            },
+            {
+              "label": "Stanley Cup",
+              "away": 0.024,
+              "home": 0.0004,
+              "awayText": "2%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season simulation: the rest of the season played out 10,000 times."
+        }
+      ]
+    }
+  }
+}

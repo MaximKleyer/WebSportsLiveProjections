@@ -1,6 +1,6 @@
 {
-  "subtitle": "Fri Dec 11, 2026\u201327 \u2014 1 game \u00b7 EARLY LOOK as of 7:32 PM ET Wed: before game-day injury news and without bets; the gameday task's morning run replaces it \u00b7 times ET \u00b7 score = expected points \u00b7 fair ML is the home side's",
-  "updated": "2026-12-09",
+  "subtitle": "Fri Dec 11, 2026\u201327 \u2014 1 game \u00b7 EARLY LOOK as of 7:47 AM ET Thu: before game-day injury news and without bets; the gameday task's morning run replaces it \u00b7 times ET \u00b7 score = expected points \u00b7 fair ML is the home side's \u00b7 vs spread / total = the side of the market's line the model favours",
+  "updated": "2026-12-10",
   "search": "Search teams or players",
   "columns": [
     {
@@ -56,6 +56,25 @@
       "label": "Proj. Total",
       "align": "right",
       "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
     }
   ],
   "rows": [
@@ -66,19 +85,28 @@
         "sub": "Cup final"
       },
       "awayTeam": "SAS",
-      "awayScore": "109.9",
+      "awayScore": "110.0",
       "sep": "\u2013",
-      "homeScore": "110.1",
+      "homeScore": "110.2",
       "homeTeam": "BOS",
-      "homeWin": 0.5086,
-      "fair": "-104",
+      "homeWin": 0.5144,
+      "fair": "-106",
       "spread": {
-        "v": "BOS -0.2",
-        "sort": 0.17
+        "v": "BOS -0.3",
+        "sort": 0.27
       },
       "total": {
-        "v": "220.1",
-        "sort": 220.05
+        "v": "220.2",
+        "sort": 220.17
+      },
+      "mktHome": 0.417,
+      "ats": {
+        "v": "BOS +2.5 \u00b7 57%",
+        "sort": 0.5689
+      },
+      "ou": {
+        "v": "Over 211.5 \u00b7 68%",
+        "sort": 0.6807
       },
       "id": "0062600001",
       "flagged": false

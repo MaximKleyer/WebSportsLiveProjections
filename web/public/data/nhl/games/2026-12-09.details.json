@@ -6,12 +6,12 @@
       "away": {
         "name": "Detroit Red Wings",
         "abbr": "DET",
-        "note": "10\u201316\u20133 \u00b7 In net: J. Gibson (67% to start)"
+        "note": "In net: J. Gibson (67% to start)"
       },
       "home": {
         "name": "New Jersey Devils",
         "abbr": "NJD",
-        "note": "23\u20138\u20130 \u00b7 In net: J. Allen (52% to start)"
+        "note": "In net: J. Allen (52% to start)"
       },
       "score": {
         "away": "2.70",
@@ -29,89 +29,10 @@
           "kind": "notes",
           "items": [
             "In regulation the model expects DET 2.50 goals to NJD's 3.29. With overtime and the shootout that makes NJD 66% to win.",
-            "DET's offense rates 23 against NJD's defense at 60; NJD's offense rates 89 against DET's defense at 47 (percentiles: 50 = an average team).",
-            "In net: J. Gibson for DET (67% to start), J. Allen for NJD (52% to start). Goaltending rates 29 for DET and 64 for NJD.",
-            "The widest gap in what the model leaves out: 5v5 play, NJD 86 to DET 58.",
-            "The market (1 book, margin removed) gives NJD 62% to win; the model 66%."
+            "In net: J. Gibson for DET (67% to start), J. Allen for NJD (52% to start).",
+            "The market (1 book, margin removed) gives NJD 62% to win; the model 66%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 29.0,
-              "home": 81.0,
-              "max": 100,
-              "awayText": "29",
-              "homeText": "81"
-            },
-            {
-              "label": "Offense",
-              "away": 23.0,
-              "home": 89.0,
-              "max": 100,
-              "awayText": "23",
-              "homeText": "89"
-            },
-            {
-              "label": "Defense",
-              "away": 47.0,
-              "home": 60.0,
-              "max": 100,
-              "awayText": "47",
-              "homeText": "60"
-            },
-            {
-              "label": "Goaltending",
-              "away": 29.0,
-              "home": 64.0,
-              "max": 100,
-              "awayText": "29",
-              "homeText": "64"
-            }
-          ],
-          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
-        },
-        {
-          "title": "Context",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "5v5 play",
-              "away": 58.0,
-              "home": 86.0,
-              "max": 100,
-              "awayText": "58",
-              "homeText": "86"
-            },
-            {
-              "label": "Power play",
-              "away": 47.0,
-              "home": 45.0,
-              "max": 100,
-              "awayText": "47",
-              "homeText": "45"
-            },
-            {
-              "label": "Penalty kill",
-              "away": 17.0,
-              "home": 17.0,
-              "max": 100,
-              "awayText": "17",
-              "homeText": "17"
-            },
-            {
-              "label": "Discipline",
-              "away": 94.0,
-              "home": 99.0,
-              "max": 100,
-              "awayText": "94",
-              "homeText": "99"
-            }
-          ],
-          "note": "Shown for context: the model doesn't use these."
         },
         {
           "title": "Probabilities",
@@ -154,35 +75,6 @@
             ]
           ],
           "note": "Expected total: 6.37 goals."
-        },
-        {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. points",
-              "away": 76.9,
-              "home": 112.9,
-              "awayText": "77",
-              "homeText": "113"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.0338,
-              "home": 0.9877,
-              "awayText": "3%",
-              "homeText": "99%",
-              "max": 1
-            },
-            {
-              "label": "Stanley Cup",
-              "away": 0.0002,
-              "home": 0.0451,
-              "awayText": "0%",
-              "homeText": "5%"
-            }
-          ],
-          "note": "From the season simulation: the rest of the season played out 10,000 times."
         }
       ]
     },
@@ -192,12 +84,12 @@
       "away": {
         "name": "Toronto Maple Leafs",
         "abbr": "TOR",
-        "note": "11\u201315\u20135 \u00b7 In net: A. Stolarz (56% to start)"
+        "note": "In net: A. Stolarz (56% to start)"
       },
       "home": {
         "name": "Dallas Stars",
         "abbr": "DAL",
-        "note": "18\u20139\u20132 \u00b7 In net: J. Oettinger (75% to start)"
+        "note": "In net: J. Oettinger (75% to start)"
       },
       "score": {
         "away": "2.61",
@@ -215,89 +107,10 @@
           "kind": "notes",
           "items": [
             "In regulation the model expects TOR 2.37 goals to DAL's 2.85. With overtime and the shootout that makes DAL 60% to win.",
-            "TOR's offense rates 30 against DAL's defense at 86; DAL's offense rates 33 against TOR's defense at 34 (percentiles: 50 = an average team).",
-            "In net: A. Stolarz for TOR (56% to start), J. Oettinger for DAL (75% to start). Goaltending rates 76 for TOR and 75 for DAL.",
-            "The widest gap in what the model leaves out: 5v5 play, DAL 65 to TOR 32.",
-            "The market (1 book, margin removed) gives DAL 62% to win; the model 60%."
+            "In net: A. Stolarz for TOR (56% to start), J. Oettinger for DAL (75% to start).",
+            "The market (1 book, margin removed) gives DAL 62% to win; the model 60%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 34.0,
-              "home": 68.0,
-              "max": 100,
-              "awayText": "34",
-              "homeText": "68"
-            },
-            {
-              "label": "Offense",
-              "away": 30.0,
-              "home": 33.0,
-              "max": 100,
-              "awayText": "30",
-              "homeText": "33"
-            },
-            {
-              "label": "Defense",
-              "away": 34.0,
-              "home": 86.0,
-              "max": 100,
-              "awayText": "34",
-              "homeText": "86"
-            },
-            {
-              "label": "Goaltending",
-              "away": 76.0,
-              "home": 75.0,
-              "max": 100,
-              "awayText": "76",
-              "homeText": "75"
-            }
-          ],
-          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
-        },
-        {
-          "title": "Context",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "5v5 play",
-              "away": 32.0,
-              "home": 65.0,
-              "max": 100,
-              "awayText": "32",
-              "homeText": "65"
-            },
-            {
-              "label": "Power play",
-              "away": 71.0,
-              "home": 60.0,
-              "max": 100,
-              "awayText": "71",
-              "homeText": "60"
-            },
-            {
-              "label": "Penalty kill",
-              "away": 76.0,
-              "home": 92.0,
-              "max": 100,
-              "awayText": "76",
-              "homeText": "92"
-            },
-            {
-              "label": "Discipline",
-              "away": 85.0,
-              "home": 60.0,
-              "max": 100,
-              "awayText": "85",
-              "homeText": "60"
-            }
-          ],
-          "note": "Shown for context: the model doesn't use these."
         },
         {
           "title": "Probabilities",
@@ -340,35 +153,6 @@
             ]
           ],
           "note": "Expected total: 5.82 goals."
-        },
-        {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. points",
-              "away": 80.5,
-              "home": 103.9,
-              "awayText": "80",
-              "homeText": "104"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.0698,
-              "home": 0.8433,
-              "awayText": "7%",
-              "homeText": "84%",
-              "max": 1
-            },
-            {
-              "label": "Stanley Cup",
-              "away": 0.0006,
-              "home": 0.0274,
-              "awayText": "0%",
-              "homeText": "3%"
-            }
-          ],
-          "note": "From the season simulation: the rest of the season played out 10,000 times."
         }
       ]
     },
@@ -378,12 +162,12 @@
       "away": {
         "name": "San Jose Sharks",
         "abbr": "SJS",
-        "note": "14\u201317\u20133 \u00b7 In net: Y. Askarov (91% to start)"
+        "note": "In net: Y. Askarov (91% to start)"
       },
       "home": {
         "name": "Los Angeles Kings",
         "abbr": "LAK",
-        "note": "12\u201313\u20132 \u00b7 In net: D. Kuemper (57% to start)"
+        "note": "In net: D. Kuemper (57% to start)"
       },
       "score": {
         "away": "2.48",
@@ -401,89 +185,10 @@
           "kind": "notes",
           "items": [
             "In regulation the model expects SJS 2.30 goals to LAK's 3.18. With overtime and the shootout that makes LAK 68% to win.",
-            "SJS's offense rates 18 against LAK's defense at 75; LAK's offense rates 23 against SJS's defense at 14 (percentiles: 50 = an average team).",
-            "In net: Y. Askarov for SJS (91% to start), D. Kuemper for LAK (57% to start). Goaltending rates 12 for SJS and 42 for LAK.",
-            "The widest gap in what the model leaves out: 5v5 play, LAK 43 to SJS 13.",
-            "The market (1 book, margin removed) gives LAK 62% to win; the model 68%."
+            "In net: Y. Askarov for SJS (91% to start), D. Kuemper for LAK (57% to start).",
+            "The market (1 book, margin removed) gives LAK 62% to win; the model 68%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 10.0,
-              "home": 47.0,
-              "max": 100,
-              "awayText": "10",
-              "homeText": "47"
-            },
-            {
-              "label": "Offense",
-              "away": 18.0,
-              "home": 23.0,
-              "max": 100,
-              "awayText": "18",
-              "homeText": "23"
-            },
-            {
-              "label": "Defense",
-              "away": 14.0,
-              "home": 75.0,
-              "max": 100,
-              "awayText": "14",
-              "homeText": "75"
-            },
-            {
-              "label": "Goaltending",
-              "away": 12.0,
-              "home": 42.0,
-              "max": 100,
-              "awayText": "12",
-              "homeText": "42"
-            }
-          ],
-          "note": "Percentiles among every team-season since 2021\u201322 (50 = average): offense, defense and goaltending add up to the overall rating the predictions use."
-        },
-        {
-          "title": "Context",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "5v5 play",
-              "away": 13.0,
-              "home": 43.0,
-              "max": 100,
-              "awayText": "13",
-              "homeText": "43"
-            },
-            {
-              "label": "Power play",
-              "away": 48.0,
-              "home": 61.0,
-              "max": 100,
-              "awayText": "48",
-              "homeText": "61"
-            },
-            {
-              "label": "Penalty kill",
-              "away": 23.0,
-              "home": 18.0,
-              "max": 100,
-              "awayText": "23",
-              "homeText": "18"
-            },
-            {
-              "label": "Discipline",
-              "away": 78.0,
-              "home": 86.0,
-              "max": 100,
-              "awayText": "78",
-              "homeText": "86"
-            }
-          ],
-          "note": "Shown for context: the model doesn't use these."
         },
         {
           "title": "Probabilities",
@@ -526,35 +231,6 @@
             ]
           ],
           "note": "Expected total: 6.06 goals."
-        },
-        {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. points",
-              "away": 75.3,
-              "home": 90.8,
-              "awayText": "75",
-              "homeText": "91"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.0379,
-              "home": 0.5867,
-              "awayText": "4%",
-              "homeText": "59%",
-              "max": 1
-            },
-            {
-              "label": "Stanley Cup",
-              "away": 0.0001,
-              "home": 0.0109,
-              "awayText": "0%",
-              "homeText": "1%"
-            }
-          ],
-          "note": "From the season simulation: the rest of the season played out 10,000 times."
         }
       ]
     }

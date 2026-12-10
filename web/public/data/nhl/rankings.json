@@ -1,6 +1,6 @@
 {
   "subtitle": "2026\u201327 \u2014 scores 0\u2013100 are percentiles among every team-season since 2021\u201322 (50 = average). Overall = offense + defense + goalies; 5v5, PP, PK and discipline are context. Trend = change in overall over the last 14 days.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "columns": [
     {
       "key": "rank",
@@ -86,7 +86,7 @@
     {
       "rank": 1,
       "team": "Carolina Hurricanes",
-      "winPct": 0.7175,
+      "winPct": 0.7174,
       "overall": 99.0,
       "offense": 99.0,
       "defense": 96.0,
@@ -104,7 +104,7 @@
     {
       "rank": 2,
       "team": "Colorado Avalanche",
-      "winPct": 0.6333,
+      "winPct": 0.6331,
       "overall": 91.0,
       "offense": 93.0,
       "defense": 83.0,
@@ -115,15 +115,15 @@
       "discipline": 91.0,
       "trend": {
         "v": "+4",
-        "sort": 3.95,
+        "sort": 3.93,
         "tone": "good"
       }
     },
     {
       "rank": 3,
       "team": "Ottawa Senators",
-      "winPct": 0.6086,
-      "overall": 87.0,
+      "winPct": 0.609,
+      "overall": 88.0,
       "offense": 63.0,
       "defense": 95.0,
       "goalies": 63.0,
@@ -133,14 +133,32 @@
       "discipline": 90.0,
       "trend": {
         "v": "+7",
-        "sort": 7.03,
+        "sort": 7.12,
         "tone": "good"
       }
     },
     {
       "rank": 4,
+      "team": "New Jersey Devils",
+      "winPct": 0.5993,
+      "overall": 84.0,
+      "offense": 91.0,
+      "defense": 63.0,
+      "goalies": 65.0,
+      "five": 86.0,
+      "pp": 45.0,
+      "pk": 17.0,
+      "discipline": 100.0,
+      "trend": {
+        "v": "+16",
+        "sort": 15.75,
+        "tone": "good"
+      }
+    },
+    {
+      "rank": 5,
       "team": "Tampa Bay Lightning",
-      "winPct": 0.5857,
+      "winPct": 0.5851,
       "overall": 81.0,
       "offense": 71.0,
       "defense": 80.0,
@@ -151,26 +169,8 @@
       "discipline": 99.0,
       "trend": {
         "v": "-5",
-        "sort": -4.81,
+        "sort": -4.97,
         "tone": "bad"
-      }
-    },
-    {
-      "rank": 5,
-      "team": "New Jersey Devils",
-      "winPct": 0.5871,
-      "overall": 81.0,
-      "offense": 89.0,
-      "defense": 60.0,
-      "goalies": 64.0,
-      "five": 86.0,
-      "pp": 45.0,
-      "pk": 17.0,
-      "discipline": 99.0,
-      "trend": {
-        "v": "+12",
-        "sort": 12.47,
-        "tone": "good"
       }
     },
     {
@@ -178,7 +178,7 @@
       "team": "Minnesota Wild",
       "winPct": 0.5735,
       "overall": 78.0,
-      "offense": 59.0,
+      "offense": 58.0,
       "defense": 84.0,
       "goalies": 71.0,
       "five": 75.0,
@@ -187,15 +187,15 @@
       "discipline": 96.0,
       "trend": {
         "v": "-6",
-        "sort": -5.75,
+        "sort": -5.73,
         "tone": "bad"
       }
     },
     {
       "rank": 7,
       "team": "Washington Capitals",
-      "winPct": 0.576,
-      "overall": 77.0,
+      "winPct": 0.5769,
+      "overall": 78.0,
       "offense": 89.0,
       "defense": 40.0,
       "goalies": 92.0,
@@ -205,14 +205,14 @@
       "discipline": 89.0,
       "trend": {
         "v": "+13",
-        "sort": 12.55,
+        "sort": 12.83,
         "tone": "good"
       }
     },
     {
       "rank": 8,
       "team": "Vegas Golden Knights",
-      "winPct": 0.5712,
+      "winPct": 0.5714,
       "overall": 76.0,
       "offense": 70.0,
       "defense": 79.0,
@@ -223,32 +223,32 @@
       "discipline": 99.0,
       "trend": {
         "v": "+4",
-        "sort": 3.96,
+        "sort": 4.03,
         "tone": "good"
       }
     },
     {
       "rank": 9,
       "team": "Dallas Stars",
-      "winPct": 0.5465,
-      "overall": 68.0,
-      "offense": 33.0,
-      "defense": 86.0,
-      "goalies": 75.0,
-      "five": 65.0,
+      "winPct": 0.5493,
+      "overall": 70.0,
+      "offense": 32.0,
+      "defense": 88.0,
+      "goalies": 77.0,
+      "five": 62.0,
       "pp": 60.0,
       "pk": 92.0,
-      "discipline": 60.0,
+      "discipline": 68.0,
       "trend": {
-        "v": "+5",
-        "sort": 5.18,
+        "v": "+6",
+        "sort": 6.32,
         "tone": "good"
       }
     },
     {
       "rank": 10,
       "team": "Utah Mammoth",
-      "winPct": 0.5374,
+      "winPct": 0.5378,
       "overall": 64.0,
       "offense": 81.0,
       "defense": 46.0,
@@ -258,8 +258,8 @@
       "pk": 17.0,
       "discipline": 79.0,
       "trend": {
-        "v": "-9",
-        "sort": -8.61,
+        "v": "-8",
+        "sort": -8.46,
         "tone": "bad"
       }
     },
@@ -277,14 +277,14 @@
       "discipline": 77.0,
       "trend": {
         "v": "+4",
-        "sort": 3.55,
+        "sort": 3.59,
         "tone": "good"
       }
     },
     {
       "rank": 12,
       "team": "Florida Panthers",
-      "winPct": 0.5188,
+      "winPct": 0.5185,
       "overall": 57.0,
       "offense": 46.0,
       "defense": 67.0,
@@ -295,17 +295,17 @@
       "discipline": 39.0,
       "trend": {
         "v": "+5",
-        "sort": 5.44,
+        "sort": 5.31,
         "tone": "good"
       }
     },
     {
       "rank": 13,
       "team": "Boston Bruins",
-      "winPct": 0.5164,
+      "winPct": 0.5156,
       "overall": 56.0,
       "offense": 58.0,
-      "defense": 41.0,
+      "defense": 40.0,
       "goalies": 84.0,
       "five": 58.0,
       "pp": 41.0,
@@ -313,16 +313,16 @@
       "discipline": 79.0,
       "trend": {
         "v": "-17",
-        "sort": -16.7,
+        "sort": -17.03,
         "tone": "bad"
       }
     },
     {
       "rank": 14,
       "team": "St. Louis Blues",
-      "winPct": 0.5144,
+      "winPct": 0.5142,
       "overall": 55.0,
-      "offense": 65.0,
+      "offense": 64.0,
       "defense": 42.0,
       "goalies": 58.0,
       "five": 46.0,
@@ -331,7 +331,7 @@
       "discipline": 99.0,
       "trend": {
         "v": "-7",
-        "sort": -6.69,
+        "sort": -6.76,
         "tone": "bad"
       }
     },
@@ -349,17 +349,35 @@
       "discipline": 91.0,
       "trend": {
         "v": "+5",
-        "sort": 5.33,
+        "sort": 5.32,
         "tone": "good"
       }
     },
     {
       "rank": 16,
+      "team": "Los Angeles Kings",
+      "winPct": 0.505,
+      "overall": 51.0,
+      "offense": 29.0,
+      "defense": 75.0,
+      "goalies": 42.0,
+      "five": 47.0,
+      "pp": 61.0,
+      "pk": 18.0,
+      "discipline": 90.0,
+      "trend": {
+        "v": "+10",
+        "sort": 10.25,
+        "tone": "good"
+      }
+    },
+    {
+      "rank": 17,
       "team": "Nashville Predators",
-      "winPct": 0.5008,
-      "overall": 50.0,
+      "winPct": 0.5004,
+      "overall": 49.0,
       "offense": 60.0,
-      "defense": 38.0,
+      "defense": 37.0,
       "goalies": 55.0,
       "five": 33.0,
       "pp": 70.0,
@@ -367,12 +385,12 @@
       "discipline": 97.0,
       "trend": {
         "v": "-2",
-        "sort": -1.8,
+        "sort": -1.96,
         "tone": "bad"
       }
     },
     {
-      "rank": 17,
+      "rank": 18,
       "team": "New York Islanders",
       "winPct": 0.4995,
       "overall": 49.0,
@@ -385,32 +403,14 @@
       "discipline": 88.0,
       "trend": {
         "v": "-12",
-        "sort": -11.87,
+        "sort": -11.88,
         "tone": "bad"
-      }
-    },
-    {
-      "rank": 18,
-      "team": "Los Angeles Kings",
-      "winPct": 0.4957,
-      "overall": 47.0,
-      "offense": 23.0,
-      "defense": 75.0,
-      "goalies": 42.0,
-      "five": 43.0,
-      "pp": 61.0,
-      "pk": 18.0,
-      "discipline": 86.0,
-      "trend": {
-        "v": "+6",
-        "sort": 6.35,
-        "tone": "good"
       }
     },
     {
       "rank": 19,
       "team": "Buffalo Sabres",
-      "winPct": 0.4924,
+      "winPct": 0.4927,
       "overall": 46.0,
       "offense": 67.0,
       "defense": 32.0,
@@ -421,14 +421,14 @@
       "discipline": 80.0,
       "trend": {
         "v": "-5",
-        "sort": -5.25,
+        "sort": -5.14,
         "tone": "bad"
       }
     },
     {
       "rank": 20,
       "team": "Pittsburgh Penguins",
-      "winPct": 0.4908,
+      "winPct": 0.4911,
       "overall": 46.0,
       "offense": 67.0,
       "defense": 39.0,
@@ -438,15 +438,15 @@
       "pk": 48.0,
       "discipline": 99.0,
       "trend": {
-        "v": "+3",
-        "sort": 3.49,
+        "v": "+4",
+        "sort": 3.58,
         "tone": "good"
       }
     },
     {
       "rank": 21,
       "team": "Columbus Blue Jackets",
-      "winPct": 0.4881,
+      "winPct": 0.4884,
       "overall": 44.0,
       "offense": 27.0,
       "defense": 56.0,
@@ -456,15 +456,15 @@
       "pk": 25.0,
       "discipline": 97.0,
       "trend": {
-        "v": "+8",
-        "sort": 8.49,
+        "v": "+9",
+        "sort": 8.62,
         "tone": "good"
       }
     },
     {
       "rank": 22,
       "team": "Winnipeg Jets",
-      "winPct": 0.4659,
+      "winPct": 0.4664,
       "overall": 36.0,
       "offense": 47.0,
       "defense": 26.0,
@@ -475,50 +475,68 @@
       "discipline": 98.0,
       "trend": {
         "v": "-5",
-        "sort": -5.31,
+        "sort": -5.12,
         "tone": "bad"
       }
     },
     {
       "rank": 23,
       "team": "New York Rangers",
-      "winPct": 0.4651,
+      "winPct": 0.4653,
       "overall": 35.0,
       "offense": 29.0,
       "defense": 44.0,
-      "goalies": 53.0,
+      "goalies": 54.0,
       "five": 44.0,
       "pp": 48.0,
       "pk": 88.0,
       "discipline": 93.0,
       "trend": {
         "v": "-18",
-        "sort": -18.13,
+        "sort": -18.06,
         "tone": "bad"
       }
     },
     {
       "rank": 24,
       "team": "Toronto Maple Leafs",
-      "winPct": 0.4628,
-      "overall": 34.0,
-      "offense": 30.0,
-      "defense": 34.0,
-      "goalies": 76.0,
-      "five": 32.0,
+      "winPct": 0.46,
+      "overall": 33.0,
+      "offense": 27.0,
+      "defense": 36.0,
+      "goalies": 74.0,
+      "five": 35.0,
       "pp": 71.0,
       "pk": 76.0,
-      "discipline": 85.0,
+      "discipline": 89.0,
       "trend": {
-        "v": "+5",
-        "sort": 5.22,
+        "v": "+4",
+        "sort": 4.1,
         "tone": "good"
       }
     },
     {
       "rank": 25,
+      "team": "Anaheim Ducks",
+      "winPct": 0.4519,
+      "overall": 31.0,
+      "offense": 79.0,
+      "defense": 8.0,
+      "goalies": 22.0,
+      "five": 24.0,
+      "pp": 98.0,
+      "pk": 29.0,
+      "discipline": 65.0,
+      "trend": {
+        "v": "-5",
+        "sort": -5.42,
+        "tone": "bad"
+      }
+    },
+    {
+      "rank": 26,
       "team": "Philadelphia Flyers",
-      "winPct": 0.4553,
+      "winPct": 0.4554,
       "overall": 31.0,
       "offense": 21.0,
       "defense": 51.0,
@@ -529,50 +547,32 @@
       "discipline": 94.0,
       "trend": {
         "v": "+5",
-        "sort": 4.79,
+        "sort": 4.8,
         "tone": "good"
-      }
-    },
-    {
-      "rank": 26,
-      "team": "Anaheim Ducks",
-      "winPct": 0.4515,
-      "overall": 31.0,
-      "offense": 79.0,
-      "defense": 8.0,
-      "goalies": 22.0,
-      "five": 24.0,
-      "pp": 98.0,
-      "pk": 29.0,
-      "discipline": 65.0,
-      "trend": {
-        "v": "-6",
-        "sort": -5.57,
-        "tone": "bad"
       }
     },
     {
       "rank": 27,
       "team": "Detroit Red Wings",
-      "winPct": 0.4499,
-      "overall": 29.0,
-      "offense": 23.0,
-      "defense": 47.0,
-      "goalies": 29.0,
-      "five": 58.0,
+      "winPct": 0.4355,
+      "overall": 25.0,
+      "offense": 20.0,
+      "defense": 41.0,
+      "goalies": 27.0,
+      "five": 57.0,
       "pp": 47.0,
       "pk": 17.0,
-      "discipline": 94.0,
+      "discipline": 96.0,
       "trend": {
-        "v": "-4",
-        "sort": -4.49,
+        "v": "-9",
+        "sort": -9.43,
         "tone": "bad"
       }
     },
     {
       "rank": 28,
       "team": "Seattle Kraken",
-      "winPct": 0.4084,
+      "winPct": 0.4075,
       "overall": 17.0,
       "offense": 25.0,
       "defense": 16.0,
@@ -582,15 +582,15 @@
       "pk": 6.0,
       "discipline": 99.0,
       "trend": {
-        "v": "-2",
-        "sort": -2.42,
+        "v": "-3",
+        "sort": -2.65,
         "tone": "bad"
       }
     },
     {
       "rank": 29,
       "team": "Calgary Flames",
-      "winPct": 0.4006,
+      "winPct": 0.4002,
       "overall": 15.0,
       "offense": 18.0,
       "defense": 17.0,
@@ -601,25 +601,25 @@
       "discipline": 95.0,
       "trend": {
         "v": "-5",
-        "sort": -4.64,
+        "sort": -4.73,
         "tone": "bad"
       }
     },
     {
       "rank": 30,
       "team": "San Jose Sharks",
-      "winPct": 0.3761,
-      "overall": 10.0,
+      "winPct": 0.3689,
+      "overall": 9.0,
       "offense": 18.0,
-      "defense": 14.0,
-      "goalies": 12.0,
-      "five": 13.0,
+      "defense": 11.0,
+      "goalies": 11.0,
+      "five": 12.0,
       "pp": 48.0,
       "pk": 23.0,
-      "discipline": 78.0,
+      "discipline": 83.0,
       "trend": {
-        "v": "+3",
-        "sort": 2.94,
+        "v": "+2",
+        "sort": 1.73,
         "tone": "good"
       }
     },
@@ -636,15 +636,15 @@
       "pk": 54.0,
       "discipline": 77.0,
       "trend": {
-        "v": "-2",
-        "sort": -2.5,
+        "v": "-3",
+        "sort": -2.52,
         "tone": "bad"
       }
     },
     {
       "rank": 32,
       "team": "Vancouver Canucks",
-      "winPct": 0.2861,
+      "winPct": 0.2858,
       "overall": 1.0,
       "offense": 3.0,
       "defense": 3.0,
@@ -655,7 +655,7 @@
       "discipline": 88.0,
       "trend": {
         "v": "0",
-        "sort": -0.35
+        "sort": -0.36
       }
     }
   ]

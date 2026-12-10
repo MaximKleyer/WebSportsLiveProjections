@@ -6,31 +6,35 @@
       "away": {
         "name": "New York Knicks",
         "abbr": "NYK",
-        "note": "12\u201311"
+        "note": "12\u201311 \u00b7 2 on the injury report"
       },
       "home": {
         "name": "Charlotte Hornets",
         "abbr": "CHA",
-        "note": "5\u201316"
+        "note": "5\u201316 \u00b7 1 on the injury report"
       },
       "score": {
-        "away": "108.7",
-        "home": "105.4",
+        "away": "109.8",
+        "home": "104.5",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.6152,
-        "home": 0.3848,
-        "note": "Fair odds: NYK -160, CHA +160 (no margin)."
+        "away": 0.679,
+        "home": 0.321,
+        "note": "Fair odds: NYK -212, CHA +212 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects NYK 108.7 \u2013 CHA 105.4: NYK by 3.3, 214.1 points in all. That makes NYK 62% to win.",
+            "The model expects NYK 109.8 \u2013 CHA 104.5: NYK by 5.3, 214.2 points in all. That makes NYK 68% to win.",
             "Pace: NYK plays about 98.1 possessions a game against an average team, CHA 98.8.",
-            "NYK's offense is +0.8 points per 100 possessions against an average team, meeting CHA's defense at -0.5; CHA's offense -1.9 meets NYK's defense at +0.8 (+ is better than average)."
+            "NYK's offense is +0.8 points per 100 possessions against an average team, meeting CHA's defense at -0.5; CHA's offense -1.9 meets NYK's defense at +0.8 (+ is better than average).",
+            "On the injury report \u2014 NYK: O. Anunoby doubtful, J. Clarkson out; CHA: K. Knueppel out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has CHA +4.5; the model's line is NYK -5.3, so it gives NYK -4.5 54% to cover.",
+            "The market's total is 207.5 against the model's 214.2: the over, 64%.",
+            "The market (margin removed) gives CHA 36% to win; the model 32%."
           ]
         },
         {
@@ -116,10 +120,10 @@
             },
             {
               "label": "Points scored",
-              "away": 110.3,
-              "home": 108.5,
-              "awayText": "110.3",
-              "homeText": "108.5"
+              "away": 110.4,
+              "home": 108.6,
+              "awayText": "110.4",
+              "homeText": "108.6"
             },
             {
               "label": "Points allowed",
@@ -143,16 +147,83 @@
           "rows": [
             [
               "NYK to win",
-              "62%",
-              "\u2014"
+              "68%",
+              "64%"
             ],
             [
               "CHA to win",
-              "38%",
+              "32%",
+              "36%"
+            ],
+            [
+              "CHA +4.5",
+              "46%",
+              "\u2014"
+            ],
+            [
+              "NYK -4.5",
+              "54%",
+              "\u2014"
+            ],
+            [
+              "Over 207.5",
+              "64%",
+              "\u2014"
+            ],
+            [
+              "Under 207.5",
+              "36%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 207.5",
+              "-115",
+              "DraftKings",
+              "64%",
+              "51%",
+              {
+                "v": "+12.7%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 NYK ML",
+              "-197",
+              "DraftKings",
+              "68%",
+              "64%",
+              {
+                "v": "+4.2%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 NYK -4.5",
+              "-115",
+              "DraftKings",
+              "54%",
+              "51%",
+              {
+                "v": "+2.8%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -191,31 +262,35 @@
       "away": {
         "name": "Chicago Bulls",
         "abbr": "CHI",
-        "note": "8\u201314"
+        "note": "8\u201314 \u00b7 2 on the injury report"
       },
       "home": {
         "name": "Orlando Magic",
         "abbr": "ORL",
-        "note": "11\u201310"
+        "note": "11\u201310 \u00b7 1 on the injury report"
       },
       "score": {
-        "away": "114.0",
-        "home": "121.7",
+        "away": "115.1",
+        "home": "121.2",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.2552,
-        "home": 0.7448,
-        "note": "Fair odds: CHI +292, ORL -292 (no margin)."
+        "away": 0.3031,
+        "home": 0.6969,
+        "note": "Fair odds: CHI +230, ORL -230 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects CHI 114.0 \u2013 ORL 121.7: ORL by 7.7, 235.6 points in all. That makes ORL 74% to win.",
+            "The model expects CHI 115.1 \u2013 ORL 121.2: ORL by 6.1, 236.4 points in all. That makes ORL 70% to win.",
             "Pace: CHI plays about 106.0 possessions a game against an average team, ORL 100.9.",
-            "CHI's offense is -2.1 points per 100 possessions against an average team, meeting ORL's defense at +0.8; ORL's offense -1.2 meets CHI's defense at -2.4 (+ is better than average)."
+            "CHI's offense is -2.1 points per 100 possessions against an average team, meeting ORL's defense at +0.8; ORL's offense -1.2 meets CHI's defense at -2.4 (+ is better than average).",
+            "On the injury report \u2014 CHI: J. Giddey probable, C. Wilson out; ORL: P. Banchero out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has ORL -8.5; the model's line is ORL -6.1, so it gives CHI +8.5 57% to cover.",
+            "The market's total is 221.5 against the model's 236.4: the over, 78%.",
+            "The market (margin removed) gives ORL 74% to win; the model 70%."
           ]
         },
         {
@@ -302,9 +377,9 @@
             {
               "label": "Points scored",
               "away": 116.2,
-              "home": 111.4,
+              "home": 111.5,
               "awayText": "116.2",
-              "homeText": "111.4"
+              "homeText": "111.5"
             },
             {
               "label": "Points allowed",
@@ -328,16 +403,83 @@
           "rows": [
             [
               "CHI to win",
-              "26%",
-              "\u2014"
+              "30%",
+              "26%"
             ],
             [
               "ORL to win",
-              "74%",
+              "70%",
+              "74%"
+            ],
+            [
+              "ORL -8.5",
+              "43%",
+              "\u2014"
+            ],
+            [
+              "CHI +8.5",
+              "57%",
+              "\u2014"
+            ],
+            [
+              "Over 221.5",
+              "78%",
+              "\u2014"
+            ],
+            [
+              "Under 221.5",
+              "22%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 221.5",
+              "-108",
+              "DraftKings",
+              "78%",
+              "50%",
+              {
+                "v": "+28.7%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 CHI +8.5",
+              "-118",
+              "DraftKings",
+              "57%",
+              "52%",
+              {
+                "v": "+5.5%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 CHI ML",
+              "+276",
+              "DraftKings",
+              "30%",
+              "26%",
+              {
+                "v": "+4.8%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -376,31 +518,35 @@
       "away": {
         "name": "Indiana Pacers",
         "abbr": "IND",
-        "note": "9\u201314"
+        "note": "9\u201314 \u00b7 2 on the injury report"
       },
       "home": {
         "name": "Washington Wizards",
         "abbr": "WAS",
-        "note": "8\u201315"
+        "note": "8\u201315 \u00b7 2 on the injury report"
       },
       "score": {
-        "away": "114.0",
-        "home": "113.5",
+        "away": "115.2",
+        "home": "113.2",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.5129,
-        "home": 0.4871,
-        "note": "Fair odds: IND -105, WAS +105 (no margin)."
+        "away": 0.5695,
+        "home": 0.4305,
+        "note": "Fair odds: IND -132, WAS +132 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects IND 114.0 \u2013 WAS 113.5: IND by 0.5, 227.5 points in all. That makes IND 51% to win.",
-            "Pace: IND plays about 101.8 possessions a game against an average team, WAS 100.9.",
-            "IND's offense is -1.2 points per 100 possessions against an average team, meeting WAS's defense at -1.5; WAS's offense -2.6 meets IND's defense at -1.3 (+ is better than average)."
+            "The model expects IND 115.2 \u2013 WAS 113.2: IND by 2.0, 228.4 points in all. That makes IND 57% to win.",
+            "Pace: IND plays about 101.9 possessions a game against an average team, WAS 100.9.",
+            "IND's offense is -1.2 points per 100 possessions against an average team, meeting WAS's defense at -1.5; WAS's offense -2.6 meets IND's defense at -1.3 (+ is better than average).",
+            "On the injury report \u2014 IND: B. Sheppard out, Q. Jackson out; WAS: J. Watkins out, J. Champagnie out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has WAS +4.5; the model's line is IND -2.0, so it gives WAS +4.5 56% to cover.",
+            "The market's total is 232.5 against the model's 228.4: the under, 60%.",
+            "The market (margin removed) gives WAS 36% to win; the model 43%."
           ]
         },
         {
@@ -479,23 +625,23 @@
           "rows": [
             {
               "label": "Possessions",
-              "away": 101.8,
+              "away": 101.9,
               "home": 100.9,
-              "awayText": "101.8",
+              "awayText": "101.9",
               "homeText": "100.9"
             },
             {
               "label": "Points scored",
               "away": 112.5,
-              "home": 110.0,
+              "home": 110.1,
               "awayText": "112.5",
-              "homeText": "110.0"
+              "homeText": "110.1"
             },
             {
               "label": "Points allowed",
-              "away": 115.1,
+              "away": 115.2,
               "home": 114.3,
-              "awayText": "115.1",
+              "awayText": "115.2",
               "homeText": "114.3",
               "lower": true
             }
@@ -513,16 +659,83 @@
           "rows": [
             [
               "IND to win",
-              "51%",
-              "\u2014"
+              "57%",
+              "64%"
             ],
             [
               "WAS to win",
-              "49%",
+              "43%",
+              "36%"
+            ],
+            [
+              "WAS +4.5",
+              "56%",
+              "\u2014"
+            ],
+            [
+              "IND -4.5",
+              "44%",
+              "\u2014"
+            ],
+            [
+              "Over 232.5",
+              "40%",
+              "\u2014"
+            ],
+            [
+              "Under 232.5",
+              "60%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Under 232.5",
+              "-106",
+              "DraftKings",
+              "60%",
+              "49%",
+              {
+                "v": "+10.5%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 WAS +4.5",
+              "-105",
+              "DraftKings",
+              "56%",
+              "49%",
+              {
+                "v": "+6.9%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 WAS ML",
+              "+164",
+              "DraftKings",
+              "43%",
+              "36%",
+              {
+                "v": "+6.7%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -561,31 +774,35 @@
       "away": {
         "name": "Detroit Pistons",
         "abbr": "DET",
-        "note": "14\u20138"
+        "note": "14\u20138 \u00b7 4 on the injury report"
       },
       "home": {
         "name": "Philadelphia 76ers",
         "abbr": "PHI",
-        "note": "18\u20136"
+        "note": "18\u20136 \u00b7 3 on the injury report"
       },
       "score": {
-        "away": "114.4",
-        "home": "114.2",
+        "away": "111.9",
+        "home": "116.7",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.5036,
-        "home": 0.4964,
-        "note": "Fair odds: DET -101, PHI +101 (no margin)."
+        "away": 0.3369,
+        "home": 0.6631,
+        "note": "Fair odds: DET +197, PHI -197 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects DET 114.4 \u2013 PHI 114.2: DET by 0.3, 228.6 points in all. That makes DET 50% to win.",
+            "The model expects DET 111.9 \u2013 PHI 116.7: PHI by 4.9, 228.6 points in all. That makes PHI 66% to win.",
             "Pace: DET plays about 101.5 possessions a game against an average team, PHI 101.6.",
-            "DET's offense is +1.2 points per 100 possessions against an average team, meeting PHI's defense at +0.9; PHI's offense +0.2 meets DET's defense at +1.3 (+ is better than average)."
+            "DET's offense is +1.2 points per 100 possessions against an average team, meeting PHI's defense at +0.9; PHI's offense +0.2 meets DET's defense at +1.3 (+ is better than average).",
+            "On the injury report \u2014 DET: C. Cunningham out, J. Duren out, P. Reed out, T. Prince out; PHI: J. Brown out, D. Wade out, A. Bona probable. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has PHI -4.5; the model's line is PHI -4.9, so it gives PHI -4.5 52% to cover.",
+            "The market's total is 213.5 against the model's 228.6: the over, 78%.",
+            "The market (margin removed) gives PHI 64% to win; the model 66%."
           ]
         },
         {
@@ -678,9 +895,9 @@
             },
             {
               "label": "Points allowed",
-              "away": 112.1,
+              "away": 112.2,
               "home": 112.6,
-              "awayText": "112.1",
+              "awayText": "112.2",
               "homeText": "112.6",
               "lower": true
             }
@@ -698,16 +915,61 @@
           "rows": [
             [
               "DET to win",
-              "50%",
-              "\u2014"
+              "34%",
+              "36%"
             ],
             [
               "PHI to win",
-              "50%",
+              "66%",
+              "64%"
+            ],
+            [
+              "PHI -4.5",
+              "52%",
+              "\u2014"
+            ],
+            [
+              "DET +4.5",
+              "48%",
+              "\u2014"
+            ],
+            [
+              "Over 213.5",
+              "78%",
+              "\u2014"
+            ],
+            [
+              "Under 213.5",
+              "21%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 213.5",
+              "-115",
+              "DraftKings",
+              "78%",
+              "51%",
+              {
+                "v": "+27.4%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -746,31 +1008,35 @@
       "away": {
         "name": "New Orleans Pelicans",
         "abbr": "NOP",
-        "note": "7\u201317"
+        "note": "7\u201317 \u00b7 2 on the injury report"
       },
       "home": {
         "name": "Brooklyn Nets",
         "abbr": "BKN",
-        "note": "7\u201315"
+        "note": "7\u201315 \u00b7 2 on the injury report"
       },
       "score": {
-        "away": "116.9",
-        "home": "116.5",
+        "away": "117.4",
+        "home": "117.0",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.5174,
-        "home": 0.4826,
-        "note": "Fair odds: NOP -107, BKN +107 (no margin)."
+        "away": 0.5138,
+        "home": 0.4862,
+        "note": "Fair odds: NOP -106, BKN +106 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects NOP 116.9 \u2013 BKN 116.5: NOP by 0.4, 233.3 points in all. That makes NOP 52% to win.",
+            "The model expects NOP 117.4 \u2013 BKN 117.0: NOP by 0.5, 234.4 points in all. That makes NOP 51% to win.",
             "Pace: NOP plays about 102.4 possessions a game against an average team, BKN 101.9.",
-            "NOP's offense is -0.4 points per 100 possessions against an average team, meeting BKN's defense at -1.7; BKN's offense -2.8 meets NOP's defense at -2.7 (+ is better than average)."
+            "NOP's offense is -0.4 points per 100 possessions against an average team, meeting BKN's defense at -1.7; BKN's offense -2.8 meets NOP's defense at -2.7 (+ is better than average).",
+            "On the injury report \u2014 NOP: B. Mathurin questionable, J. Reese out; BKN: N. Traore out, C. Johnson out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has BKN -1.5; the model's line is NOP -0.5, so it gives NOP +1.5 54% to cover.",
+            "The market's total is 231.5 against the model's 234.4: the over, 55%.",
+            "The market (margin removed) gives BKN 50% to win; the model 49%."
           ]
         },
         {
@@ -883,16 +1149,72 @@
           "rows": [
             [
               "NOP to win",
-              "52%",
-              "\u2014"
+              "51%",
+              "50%"
             ],
             [
               "BKN to win",
-              "48%",
+              "49%",
+              "50%"
+            ],
+            [
+              "BKN -1.5",
+              "46%",
+              "\u2014"
+            ],
+            [
+              "NOP +1.5",
+              "54%",
+              "\u2014"
+            ],
+            [
+              "Over 231.5",
+              "55%",
+              "\u2014"
+            ],
+            [
+              "Under 231.5",
+              "45%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 231.5",
+              "-110",
+              "DraftKings",
+              "55%",
+              "50%",
+              {
+                "v": "+4.7%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 NOP +1.5",
+              "-115",
+              "DraftKings",
+              "54%",
+              "51%",
+              {
+                "v": "+3.2%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -931,31 +1253,35 @@
       "away": {
         "name": "Cleveland Cavaliers",
         "abbr": "CLE",
-        "note": "10\u201313"
+        "note": "10\u201313 \u00b7 3 on the injury report"
       },
       "home": {
         "name": "Miami Heat",
         "abbr": "MIA",
-        "note": "14\u20138"
+        "note": "14\u20138 \u00b7 2 on the injury report"
       },
       "score": {
-        "away": "121.4",
-        "home": "117.8",
+        "away": "122.5",
+        "home": "116.8",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.6132,
-        "home": 0.3868,
-        "note": "Fair odds: CLE -159, MIA +159 (no margin)."
+        "away": 0.6797,
+        "home": 0.3203,
+        "note": "Fair odds: CLE -212, MIA +212 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects CLE 121.4 \u2013 MIA 117.8: CLE by 3.6, 239.2 points in all. That makes CLE 61% to win.",
+            "The model expects CLE 122.5 \u2013 MIA 116.8: CLE by 5.7, 239.2 points in all. That makes CLE 68% to win.",
             "Pace: CLE plays about 101.9 possessions a game against an average team, MIA 103.9.",
-            "CLE's offense is +2.9 points per 100 possessions against an average team, meeting MIA's defense at -1.0; MIA's offense -0.3 meets CLE's defense at -0.4 (+ is better than average)."
+            "CLE's offense is +2.9 points per 100 possessions against an average team, meeting MIA's defense at -1.0; MIA's offense -0.3 meets CLE's defense at -0.4 (+ is better than average).",
+            "On the injury report \u2014 CLE: E. Mobley probable, M. Thomas questionable, N. Tomlin out; MIA: G. Antetokounmpo questionable, K. Thompson questionable. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has MIA -1.5; the model's line is CLE -5.7, so it gives CLE +1.5 69% to cover.",
+            "The market's total is 236.5 against the model's 239.2: the over, 55%.",
+            "The market (margin removed) gives MIA 53% to win; the model 32%."
           ]
         },
         {
@@ -1041,16 +1367,16 @@
             },
             {
               "label": "Points scored",
-              "away": 116.7,
+              "away": 116.8,
               "home": 115.8,
-              "awayText": "116.7",
+              "awayText": "116.8",
               "homeText": "115.8"
             },
             {
               "label": "Points allowed",
-              "away": 114.2,
+              "away": 114.3,
               "home": 117.2,
-              "awayText": "114.2",
+              "awayText": "114.3",
               "homeText": "117.2",
               "lower": true
             }
@@ -1068,16 +1394,83 @@
           "rows": [
             [
               "CLE to win",
-              "61%",
-              "\u2014"
+              "68%",
+              "47%"
             ],
             [
               "MIA to win",
-              "39%",
+              "32%",
+              "53%"
+            ],
+            [
+              "MIA -1.5",
+              "31%",
+              "\u2014"
+            ],
+            [
+              "CLE +1.5",
+              "69%",
+              "\u2014"
+            ],
+            [
+              "Over 236.5",
+              "55%",
+              "\u2014"
+            ],
+            [
+              "Under 236.5",
+              "45%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 CLE ML",
+              "+106",
+              "DraftKings",
+              "68%",
+              "47%",
+              {
+                "v": "+21.3%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 CLE +1.5",
+              "-107",
+              "DraftKings",
+              "69%",
+              "49%",
+              {
+                "v": "+19.2%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Over 236.5",
+              "-105",
+              "DraftKings",
+              "55%",
+              "49%",
+              {
+                "v": "+5.9%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -1116,31 +1509,35 @@
       "away": {
         "name": "Toronto Raptors",
         "abbr": "TOR",
-        "note": "9\u201313"
+        "note": "9\u201313 \u00b7 3 on the injury report"
       },
       "home": {
         "name": "Milwaukee Bucks",
         "abbr": "MIL",
-        "note": "5\u201319"
+        "note": "5\u201319 \u00b7 1 on the injury report"
       },
       "score": {
-        "away": "118.8",
-        "home": "109.8",
+        "away": "117.0",
+        "home": "110.9",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.7787,
-        "home": 0.2213,
-        "note": "Fair odds: TOR -352, MIL +352 (no margin)."
+        "away": 0.6974,
+        "home": 0.3026,
+        "note": "Fair odds: TOR -230, MIL +230 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects TOR 118.8 \u2013 MIL 109.8: TOR by 9.0, 228.6 points in all. That makes TOR 78% to win.",
+            "The model expects TOR 117.0 \u2013 MIL 110.9: TOR by 6.1, 227.9 points in all. That makes TOR 70% to win.",
             "Pace: TOR plays about 101.9 possessions a game against an average team, MIL 101.6.",
-            "TOR's offense is +1.3 points per 100 possessions against an average team, meeting MIL's defense at -2.3; MIL's offense -3.6 meets TOR's defense at +1.2 (+ is better than average)."
+            "TOR's offense is +1.3 points per 100 possessions against an average team, meeting MIL's defense at -2.3; MIL's offense -3.6 meets TOR's defense at +1.2 (+ is better than average).",
+            "On the injury report \u2014 TOR: R. Barrett questionable, K. Leonard out, M. Smith out; MIL: M. Turner out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has MIL +6.5; the model's line is TOR -6.1, so it gives MIL +6.5 51% to cover.",
+            "The market's total is 226.5 against the model's 227.9: the over, 52%.",
+            "The market (margin removed) gives MIL 29% to win; the model 30%."
           ]
         },
         {
@@ -1233,9 +1630,9 @@
             },
             {
               "label": "Points allowed",
-              "away": 112.6,
+              "away": 112.7,
               "home": 115.9,
-              "awayText": "112.6",
+              "awayText": "112.7",
               "homeText": "115.9",
               "lower": true
             }
@@ -1253,12 +1650,32 @@
           "rows": [
             [
               "TOR to win",
-              "78%",
-              "\u2014"
+              "70%",
+              "71%"
             ],
             [
               "MIL to win",
-              "22%",
+              "30%",
+              "29%"
+            ],
+            [
+              "MIL +6.5",
+              "51%",
+              "\u2014"
+            ],
+            [
+              "TOR -6.5",
+              "49%",
+              "\u2014"
+            ],
+            [
+              "Over 226.5",
+              "52%",
+              "\u2014"
+            ],
+            [
+              "Under 226.5",
+              "48%",
               "\u2014"
             ]
           ],
@@ -1301,31 +1718,35 @@
       "away": {
         "name": "Portland Trail Blazers",
         "abbr": "POR",
-        "note": "15\u20138"
+        "note": "15\u20138 \u00b7 4 on the injury report"
       },
       "home": {
         "name": "Dallas Mavericks",
         "abbr": "DAL",
-        "note": "12\u201310"
+        "note": "12\u201310 \u00b7 2 on the injury report"
       },
       "score": {
-        "away": "118.1",
-        "home": "113.1",
+        "away": "116.9",
+        "home": "114.3",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.6651,
-        "home": 0.3349,
-        "note": "Fair odds: POR -199, DAL +199 (no margin)."
+        "away": 0.5859,
+        "home": 0.4141,
+        "note": "Fair odds: POR -141, DAL +141 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects POR 118.1 \u2013 DAL 113.1: POR by 5.0, 231.2 points in all. That makes POR 67% to win.",
+            "The model expects POR 116.9 \u2013 DAL 114.3: POR by 2.6, 231.2 points in all. That makes POR 59% to win.",
             "Pace: POR plays about 102.1 possessions a game against an average team, DAL 102.2.",
-            "POR's offense is +2.4 points per 100 possessions against an average team, meeting DAL's defense at +0.2; DAL's offense -2.5 meets POR's defense at +0.5 (+ is better than average)."
+            "POR's offense is +2.4 points per 100 possessions against an average team, meeting DAL's defense at +0.2; DAL's offense -2.5 meets POR's defense at +0.5 (+ is better than average).",
+            "On the injury report \u2014 POR: S. Sharpe out, J. Holiday out, D. Lillard out, V. Krej\u010d\u00ed out; DAL: P. Washington questionable, W. Clayton Jr. questionable. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has DAL -1.5; the model's line is POR -2.6, so it gives POR +1.5 61% to cover.",
+            "The market's total is 226.5 against the model's 231.2: the over, 59%.",
+            "The market (margin removed) gives DAL 52% to win; the model 41%."
           ]
         },
         {
@@ -1411,9 +1832,9 @@
             },
             {
               "label": "Points scored",
-              "away": 116.5,
+              "away": 116.6,
               "home": 111.6,
-              "awayText": "116.5",
+              "awayText": "116.6",
               "homeText": "111.6"
             },
             {
@@ -1438,16 +1859,83 @@
           "rows": [
             [
               "POR to win",
-              "67%",
-              "\u2014"
+              "59%",
+              "48%"
             ],
             [
               "DAL to win",
-              "33%",
+              "41%",
+              "52%"
+            ],
+            [
+              "DAL -1.5",
+              "39%",
+              "\u2014"
+            ],
+            [
+              "POR +1.5",
+              "61%",
+              "\u2014"
+            ],
+            [
+              "Over 226.5",
+              "59%",
+              "\u2014"
+            ],
+            [
+              "Under 226.5",
+              "41%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 POR ML",
+              "+101",
+              "DraftKings",
+              "59%",
+              "48%",
+              {
+                "v": "+10.8%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 POR +1.5",
+              "-110",
+              "DraftKings",
+              "61%",
+              "50%",
+              {
+                "v": "+10.6%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Over 226.5",
+              "-107",
+              "DraftKings",
+              "59%",
+              "49%",
+              {
+                "v": "+9.7%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -1486,31 +1974,35 @@
       "away": {
         "name": "Oklahoma City Thunder",
         "abbr": "OKC",
-        "note": "11\u201312"
+        "note": "11\u201312 \u00b7 4 on the injury report"
       },
       "home": {
         "name": "Phoenix Suns",
         "abbr": "PHX",
-        "note": "10\u201312"
+        "note": "10\u201312 \u00b7 1 on the injury report"
       },
       "score": {
-        "away": "116.0",
-        "home": "110.1",
+        "away": "116.4",
+        "home": "110.8",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.6901,
-        "home": 0.3099,
-        "note": "Fair odds: OKC -223, PHX +223 (no margin)."
+        "away": 0.6825,
+        "home": 0.3175,
+        "note": "Fair odds: OKC -215, PHX +215 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects OKC 116.0 \u2013 PHX 110.1: OKC by 6.0, 226.1 points in all. That makes OKC 69% to win.",
+            "The model expects OKC 116.4 \u2013 PHX 110.8: OKC by 5.6, 227.2 points in all. That makes OKC 68% to win.",
             "Pace: OKC plays about 101.6 possessions a game against an average team, PHX 101.5.",
-            "OKC's offense is +0.8 points per 100 possessions against an average team, meeting PHX's defense at -0.6; PHX's offense -0.1 meets OKC's defense at +4.3 (+ is better than average)."
+            "OKC's offense is +0.8 points per 100 possessions against an average team, meeting PHX's defense at -0.6; PHX's offense -0.1 meets OKC's defense at +4.3 (+ is better than average).",
+            "On the injury report \u2014 OKC: C. Holmgren out, J. Williams out, C. Wallace out, J. Williams out; PHX: M. Williams out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has PHX +3.5; the model's line is OKC -5.6, so it gives OKC -3.5 58% to cover.",
+            "The market's total is 220.5 against the model's 227.2: the over, 64%.",
+            "The market (margin removed) gives PHX 41% to win; the model 32%."
           ]
         },
         {
@@ -1603,10 +2095,10 @@
             },
             {
               "label": "Points allowed",
-              "away": 109.0,
-              "home": 114.0,
-              "awayText": "109.0",
-              "homeText": "114.0",
+              "away": 109.1,
+              "home": 114.1,
+              "awayText": "109.1",
+              "homeText": "114.1",
               "lower": true
             }
           ],
@@ -1623,16 +2115,83 @@
           "rows": [
             [
               "OKC to win",
-              "69%",
-              "\u2014"
+              "68%",
+              "59%"
             ],
             [
               "PHX to win",
-              "31%",
+              "32%",
+              "41%"
+            ],
+            [
+              "PHX +3.5",
+              "42%",
+              "\u2014"
+            ],
+            [
+              "OKC -3.5",
+              "58%",
+              "\u2014"
+            ],
+            [
+              "Over 220.5",
+              "64%",
+              "\u2014"
+            ],
+            [
+              "Under 220.5",
+              "36%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 220.5",
+              "-113",
+              "DraftKings",
+              "64%",
+              "51%",
+              {
+                "v": "+13.0%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 OKC ML",
+              "-161",
+              "DraftKings",
+              "68%",
+              "59%",
+              {
+                "v": "+9.0%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 OKC -3.5",
+              "-108",
+              "DraftKings",
+              "58%",
+              "50%",
+              {
+                "v": "+8.2%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -1671,31 +2230,35 @@
       "away": {
         "name": "Denver Nuggets",
         "abbr": "DEN",
-        "note": "12\u20139"
+        "note": "12\u20139 \u00b7 2 on the injury report"
       },
       "home": {
         "name": "Golden State Warriors",
         "abbr": "GSW",
-        "note": "12\u201310"
+        "note": "12\u201310 \u00b7 3 on the injury report"
       },
       "score": {
-        "away": "115.3",
-        "home": "115.5",
+        "away": "116.8",
+        "home": "112.6",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.4847,
-        "home": 0.5153,
-        "note": "Fair odds: DEN +106, GSW -106 (no margin)."
+        "away": 0.6366,
+        "home": 0.3634,
+        "note": "Fair odds: DEN -175, GSW +175 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects DEN 115.3 \u2013 GSW 115.5: GSW by 0.2, 230.8 points in all. That makes GSW 52% to win.",
+            "The model expects DEN 116.8 \u2013 GSW 112.6: DEN by 4.2, 229.4 points in all. That makes DEN 64% to win.",
             "Pace: DEN plays about 99.3 possessions a game against an average team, GSW 101.0.",
-            "DEN's offense is +6.0 points per 100 possessions against an average team, meeting GSW's defense at +1.5; GSW's offense +2.2 meets DEN's defense at -1.3 (+ is better than average)."
+            "DEN's offense is +6.0 points per 100 possessions against an average team, meeting GSW's defense at +1.5; GSW's offense +2.2 meets DEN's defense at -1.3 (+ is better than average).",
+            "On the injury report \u2014 DEN: S. Jones out, C. Whitmore out; GSW: J. Butler III out, M. Moody out, K. Porzi\u0146\u0123is out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has GSW +1.5; the model's line is DEN -4.2, so it gives DEN -1.5 59% to cover.",
+            "The market's total is 231.5 against the model's 229.4: the under, 55%.",
+            "The market (margin removed) gives GSW 49% to win; the model 36%."
           ]
         },
         {
@@ -1789,9 +2352,9 @@
             {
               "label": "Points allowed",
               "away": 112.2,
-              "home": 111.3,
+              "home": 111.4,
               "awayText": "112.2",
-              "homeText": "111.3",
+              "homeText": "111.4",
               "lower": true
             }
           ],
@@ -1808,16 +2371,83 @@
           "rows": [
             [
               "DEN to win",
-              "48%",
-              "\u2014"
+              "64%",
+              "51%"
             ],
             [
               "GSW to win",
-              "52%",
+              "36%",
+              "49%"
+            ],
+            [
+              "GSW +1.5",
+              "41%",
+              "\u2014"
+            ],
+            [
+              "DEN -1.5",
+              "59%",
+              "\u2014"
+            ],
+            [
+              "Over 231.5",
+              "45%",
+              "\u2014"
+            ],
+            [
+              "Under 231.5",
+              "55%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 DEN ML",
+              "-115",
+              "DraftKings",
+              "64%",
+              "51%",
+              {
+                "v": "+12.3%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 DEN -1.5",
+              "-106",
+              "DraftKings",
+              "59%",
+              "49%",
+              {
+                "v": "+10.2%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Under 231.5",
+              "-110",
+              "DraftKings",
+              "55%",
+              "50%",
+              {
+                "v": "+5.0%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -1856,31 +2486,35 @@
       "away": {
         "name": "Utah Jazz",
         "abbr": "UTA",
-        "note": "6\u201318"
+        "note": "6\u201318 \u00b7 3 on the injury report"
       },
       "home": {
         "name": "Los Angeles Lakers",
         "abbr": "LAL",
-        "note": "18\u20135"
+        "note": "18\u20135 \u00b7 1 on the injury report"
       },
       "score": {
-        "away": "108.5",
-        "home": "123.8",
+        "away": "109.7",
+        "home": "120.6",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.099,
-        "home": 0.901,
-        "note": "Fair odds: UTA +910, LAL -910 (no margin)."
+        "away": 0.1794,
+        "home": 0.8206,
+        "note": "Fair odds: UTA +457, LAL -457 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects UTA 108.5 \u2013 LAL 123.8: LAL by 15.3, 232.3 points in all. That makes LAL 90% to win.",
+            "The model expects UTA 109.7 \u2013 LAL 120.6: LAL by 10.9, 230.3 points in all. That makes LAL 82% to win.",
             "Pace: UTA plays about 101.9 possessions a game against an average team, LAL 101.6.",
-            "UTA's offense is -3.1 points per 100 possessions against an average team, meeting LAL's defense at +0.7; LAL's offense +5.2 meets UTA's defense at -1.4 (+ is better than average)."
+            "UTA's offense is -3.1 points per 100 possessions against an average team, meeting LAL's defense at +0.7; LAL's offense +5.2 meets UTA's defense at -1.4 (+ is better than average).",
+            "On the injury report \u2014 UTA: L. Markkanen questionable, J. Jackson Jr. out, J. Green out; LAL: L. Don\u010di\u0107 out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has LAL -6.5; the model's line is LAL -10.9, so it gives LAL -6.5 63% to cover.",
+            "The market's total is 222.5 against the model's 230.3: the over, 66%.",
+            "The market (margin removed) gives LAL 68% to win; the model 82%."
           ]
         },
         {
@@ -1967,9 +2601,9 @@
             {
               "label": "Points scored",
               "away": 110.7,
-              "home": 118.7,
+              "home": 118.8,
               "awayText": "110.7",
-              "homeText": "118.7"
+              "homeText": "118.8"
             },
             {
               "label": "Points allowed",
@@ -1993,16 +2627,83 @@
           "rows": [
             [
               "UTA to win",
-              "10%",
-              "\u2014"
+              "18%",
+              "32%"
             ],
             [
               "LAL to win",
-              "90%",
+              "82%",
+              "68%"
+            ],
+            [
+              "LAL -6.5",
+              "63%",
+              "\u2014"
+            ],
+            [
+              "UTA +6.5",
+              "37%",
+              "\u2014"
+            ],
+            [
+              "Over 222.5",
+              "66%",
+              "\u2014"
+            ],
+            [
+              "Under 222.5",
+              "34%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 222.5",
+              "-110",
+              "DraftKings",
+              "66%",
+              "50%",
+              {
+                "v": "+15.7%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 LAL ML",
+              "-248",
+              "DraftKings",
+              "82%",
+              "68%",
+              {
+                "v": "+13.6%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 LAL -6.5",
+              "-110",
+              "DraftKings",
+              "63%",
+              "50%",
+              {
+                "v": "+13.0%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -2041,31 +2742,35 @@
       "away": {
         "name": "Minnesota Timberwolves",
         "abbr": "MIN",
-        "note": "18\u20136"
+        "note": "18\u20136 \u00b7 5 on the injury report"
       },
       "home": {
         "name": "Sacramento Kings",
         "abbr": "SAC",
-        "note": "2\u201320"
+        "note": "2\u201320 \u00b7 2 on the injury report"
       },
       "score": {
-        "away": "121.4",
-        "home": "108.4",
+        "away": "118.2",
+        "home": "109.5",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.8569,
-        "home": 0.1431,
-        "note": "Fair odds: MIN -599, SAC +599 (no margin)."
+        "away": 0.7684,
+        "home": 0.2316,
+        "note": "Fair odds: MIN -332, SAC +332 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects MIN 121.4 \u2013 SAC 108.4: MIN by 13.0, 229.9 points in all. That makes MIN 86% to win.",
+            "The model expects MIN 118.2 \u2013 SAC 109.5: MIN by 8.7, 227.7 points in all. That makes MIN 77% to win.",
             "Pace: MIN plays about 102.3 possessions a game against an average team, SAC 102.3.",
-            "MIN's offense is +1.5 points per 100 possessions against an average team, meeting SAC's defense at -2.8; SAC's offense -4.3 meets MIN's defense at +2.4 (+ is better than average)."
+            "MIN's offense is +1.5 points per 100 possessions against an average team, meeting SAC's defense at -2.8; SAC's offense -4.3 meets MIN's defense at +2.4 (+ is better than average).",
+            "On the injury report \u2014 MIN: A. Edwards out, D. DiVincenzo out, L. Ball out, T. Shannon Jr questionable, J. Clark out; SAC: Z. LaVine out, B. Simmons out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has SAC +9.5; the model's line is MIN -8.7, so it gives SAC +9.5 52% to cover.",
+            "The market's total is 216.5 against the model's 227.7: the over, 72%.",
+            "The market (margin removed) gives SAC 22% to win; the model 23%."
           ]
         },
         {
@@ -2158,9 +2863,9 @@
             },
             {
               "label": "Points allowed",
-              "away": 111.8,
+              "away": 111.9,
               "home": 117.1,
-              "awayText": "111.8",
+              "awayText": "111.9",
               "homeText": "117.1",
               "lower": true
             }
@@ -2178,16 +2883,61 @@
           "rows": [
             [
               "MIN to win",
-              "86%",
-              "\u2014"
+              "77%",
+              "78%"
             ],
             [
               "SAC to win",
-              "14%",
+              "23%",
+              "22%"
+            ],
+            [
+              "SAC +9.5",
+              "52%",
+              "\u2014"
+            ],
+            [
+              "MIN -9.5",
+              "48%",
+              "\u2014"
+            ],
+            [
+              "Over 216.5",
+              "72%",
+              "\u2014"
+            ],
+            [
+              "Under 216.5",
+              "28%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 216.5",
+              "-115",
+              "DraftKings",
+              "72%",
+              "51%",
+              {
+                "v": "+21.4%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",
@@ -2231,26 +2981,30 @@
       "home": {
         "name": "LA Clippers",
         "abbr": "LAC",
-        "note": "5\u201317"
+        "note": "5\u201317 \u00b7 2 on the injury report"
       },
       "score": {
-        "away": "116.3",
-        "home": "104.8",
+        "away": "116.2",
+        "home": "104.7",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.839,
-        "home": 0.161,
-        "note": "Fair odds: HOU -521, LAC +521 (no margin)."
+        "away": 0.8396,
+        "home": 0.1604,
+        "note": "Fair odds: HOU -523, LAC +523 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects HOU 116.3 \u2013 LAC 104.8: HOU by 11.5, 221.1 points in all. That makes HOU 84% to win.",
+            "The model expects HOU 116.2 \u2013 LAC 104.7: HOU by 11.5, 220.8 points in all. That makes HOU 84% to win.",
             "Pace: HOU plays about 99.6 possessions a game against an average team, LAC 101.2.",
-            "HOU's offense is +1.9 points per 100 possessions against an average team, meeting LAC's defense at -1.9; LAC's offense -3.7 meets HOU's defense at +2.8 (+ is better than average)."
+            "HOU's offense is +1.9 points per 100 possessions against an average team, meeting LAC's defense at -1.9; LAC's offense -3.7 meets HOU's defense at +2.8 (+ is better than average).",
+            "On the injury report \u2014 HOU: nobody; LAC: J. Miller out, B. Beal out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has LAC +8.5; the model's line is HOU -11.5, so it gives HOU -8.5 59% to cover.",
+            "The market's total is 220.5 against the model's 220.8: the over, 50%.",
+            "The market (margin removed) gives LAC 23% to win; the model 16%."
           ]
         },
         {
@@ -2343,10 +3097,10 @@
             },
             {
               "label": "Points allowed",
-              "away": 108.4,
-              "home": 115.0,
-              "awayText": "108.4",
-              "homeText": "115.0",
+              "away": 108.5,
+              "home": 115.1,
+              "awayText": "108.5",
+              "homeText": "115.1",
               "lower": true
             }
           ],
@@ -2364,15 +3118,71 @@
             [
               "HOU to win",
               "84%",
-              "\u2014"
+              "77%"
             ],
             [
               "LAC to win",
               "16%",
+              "23%"
+            ],
+            [
+              "LAC +8.5",
+              "41%",
+              "\u2014"
+            ],
+            [
+              "HOU -8.5",
+              "59%",
+              "\u2014"
+            ],
+            [
+              "Over 220.5",
+              "50%",
+              "\u2014"
+            ],
+            [
+              "Under 220.5",
+              "50%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 HOU -8.5",
+              "-115",
+              "DraftKings",
+              "59%",
+              "51%",
+              {
+                "v": "+8.2%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 HOU ML",
+              "-405",
+              "DraftKings",
+              "84%",
+              "77%",
+              {
+                "v": "+6.9%",
+                "tone": "good"
+              }
+            ]
+          ]
         },
         {
           "title": "Season outlook",

@@ -14,23 +14,26 @@
         "note": "16\u20138"
       },
       "score": {
-        "away": "109.9",
-        "home": "110.1",
+        "away": "110.0",
+        "home": "110.2",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.4914,
-        "home": 0.5086,
-        "note": "Fair odds: SAS +104, BOS -104 (no margin)."
+        "away": 0.4856,
+        "home": 0.5144,
+        "note": "Fair odds: SAS +106, BOS -106 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects SAS 109.9 \u2013 BOS 110.1: BOS by 0.2, 220.1 points in all. That makes BOS 51% to win.",
+            "The model expects SAS 110.0 \u2013 BOS 110.2: BOS by 0.3, 220.2 points in all. That makes BOS 51% to win.",
             "Pace: SAS plays about 100.7 possessions a game against an average team, BOS 98.3.",
-            "SAS's offense is +2.2 points per 100 possessions against an average team, meeting BOS's defense at +2.3; BOS's offense +2.5 meets SAS's defense at +2.5 (+ is better than average)."
+            "SAS's offense is +2.2 points per 100 possessions against an average team, meeting BOS's defense at +2.3; BOS's offense +2.5 meets SAS's defense at +2.5 (+ is better than average).",
+            "The market has BOS +2.5; the model's line is BOS -0.3, so it gives BOS +2.5 57% to cover.",
+            "The market's total is 211.5 against the model's 220.2: the over, 68%.",
+            "The market (margin removed) gives BOS 42% to win; the model 51%."
           ]
         },
         {
@@ -123,9 +126,9 @@
             },
             {
               "label": "Points allowed",
-              "away": 109.9,
+              "away": 110.0,
               "home": 107.6,
-              "awayText": "109.9",
+              "awayText": "110.0",
               "homeText": "107.6",
               "lower": true
             }
@@ -144,11 +147,31 @@
             [
               "SAS to win",
               "49%",
-              "\u2014"
+              "58%"
             ],
             [
               "BOS to win",
               "51%",
+              "42%"
+            ],
+            [
+              "BOS +2.5",
+              "57%",
+              "\u2014"
+            ],
+            [
+              "SAS -2.5",
+              "43%",
+              "\u2014"
+            ],
+            [
+              "Over 211.5",
+              "68%",
+              "\u2014"
+            ],
+            [
+              "Under 211.5",
+              "32%",
               "\u2014"
             ]
           ],

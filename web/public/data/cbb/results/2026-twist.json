@@ -1,6 +1,6 @@
 {
-  "subtitle": "2026\u201327 \u00b7 951 graded games through Tue Dec 8 \u00b7 every game picked against the closing line (ATS, O/U); margin RMSE and total MAE in points",
-  "updated": "2026-12-09",
+  "subtitle": "2026\u201327 \u00b7 989 graded games through Wed Dec 9 \u00b7 every game picked against the closing line (ATS, O/U); margin RMSE and total MAE in points",
+  "updated": "2026-12-10",
   "columns": [
     {
       "key": "variant",
@@ -42,53 +42,53 @@
   "rows": [
     {
       "variant": "Barttorvik alone",
-      "games": 951,
+      "games": 989,
       "ats": {
-        "v": "500\u2013451 (53%)",
-        "sort": 0.5258,
+        "v": "519\u2013470 (52%)",
+        "sort": 0.5248,
         "tone": "good"
       },
       "ou": {
-        "v": "493\u2013458 (52%)",
-        "sort": 0.5184,
+        "v": "513\u2013476 (52%)",
+        "sort": 0.5187,
         "tone": "good"
       },
-      "margin": 12.57,
-      "total": 14.69,
+      "margin": 12.56,
+      "total": 14.7,
       "logLoss": {
-        "v": "0.491",
-        "sort": 0.49071,
+        "v": "0.492",
+        "sort": 0.492129,
         "tone": "good"
       }
     },
     {
       "variant": "With the twist",
-      "games": 951,
+      "games": 989,
       "ats": {
-        "v": "500\u2013451 (53%)",
-        "sort": 0.5258,
+        "v": "519\u2013470 (52%)",
+        "sort": 0.5248,
         "tone": "good"
       },
       "ou": {
-        "v": "487\u2013464 (51%)",
-        "sort": 0.5121,
+        "v": "508\u2013481 (51%)",
+        "sort": 0.5137,
         "tone": "good"
       },
-      "margin": 12.29,
-      "total": 14.42,
+      "margin": 12.28,
+      "total": 14.4,
       "logLoss": {
-        "v": "0.479",
-        "sort": 0.479491,
+        "v": "0.480",
+        "sort": 0.480383,
         "tone": "good"
       }
     },
     {
       "variant": "The closing line",
-      "games": 951,
+      "games": 989,
       "ats": null,
       "ou": null,
-      "margin": 11.6,
-      "total": 13.31,
+      "margin": 11.57,
+      "total": 13.27,
       "logLoss": null
     }
   ]
