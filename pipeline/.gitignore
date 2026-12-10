@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# MLflow's local store: the run database and the artifacts. They move to S3 in a later phase.
+mlflow.db
+mlartifacts/
+mlruns/
