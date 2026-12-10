@@ -93,7 +93,7 @@ def _git(repo: Path, *args: str) -> str:
 
 
 def model_version(config: Config) -> str:
-    """'<git short hash>+<config digest>', recorded on every prediction (CLAUDE.md rule 3)."""
+    """'<git short hash>+<config digest>', recorded on every prediction (SPEC.md rule 3)."""
     return f"{git_short_hash()}+{config.digest}"
 
 

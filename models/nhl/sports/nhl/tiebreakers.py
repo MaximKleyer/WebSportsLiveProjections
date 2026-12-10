@@ -24,7 +24,7 @@ regular season, the standing of the clubs is determined in the following order":
      points earned in games among each other" decides;
   6. goal differential over the season, and
   7. goals for over the season, where "a victory in a shootout counts as one goal for".
-CLAUDE.md sums this up as "points %, then regulation wins, ...". NHL.com ranks by points and
+SPEC.md sums this up as "points %, then regulation wins, ...". NHL.com ranks by points and
 separates clubs level on points by games played, which is the same once every club has played
 its full schedule. During a season it is not: NHL.com's standings of 2025-12-01 and 2026-01-15
 put clubs with more points above clubs with a better points percentage, and this follows them.

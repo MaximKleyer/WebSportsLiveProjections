@@ -1,10 +1,10 @@
-"""The migrated schema matches CLAUDE.md and enforces its integrity guards."""
+"""The migrated schema matches SPEC.md and enforces its integrity guards."""
 
 import sqlite3
 
 import pytest
 
-# CLAUDE.md "Database schema", column for column.
+# SPEC.md "Database schema", column for column.
 SPEC_COLUMNS = {
     "teams": ["team_id", "abbrev", "name", "division", "conference"],
     "games": [

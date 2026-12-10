@@ -1,6 +1,6 @@
 """Expected goals (xG): a walk-forward logistic model of unblocked shot attempts.
 
-The model that scores season S is fit only on shots from seasons before S (CLAUDE.md), so the
+The model that scores season S is fit only on shots from seasons before S (SPEC.md), so the
 first season's shots get no xG. Features: shot distance and angle as linear splines (knots in
 config), shot type, rebound (the team's previous attempt came within `rebound_window_s`), rush
 (the previous located event was outside the offensive zone, within `rush_window_s`) and strength

@@ -1,4 +1,4 @@
-"""derived.py against hand-computed cases (CLAUDE.md rule 5)."""
+"""derived.py against hand-computed cases (SPEC.md rule 5)."""
 
 import numpy as np
 import pytest

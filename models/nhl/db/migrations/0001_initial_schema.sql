@@ -1,4 +1,4 @@
--- The CLAUDE.md "Database schema", column for column, plus integrity guards.
+-- The SPEC.md "Database schema", column for column, plus integrity guards.
 --
 -- Conventions
 --   * Timestamps (*_ts, as_of) are UTC text 'YYYY-MM-DDTHH:MM:SSZ' and dates are 'YYYY-MM-DD'.

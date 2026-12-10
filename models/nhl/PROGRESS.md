@@ -1,6 +1,6 @@
 # Progress and handoff notes
 
-Read this after `CLAUDE.md` (the build spec). It records where the build stands, how to get a
+Read this after `SPEC.md` (the build spec). It records where the build stands, how to get a
 machine ready, and what anyone changing it needs to know that the code does not say.
 Update it with every change of substance.
 
@@ -187,7 +187,7 @@ band misses 20% of final points.
 | Rating uncertainty | Final points outside the 10-90% band | Playoffs: Brier | Log loss |
 |---|---:|---:|---:|
 | None (ratings fixed) | 31.5% | 0.1362 | 0.4067 |
-| The posterior as it is (CLAUDE.md) | 9.6% | 0.1346 | 0.4083 |
+| The posterior as it is (SPEC.md) | 9.6% | 0.1346 | 0.4083 |
 | The posterior, scaled by the fitted factor (0.68, 0.60, 0.58) | 17.7% | 0.1331 | 0.3998 |
 
 The projected points themselves do not depend on the scale: they miss by 12.4 points (RMSE) from
@@ -350,7 +350,7 @@ To build (about 1,000-1,100 snapshots a season):
   start. That is the one leak. `nhl backtest` and the report count the games it touched, and
   the report's "starters unknown" column is the same model without it. With the fallback off,
   or for a game not yet played, the team's likeliest starters stand in (Phase 8, below).
-- Likely starters (`goalie.likely_starters: 2`, CLAUDE.md's starter-uncertainty mode): each
+- Likely starters (`goalie.likely_starters: 2`, SPEC.md's starter-uncertainty mode): each
   goalie's usual share of the team's starts (its net shares, last season's counting as the
   ratings' prior does), limited to the goalies NHL.com lists for the team when a list is known
   (`goalie_rosters`), a goalie new to the team bringing his share on his old one. On the second
@@ -448,7 +448,7 @@ To build (about 1,000-1,100 snapshots a season):
 - Sources are cited in `sports/nhl/tiebreakers.py`: NHL.com's tie-breaking procedure and playoff
   format pages, and the league's 2019-20 procedure document.
 - Clubs are ranked by points, then: fewer games played, RW, ROW, W, points in games among the
-  tied clubs, goal differential, goals for. CLAUDE.md says "points %" first; NHL.com ranks by
+  tied clubs, goal differential, goals for. SPEC.md says "points %" first; NHL.com ranks by
   points and breaks ties by games played, the same at season's end. NHL.com's mid-season
   standings (checked on two dates) put more points above a better points percentage.
 - Each step applies only among the clubs still level after the earlier ones, and never restarts
@@ -693,7 +693,7 @@ To build (about 1,000-1,100 snapshots a season):
 ## Working conventions
 
 - One phase at a time. Stop at the end, run the acceptance checks, and report the four items from
-  `CLAUDE.md` in under 20 lines.
+  `SPEC.md` in under 20 lines.
 - Commit only when asked. Each phase is committed on its own branch, fast-forwarded into `main`
   and tagged `phase-N`.
 - If a result beats the spec's targets, check for leakage before calling it a success.

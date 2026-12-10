@@ -48,7 +48,7 @@ Do not add other dependencies without stating why.
 
 ```
 nhl-projections/
-├── CLAUDE.md
+├── SPEC.md
 ├── pyproject.toml
 ├── config/nhl.yaml            # all tunable params live here, never hardcoded
 ├── core/

@@ -1,6 +1,6 @@
 """NhlAdapter and the backtest pipeline on a small synthetic league.
 
-Includes the CLAUDE.md rule 1 test: a prediction must not change when every row timestamped at
+Includes the SPEC.md rule 1 test: a prediction must not change when every row timestamped at
 or after its game day (results, team stats, shots, goalies) is replaced with garbage. The one
 permitted exception, a backtest's actual starting goalie, is pinned down by its own test.
 """

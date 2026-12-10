@@ -4,7 +4,7 @@ import pytest
 
 from sports.base import SportAdapter
 
-# CLAUDE.md "Adapter contract".
+# SPEC.md "Adapter contract".
 SPEC_SIGNATURES = {
     "load_games": ["self", "season"],
     "build_features": ["self", "game_id", "as_of"],

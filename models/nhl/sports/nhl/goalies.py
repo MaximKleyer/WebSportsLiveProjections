@@ -17,7 +17,7 @@ starter relative to the team's average goalie"; with xG in the blend, less of th
 is subtracted, because the rating never saw that part.
 
 When nobody has announced a team's starter, the game weighs its likeliest starters instead
-(CLAUDE.md's starter-uncertainty mode: "mixes the two most likely starters"): `start_odds` gives
+(SPEC.md's starter-uncertainty mode: "mixes the two most likely starters"): `start_odds` gives
 each goalie's usual share of the team's starts and `likely_starters` the few likeliest tonight,
 since the goalie who started last night rarely starts the second game of a back-to-back.
 

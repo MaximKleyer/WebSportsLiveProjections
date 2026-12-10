@@ -1,4 +1,4 @@
-"""Layering: core never imports sports (CLAUDE.md), and every module imports cleanly."""
+"""Layering: core never imports sports (SPEC.md), and every module imports cleanly."""
 
 import ast
 import importlib
