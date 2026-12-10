@@ -1,0 +1,158 @@
+{
+  "subtitle": "Tue Dec 8, 2026\u201327 \u2014 2 games \u00b7 straight up 2\u20130 \u00b7 log loss 0.382 \u00b7 margin MAE 10.4 \u00b7 margins are the home side's",
+  "updated": "2026-12-09",
+  "search": "Search teams",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "Final",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "proj",
+      "label": "Proj.",
+      "align": "right"
+    },
+    {
+      "key": "pick",
+      "label": "Win Pick",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "margin",
+      "label": "Margin: proj \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Total: proj \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "0022601229",
+      "awayTeam": "BOS",
+      "awayScore": "111",
+      "sep": "\u2013",
+      "homeScore": "97",
+      "homeTeam": "ATL",
+      "proj": "115.0 \u2013 109.9",
+      "pick": {
+        "v": "BOS 67% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-5.0 \u2192 -14",
+        "sort": 8.9779
+      },
+      "total": {
+        "v": "224.9 \u2192 208",
+        "sort": 16.8969
+      },
+      "ats": {
+        "v": "ATL +5.5 51% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 217.5 65% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Over 217.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022601230",
+      "awayTeam": "SAS",
+      "awayScore": "109",
+      "sep": "\u2013",
+      "homeScore": "91",
+      "homeTeam": "MEM",
+      "proj": "118.7 \u2013 112.4",
+      "pick": {
+        "v": "SAS 70% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-6.2 \u2192 -18",
+        "sort": 11.7618
+      },
+      "total": {
+        "v": "231.1 \u2192 200",
+        "sort": 31.0716
+      },
+      "ats": {
+        "v": "MEM +9.5 59% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 217.5 76% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 MEM ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-12-08.details.json"
+}

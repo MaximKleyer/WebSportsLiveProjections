@@ -1,0 +1,199 @@
+{
+  "subtitle": "Wed Nov 18, 2026\u201327 \u2014 3 games \u00b7 times ET \u00b7 score = expected goals \u00b7 fair ML is the home side's",
+  "updated": "2026-11-18",
+  "search": "Search teams or goalies",
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "puck",
+      "label": "Fav -1.5",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "p_over_5.5",
+      "label": "Over 5.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "p_over_6.5",
+      "label": "Over 6.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktTotal",
+      "label": "Mkt Total",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-19T00:30:00Z"
+      },
+      "awayTeam": {
+        "v": "BOS",
+        "sub": "J. Swayman 91%"
+      },
+      "awayScore": "3.1",
+      "sep": "\u2013",
+      "homeScore": "2.9",
+      "homeTeam": {
+        "v": "DET",
+        "sub": "J. Gibson 73%"
+      },
+      "homeWin": 0.4758,
+      "fair": "+110",
+      "puck": {
+        "v": "BOS 32%",
+        "sort": 0.3221
+      },
+      "total": {
+        "v": "6.04",
+        "sort": 6.04
+      },
+      "p_over_5.5": 0.5309,
+      "p_over_6.5": 0.4229,
+      "mktHome": 0.5,
+      "mktTotal": {
+        "v": "6.5: over 42%",
+        "sort": 0.4229
+      },
+      "id": "2026020344",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-19T00:30:00Z"
+      },
+      "awayTeam": {
+        "v": "MTL",
+        "sub": "J. Dobes 54%"
+      },
+      "awayScore": "3.0",
+      "sep": "\u2013",
+      "homeScore": "3.2",
+      "homeTeam": {
+        "v": "NJD",
+        "sub": "J. Allen 67%"
+      },
+      "homeWin": 0.5346,
+      "fair": "-115",
+      "puck": {
+        "v": "NJD 33%",
+        "sort": 0.3324
+      },
+      "total": {
+        "v": "6.17",
+        "sort": 6.17
+      },
+      "p_over_5.5": 0.5534,
+      "p_over_6.5": 0.4454,
+      "mktHome": 0.6038,
+      "mktTotal": {
+        "v": "6.5: over 45%",
+        "sort": 0.4454
+      },
+      "id": "2026020345",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "10:00 PM",
+        "sort": "2026-11-19T03:00:00Z"
+      },
+      "awayTeam": {
+        "v": "COL",
+        "sub": "M. Blackwood 62%"
+      },
+      "awayScore": "3.4",
+      "sep": "\u2013",
+      "homeScore": "3.3",
+      "homeTeam": {
+        "v": "UTA",
+        "sub": "K. Vejmelka 80%"
+      },
+      "homeWin": 0.4709,
+      "fair": "+112",
+      "puck": {
+        "v": "COL 34%",
+        "sort": 0.3364
+      },
+      "total": {
+        "v": "6.71",
+        "sort": 6.71
+      },
+      "p_over_5.5": 0.6371,
+      "p_over_6.5": 0.5325,
+      "mktHome": 0.5108,
+      "mktTotal": {
+        "v": "6.5: over 53%",
+        "sort": 0.5325
+      },
+      "id": "2026020346",
+      "flagged": false
+    }
+  ],
+  "details": "2026-11-18.details.json"
+}

@@ -2,53 +2,52 @@
   "season": 2026,
   "label": "2026\u201327 Season",
   "unit": "day",
-  "latest": "2026-10-22.json",
+  "latest": "2026-12-08.json",
   "summary": {
-    "title": "2026\u201327 season to date \u00b7 16 games graded",
+    "title": "2026\u201327 season to date \u00b7 212 games graded",
     "stats": [
       {
         "label": "Straight up",
-        "value": "13\u20133",
-        "detail": "81.2%",
+        "value": "140\u201372",
+        "detail": "66.0%",
         "tone": "good"
       },
       {
         "label": "Log loss",
-        "value": "0.560",
+        "value": "0.616",
         "detail": "coin flip 0.693",
         "tone": "good"
       },
       {
         "label": "Brier score",
-        "value": "0.188",
+        "value": "0.214",
         "detail": "coin flip 0.250",
         "tone": "good"
       },
       {
         "label": "Margin MAE",
-        "value": "14.0",
+        "value": "11.0",
         "detail": "avg miss, points"
       },
       {
         "label": "vs Spread",
-        "value": "7\u20139",
-        "detail": "43.8%",
+        "value": "101\u2013111",
+        "detail": "47.6%",
         "tone": "bad"
       },
       {
         "label": "vs Total",
-        "value": "9\u20137",
-        "detail": "56.2%",
-        "tone": "good"
+        "value": "106\u2013106",
+        "detail": "50.0%"
       },
       {
         "label": "\u2605 Bets",
-        "value": "21\u201318",
-        "detail": "ROI +8.2% \u00b7 CLV -1.6%",
-        "tone": "good"
+        "value": "272\u2013284",
+        "detail": "ROI -5.0% \u00b7 CLV -4.1%",
+        "tone": "bad"
       }
     ],
-    "note": "Graded the way the model grades itself: straight up is the home side at 50% or more, else the away side; log loss and Brier score the win probability (lower is better); margin and total MAE compare the expected scores with the final (overtime included). Against the market, the published spread and total are graded as the side the model gives over 50%. Preseason games are left out. Each game is graded on the prediction logged before tip-off on game day, by models 1e7128e-fe96a820 (3 games), f25f75b-fe23aa19 (13 games). Walk-forward backtest of the current version, a3125a5-6b553de1 (11,979 games): 66.6% straight up, log loss 0.611, Brier 0.211, margin MAE 10.5, total MAE 14.7."
+    "note": "Graded the way the model grades itself: straight up is the home side at 50% or more, else the away side; log loss and Brier score the win probability (lower is better); margin and total MAE compare the expected scores with the final (overtime included). Against the market, the published spread and total are graded as the side the model gives over 50%. Preseason games are left out. Each game is graded on the prediction logged before tip-off on game day, by models 1e7128e-fe96a820 (3 games), f25f75b-fe23aa19 (13 games), a3125a5-6b553de1 (193 games), nogit-6b553de1 (3 games). Walk-forward backtest of the current version, a3125a5-6b553de1 (11,979 games): 66.6% straight up, log loss 0.611, Brier 0.211, margin MAE 10.5, total MAE 14.7."
   },
   "slates": [
     {
@@ -70,6 +69,156 @@
       "id": "2026-10-22",
       "label": "Thu Oct 22",
       "file": "2026-10-22.json"
+    },
+    {
+      "id": "2026-10-23",
+      "label": "Fri Oct 23",
+      "file": "2026-10-23.json"
+    },
+    {
+      "id": "2026-10-26",
+      "label": "Mon Oct 26",
+      "file": "2026-10-26.json"
+    },
+    {
+      "id": "2026-10-27",
+      "label": "Tue Oct 27",
+      "file": "2026-10-27.json"
+    },
+    {
+      "id": "2026-10-29",
+      "label": "Thu Oct 29",
+      "file": "2026-10-29.json"
+    },
+    {
+      "id": "2026-10-30",
+      "label": "Fri Oct 30",
+      "file": "2026-10-30.json"
+    },
+    {
+      "id": "2026-11-01",
+      "label": "Sun Nov 1",
+      "file": "2026-11-01.json"
+    },
+    {
+      "id": "2026-11-02",
+      "label": "Mon Nov 2",
+      "file": "2026-11-02.json"
+    },
+    {
+      "id": "2026-11-04",
+      "label": "Wed Nov 4",
+      "file": "2026-11-04.json"
+    },
+    {
+      "id": "2026-11-05",
+      "label": "Thu Nov 5",
+      "file": "2026-11-05.json"
+    },
+    {
+      "id": "2026-11-06",
+      "label": "Fri Nov 6",
+      "file": "2026-11-06.json"
+    },
+    {
+      "id": "2026-11-08",
+      "label": "Sun Nov 8",
+      "file": "2026-11-08.json"
+    },
+    {
+      "id": "2026-11-09",
+      "label": "Mon Nov 9",
+      "file": "2026-11-09.json"
+    },
+    {
+      "id": "2026-11-12",
+      "label": "Thu Nov 12",
+      "file": "2026-11-12.json"
+    },
+    {
+      "id": "2026-11-13",
+      "label": "Fri Nov 13",
+      "file": "2026-11-13.json"
+    },
+    {
+      "id": "2026-11-17",
+      "label": "Tue Nov 17",
+      "file": "2026-11-17.json"
+    },
+    {
+      "id": "2026-11-18",
+      "label": "Wed Nov 18",
+      "file": "2026-11-18.json"
+    },
+    {
+      "id": "2026-11-19",
+      "label": "Thu Nov 19",
+      "file": "2026-11-19.json"
+    },
+    {
+      "id": "2026-11-20",
+      "label": "Fri Nov 20",
+      "file": "2026-11-20.json"
+    },
+    {
+      "id": "2026-11-21",
+      "label": "Sat Nov 21",
+      "file": "2026-11-21.json"
+    },
+    {
+      "id": "2026-11-22",
+      "label": "Sun Nov 22",
+      "file": "2026-11-22.json"
+    },
+    {
+      "id": "2026-11-23",
+      "label": "Mon Nov 23",
+      "file": "2026-11-23.json"
+    },
+    {
+      "id": "2026-11-24",
+      "label": "Tue Nov 24",
+      "file": "2026-11-24.json"
+    },
+    {
+      "id": "2026-11-25",
+      "label": "Wed Nov 25",
+      "file": "2026-11-25.json"
+    },
+    {
+      "id": "2026-11-29",
+      "label": "Sun Nov 29",
+      "file": "2026-11-29.json"
+    },
+    {
+      "id": "2026-12-01",
+      "label": "Tue Dec 1",
+      "file": "2026-12-01.json"
+    },
+    {
+      "id": "2026-12-03",
+      "label": "Thu Dec 3",
+      "file": "2026-12-03.json"
+    },
+    {
+      "id": "2026-12-04",
+      "label": "Fri Dec 4",
+      "file": "2026-12-04.json"
+    },
+    {
+      "id": "2026-12-06",
+      "label": "Sun Dec 6",
+      "file": "2026-12-06.json"
+    },
+    {
+      "id": "2026-12-07",
+      "label": "Mon Dec 7",
+      "file": "2026-12-07.json"
+    },
+    {
+      "id": "2026-12-08",
+      "label": "Tue Dec 8",
+      "file": "2026-12-08.json"
     }
   ]
 }

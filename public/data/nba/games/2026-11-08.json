@@ -1,0 +1,386 @@
+{
+  "subtitle": "Sun Nov 8, 2026\u201327 \u2014 7 games \u00b7 times ET \u00b7 score = expected points \u00b7 fair ML is the home side's \u00b7 vs spread / total = the side of the market's line the model favours \u00b7 \u2605 = flagged bet",
+  "updated": "2026-11-09",
+  "search": "Search teams or players",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "spread",
+      "label": "Proj. Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet (edge)",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "3:30 PM",
+        "sort": "2026-11-08T20:30:00Z"
+      },
+      "awayTeam": {
+        "v": "PHI",
+        "sub": "J. Embiid probable, D. Barlow out +1"
+      },
+      "awayScore": "122.9",
+      "sep": "\u2013",
+      "homeScore": "114.6",
+      "homeTeam": {
+        "v": "CHI",
+        "sub": "N. Powell questionable, N. Claxton questionable +1"
+      },
+      "homeWin": 0.2432,
+      "fair": "+311",
+      "spread": {
+        "v": "PHI -8.3",
+        "sort": -8.34
+      },
+      "total": {
+        "v": "237.5",
+        "sort": 237.52
+      },
+      "mktHome": 0.224,
+      "ats": {
+        "v": "CHI +9.5 \u00b7 54%",
+        "sort": 0.5373
+      },
+      "ou": {
+        "v": "Under 237.5 \u00b7 51%",
+        "sort": 0.5078
+      },
+      "id": "0022600196",
+      "bet": {
+        "v": "\u2605 CHI ML (+2.8%) +1",
+        "sort": 0.0283
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "6:00 PM",
+        "sort": "2026-11-08T23:00:00Z"
+      },
+      "awayTeam": {
+        "v": "LAL",
+        "sub": "L. Don\u010di\u0107 out"
+      },
+      "awayScore": "112.4",
+      "sep": "\u2013",
+      "homeScore": "113.1",
+      "homeTeam": {
+        "v": "DET",
+        "sub": "J. Duren out, I. Joe out"
+      },
+      "homeWin": 0.5269,
+      "fair": "-111",
+      "spread": {
+        "v": "DET -0.7",
+        "sort": 0.73
+      },
+      "total": {
+        "v": "225.5",
+        "sort": 225.53
+      },
+      "mktHome": 0.6305,
+      "ats": {
+        "v": "LAL +4.5 \u00b7 60%",
+        "sort": 0.5988
+      },
+      "ou": {
+        "v": "Over 221.5 \u00b7 58%",
+        "sort": 0.579
+      },
+      "id": "0022600197",
+      "bet": {
+        "v": "\u2605 LAL ML (+19.6%) +2",
+        "sort": 0.1958
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-09T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "UTA",
+        "sub": "K. George questionable, L. Markkanen questionable +2"
+      },
+      "awayScore": "109.6",
+      "sep": "\u2013",
+      "homeScore": "117.1",
+      "homeTeam": {
+        "v": "MIN",
+        "sub": "A. Edwards out, D. DiVincenzo out"
+      },
+      "homeWin": 0.7421,
+      "fair": "-288",
+      "spread": {
+        "v": "MIN -7.6",
+        "sort": 7.56
+      },
+      "total": {
+        "v": "226.7",
+        "sort": 226.7
+      },
+      "mktHome": 0.8316,
+      "ats": {
+        "v": "UTA +12.5 \u00b7 64%",
+        "sort": 0.6435
+      },
+      "ou": {
+        "v": "Over 222.5 \u00b7 59%",
+        "sort": 0.5853
+      },
+      "id": "0022600198",
+      "bet": {
+        "v": "\u2605 UTA +12.5 (+12.8%) +2",
+        "sort": 0.1276
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-09T00:30:00Z"
+      },
+      "awayTeam": {
+        "v": "BKN",
+        "sub": "E. D\u00ebmin out, M. Brown Jr. out"
+      },
+      "awayScore": "108.3",
+      "sep": "\u2013",
+      "homeScore": "116.0",
+      "homeTeam": {
+        "v": "DAL",
+        "sub": "D. Lively II out"
+      },
+      "homeWin": 0.7476,
+      "fair": "-296",
+      "spread": {
+        "v": "DAL -7.8",
+        "sort": 7.77
+      },
+      "total": {
+        "v": "224.3",
+        "sort": 224.33
+      },
+      "mktHome": 0.7339,
+      "ats": {
+        "v": "DAL -7.5 \u00b7 51%",
+        "sort": 0.5117
+      },
+      "ou": {
+        "v": "Over 222.5 \u00b7 53%",
+        "sort": 0.5295
+      },
+      "id": "0022600199",
+      "bet": {
+        "v": "\u2605 Over 222.5 (+3.9%)",
+        "sort": 0.0393
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-09T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "BOS",
+        "sub": "M. Robinson questionable, D. Carter out"
+      },
+      "awayScore": "116.6",
+      "sep": "\u2013",
+      "homeScore": "105.8",
+      "homeTeam": {
+        "v": "MIL",
+        "sub": "C. Ryan out"
+      },
+      "homeWin": 0.1768,
+      "fair": "+466",
+      "spread": {
+        "v": "BOS -10.8",
+        "sort": -10.75
+      },
+      "total": {
+        "v": "222.4",
+        "sort": 222.41
+      },
+      "mktHome": 0.1525,
+      "ats": {
+        "v": "MIL +13.5 \u00b7 58%",
+        "sort": 0.582
+      },
+      "ou": {
+        "v": "Over 221.5 \u00b7 51%",
+        "sort": 0.5095
+      },
+      "id": "0022600200",
+      "bet": {
+        "v": "\u2605 MIL +13.5 (+5.3%)",
+        "sort": 0.0531
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:00 PM",
+        "sort": "2026-11-09T02:00:00Z"
+      },
+      "awayTeam": {
+        "v": "NOP",
+        "sub": "Y. Missi out"
+      },
+      "awayScore": "115.5",
+      "sep": "\u2013",
+      "homeScore": "111.4",
+      "homeTeam": {
+        "v": "LAC",
+        "sub": "B. Ingram out, J. Miller out +1"
+      },
+      "homeWin": 0.3702,
+      "fair": "+170",
+      "spread": {
+        "v": "NOP -4.1",
+        "sort": -4.06
+      },
+      "total": {
+        "v": "226.8",
+        "sort": 226.84
+      },
+      "mktHome": 0.4736,
+      "ats": {
+        "v": "NOP -1.5 \u00b7 59%",
+        "sort": 0.586
+      },
+      "ou": {
+        "v": "Over 226.5 \u00b7 50%",
+        "sort": 0.5013
+      },
+      "id": "0022600201",
+      "bet": {
+        "v": "\u2605 NOP ML (+10.1%) +1",
+        "sort": 0.1009
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:00 PM",
+        "sort": "2026-11-09T02:00:00Z"
+      },
+      "awayTeam": "MIA",
+      "awayScore": "120.8",
+      "sep": "\u2013",
+      "homeScore": "113.8",
+      "homeTeam": {
+        "v": "SAC",
+        "sub": "D. Sabonis questionable, M. Raynaud out +1"
+      },
+      "homeWin": 0.2778,
+      "fair": "+260",
+      "spread": {
+        "v": "MIA -7.0",
+        "sort": -7.05
+      },
+      "total": {
+        "v": "234.6",
+        "sort": 234.61
+      },
+      "mktHome": 0.2154,
+      "ats": {
+        "v": "SAC +10.5 \u00b7 60%",
+        "sort": 0.6009
+      },
+      "ou": {
+        "v": "Under 237.5 \u00b7 57%",
+        "sort": 0.571
+      },
+      "id": "0022600202",
+      "bet": {
+        "v": "\u2605 SAC +10.5 (+12.1%) +2",
+        "sort": 0.121
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-11-08.details.json"
+}

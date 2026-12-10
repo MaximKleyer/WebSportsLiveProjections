@@ -1,0 +1,176 @@
+{
+  "games": {
+    "2026020385": {
+      "title": "VGK @ EDM",
+      "subtitle": "Tue Nov 24 \u00b7 Final",
+      "away": {
+        "name": "VGK",
+        "abbr": "VGK"
+      },
+      "home": {
+        "name": "EDM",
+        "abbr": "EDM"
+      },
+      "score": {
+        "away": "5",
+        "home": "3",
+        "label": "Final \u00b7 projected 3.19 \u2013 2.96"
+      },
+      "win": {
+        "away": 0.5396,
+        "home": 0.4604,
+        "note": "Before puck drop \u00b7 VGK won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected VGK 3.19 \u2013 EDM 2.96 goals (6.15 in all); it ended 5\u20133, VGK.",
+            "On chances (expected goals from their shots) it was VGK 2.42 \u2013 EDM 2.09: close to even."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "VGK 54% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 5.5",
+              {
+                "v": "OVER 55% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 6.5",
+              {
+                "v": "UNDER 56% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Leans: the side of 5.5 and 6.5 goals the model gave over 50%."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Goals",
+              "away": {
+                "proj": 3.192,
+                "actual": 5.0
+              },
+              "home": {
+                "proj": 2.955,
+                "actual": 3.0
+              },
+              "projDigits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Chances (xG)",
+              "away": {
+                "proj": 3.192,
+                "actual": 2.418
+              },
+              "home": {
+                "proj": 2.955,
+                "actual": 2.091
+              },
+              "digits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Shots",
+              "away": {
+                "actual": 27.0
+              },
+              "home": {
+                "actual": 24.0
+              }
+            },
+            {
+              "label": "5v5 xG",
+              "away": {
+                "actual": 1.813
+              },
+              "home": {
+                "actual": 1.783
+              },
+              "digits": 2
+            }
+          ],
+          "note": "The tick is the goals the model expected; the bars what each team scored, and the expected goals of the shots it took (the model's own xG). The final counts a shootout winner's goal; the expectation includes overtime."
+        },
+        {
+          "title": "Power play",
+          "kind": "table",
+          "columns": [
+            "",
+            "Goals for chances"
+          ],
+          "rows": [
+            [
+              "VGK",
+              "0 for 0"
+            ],
+            [
+              "EDM",
+              "0 for 0"
+            ]
+          ]
+        },
+        {
+          "title": "In goal",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Goalie",
+            "Model's likeliest",
+            "Saves",
+            "GSAx"
+          ],
+          "rows": [
+            [
+              "VGK",
+              "C. Hart",
+              "C. Hart 57%",
+              "21 of 24",
+              "-0.91"
+            ],
+            [
+              "EDM",
+              "D. Levi",
+              "T. Jarry 53%",
+              "22 of 26",
+              "-1.58"
+            ],
+            [
+              "VGK",
+              "A. Hill (relief)",
+              null,
+              "0 of 0",
+              "+0.00"
+            ]
+          ],
+          "note": "GSAx: goals saved above expected - the expected goals of the shots he faced, less the goals he allowed."
+        }
+      ]
+    }
+  }
+}

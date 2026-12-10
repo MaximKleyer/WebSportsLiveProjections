@@ -1,0 +1,196 @@
+{
+  "subtitle": "Tue Nov 24, 2026\u201327 \u2014 3 games \u00b7 straight up 2\u20131 \u00b7 log loss 0.871 \u00b7 margin MAE 17.5 \u00b7 margins are the home side's",
+  "updated": "2026-12-09",
+  "search": "Search teams",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "Final",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "proj",
+      "label": "Proj.",
+      "align": "right"
+    },
+    {
+      "key": "pick",
+      "label": "Win Pick",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "margin",
+      "label": "Margin: proj \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Total: proj \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "0022600052",
+      "awayTeam": "DET",
+      "awayScore": "104",
+      "sep": "\u2013",
+      "homeScore": "86",
+      "homeTeam": "ORL",
+      "proj": "112.9 \u2013 110.3",
+      "pick": {
+        "v": "DET 59% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-2.6 \u2192 -18",
+        "sort": 15.4068
+      },
+      "total": {
+        "v": "223.3 \u2192 190",
+        "sort": 33.2518
+      },
+      "ats": {
+        "v": "DET -2.5 52% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 213.5 70% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 DET ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600053",
+      "awayTeam": "BOS",
+      "awayScore": "131",
+      "sep": "\u2013",
+      "homeScore": "116",
+      "homeTeam": "WAS",
+      "proj": "113.8 \u2013 105.3",
+      "pick": {
+        "v": "BOS 77% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-8.5 \u2192 -15",
+        "sort": 6.4514
+      },
+      "total": {
+        "v": "219.1 \u2192 247",
+        "sort": 27.9302
+      },
+      "ats": {
+        "v": "WAS +10.5 56% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 218.5 51% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 WAS +10.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600054",
+      "awayTeam": "DAL",
+      "awayScore": "120",
+      "sep": "\u2013",
+      "homeScore": "101",
+      "homeTeam": "DEN",
+      "proj": "109.0 \u2013 120.6",
+      "pick": {
+        "v": "DEN 84% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+11.6 \u2192 -19",
+        "sort": 30.6303
+      },
+      "total": {
+        "v": "229.6 \u2192 221",
+        "sort": 8.5747
+      },
+      "ats": {
+        "v": "DEN -8.5 59% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 234.5 62% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 DEN ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-11-24.details.json"
+}

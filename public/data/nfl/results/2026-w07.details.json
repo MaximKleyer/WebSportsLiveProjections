@@ -27,8 +27,7 @@
           "kind": "notes",
           "items": [
             "The model projected NE 25.7 \u2013 CHI 25.7 (even); it ended NE 24 \u2013 CHI 30, CHI by 6.",
-            "Off by 6.0 points on the margin and 2.5 on the total (54 scored against 51.4 projected).",
-            "Yardage and player lines fill in once week 7's FantasyPoints exports include this game (data/raw/2026/week_07)."
+            "Off by 6.0 points on the margin and 2.5 on the total (54 scored against 51.4 projected)."
           ]
         },
         {
@@ -49,6 +48,3963 @@
             ]
           ],
           "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 25.7,
+                "actual": 24.0
+              },
+              "home": {
+                "proj": 25.7,
+                "actual": 30.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 290.0,
+                "actual": 321.0
+              },
+              "home": {
+                "proj": 229.4,
+                "actual": 308.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 122.0,
+                "actual": 70.0
+              },
+              "home": {
+                "proj": 141.2,
+                "actual": 116.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 412.0,
+                "actual": 391.0
+              },
+              "home": {
+                "proj": 370.6,
+                "actual": 424.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 29.3,
+                "actual": 31.0
+              },
+              "home": {
+                "proj": 35.4,
+                "actual": 33.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 24.9,
+                "actual": 17.0
+              },
+              "home": {
+                "proj": 29.8,
+                "actual": 30.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 2.6,
+                "actual": 2.0
+              },
+              "home": {
+                "proj": 1.6,
+                "actual": 3.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.79,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 1.28,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "NE",
+              "Drake Maye",
+              "QB",
+              "Pass yds",
+              "321",
+              "290",
+              "\u25b2 11%"
+            ],
+            [
+              "NE",
+              "Drake Maye",
+              "QB",
+              "Rush yds",
+              "26",
+              "18",
+              "\u25b2 8 yds"
+            ],
+            [
+              "NE",
+              "Rhamondre Stevenson",
+              "RB",
+              "Rush yds",
+              "22",
+              "47",
+              "\u25bc 53%"
+            ],
+            [
+              "NE",
+              "TreVeyon Henderson",
+              "RB",
+              "Rush yds",
+              "9",
+              "42",
+              "\u25bc 78%"
+            ],
+            [
+              "NE",
+              "Romeo Doubs",
+              "WR",
+              "Rec yds",
+              null,
+              "63 \u00b7 3.7 rec",
+              null
+            ],
+            [
+              "NE",
+              "Hunter Henry",
+              "TE",
+              "Rec yds",
+              "71 \u00b7 7 rec",
+              "40 \u00b7 3.5 rec",
+              "\u25b2 75%"
+            ],
+            [
+              "NE",
+              "Mack Hollins",
+              "WR",
+              "Rec yds",
+              null,
+              "38 \u00b7 3.1 rec",
+              null
+            ],
+            [
+              "CHI",
+              "Caleb Williams",
+              "QB",
+              "Pass yds",
+              "308",
+              "229",
+              "\u25b2 34%"
+            ],
+            [
+              "CHI",
+              "Caleb Williams",
+              "QB",
+              "Rush yds",
+              "18",
+              "22",
+              "\u25bc 18%"
+            ],
+            [
+              "CHI",
+              "D'Andre Swift",
+              "RB",
+              "Rush yds",
+              "78",
+              "62",
+              "\u25b2 26%"
+            ],
+            [
+              "CHI",
+              "Kyle Monangai",
+              "RB",
+              "Rush yds",
+              null,
+              "57",
+              null
+            ],
+            [
+              "CHI",
+              "Rome Odunze",
+              "WR",
+              "Rec yds",
+              "69 \u00b7 4 rec",
+              "58 \u00b7 4.0 rec",
+              "\u25b2 19%"
+            ],
+            [
+              "CHI",
+              "Luther Burden III",
+              "WR",
+              "Rec yds",
+              "130 \u00b7 4 rec",
+              "54 \u00b7 4.6 rec",
+              "\u25b2 142%"
+            ],
+            [
+              "CHI",
+              "Kalif Raymond",
+              "WR",
+              "Rec yds",
+              "0 \u00b7 0 rec",
+              "31 \u00b7 3.8 rec",
+              "\u25bc 100%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "PIT@NO": {
+      "title": "PIT @ NO",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Pittsburgh Steelers",
+        "abbr": "PIT"
+      },
+      "home": {
+        "name": "New Orleans Saints",
+        "abbr": "NO"
+      },
+      "score": {
+        "away": "16",
+        "home": "10",
+        "label": "Final \u00b7 projected 22.6 \u2013 19.0"
+      },
+      "win": {
+        "away": 0.598,
+        "home": 0.402,
+        "note": "Before kickoff \u00b7 PIT won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected PIT 22.6 \u2013 NO 19.0 (PIT by 3.6); it ended PIT 16 \u2013 NO 10, PIT by 6.",
+            "Off by 2.4 points on the margin and 15.6 on the total (26 scored against 41.6 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "PIT \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 22.6,
+                "actual": 16.0
+              },
+              "home": {
+                "proj": 19.0,
+                "actual": 10.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 286.0,
+                "actual": 212.0
+              },
+              "home": {
+                "proj": 250.4,
+                "actual": 278.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 122.8,
+                "actual": 148.0
+              },
+              "home": {
+                "proj": 91.9,
+                "actual": 18.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 408.8,
+                "actual": 360.0
+              },
+              "home": {
+                "proj": 342.3,
+                "actual": 296.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 35.1,
+                "actual": 30.0
+              },
+              "home": {
+                "proj": 36.7,
+                "actual": 38.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 22.1,
+                "actual": 30.0
+              },
+              "home": {
+                "proj": 23.5,
+                "actual": 17.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 2.4,
+                "actual": 3.0
+              },
+              "home": {
+                "proj": 1.9,
+                "actual": 2.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.73,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 0.67,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "PIT",
+              "Aaron Rodgers",
+              "QB",
+              "Pass yds",
+              "212",
+              "286",
+              "\u25bc 26%"
+            ],
+            [
+              "PIT",
+              "Jaylen Warren",
+              "RB",
+              "Rush yds",
+              "101",
+              "82",
+              "\u25b2 24%"
+            ],
+            [
+              "PIT",
+              "Rico Dowdle",
+              "RB",
+              "Rush yds",
+              "41",
+              "23",
+              "\u25b2 81%"
+            ],
+            [
+              "PIT",
+              "DK Metcalf",
+              "WR",
+              "Rec yds",
+              "56 \u00b7 2 rec",
+              "51 \u00b7 4.3 rec",
+              "\u25b2 10%"
+            ],
+            [
+              "PIT",
+              "Germie Bernard",
+              "WR",
+              "Rec yds",
+              "27 \u00b7 3 rec",
+              "40 \u00b7 3.8 rec",
+              "\u25bc 32%"
+            ],
+            [
+              "PIT",
+              "Pat Freiermuth",
+              "TE",
+              "Rec yds",
+              "20 \u00b7 2 rec",
+              "34 \u00b7 3.7 rec",
+              "\u25bc 42%"
+            ],
+            [
+              "NO",
+              "Tyler Shough",
+              "QB",
+              "Pass yds",
+              "278",
+              "250",
+              "\u25b2 11%"
+            ],
+            [
+              "NO",
+              "Travis Etienne Jr.",
+              "RB",
+              "Rush yds",
+              null,
+              "36",
+              null
+            ],
+            [
+              "NO",
+              "Alvin Kamara",
+              "RB",
+              "Rush yds",
+              "5",
+              "25",
+              "\u25bc 80%"
+            ],
+            [
+              "NO",
+              "Chris Olave",
+              "WR",
+              "Rec yds",
+              "56 \u00b7 6 rec",
+              "77 \u00b7 6.3 rec",
+              "\u25bc 27%"
+            ],
+            [
+              "NO",
+              "Juwan Johnson",
+              "TE",
+              "Rec yds",
+              "7 \u00b7 1 rec",
+              "43 \u00b7 4.5 rec",
+              "\u25bc 84%"
+            ],
+            [
+              "NO",
+              "Devaughn Vele",
+              "WR",
+              "Rec yds",
+              "54 \u00b7 5 rec",
+              "36 \u00b7 3.8 rec",
+              "\u25b2 48%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "SF@ATL": {
+      "title": "SF @ ATL",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "San Francisco 49ers",
+        "abbr": "SF"
+      },
+      "home": {
+        "name": "Atlanta Falcons",
+        "abbr": "ATL"
+      },
+      "score": {
+        "away": "20",
+        "home": "29",
+        "label": "Final \u00b7 projected 23.7 \u2013 23.8"
+      },
+      "win": {
+        "away": 0.495,
+        "home": 0.505,
+        "note": "Before kickoff \u00b7 ATL won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected SF 23.7 \u2013 ATL 23.8 (ATL by 0.1); it ended SF 20 \u2013 ATL 29, ATL by 9.",
+            "Off by 8.8 points on the margin and 1.5 on the total (49 scored against 47.5 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "ATL \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 23.7,
+                "actual": 20.0
+              },
+              "home": {
+                "proj": 23.8,
+                "actual": 29.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 231.7,
+                "actual": 288.0
+              },
+              "home": {
+                "proj": 213.2,
+                "actual": 213.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 92.3,
+                "actual": 123.0
+              },
+              "home": {
+                "proj": 149.5,
+                "actual": 82.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 324.0,
+                "actual": 411.0
+              },
+              "home": {
+                "proj": 362.7,
+                "actual": 295.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 27.7,
+                "actual": 40.0
+              },
+              "home": {
+                "proj": 25.3,
+                "actual": 34.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 23.4,
+                "actual": 23.0
+              },
+              "home": {
+                "proj": 35.1,
+                "actual": 29.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 0.8,
+                "actual": 2.0
+              },
+              "home": {
+                "proj": 1.2,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.43,
+                "actual": 2.0
+              },
+              "home": {
+                "proj": 0.35,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "SF",
+              "Brock Purdy",
+              "QB",
+              "Pass yds",
+              "288",
+              "232",
+              "\u25b2 24%"
+            ],
+            [
+              "SF",
+              "Brock Purdy",
+              "QB",
+              "Rush yds",
+              "5",
+              "14",
+              "\u25bc 9 yds"
+            ],
+            [
+              "SF",
+              "Christian McCaffrey",
+              "RB",
+              "Rush yds",
+              "39",
+              "39",
+              "\u25bc 1%"
+            ],
+            [
+              "SF",
+              "Isaac Guerendo",
+              "RB",
+              "Rush yds",
+              null,
+              "25",
+              null
+            ],
+            [
+              "SF",
+              "Mike Evans",
+              "WR",
+              "Rec yds",
+              null,
+              "47 \u00b7 3.1 rec",
+              null
+            ],
+            [
+              "SF",
+              "George Kittle",
+              "TE",
+              "Rec yds",
+              "88 \u00b7 8 rec",
+              "44 \u00b7 3.2 rec",
+              "\u25b2 100%"
+            ],
+            [
+              "SF",
+              "Brandon Aiyuk",
+              "WR",
+              "Rec yds",
+              null,
+              "36 \u00b7 2.1 rec",
+              null
+            ],
+            [
+              "ATL",
+              "Michael Penix Jr.",
+              "QB",
+              "Pass yds",
+              "213",
+              "213",
+              "\u00b1 0%"
+            ],
+            [
+              "ATL",
+              "Bijan Robinson",
+              "RB",
+              "Rush yds",
+              "63",
+              "90",
+              "\u25bc 30%"
+            ],
+            [
+              "ATL",
+              "Brian Robinson Jr.",
+              "RB",
+              "Rush yds",
+              null,
+              "38",
+              null
+            ],
+            [
+              "ATL",
+              "Drake London",
+              "WR",
+              "Rec yds",
+              "66 \u00b7 7 rec",
+              "96 \u00b7 5.8 rec",
+              "\u25bc 31%"
+            ],
+            [
+              "ATL",
+              "Kyle Pitts Sr.",
+              "TE",
+              "Rec yds",
+              "22 \u00b7 5 rec",
+              "30 \u00b7 2.6 rec",
+              "\u25bc 26%"
+            ],
+            [
+              "ATL",
+              "Jahan Dotson",
+              "WR",
+              "Rec yds",
+              "6 \u00b7 1 rec",
+              "28 \u00b7 1.8 rec",
+              "\u25bc 78%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "CIN@BAL": {
+      "title": "CIN @ BAL",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Cincinnati Bengals",
+        "abbr": "CIN"
+      },
+      "home": {
+        "name": "Baltimore Ravens",
+        "abbr": "BAL"
+      },
+      "score": {
+        "away": "35",
+        "home": "13",
+        "label": "Final \u00b7 projected 24.7 \u2013 32.6"
+      },
+      "win": {
+        "away": 0.292,
+        "home": 0.708,
+        "note": "Before kickoff \u00b7 CIN won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected CIN 24.7 \u2013 BAL 32.6 (BAL by 7.9); it ended CIN 35 \u2013 BAL 13, CIN by 22.",
+            "Off by 29.8 points on the margin and 9.3 on the total (48 scored against 57.3 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "BAL \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 24.7,
+                "actual": 35.0
+              },
+              "home": {
+                "proj": 32.6,
+                "actual": 13.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 278.3,
+                "actual": 292.0
+              },
+              "home": {
+                "proj": 255.8,
+                "actual": 298.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 65.0,
+                "actual": 73.0
+              },
+              "home": {
+                "proj": 165.6,
+                "actual": 83.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 343.3,
+                "actual": 365.0
+              },
+              "home": {
+                "proj": 421.4,
+                "actual": 381.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 37.8,
+                "actual": 30.0
+              },
+              "home": {
+                "proj": 25.2,
+                "actual": 34.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 18.6,
+                "actual": 20.0
+              },
+              "home": {
+                "proj": 29.8,
+                "actual": 27.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 1.9,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 2.2,
+                "actual": 4.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.55,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 0.33,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "CIN",
+              "Joe Burrow",
+              "QB",
+              "Pass yds",
+              "292",
+              "278",
+              "\u25b2 5%"
+            ],
+            [
+              "CIN",
+              "Chase Brown",
+              "RB",
+              "Rush yds",
+              "39",
+              "41",
+              "\u25bc 4%"
+            ],
+            [
+              "CIN",
+              "Samaje Perine",
+              "RB",
+              "Rush yds",
+              "16",
+              "16",
+              "\u00b1 0 yds"
+            ],
+            [
+              "CIN",
+              "Ja'Marr Chase",
+              "WR",
+              "Rec yds",
+              "62 \u00b7 5 rec",
+              "84 \u00b7 7.4 rec",
+              "\u25bc 27%"
+            ],
+            [
+              "CIN",
+              "Tee Higgins",
+              "WR",
+              "Rec yds",
+              "148 \u00b7 6 rec",
+              "82 \u00b7 5.6 rec",
+              "\u25b2 80%"
+            ],
+            [
+              "CIN",
+              "Dohnte Meyers",
+              "WR",
+              "Rec yds",
+              "0 \u00b7 0 rec",
+              "22 \u00b7 2.3 rec",
+              "\u25bc 100%"
+            ],
+            [
+              "BAL",
+              "Lamar Jackson",
+              "QB",
+              "Pass yds",
+              null,
+              "256",
+              null
+            ],
+            [
+              "BAL",
+              "Lamar Jackson",
+              "QB",
+              "Rush yds",
+              null,
+              "16",
+              null
+            ],
+            [
+              "BAL",
+              "Tyler Huntley",
+              "QB",
+              "Pass yds",
+              "298",
+              null,
+              null
+            ],
+            [
+              "BAL",
+              "Derrick Henry",
+              "RB",
+              "Rush yds",
+              "45",
+              "101",
+              "\u25bc 55%"
+            ],
+            [
+              "BAL",
+              "Justice Hill",
+              "RB",
+              "Rush yds",
+              "7",
+              "27",
+              "\u25bc 74%"
+            ],
+            [
+              "BAL",
+              "Zay Flowers",
+              "WR",
+              "Rec yds",
+              "137 \u00b7 8 rec",
+              "90 \u00b7 5.6 rec",
+              "\u25b2 53%"
+            ],
+            [
+              "BAL",
+              "Rashod Bateman",
+              "WR",
+              "Rec yds",
+              "33 \u00b7 2 rec",
+              "49 \u00b7 3.1 rec",
+              "\u25bc 33%"
+            ],
+            [
+              "BAL",
+              "Mark Andrews",
+              "TE",
+              "Rec yds",
+              "23 \u00b7 3 rec",
+              "32 \u00b7 3.9 rec",
+              "\u25bc 29%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "TB@CAR": {
+      "title": "TB @ CAR",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Tampa Bay Buccaneers",
+        "abbr": "TB"
+      },
+      "home": {
+        "name": "Carolina Panthers",
+        "abbr": "CAR"
+      },
+      "score": {
+        "away": "43",
+        "home": "13",
+        "label": "Final \u00b7 projected 22.4 \u2013 24.2"
+      },
+      "win": {
+        "away": 0.452,
+        "home": 0.548,
+        "note": "Before kickoff \u00b7 TB won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected TB 22.4 \u2013 CAR 24.2 (CAR by 1.8); it ended TB 43 \u2013 CAR 13, TB by 30.",
+            "Off by 31.7 points on the margin and 9.4 on the total (56 scored against 46.6 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "CAR \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 22.4,
+                "actual": 43.0
+              },
+              "home": {
+                "proj": 24.2,
+                "actual": 13.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 200.1,
+                "actual": 64.0
+              },
+              "home": {
+                "proj": 273.5,
+                "actual": 210.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 127.9,
+                "actual": 258.0
+              },
+              "home": {
+                "proj": 91.7,
+                "actual": 88.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 328.0,
+                "actual": 322.0
+              },
+              "home": {
+                "proj": 365.2,
+                "actual": 298.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 30.1,
+                "actual": 11.0
+              },
+              "home": {
+                "proj": 37.9,
+                "actual": 31.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 22.2,
+                "actual": 49.0
+              },
+              "home": {
+                "proj": 21.7,
+                "actual": 18.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 2.9,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 2.1,
+                "actual": 5.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.81,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 0.56,
+                "actual": 2.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "TB",
+              "Baker Mayfield",
+              "QB",
+              "Pass yds",
+              "64",
+              "200",
+              "\u25bc 68%"
+            ],
+            [
+              "TB",
+              "Baker Mayfield",
+              "QB",
+              "Rush yds",
+              "1",
+              "17",
+              "\u25bc 16 yds"
+            ],
+            [
+              "TB",
+              "Bucky Irving",
+              "RB",
+              "Rush yds",
+              "106",
+              "96",
+              "\u25b2 10%"
+            ],
+            [
+              "TB",
+              "Kenny Gainwell",
+              "RB",
+              "Rush yds",
+              "88",
+              "14",
+              "\u25b2 74 yds"
+            ],
+            [
+              "TB",
+              "Chris Godwin Jr.",
+              "WR",
+              "Rec yds",
+              "27 \u00b7 4 rec",
+              "40 \u00b7 3.8 rec",
+              "\u25bc 33%"
+            ],
+            [
+              "TB",
+              "Tez Johnson",
+              "WR",
+              "Rec yds",
+              "33 \u00b7 2 rec",
+              "36 \u00b7 1.4 rec",
+              "\u25bc 8%"
+            ],
+            [
+              "TB",
+              "Emeka Egbuka",
+              "WR",
+              "Rec yds",
+              null,
+              "32 \u00b7 3.4 rec",
+              null
+            ],
+            [
+              "CAR",
+              "Bryce Young",
+              "QB",
+              "Pass yds",
+              "163",
+              "274",
+              "\u25bc 40%"
+            ],
+            [
+              "CAR",
+              "Chuba Hubbard",
+              "RB",
+              "Rush yds",
+              "33",
+              "63",
+              "\u25bc 47%"
+            ],
+            [
+              "CAR",
+              "Jonathon Brooks",
+              "RB",
+              "Rush yds",
+              null,
+              "21",
+              null
+            ],
+            [
+              "CAR",
+              "Tetairoa McMillan",
+              "WR",
+              "Rec yds",
+              "40 \u00b7 4 rec",
+              "77 \u00b7 5.2 rec",
+              "\u25bc 48%"
+            ],
+            [
+              "CAR",
+              "Jalen Coker",
+              "WR",
+              "Rec yds",
+              "9 \u00b7 1 rec",
+              "52 \u00b7 4.2 rec",
+              "\u25bc 83%"
+            ],
+            [
+              "CAR",
+              "Darren Waller",
+              "TE",
+              "Rec yds",
+              "50 \u00b7 1 rec",
+              "40 \u00b7 3.4 rec",
+              "\u25b2 25%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "NYG@HOU": {
+      "title": "NYG @ HOU",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "New York Giants",
+        "abbr": "NYG"
+      },
+      "home": {
+        "name": "Houston Texans",
+        "abbr": "HOU"
+      },
+      "score": {
+        "away": "27",
+        "home": "21",
+        "label": "Final \u00b7 projected 19.8 \u2013 21.8"
+      },
+      "win": {
+        "away": 0.444,
+        "home": 0.556,
+        "note": "Before kickoff \u00b7 NYG won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected NYG 19.8 \u2013 HOU 21.8 (HOU by 2.0); it ended NYG 27 \u2013 HOU 21, NYG by 6.",
+            "Off by 8.0 points on the margin and 6.4 on the total (48 scored against 41.6 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "HOU \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 19.8,
+                "actual": 27.0
+              },
+              "home": {
+                "proj": 21.8,
+                "actual": 21.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 220.6,
+                "actual": 252.0
+              },
+              "home": {
+                "proj": 233.9,
+                "actual": 153.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 111.0,
+                "actual": 188.0
+              },
+              "home": {
+                "proj": 74.5,
+                "actual": 84.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 331.6,
+                "actual": 440.0
+              },
+              "home": {
+                "proj": 308.4,
+                "actual": 237.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 33.7,
+                "actual": 28.0
+              },
+              "home": {
+                "proj": 35.4,
+                "actual": 28.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 31.5,
+                "actual": 34.0
+              },
+              "home": {
+                "proj": 19.8,
+                "actual": 25.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 2.8,
+                "actual": 3.0
+              },
+              "home": {
+                "proj": 2.3,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.93,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 0.18,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "NYG",
+              "Jameis Winston",
+              "QB",
+              "Pass yds",
+              null,
+              "221",
+              null
+            ],
+            [
+              "NYG",
+              "J.J. McCarthy",
+              "QB",
+              "Pass yds",
+              "252",
+              null,
+              null
+            ],
+            [
+              "NYG",
+              "Cam Skattebo",
+              "RB",
+              "Rush yds",
+              "124",
+              "52",
+              "\u25b2 139%"
+            ],
+            [
+              "NYG",
+              "Najee Harris",
+              "RB",
+              "Rush yds",
+              null,
+              "31",
+              null
+            ],
+            [
+              "NYG",
+              "Malik Nabers",
+              "WR",
+              "Rec yds",
+              "111 \u00b7 7 rec",
+              "67 \u00b7 5.7 rec",
+              "\u25b2 65%"
+            ],
+            [
+              "NYG",
+              "Isaiah Likely",
+              "TE",
+              "Rec yds",
+              "12 \u00b7 2 rec",
+              "41 \u00b7 4.7 rec",
+              "\u25bc 71%"
+            ],
+            [
+              "NYG",
+              "Malachi Fields",
+              "WR",
+              "Rec yds",
+              "83 \u00b7 4 rec",
+              "27 \u00b7 2.0 rec",
+              "\u25b2 207%"
+            ],
+            [
+              "HOU",
+              "C.J. Stroud",
+              "QB",
+              "Pass yds",
+              "153",
+              "234",
+              "\u25bc 35%"
+            ],
+            [
+              "HOU",
+              "Woody Marks",
+              "RB",
+              "Rush yds",
+              "66",
+              "31",
+              "\u25b2 112%"
+            ],
+            [
+              "HOU",
+              "David Montgomery",
+              "RB",
+              "Rush yds",
+              null,
+              "28",
+              null
+            ],
+            [
+              "HOU",
+              "Nico Collins",
+              "WR",
+              "Rec yds",
+              "6 \u00b7 2 rec",
+              "49 \u00b7 3.7 rec",
+              "\u25bc 88%"
+            ],
+            [
+              "HOU",
+              "Tank Dell",
+              "WR",
+              "Rec yds",
+              "43 \u00b7 1 rec",
+              "37 \u00b7 2.3 rec",
+              "\u25b2 15%"
+            ],
+            [
+              "HOU",
+              "Jayden Higgins",
+              "WR",
+              "Rec yds",
+              null,
+              "36 \u00b7 2.2 rec",
+              null
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "IND@MIN": {
+      "title": "IND @ MIN",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Indianapolis Colts",
+        "abbr": "IND"
+      },
+      "home": {
+        "name": "Minnesota Vikings",
+        "abbr": "MIN"
+      },
+      "score": {
+        "away": "10",
+        "home": "16",
+        "label": "Final \u00b7 projected 18.7 \u2013 24.0"
+      },
+      "win": {
+        "away": 0.357,
+        "home": 0.643,
+        "note": "Before kickoff \u00b7 MIN won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected IND 18.7 \u2013 MIN 24.0 (MIN by 5.3); it ended IND 10 \u2013 MIN 16, MIN by 6.",
+            "Off by 0.8 points on the margin and 16.7 on the total (26 scored against 42.7 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "MIN \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 18.7,
+                "actual": 10.0
+              },
+              "home": {
+                "proj": 24.0,
+                "actual": 16.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 181.6,
+                "actual": 108.0
+              },
+              "home": {
+                "proj": 170.2,
+                "actual": 150.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 99.8,
+                "actual": 154.0
+              },
+              "home": {
+                "proj": 154.5,
+                "actual": 136.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 281.4,
+                "actual": 262.0
+              },
+              "home": {
+                "proj": 324.7,
+                "actual": 286.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 34.7,
+                "actual": 22.0
+              },
+              "home": {
+                "proj": 27.7,
+                "actual": 24.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 24.4,
+                "actual": 33.0
+              },
+              "home": {
+                "proj": 28.3,
+                "actual": 29.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 2.3,
+                "actual": 4.0
+              },
+              "home": {
+                "proj": 1.9,
+                "actual": 3.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.81,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 0.56,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "IND",
+              "Daniel Jones",
+              "QB",
+              "Pass yds",
+              "108",
+              "182",
+              "\u25bc 41%"
+            ],
+            [
+              "IND",
+              "Jonathan Taylor",
+              "RB",
+              "Rush yds",
+              "95",
+              "80",
+              "\u25b2 19%"
+            ],
+            [
+              "IND",
+              "Seth McGowan",
+              "RB",
+              "Rush yds",
+              "46",
+              "12",
+              "\u25b2 34 yds"
+            ],
+            [
+              "IND",
+              "Josh Downs",
+              "WR",
+              "Rec yds",
+              "18 \u00b7 2 rec",
+              "34 \u00b7 3.2 rec",
+              "\u25bc 47%"
+            ],
+            [
+              "IND",
+              "Tyler Warren",
+              "TE",
+              "Rec yds",
+              null,
+              "33 \u00b7 4.1 rec",
+              null
+            ],
+            [
+              "IND",
+              "Keenan Allen",
+              "WR",
+              "Rec yds",
+              "31 \u00b7 3 rec",
+              "27 \u00b7 3.1 rec",
+              "\u25b2 17%"
+            ],
+            [
+              "MIN",
+              "Kyler Murray",
+              "QB",
+              "Pass yds",
+              "150",
+              "170",
+              "\u25bc 12%"
+            ],
+            [
+              "MIN",
+              "Kyler Murray",
+              "QB",
+              "Rush yds",
+              "39",
+              "18",
+              "\u25b2 21 yds"
+            ],
+            [
+              "MIN",
+              "Aaron Jones Sr.",
+              "RB",
+              "Rush yds",
+              "26",
+              "90",
+              "\u25bc 71%"
+            ],
+            [
+              "MIN",
+              "Jordan Mason",
+              "RB",
+              "Rush yds",
+              "68",
+              "33",
+              "\u25b2 105%"
+            ],
+            [
+              "MIN",
+              "Justin Jefferson",
+              "WR",
+              "Rec yds",
+              "44 \u00b7 4 rec",
+              "62 \u00b7 4.3 rec",
+              "\u25bc 29%"
+            ],
+            [
+              "MIN",
+              "Jordan Addison",
+              "WR",
+              "Rec yds",
+              "20 \u00b7 2 rec",
+              "28 \u00b7 2.0 rec",
+              "\u25bc 28%"
+            ],
+            [
+              "MIN",
+              "T.J. Hockenson",
+              "TE",
+              "Rec yds",
+              "35 \u00b7 4 rec",
+              "28 \u00b7 3.2 rec",
+              "\u25b2 27%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "MIA@NYJ": {
+      "title": "MIA @ NYJ",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Miami Dolphins",
+        "abbr": "MIA"
+      },
+      "home": {
+        "name": "New York Jets",
+        "abbr": "NYJ"
+      },
+      "score": {
+        "away": "28",
+        "home": "25",
+        "label": "Final \u00b7 projected 20.4 \u2013 23.7"
+      },
+      "win": {
+        "away": 0.409,
+        "home": 0.591,
+        "note": "Before kickoff \u00b7 MIA won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected MIA 20.4 \u2013 NYJ 23.7 (NYJ by 3.3); it ended MIA 28 \u2013 NYJ 25, MIA by 3.",
+            "Off by 6.3 points on the margin and 9.0 on the total (53 scored against 44.1 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "NYJ \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 20.4,
+                "actual": 28.0
+              },
+              "home": {
+                "proj": 23.7,
+                "actual": 25.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 145.2,
+                "actual": 208.0
+              },
+              "home": {
+                "proj": 258.9,
+                "actual": 287.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 119.4,
+                "actual": 156.0
+              },
+              "home": {
+                "proj": 92.5,
+                "actual": 108.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 264.6,
+                "actual": 364.0
+              },
+              "home": {
+                "proj": 351.4,
+                "actual": 395.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 23.4,
+                "actual": 21.0
+              },
+              "home": {
+                "proj": 31.2,
+                "actual": 30.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 24.8,
+                "actual": 41.0
+              },
+              "home": {
+                "proj": 23.4,
+                "actual": 21.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 2.7,
+                "actual": 2.0
+              },
+              "home": {
+                "proj": 3.1,
+                "actual": 2.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.73,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 0.19,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "MIA",
+              "Malik Willis",
+              "QB",
+              "Pass yds",
+              "208",
+              "145",
+              "\u25b2 43%"
+            ],
+            [
+              "MIA",
+              "Malik Willis",
+              "QB",
+              "Rush yds",
+              "37",
+              "18",
+              "\u25b2 19 yds"
+            ],
+            [
+              "MIA",
+              "De'Von Achane",
+              "RB",
+              "Rush yds",
+              null,
+              "42",
+              null
+            ],
+            [
+              "MIA",
+              "Ollie Gordon II",
+              "RB",
+              "Rush yds",
+              "103",
+              "39",
+              "\u25b2 164%"
+            ],
+            [
+              "MIA",
+              "Malik Washington",
+              "WR",
+              "Rec yds",
+              "27 \u00b7 3 rec",
+              "37 \u00b7 3.7 rec",
+              "\u25bc 27%"
+            ],
+            [
+              "MIA",
+              "Caleb Douglas",
+              "WR",
+              "Rec yds",
+              "70 \u00b7 2 rec",
+              "33 \u00b7 2.4 rec",
+              "\u25b2 111%"
+            ],
+            [
+              "MIA",
+              "Greg Dulcich",
+              "TE",
+              "Rec yds",
+              "86 \u00b7 5 rec",
+              "18 \u00b7 1.9 rec",
+              "\u25b2 68 yds"
+            ],
+            [
+              "NYJ",
+              "Geno Smith",
+              "QB",
+              "Pass yds",
+              "287",
+              "259",
+              "\u25b2 11%"
+            ],
+            [
+              "NYJ",
+              "Geno Smith",
+              "QB",
+              "Rush yds",
+              "0",
+              "10",
+              "\u25bc 10 yds"
+            ],
+            [
+              "NYJ",
+              "Breece Hall",
+              "RB",
+              "Rush yds",
+              null,
+              "33",
+              null
+            ],
+            [
+              "NYJ",
+              "Braelon Allen",
+              "RB",
+              "Rush yds",
+              "104",
+              "27",
+              "\u25b2 290%"
+            ],
+            [
+              "NYJ",
+              "Garrett Wilson",
+              "WR",
+              "Rec yds",
+              "26 \u00b7 2 rec",
+              "78 \u00b7 6.8 rec",
+              "\u25bc 66%"
+            ],
+            [
+              "NYJ",
+              "Isaiah Williams",
+              "WR",
+              "Rec yds",
+              "0 \u00b7 0 rec",
+              "39 \u00b7 2.7 rec",
+              "\u25bc 100%"
+            ],
+            [
+              "NYJ",
+              "Kenyon Sadiq",
+              "TE",
+              "Rec yds",
+              "6 \u00b7 1 rec",
+              "31 \u00b7 3.6 rec",
+              "\u25bc 81%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "CLE@TEN": {
+      "title": "CLE @ TEN",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Cleveland Browns",
+        "abbr": "CLE"
+      },
+      "home": {
+        "name": "Tennessee Titans",
+        "abbr": "TEN"
+      },
+      "score": {
+        "away": "27",
+        "home": "24",
+        "label": "Final \u00b7 projected 19.8 \u2013 20.4"
+      },
+      "win": {
+        "away": 0.483,
+        "home": 0.517,
+        "note": "Before kickoff \u00b7 CLE won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected CLE 19.8 \u2013 TEN 20.4 (TEN by 0.6); it ended CLE 27 \u2013 TEN 24, CLE by 3.",
+            "Off by 3.6 points on the margin and 10.7 on the total (51 scored against 40.2 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "TEN \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 19.8,
+                "actual": 27.0
+              },
+              "home": {
+                "proj": 20.4,
+                "actual": 24.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 205.5,
+                "actual": 308.0
+              },
+              "home": {
+                "proj": 173.0,
+                "actual": 181.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 80.6,
+                "actual": 183.0
+              },
+              "home": {
+                "proj": 119.1,
+                "actual": 141.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 286.1,
+                "actual": 491.0
+              },
+              "home": {
+                "proj": 292.1,
+                "actual": 322.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 30.7,
+                "actual": 36.0
+              },
+              "home": {
+                "proj": 31.4,
+                "actual": 31.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 21.3,
+                "actual": 29.0
+              },
+              "home": {
+                "proj": 25.0,
+                "actual": 30.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 3.7,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 2.5,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.16,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 0.75,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "CLE",
+              "Deshaun Watson",
+              "QB",
+              "Pass yds",
+              "308",
+              "206",
+              "\u25b2 50%"
+            ],
+            [
+              "CLE",
+              "Deshaun Watson",
+              "QB",
+              "Rush yds",
+              "19",
+              "19",
+              "\u00b1 0 yds"
+            ],
+            [
+              "CLE",
+              "Quinshon Judkins",
+              "RB",
+              "Rush yds",
+              "96",
+              "34",
+              "\u25b2 182%"
+            ],
+            [
+              "CLE",
+              "Dylan Sampson",
+              "RB",
+              "Rush yds",
+              "45",
+              "14",
+              "\u25b2 31 yds"
+            ],
+            [
+              "CLE",
+              "Denzel Boston",
+              "WR",
+              "Rec yds",
+              "27 \u00b7 3 rec",
+              "62 \u00b7 3.1 rec",
+              "\u25bc 56%"
+            ],
+            [
+              "CLE",
+              "Harold Fannin Jr.",
+              "TE",
+              "Rec yds",
+              "91 \u00b7 6 rec",
+              "31 \u00b7 3.5 rec",
+              "\u25b2 191%"
+            ],
+            [
+              "CLE",
+              "KC Concepcion",
+              "WR",
+              "Rec yds",
+              "129 \u00b7 8 rec",
+              "27 \u00b7 3.9 rec",
+              "\u25b2 381%"
+            ],
+            [
+              "TEN",
+              "Cam Ward",
+              "QB",
+              "Pass yds",
+              "181",
+              "173",
+              "\u25b2 5%"
+            ],
+            [
+              "TEN",
+              "Cam Ward",
+              "QB",
+              "Rush yds",
+              "5",
+              "10",
+              "\u25bc 5 yds"
+            ],
+            [
+              "TEN",
+              "Tony Pollard",
+              "RB",
+              "Rush yds",
+              "129",
+              "59",
+              "\u25b2 120%"
+            ],
+            [
+              "TEN",
+              "Michael Carter",
+              "RB",
+              "Rush yds",
+              "7",
+              "37",
+              "\u25bc 81%"
+            ],
+            [
+              "TEN",
+              "Carnell Tate",
+              "WR",
+              "Rec yds",
+              "69 \u00b7 5 rec",
+              "40 \u00b7 3.6 rec",
+              "\u25b2 72%"
+            ],
+            [
+              "TEN",
+              "Elic Ayomanor",
+              "WR",
+              "Rec yds",
+              "44 \u00b7 3 rec",
+              "32 \u00b7 1.5 rec",
+              "\u25b2 40%"
+            ],
+            [
+              "TEN",
+              "Wan'Dale Robinson",
+              "WR",
+              "Rec yds",
+              "7 \u00b7 4 rec",
+              "31 \u00b7 3.7 rec",
+              "\u25bc 77%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "DEN@ARI": {
+      "title": "DEN @ ARI",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Denver Broncos",
+        "abbr": "DEN"
+      },
+      "home": {
+        "name": "Arizona Cardinals",
+        "abbr": "ARI"
+      },
+      "score": {
+        "away": "30",
+        "home": "16",
+        "label": "Final \u00b7 projected 25.9 \u2013 20.7"
+      },
+      "win": {
+        "away": 0.642,
+        "home": 0.358,
+        "note": "Before kickoff \u00b7 DEN won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected DEN 25.9 \u2013 ARI 20.7 (DEN by 5.2); it ended DEN 30 \u2013 ARI 16, DEN by 14.",
+            "Off by 8.8 points on the margin and 0.5 on the total (46 scored against 46.6 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "DEN \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 25.9,
+                "actual": 30.0
+              },
+              "home": {
+                "proj": 20.7,
+                "actual": 16.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 241.1,
+                "actual": 222.0
+              },
+              "home": {
+                "proj": 190.9,
+                "actual": 272.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 111.3,
+                "actual": 159.0
+              },
+              "home": {
+                "proj": 92.2,
+                "actual": 94.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 352.4,
+                "actual": 381.0
+              },
+              "home": {
+                "proj": 283.1,
+                "actual": 366.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 33.8,
+                "actual": 29.0
+              },
+              "home": {
+                "proj": 38.8,
+                "actual": 48.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 24.9,
+                "actual": 26.0
+              },
+              "home": {
+                "proj": 23.0,
+                "actual": 24.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 0.6,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 2.7,
+                "actual": 3.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.47,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 1.15,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "DEN",
+              "Bo Nix",
+              "QB",
+              "Pass yds",
+              "222",
+              "241",
+              "\u25bc 8%"
+            ],
+            [
+              "DEN",
+              "J.K. Dobbins",
+              "RB",
+              "Rush yds",
+              "23",
+              "48",
+              "\u25bc 52%"
+            ],
+            [
+              "DEN",
+              "Jonah Coleman",
+              "RB",
+              "Rush yds",
+              "54",
+              "35",
+              "\u25b2 53%"
+            ],
+            [
+              "DEN",
+              "Jaylen Waddle",
+              "WR",
+              "Rec yds",
+              "48 \u00b7 4 rec",
+              "51 \u00b7 4.5 rec",
+              "\u25bc 6%"
+            ],
+            [
+              "DEN",
+              "Courtland Sutton",
+              "WR",
+              "Rec yds",
+              "45 \u00b7 3 rec",
+              "32 \u00b7 2.9 rec",
+              "\u25b2 42%"
+            ],
+            [
+              "DEN",
+              "Evan Engram",
+              "TE",
+              "Rec yds",
+              "2 \u00b7 1 rec",
+              "28 \u00b7 2.2 rec",
+              "\u25bc 93%"
+            ],
+            [
+              "ARI",
+              "Jacoby Brissett",
+              "QB",
+              "Pass yds",
+              "272",
+              "191",
+              "\u25b2 42%"
+            ],
+            [
+              "ARI",
+              "Jeremiyah Love",
+              "RB",
+              "Rush yds",
+              null,
+              "30",
+              null
+            ],
+            [
+              "ARI",
+              "Trey Benson",
+              "RB",
+              "Rush yds",
+              null,
+              "23",
+              null
+            ],
+            [
+              "ARI",
+              "Trey McBride",
+              "TE",
+              "Rec yds",
+              "111 \u00b7 10 rec",
+              "46 \u00b7 6.4 rec",
+              "\u25b2 141%"
+            ],
+            [
+              "ARI",
+              "Michael Wilson",
+              "WR",
+              "Rec yds",
+              "55 \u00b7 4 rec",
+              "43 \u00b7 4.1 rec",
+              "\u25b2 27%"
+            ],
+            [
+              "ARI",
+              "Kendrick Bourne",
+              "WR",
+              "Rec yds",
+              "9 \u00b7 3 rec",
+              "21 \u00b7 2.0 rec",
+              "\u25bc 57%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "GB@DET": {
+      "title": "GB @ DET",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Green Bay Packers",
+        "abbr": "GB"
+      },
+      "home": {
+        "name": "Detroit Lions",
+        "abbr": "DET"
+      },
+      "score": {
+        "away": "17",
+        "home": "20",
+        "label": "Final \u00b7 projected 25.9 \u2013 30.9"
+      },
+      "win": {
+        "away": 0.363,
+        "home": 0.637,
+        "note": "Before kickoff \u00b7 DET won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected GB 25.9 \u2013 DET 30.9 (DET by 5.0); it ended GB 17 \u2013 DET 20, DET by 3.",
+            "Off by 2.0 points on the margin and 19.8 on the total (37 scored against 56.8 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "DET \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 25.9,
+                "actual": 17.0
+              },
+              "home": {
+                "proj": 30.9,
+                "actual": 20.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 275.6,
+                "actual": 274.0
+              },
+              "home": {
+                "proj": 285.4,
+                "actual": 303.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 72.8,
+                "actual": 60.0
+              },
+              "home": {
+                "proj": 112.9,
+                "actual": 119.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 348.4,
+                "actual": 334.0
+              },
+              "home": {
+                "proj": 398.3,
+                "actual": 422.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 34.0,
+                "actual": 45.0
+              },
+              "home": {
+                "proj": 37.0,
+                "actual": 32.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 20.1,
+                "actual": 19.0
+              },
+              "home": {
+                "proj": 26.8,
+                "actual": 33.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 1.6,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 2.0,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.51,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 0.17,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "GB",
+              "Jordan Love",
+              "QB",
+              "Pass yds",
+              "274",
+              "276",
+              "\u25bc 1%"
+            ],
+            [
+              "GB",
+              "Josh Jacobs",
+              "RB",
+              "Rush yds",
+              "36",
+              "33",
+              "\u25b2 9%"
+            ],
+            [
+              "GB",
+              "MarShawn Lloyd",
+              "RB",
+              "Rush yds",
+              "20",
+              "14",
+              "\u25b2 6 yds"
+            ],
+            [
+              "GB",
+              "Christian Watson",
+              "WR",
+              "Rec yds",
+              "57 \u00b7 5 rec",
+              "87 \u00b7 5.3 rec",
+              "\u25bc 35%"
+            ],
+            [
+              "GB",
+              "Matthew Golden",
+              "WR",
+              "Rec yds",
+              "39 \u00b7 6 rec",
+              "68 \u00b7 4.6 rec",
+              "\u25bc 42%"
+            ],
+            [
+              "GB",
+              "Tucker Kraft",
+              "TE",
+              "Rec yds",
+              "48 \u00b7 4 rec",
+              "41 \u00b7 4.3 rec",
+              "\u25b2 17%"
+            ],
+            [
+              "DET",
+              "Jared Goff",
+              "QB",
+              "Pass yds",
+              "303",
+              "285",
+              "\u25b2 6%"
+            ],
+            [
+              "DET",
+              "Jahmyr Gibbs",
+              "RB",
+              "Rush yds",
+              "116",
+              "66",
+              "\u25b2 75%"
+            ],
+            [
+              "DET",
+              "Isiah Pacheco",
+              "RB",
+              "Rush yds",
+              null,
+              "29",
+              null
+            ],
+            [
+              "DET",
+              "Amon-Ra St. Brown",
+              "WR",
+              "Rec yds",
+              "153 \u00b7 9 rec",
+              "68 \u00b7 6.3 rec",
+              "\u25b2 126%"
+            ],
+            [
+              "DET",
+              "Sam LaPorta",
+              "TE",
+              "Rec yds",
+              "18 \u00b7 1 rec",
+              "61 \u00b7 4.8 rec",
+              "\u25bc 71%"
+            ],
+            [
+              "DET",
+              "Jameson Williams",
+              "WR",
+              "Rec yds",
+              "91 \u00b7 5 rec",
+              "48 \u00b7 3.0 rec",
+              "\u25b2 90%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "LAR@LV": {
+      "title": "LAR @ LV",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Los Angeles Rams",
+        "abbr": "LAR"
+      },
+      "home": {
+        "name": "Las Vegas Raiders",
+        "abbr": "LV"
+      },
+      "score": {
+        "away": "35",
+        "home": "21",
+        "label": "Final \u00b7 projected 30.1 \u2013 22.1"
+      },
+      "win": {
+        "away": 0.712,
+        "home": 0.288,
+        "note": "Before kickoff \u00b7 LAR won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected LAR 30.1 \u2013 LV 22.1 (LAR by 8.0); it ended LAR 35 \u2013 LV 21, LAR by 14.",
+            "Off by 6.0 points on the margin and 3.9 on the total (56 scored against 52.2 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "LAR \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 30.1,
+                "actual": 35.0
+              },
+              "home": {
+                "proj": 22.1,
+                "actual": 21.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 333.8,
+                "actual": 195.0
+              },
+              "home": {
+                "proj": 234.2,
+                "actual": 295.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 108.4,
+                "actual": 199.0
+              },
+              "home": {
+                "proj": 73.8,
+                "actual": 48.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 442.2,
+                "actual": 394.0
+              },
+              "home": {
+                "proj": 308.0,
+                "actual": 343.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 39.5,
+                "actual": 29.0
+              },
+              "home": {
+                "proj": 35.2,
+                "actual": 44.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 19.9,
+                "actual": 38.0
+              },
+              "home": {
+                "proj": 25.0,
+                "actual": 17.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 1.4,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 1.7,
+                "actual": 2.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.97,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 0.65,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "LAR",
+              "Matthew Stafford",
+              "QB",
+              "Pass yds",
+              "195",
+              "334",
+              "\u25bc 42%"
+            ],
+            [
+              "LAR",
+              "Kyren Williams",
+              "RB",
+              "Rush yds",
+              "99",
+              "60",
+              "\u25b2 66%"
+            ],
+            [
+              "LAR",
+              "Blake Corum",
+              "RB",
+              "Rush yds",
+              "93",
+              "28",
+              "\u25b2 226%"
+            ],
+            [
+              "LAR",
+              "Puka Nacua",
+              "WR",
+              "Rec yds",
+              "68 \u00b7 8 rec",
+              "108 \u00b7 7.8 rec",
+              "\u25bc 37%"
+            ],
+            [
+              "LAR",
+              "Davante Adams",
+              "WR",
+              "Rec yds",
+              null,
+              "74 \u00b7 5.2 rec",
+              null
+            ],
+            [
+              "LAR",
+              "Tyler Higbee",
+              "TE",
+              "Rec yds",
+              "14 \u00b7 2 rec",
+              "36 \u00b7 3.7 rec",
+              "\u25bc 61%"
+            ],
+            [
+              "LV",
+              "Kirk Cousins",
+              "QB",
+              "Pass yds",
+              "295",
+              "234",
+              "\u25b2 26%"
+            ],
+            [
+              "LV",
+              "Ashton Jeanty",
+              "RB",
+              "Rush yds",
+              "15",
+              "46",
+              "\u25bc 67%"
+            ],
+            [
+              "LV",
+              "Mike Washington Jr.",
+              "RB",
+              "Rush yds",
+              "27",
+              "22",
+              "\u25b2 25%"
+            ],
+            [
+              "LV",
+              "Brock Bowers",
+              "TE",
+              "Rec yds",
+              "73 \u00b7 6 rec",
+              "70 \u00b7 6.2 rec",
+              "\u25b2 5%"
+            ],
+            [
+              "LV",
+              "Tre Tucker",
+              "WR",
+              "Rec yds",
+              "103 \u00b7 5 rec",
+              "45 \u00b7 3.5 rec",
+              "\u25b2 127%"
+            ],
+            [
+              "LV",
+              "Michael Mayer",
+              "TE",
+              "Rec yds",
+              "32 \u00b7 3 rec",
+              "21 \u00b7 2.8 rec",
+              "\u25b2 50%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "KC@SEA": {
+      "title": "KC @ SEA",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Kansas City Chiefs",
+        "abbr": "KC"
+      },
+      "home": {
+        "name": "Seattle Seahawks",
+        "abbr": "SEA"
+      },
+      "score": {
+        "away": "3",
+        "home": "20",
+        "label": "Final \u00b7 projected 23.5 \u2013 22.6"
+      },
+      "win": {
+        "away": 0.525,
+        "home": 0.475,
+        "note": "Before kickoff \u00b7 SEA won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected KC 23.5 \u2013 SEA 22.6 (KC by 0.9); it ended KC 3 \u2013 SEA 20, SEA by 17.",
+            "Off by 17.9 points on the margin and 23.0 on the total (23 scored against 46.1 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "KC \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 23.5,
+                "actual": 3.0
+              },
+              "home": {
+                "proj": 22.6,
+                "actual": 20.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 226.3,
+                "actual": 165.0
+              },
+              "home": {
+                "proj": 200.0,
+                "actual": 257.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 151.5,
+                "actual": 50.0
+              },
+              "home": {
+                "proj": 110.4,
+                "actual": 153.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 377.8,
+                "actual": 215.0
+              },
+              "home": {
+                "proj": 310.4,
+                "actual": 410.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 33.4,
+                "actual": 33.0
+              },
+              "home": {
+                "proj": 32.5,
+                "actual": 28.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 30.9,
+                "actual": 16.0
+              },
+              "home": {
+                "proj": 32.0,
+                "actual": 41.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 1.7,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 2.0,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.65,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 1.28,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "KC",
+              "Patrick Mahomes",
+              "QB",
+              "Pass yds",
+              "165",
+              "226",
+              "\u25bc 27%"
+            ],
+            [
+              "KC",
+              "Patrick Mahomes",
+              "QB",
+              "Rush yds",
+              "14",
+              "14",
+              "\u00b1 0 yds"
+            ],
+            [
+              "KC",
+              "Kenneth Walker III",
+              "RB",
+              "Rush yds",
+              "36",
+              "84",
+              "\u25bc 57%"
+            ],
+            [
+              "KC",
+              "Ben VanSumeren",
+              "RB",
+              "Rush yds",
+              null,
+              "24",
+              null
+            ],
+            [
+              "KC",
+              "Travis Kelce",
+              "TE",
+              "Rec yds",
+              "44 \u00b7 4 rec",
+              "53 \u00b7 3.2 rec",
+              "\u25bc 17%"
+            ],
+            [
+              "KC",
+              "Rashee Rice",
+              "WR",
+              "Rec yds",
+              null,
+              "43 \u00b7 3.2 rec",
+              null
+            ],
+            [
+              "KC",
+              "Xavier Worthy",
+              "WR",
+              "Rec yds",
+              "11 \u00b7 3 rec",
+              "29 \u00b7 2.9 rec",
+              "\u25bc 62%"
+            ],
+            [
+              "SEA",
+              "Sam Darnold",
+              "QB",
+              "Pass yds",
+              "257",
+              "200",
+              "\u25b2 28%"
+            ],
+            [
+              "SEA",
+              "Emanuel Wilson",
+              "RB",
+              "Rush yds",
+              "100",
+              "38",
+              "\u25b2 162%"
+            ],
+            [
+              "SEA",
+              "Zach Charbonnet",
+              "RB",
+              "Rush yds",
+              null,
+              "38",
+              null
+            ],
+            [
+              "SEA",
+              "Jaxon Smith-Njigba",
+              "WR",
+              "Rec yds",
+              "150 \u00b7 9 rec",
+              "80 \u00b7 5.3 rec",
+              "\u25b2 88%"
+            ],
+            [
+              "SEA",
+              "Cooper Kupp",
+              "WR",
+              "Rec yds",
+              "20 \u00b7 2 rec",
+              "26 \u00b7 2.4 rec",
+              "\u25bc 24%"
+            ],
+            [
+              "SEA",
+              "Rashid Shaheed",
+              "WR",
+              "Rec yds",
+              "1 \u00b7 2 rec",
+              "24 \u00b7 1.9 rec",
+              "\u25bc 96%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
+        }
+      ]
+    },
+    "DAL@PHI": {
+      "title": "DAL @ PHI",
+      "subtitle": "Week 7 \u00b7 Final",
+      "away": {
+        "name": "Dallas Cowboys",
+        "abbr": "DAL"
+      },
+      "home": {
+        "name": "Philadelphia Eagles",
+        "abbr": "PHI"
+      },
+      "score": {
+        "away": "38",
+        "home": "21",
+        "label": "Final \u00b7 projected 26.6 \u2013 26.3"
+      },
+      "win": {
+        "away": 0.51,
+        "home": 0.49,
+        "note": "Before kickoff \u00b7 DAL won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model projected DAL 26.6 \u2013 PHI 26.3 (DAL by 0.3); it ended DAL 38 \u2013 PHI 21, DAL by 17.",
+            "Off by 16.7 points on the margin and 6.1 on the total (59 scored against 52.9 projected)."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Straight up",
+              {
+                "v": "DAL \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 26.6,
+                "actual": 38.0
+              },
+              "home": {
+                "proj": 26.3,
+                "actual": 21.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 319.8,
+                "actual": 212.0
+              },
+              "home": {
+                "proj": 220.2,
+                "actual": 211.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 90.0,
+                "actual": 204.0
+              },
+              "home": {
+                "proj": 105.2,
+                "actual": 121.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 409.8,
+                "actual": 416.0
+              },
+              "home": {
+                "proj": 325.4,
+                "actual": 332.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 38.4,
+                "actual": 27.0
+              },
+              "home": {
+                "proj": 31.4,
+                "actual": 35.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 22.2,
+                "actual": 38.0
+              },
+              "home": {
+                "proj": 23.1,
+                "actual": 25.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 1.4,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 2.1,
+                "actual": 2.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.53,
+                "actual": 0.0
+              },
+              "home": {
+                "proj": 0.58,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "DAL",
+              "Dak Prescott",
+              "QB",
+              "Pass yds",
+              "212",
+              "320",
+              "\u25bc 34%"
+            ],
+            [
+              "DAL",
+              "Dak Prescott",
+              "QB",
+              "Rush yds",
+              "8",
+              "12",
+              "\u25bc 4 yds"
+            ],
+            [
+              "DAL",
+              "Javonte Williams",
+              "RB",
+              "Rush yds",
+              "155",
+              "49",
+              "\u25b2 214%"
+            ],
+            [
+              "DAL",
+              "Malik Davis",
+              "RB",
+              "Rush yds",
+              null,
+              "28",
+              null
+            ],
+            [
+              "DAL",
+              "CeeDee Lamb",
+              "WR",
+              "Rec yds",
+              "74 \u00b7 5 rec",
+              "106 \u00b7 7.7 rec",
+              "\u25bc 31%"
+            ],
+            [
+              "DAL",
+              "George Pickens",
+              "WR",
+              "Rec yds",
+              "57 \u00b7 4 rec",
+              "99 \u00b7 5.9 rec",
+              "\u25bc 42%"
+            ],
+            [
+              "DAL",
+              "Ryan Flournoy",
+              "WR",
+              "Rec yds",
+              "70 \u00b7 4 rec",
+              "42 \u00b7 3.6 rec",
+              "\u25b2 67%"
+            ],
+            [
+              "PHI",
+              "Jalen Hurts",
+              "QB",
+              "Pass yds",
+              null,
+              "220",
+              null
+            ],
+            [
+              "PHI",
+              "Jalen Hurts",
+              "QB",
+              "Rush yds",
+              null,
+              "12",
+              null
+            ],
+            [
+              "PHI",
+              "Tanner McKee",
+              "QB",
+              "Pass yds",
+              "211",
+              null,
+              null
+            ],
+            [
+              "PHI",
+              "Saquon Barkley",
+              "RB",
+              "Rush yds",
+              "62",
+              "38",
+              "\u25b2 64%"
+            ],
+            [
+              "PHI",
+              "Tank Bigsby",
+              "RB",
+              "Rush yds",
+              null,
+              "21",
+              null
+            ],
+            [
+              "PHI",
+              "DeVonta Smith",
+              "WR",
+              "Rec yds",
+              null,
+              "53 \u00b7 4.4 rec",
+              null
+            ],
+            [
+              "PHI",
+              "Dallas Goedert",
+              "TE",
+              "Rec yds",
+              "48 \u00b7 5 rec",
+              "38 \u00b7 3.6 rec",
+              "\u25b2 25%"
+            ],
+            [
+              "PHI",
+              "Dontayvion Wicks",
+              "WR",
+              "Rec yds",
+              null,
+              "37 \u00b7 3.2 rec",
+              null
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
         }
       ]
     }

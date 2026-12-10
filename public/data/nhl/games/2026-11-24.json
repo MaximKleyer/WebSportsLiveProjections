@@ -1,0 +1,127 @@
+{
+  "subtitle": "Tue Nov 24, 2026\u201327 \u2014 1 game \u00b7 times ET \u00b7 score = expected goals \u00b7 fair ML is the home side's",
+  "updated": "2026-11-24",
+  "search": "Search teams or goalies",
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "puck",
+      "label": "Fav -1.5",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "p_over_5.5",
+      "label": "Over 5.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "p_over_6.5",
+      "label": "Over 6.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktTotal",
+      "label": "Mkt Total",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-25T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "VGK",
+        "sub": "C. Hart 57%"
+      },
+      "awayScore": "3.2",
+      "sep": "\u2013",
+      "homeScore": "3.0",
+      "homeTeam": {
+        "v": "EDM",
+        "sub": "T. Jarry 53%"
+      },
+      "homeWin": 0.4604,
+      "fair": "+117",
+      "puck": {
+        "v": "VGK 34%",
+        "sort": 0.3364
+      },
+      "total": {
+        "v": "6.15",
+        "sort": 6.15
+      },
+      "p_over_5.5": 0.549,
+      "p_over_6.5": 0.4409,
+      "mktHome": 0.4675,
+      "mktTotal": {
+        "v": "6.5: over 44%",
+        "sort": 0.4409
+      },
+      "id": "2026020385",
+      "flagged": false
+    }
+  ],
+  "details": "2026-11-24.details.json"
+}

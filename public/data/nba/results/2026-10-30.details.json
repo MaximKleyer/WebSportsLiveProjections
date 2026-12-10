@@ -1,0 +1,3186 @@
+{
+  "games": {
+    "0022600015": {
+      "title": "CHA @ WAS",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "CHA",
+        "abbr": "CHA"
+      },
+      "home": {
+        "name": "WAS",
+        "abbr": "WAS"
+      },
+      "score": {
+        "away": "79",
+        "home": "95",
+        "label": "Final \u00b7 projected 109.9 \u2013 109.8"
+      },
+      "win": {
+        "away": 0.5017,
+        "home": 0.4983,
+        "note": "Before tip-off \u00b7 WAS won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected CHA 109.9 \u2013 WAS 109.8 (CHA by 0.1, 219.7 in all); it ended 79\u201395, WAS by 16.",
+            "Off by 16.1 points on the margin and 45.7 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "CHA 50% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "WAS +1.5 53% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Over 218.5 51% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 CHA ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "+102",
+              "0.48 u",
+              "-0.48 u",
+              "+3.2%"
+            ],
+            [
+              {
+                "v": "\u2605 CHA +1.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-112",
+              "0.45 u",
+              "-0.45 u",
+              "+2.7%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 109.89,
+                "actual": 79.0
+              },
+              "home": {
+                "proj": 109.79,
+                "actual": 95.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 97.3,
+              "home": 97.3,
+              "awayText": "97",
+              "homeText": "97"
+            },
+            {
+              "label": "Points per 100",
+              "away": 81.19218910585818,
+              "home": 97.63617677286743,
+              "awayText": "81.2",
+              "homeText": "97.6"
+            },
+            {
+              "label": "3-pointers",
+              "away": 12.0,
+              "home": 10.0,
+              "awayText": "12",
+              "homeText": "10"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.21428571428571427,
+              "home": 0.3333333333333333,
+              "awayText": "21%",
+              "homeText": "33%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 12.0,
+              "home": 35.0,
+              "awayText": "12",
+              "homeText": "35"
+            },
+            {
+              "label": "Turnovers",
+              "away": 12.0,
+              "home": 15.0,
+              "awayText": "12",
+              "homeText": "15",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 18.0,
+              "home": 8.0,
+              "awayText": "18",
+              "homeText": "8"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "CHA",
+              "B. Miller",
+              "37",
+              19.0,
+              7.0,
+              2.0,
+              "3/13"
+            ],
+            [
+              "CHA",
+              "N. Reid",
+              "31",
+              12.0,
+              11.0,
+              1.0,
+              "2/8"
+            ],
+            [
+              "CHA",
+              "M. Diabat\u00e9",
+              "31",
+              10.0,
+              12.0,
+              1.0,
+              "0/0"
+            ],
+            [
+              "WAS",
+              "A. Davis",
+              "34",
+              25.0,
+              13.0,
+              1.0,
+              "0/1"
+            ],
+            [
+              "WAS",
+              "T. Young",
+              "38",
+              21.0,
+              6.0,
+              9.0,
+              "1/5"
+            ],
+            [
+              "WAS",
+              "A. Dybantsa",
+              "30",
+              17.0,
+              7.0,
+              1.0,
+              "1/4"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "CHA",
+              "C. White",
+              "out",
+              "didn't play"
+            ],
+            [
+              "CHA",
+              "G. Williams",
+              "out",
+              "didn't play"
+            ],
+            [
+              "CHA",
+              "K. Boswell",
+              "out",
+              "didn't play"
+            ],
+            [
+              "CHA",
+              "K. Knueppel",
+              "out",
+              "didn't play"
+            ],
+            [
+              "CHA",
+              "M. Ajayi",
+              "out",
+              "didn't play"
+            ],
+            [
+              "CHA",
+              "D. Schr\u00f6der",
+              "questionable",
+              "played 29 min"
+            ],
+            [
+              "WAS",
+              "J. Champagnie",
+              "out",
+              "didn't play"
+            ],
+            [
+              "WAS",
+              "J. Watkins",
+              "out",
+              "didn't play"
+            ],
+            [
+              "WAS",
+              "T. Vukcevic",
+              "out",
+              "didn't play"
+            ],
+            [
+              "WAS",
+              "T. Johnson",
+              "questionable",
+              "played 13 min"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600016": {
+      "title": "CHI @ BOS",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "CHI",
+        "abbr": "CHI"
+      },
+      "home": {
+        "name": "BOS",
+        "abbr": "BOS"
+      },
+      "score": {
+        "away": "111",
+        "home": "125",
+        "label": "Final \u00b7 projected 110.2 \u2013 124.1"
+      },
+      "win": {
+        "away": 0.1227,
+        "home": 0.8773,
+        "note": "Before tip-off \u00b7 BOS won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected CHI 110.2 \u2013 BOS 124.1 (BOS by 13.9, 234.4 in all); it ended 111\u2013125, BOS by 14.",
+            "Off by 0.1 points on the margin and 1.6 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "BOS 88% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "CHI +14.5 52% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Under 235.5 53% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 CHI +15.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-115",
+              "0.95 u",
+              "+0.83 u",
+              "-3.2%"
+            ],
+            [
+              {
+                "v": "\u2605 Under 235.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-110",
+              "0.21 u",
+              "-0.21 u",
+              "-4.5%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 110.23,
+                "actual": 111.0
+              },
+              "home": {
+                "proj": 124.14,
+                "actual": 125.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 105.6,
+              "home": 105.6,
+              "awayText": "106",
+              "homeText": "106"
+            },
+            {
+              "label": "Points per 100",
+              "away": 105.11363636363637,
+              "home": 118.37121212121212,
+              "awayText": "105.1",
+              "homeText": "118.4"
+            },
+            {
+              "label": "3-pointers",
+              "away": 15.0,
+              "home": 10.0,
+              "awayText": "15",
+              "homeText": "10"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.3,
+              "home": 0.3125,
+              "awayText": "30%",
+              "homeText": "31%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 40.0,
+              "home": 40.0,
+              "awayText": "40",
+              "homeText": "40"
+            },
+            {
+              "label": "Turnovers",
+              "away": 16.0,
+              "home": 15.0,
+              "awayText": "16",
+              "homeText": "15",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 20.0,
+              "home": 9.0,
+              "awayText": "20",
+              "homeText": "9"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "CHI",
+              "C. Wilson",
+              "31",
+              23.0,
+              5.0,
+              4.0,
+              "6/11"
+            ],
+            [
+              "CHI",
+              "N. Powell",
+              "31",
+              16.0,
+              2.0,
+              3.0,
+              "1/5"
+            ],
+            [
+              "CHI",
+              "M. Buzelis",
+              "20",
+              14.0,
+              5.0,
+              1.0,
+              "2/5"
+            ],
+            [
+              "BOS",
+              "P. Pritchard",
+              "35",
+              30.0,
+              3.0,
+              3.0,
+              "3/9"
+            ],
+            [
+              "BOS",
+              "J. Tatum",
+              "35",
+              26.0,
+              7.0,
+              7.0,
+              "2/7"
+            ],
+            [
+              "BOS",
+              "P. George",
+              "27",
+              18.0,
+              6.0,
+              8.0,
+              "2/7"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "CHI",
+              "N. Claxton",
+              "out",
+              "didn't play"
+            ],
+            [
+              "CHI",
+              "J. Smith",
+              "questionable",
+              "played 27 min"
+            ],
+            [
+              "CHI",
+              "P. Williams",
+              "questionable",
+              "didn't play"
+            ],
+            [
+              "CHI",
+              "T. Awaka",
+              "questionable",
+              "played 12 min"
+            ],
+            [
+              "BOS",
+              "D. Carter",
+              "out",
+              "didn't play"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600017": {
+      "title": "DET @ BKN",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "DET",
+        "abbr": "DET"
+      },
+      "home": {
+        "name": "BKN",
+        "abbr": "BKN"
+      },
+      "score": {
+        "away": "110",
+        "home": "94",
+        "label": "Final \u00b7 projected 115.7 \u2013 109.4"
+      },
+      "win": {
+        "away": 0.7057,
+        "home": 0.2943,
+        "note": "Before tip-off \u00b7 DET won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected DET 115.7 \u2013 BKN 109.4 (DET by 6.4, 225.1 in all); it ended 110\u201394, DET by 16.",
+            "Off by 9.6 points on the margin and 21.1 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "DET 71% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "BKN +8.5 56% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Over 222.5 55% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 BKN +7.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-102",
+              "1.31 u",
+              "-1.31 u",
+              "-4.9%"
+            ],
+            [
+              {
+                "v": "\u2605 Over 222.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-110",
+              "1.13 u",
+              "-1.13 u",
+              "-5.4%"
+            ],
+            [
+              {
+                "v": "\u2605 BKN ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "+260",
+              "0.50 u",
+              "-0.50 u",
+              "-4.1%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 115.75,
+                "actual": 110.0
+              },
+              "home": {
+                "proj": 109.35,
+                "actual": 94.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 104.4,
+              "home": 104.4,
+              "awayText": "104",
+              "homeText": "104"
+            },
+            {
+              "label": "Points per 100",
+              "away": 105.3639846743295,
+              "home": 90.03831417624521,
+              "awayText": "105.4",
+              "homeText": "90.0"
+            },
+            {
+              "label": "3-pointers",
+              "away": 12.0,
+              "home": 11.0,
+              "awayText": "12",
+              "homeText": "11"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.2926829268292683,
+              "home": 0.2972972972972973,
+              "awayText": "29%",
+              "homeText": "30%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 28.0,
+              "home": 26.0,
+              "awayText": "28",
+              "homeText": "26"
+            },
+            {
+              "label": "Turnovers",
+              "away": 12.0,
+              "home": 24.0,
+              "awayText": "12",
+              "homeText": "24",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 9.0,
+              "home": 9.0,
+              "awayText": "9",
+              "homeText": "9"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "DET",
+              "C. Cunningham",
+              "28",
+              20.0,
+              5.0,
+              4.0,
+              "1/6"
+            ],
+            [
+              "DET",
+              "R. Holland II",
+              "22",
+              18.0,
+              3.0,
+              2.0,
+              "2/5"
+            ],
+            [
+              "DET",
+              "D. Robinson",
+              "26",
+              17.0,
+              4.0,
+              2.0,
+              "2/7"
+            ],
+            [
+              "BKN",
+              "M. Wagner",
+              "23",
+              16.0,
+              8.0,
+              1.0,
+              "1/2"
+            ],
+            [
+              "BKN",
+              "J. Randle",
+              "25",
+              15.0,
+              8.0,
+              3.0,
+              "3/6"
+            ],
+            [
+              "BKN",
+              "M. Porter Jr.",
+              "26",
+              13.0,
+              7.0,
+              1.0,
+              "2/5"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "DET",
+              "J. Duren",
+              "out",
+              "didn't play"
+            ],
+            [
+              "DET",
+              "U. Onyenso",
+              "out",
+              "didn't play"
+            ],
+            [
+              "DET",
+              "E. Harkless",
+              "questionable",
+              "didn't play"
+            ],
+            [
+              "DET",
+              "I. Joe",
+              "questionable",
+              "didn't play"
+            ],
+            [
+              "DET",
+              "I. Jones",
+              "questionable",
+              "played 3 min"
+            ],
+            [
+              "BKN",
+              "B. Saraf",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BKN",
+              "E. D\u00ebmin",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BKN",
+              "G. Nelson",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BKN",
+              "J. Jefferson",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BKN",
+              "T. Bilodeau",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BKN",
+              "D. Powell",
+              "questionable",
+              "played 6 min"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600018": {
+      "title": "NYK @ PHI",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "NYK",
+        "abbr": "NYK"
+      },
+      "home": {
+        "name": "PHI",
+        "abbr": "PHI"
+      },
+      "score": {
+        "away": "93",
+        "home": "98",
+        "label": "Final \u00b7 projected 113.5 \u2013 117.8"
+      },
+      "win": {
+        "away": 0.3545,
+        "home": 0.6455,
+        "note": "Before tip-off \u00b7 PHI won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected NYK 113.5 \u2013 PHI 117.8 (PHI by 4.3, 231.4 in all); it ended 93\u201398, PHI by 5.",
+            "Off by 0.7 points on the margin and 40.4 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "PHI 65% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "PHI +1.5 65% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Over 226.5 59% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 PHI ML \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "+110",
+              "2.00 u",
+              "+2.20 u",
+              "-1.8%"
+            ],
+            [
+              {
+                "v": "\u2605 PHI +2.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-115",
+              "2.00 u",
+              "+1.74 u",
+              "-3.0%"
+            ],
+            [
+              {
+                "v": "\u2605 Over 227.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-110",
+              "2.00 u",
+              "-2.00 u",
+              "-7.8%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 113.54,
+                "actual": 93.0
+              },
+              "home": {
+                "proj": 117.82,
+                "actual": 98.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 91.1,
+              "home": 91.1,
+              "awayText": "91",
+              "homeText": "91"
+            },
+            {
+              "label": "Points per 100",
+              "away": 102.08562019758507,
+              "home": 107.57409440175631,
+              "awayText": "102.1",
+              "homeText": "107.6"
+            },
+            {
+              "label": "3-pointers",
+              "away": 13.0,
+              "home": 12.0,
+              "awayText": "13",
+              "homeText": "12"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.3170731707317073,
+              "home": 0.35294117647058826,
+              "awayText": "32%",
+              "homeText": "35%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 14.0,
+              "home": 16.0,
+              "awayText": "14",
+              "homeText": "16"
+            },
+            {
+              "label": "Turnovers",
+              "away": 13.0,
+              "home": 14.0,
+              "awayText": "13",
+              "homeText": "14",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 14.0,
+              "home": 5.0,
+              "awayText": "14",
+              "homeText": "5"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "NYK",
+              "J. Brunson",
+              "35",
+              24.0,
+              5.0,
+              6.0,
+              "3/10"
+            ],
+            [
+              "NYK",
+              "K. Towns",
+              "35",
+              22.0,
+              12.0,
+              3.0,
+              "3/7"
+            ],
+            [
+              "NYK",
+              "M. Bridges",
+              "30",
+              12.0,
+              5.0,
+              2.0,
+              "2/4"
+            ],
+            [
+              "PHI",
+              "T. Maxey",
+              "38",
+              27.0,
+              4.0,
+              4.0,
+              "3/8"
+            ],
+            [
+              "PHI",
+              "A. Simons",
+              "31",
+              21.0,
+              2.0,
+              1.0,
+              "5/8"
+            ],
+            [
+              "PHI",
+              "L. James",
+              "34",
+              20.0,
+              9.0,
+              8.0,
+              "2/6"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "NYK",
+              "J. Alvarado",
+              "out",
+              "didn't play"
+            ],
+            [
+              "PHI",
+              "A. Hukporti",
+              "out",
+              "didn't play"
+            ],
+            [
+              "PHI",
+              "D. Barlow",
+              "out",
+              "didn't play"
+            ],
+            [
+              "PHI",
+              "J. Walker",
+              "out",
+              "didn't play"
+            ],
+            [
+              "PHI",
+              "T. Fall",
+              "out",
+              "didn't play"
+            ],
+            [
+              "PHI",
+              "J. Brown",
+              "questionable",
+              "didn't play"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600019": {
+      "title": "ORL @ TOR",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "ORL",
+        "abbr": "ORL"
+      },
+      "home": {
+        "name": "TOR",
+        "abbr": "TOR"
+      },
+      "score": {
+        "away": "121",
+        "home": "114",
+        "label": "Final \u00b7 projected 112.4 \u2013 118.4"
+      },
+      "win": {
+        "away": 0.3066,
+        "home": 0.6934,
+        "note": "Before tip-off \u00b7 ORL won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected ORL 112.4 \u2013 TOR 118.4 (TOR by 5.9, 230.8 in all); it ended 121\u2013114, ORL by 7.",
+            "Off by 12.9 points on the margin and 4.2 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "TOR 69% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "TOR -5.5 52% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Over 227.5 56% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 TOR ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-218",
+              "0.66 u",
+              "-0.66 u",
+              "-4.1%"
+            ],
+            [
+              {
+                "v": "\u2605 Over 226.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-108",
+              "2.00 u",
+              "+1.85 u",
+              "-0.7%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 112.44,
+                "actual": 121.0
+              },
+              "home": {
+                "proj": 118.38,
+                "actual": 114.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 92.2,
+              "home": 92.2,
+              "awayText": "92",
+              "homeText": "92"
+            },
+            {
+              "label": "Points per 100",
+              "away": 131.23644251626897,
+              "home": 123.64425162689804,
+              "awayText": "131.2",
+              "homeText": "123.6"
+            },
+            {
+              "label": "3-pointers",
+              "away": 18.0,
+              "home": 11.0,
+              "awayText": "18",
+              "homeText": "11"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.5294117647058824,
+              "home": 0.4074074074074074,
+              "awayText": "53%",
+              "homeText": "41%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 29.0,
+              "home": 15.0,
+              "awayText": "29",
+              "homeText": "15"
+            },
+            {
+              "label": "Turnovers",
+              "away": 13.0,
+              "home": 11.0,
+              "awayText": "13",
+              "homeText": "11",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 9.0,
+              "home": 15.0,
+              "awayText": "9",
+              "homeText": "15"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "ORL",
+              "D. Bane",
+              "39",
+              28.0,
+              2.0,
+              6.0,
+              "6/12"
+            ],
+            [
+              "ORL",
+              "F. Wagner",
+              "39",
+              26.0,
+              5.0,
+              11.0,
+              "2/7"
+            ],
+            [
+              "ORL",
+              "W. Carter Jr.",
+              "39",
+              20.0,
+              7.0,
+              1.0,
+              "1/3"
+            ],
+            [
+              "TOR",
+              "S. Barnes",
+              "39",
+              41.0,
+              5.0,
+              5.0,
+              "1/2"
+            ],
+            [
+              "TOR",
+              "I. Quickley",
+              "37",
+              17.0,
+              6.0,
+              8.0,
+              "4/9"
+            ],
+            [
+              "TOR",
+              "C. Murray-Boyles",
+              "23",
+              15.0,
+              5.0,
+              1.0,
+              "1/2"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "ORL",
+              "I. Nelson",
+              "out",
+              "didn't play"
+            ],
+            [
+              "ORL",
+              "J. Isaac",
+              "out",
+              "didn't play"
+            ],
+            [
+              "ORL",
+              "J. Suggs",
+              "out",
+              "didn't play"
+            ],
+            [
+              "ORL",
+              "N. Penda",
+              "out",
+              "didn't play"
+            ],
+            [
+              "ORL",
+              "P. Banchero",
+              "out",
+              "didn't play"
+            ],
+            [
+              "TOR",
+              "K. Leonard",
+              "out",
+              "didn't play"
+            ],
+            [
+              "TOR",
+              "M. Smith",
+              "out",
+              "didn't play"
+            ],
+            [
+              "TOR",
+              "N. Bittle",
+              "out",
+              "didn't play"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600020": {
+      "title": "IND @ MIA",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "IND",
+        "abbr": "IND"
+      },
+      "home": {
+        "name": "MIA",
+        "abbr": "MIA"
+      },
+      "score": {
+        "away": "125",
+        "home": "145",
+        "label": "Final \u00b7 projected 114.8 \u2013 121.0"
+      },
+      "win": {
+        "away": 0.3007,
+        "home": 0.6993,
+        "note": "Before tip-off \u00b7 MIA won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected IND 114.8 \u2013 MIA 121.0 (MIA by 6.1, 235.8 in all); it ended 125\u2013145, MIA by 20.",
+            "Off by 13.9 points on the margin and 34.2 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "MIA 70% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "IND +8.5 57% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Under 237.5 54% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 IND ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "+260",
+              "0.77 u",
+              "-0.77 u",
+              "-4.1%"
+            ],
+            [
+              {
+                "v": "\u2605 IND +8.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-112",
+              "1.92 u",
+              "-1.92 u",
+              "-7.4%"
+            ],
+            [
+              {
+                "v": "\u2605 Under 236.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-105",
+              "0.20 u",
+              "-0.20 u",
+              "-6.7%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 114.82,
+                "actual": 125.0
+              },
+              "home": {
+                "proj": 120.96,
+                "actual": 145.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 104.0,
+              "home": 104.0,
+              "awayText": "104",
+              "homeText": "104"
+            },
+            {
+              "label": "Points per 100",
+              "away": 120.1923076923077,
+              "home": 139.42307692307693,
+              "awayText": "120.2",
+              "homeText": "139.4"
+            },
+            {
+              "label": "3-pointers",
+              "away": 17.0,
+              "home": 18.0,
+              "awayText": "17",
+              "homeText": "18"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.4594594594594595,
+              "home": 0.45,
+              "awayText": "46%",
+              "homeText": "45%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 27.0,
+              "home": 23.0,
+              "awayText": "27",
+              "homeText": "23"
+            },
+            {
+              "label": "Turnovers",
+              "away": 15.0,
+              "home": 16.0,
+              "awayText": "15",
+              "homeText": "16",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 14.0,
+              "home": 15.0,
+              "awayText": "14",
+              "homeText": "15"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "IND",
+              "Q. Jackson",
+              "24",
+              24.0,
+              4.0,
+              1.0,
+              "2/4"
+            ],
+            [
+              "IND",
+              "A. Nembhard",
+              "30",
+              22.0,
+              2.0,
+              9.0,
+              "5/8"
+            ],
+            [
+              "IND",
+              "J. Walker",
+              "28",
+              14.0,
+              6.0,
+              4.0,
+              "3/5"
+            ],
+            [
+              "MIA",
+              "G. Antetokounmpo",
+              "31",
+              31.0,
+              18.0,
+              10.0,
+              "1/2"
+            ],
+            [
+              "MIA",
+              "B. Adebayo",
+              "33",
+              27.0,
+              9.0,
+              3.0,
+              "0/2"
+            ],
+            [
+              "MIA",
+              "K. Thompson",
+              "26",
+              25.0,
+              0.0,
+              3.0,
+              "7/12"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "IND",
+              "B. Sheppard",
+              "out",
+              "didn't play"
+            ],
+            [
+              "IND",
+              "I. Zubac",
+              "out",
+              "didn't play"
+            ],
+            [
+              "IND",
+              "J. Furphy",
+              "out",
+              "didn't play"
+            ],
+            [
+              "IND",
+              "T. Haliburton",
+              "out",
+              "didn't play"
+            ],
+            [
+              "IND",
+              "T. McConnell",
+              "out",
+              "didn't play"
+            ],
+            [
+              "IND",
+              "A. Nembhard",
+              "probable",
+              "played 30 min"
+            ],
+            [
+              "IND",
+              "A. Nesmith",
+              "probable",
+              "played 21 min"
+            ],
+            [
+              "MIA",
+              "S. Fontecchio",
+              "questionable",
+              "played 2 min"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600021": {
+      "title": "HOU @ DAL",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "HOU",
+        "abbr": "HOU"
+      },
+      "home": {
+        "name": "DAL",
+        "abbr": "DAL"
+      },
+      "score": {
+        "away": "111",
+        "home": "116",
+        "label": "Final \u00b7 projected 115.5 \u2013 108.1"
+      },
+      "win": {
+        "away": 0.7346,
+        "home": 0.2654,
+        "note": "Before tip-off \u00b7 DAL won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected HOU 115.5 \u2013 DAL 108.1 (HOU by 7.5, 223.6 in all); it ended 111\u2013116, DAL by 5.",
+            "Off by 12.5 points on the margin and 3.4 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "HOU 73% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "HOU -6.5 53% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Under 223.5 51% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 HOU ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-225",
+              "2.00 u",
+              "-2.00 u",
+              "-2.5%"
+            ],
+            [
+              {
+                "v": "\u2605 HOU -6.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-105",
+              "1.62 u",
+              "-1.62 u",
+              "-2.4%"
+            ],
+            [
+              {
+                "v": "\u2605 Under 225.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-108",
+              "1.60 u",
+              "-1.60 u",
+              "+7.1%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 115.54,
+                "actual": 111.0
+              },
+              "home": {
+                "proj": 108.05,
+                "actual": 116.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 101.2,
+              "home": 101.2,
+              "awayText": "101",
+              "homeText": "101"
+            },
+            {
+              "label": "Points per 100",
+              "away": 109.68379446640316,
+              "home": 114.62450592885375,
+              "awayText": "109.7",
+              "homeText": "114.6"
+            },
+            {
+              "label": "3-pointers",
+              "away": 7.0,
+              "home": 12.0,
+              "awayText": "7",
+              "homeText": "12"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.2413793103448276,
+              "home": 0.36363636363636365,
+              "awayText": "24%",
+              "homeText": "36%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 33.0,
+              "home": 27.0,
+              "awayText": "33",
+              "homeText": "27"
+            },
+            {
+              "label": "Turnovers",
+              "away": 13.0,
+              "home": 18.0,
+              "awayText": "13",
+              "homeText": "18",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 20.0,
+              "home": 12.0,
+              "awayText": "20",
+              "homeText": "12"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "HOU",
+              "K. Durant",
+              "37",
+              28.0,
+              5.0,
+              1.0,
+              "1/6"
+            ],
+            [
+              "HOU",
+              "J. Smith Jr.",
+              "35",
+              22.0,
+              3.0,
+              2.0,
+              "3/7"
+            ],
+            [
+              "HOU",
+              "F. VanVleet",
+              "33",
+              16.0,
+              5.0,
+              6.0,
+              "3/10"
+            ],
+            [
+              "DAL",
+              "K. Irving",
+              "35",
+              35.0,
+              4.0,
+              9.0,
+              "5/8"
+            ],
+            [
+              "DAL",
+              "C. Flagg",
+              "39",
+              33.0,
+              9.0,
+              6.0,
+              "0/4"
+            ],
+            [
+              "DAL",
+              "D. Gafford",
+              "29",
+              18.0,
+              7.0,
+              2.0,
+              "0/0"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "HOU",
+              "J. Phillips",
+              "out",
+              "didn't play"
+            ],
+            [
+              "HOU",
+              "Q. Copeland",
+              "out",
+              "didn't play"
+            ],
+            [
+              "HOU",
+              "R. Sheppard",
+              "out",
+              "didn't play"
+            ],
+            [
+              "HOU",
+              "S. Adams",
+              "out",
+              "didn't play"
+            ],
+            [
+              "HOU",
+              "A. Sengun",
+              "questionable",
+              "didn't play"
+            ],
+            [
+              "HOU",
+              "M. Smart",
+              "questionable",
+              "played 17 min"
+            ],
+            [
+              "DAL",
+              "D. Lively II",
+              "out",
+              "didn't play"
+            ],
+            [
+              "DAL",
+              "S. de Larrea",
+              "out",
+              "didn't play"
+            ],
+            [
+              "DAL",
+              "S. Aldama",
+              "doubtful",
+              "didn't play"
+            ],
+            [
+              "DAL",
+              "T. Biberovic",
+              "doubtful",
+              "didn't play"
+            ],
+            [
+              "DAL",
+              "N. Marshall",
+              "questionable",
+              "didn't play"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600022": {
+      "title": "LAC @ MIN",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "LAC",
+        "abbr": "LAC"
+      },
+      "home": {
+        "name": "MIN",
+        "abbr": "MIN"
+      },
+      "score": {
+        "away": "101",
+        "home": "127",
+        "label": "Final \u00b7 projected 107.2 \u2013 116.4"
+      },
+      "win": {
+        "away": 0.2122,
+        "home": 0.7878,
+        "note": "Before tip-off \u00b7 MIN won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected LAC 107.2 \u2013 MIN 116.4 (MIN by 9.3, 223.6 in all); it ended 101\u2013127, MIN by 26.",
+            "Off by 16.7 points on the margin and 4.4 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "MIN 79% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "MIN -6.5 59% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Under 223.5 51% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 MIN ML \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-278",
+              "2.00 u",
+              "+0.72 u",
+              "-4.1%"
+            ],
+            [
+              {
+                "v": "\u2605 MIN -6.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-118",
+              "2.00 u",
+              "+1.69 u",
+              "-4.4%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 107.15,
+                "actual": 101.0
+              },
+              "home": {
+                "proj": 116.45,
+                "actual": 127.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 100.8,
+              "home": 100.8,
+              "awayText": "101",
+              "homeText": "101"
+            },
+            {
+              "label": "Points per 100",
+              "away": 100.1984126984127,
+              "home": 125.9920634920635,
+              "awayText": "100.2",
+              "homeText": "126.0"
+            },
+            {
+              "label": "3-pointers",
+              "away": 12.0,
+              "home": 18.0,
+              "awayText": "12",
+              "homeText": "18"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.4,
+              "home": 0.42857142857142855,
+              "awayText": "40%",
+              "homeText": "43%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 22.0,
+              "home": 11.0,
+              "awayText": "22",
+              "homeText": "11"
+            },
+            {
+              "label": "Turnovers",
+              "away": 18.0,
+              "home": 12.0,
+              "awayText": "18",
+              "homeText": "12",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 11.0,
+              "home": 12.0,
+              "awayText": "11",
+              "homeText": "12"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "LAC",
+              "D. Garland",
+              "31",
+              24.0,
+              2.0,
+              5.0,
+              "4/8"
+            ],
+            [
+              "LAC",
+              "B. Lopez",
+              "21",
+              13.0,
+              6.0,
+              0.0,
+              "1/3"
+            ],
+            [
+              "LAC",
+              "R. Hachimura",
+              "26",
+              12.0,
+              5.0,
+              0.0,
+              "2/5"
+            ],
+            [
+              "MIN",
+              "L. Ball",
+              "29",
+              24.0,
+              4.0,
+              7.0,
+              "6/14"
+            ],
+            [
+              "MIN",
+              "J. McDaniels",
+              "33",
+              23.0,
+              6.0,
+              7.0,
+              "1/2"
+            ],
+            [
+              "MIN",
+              "B. Hyland",
+              "20",
+              19.0,
+              0.0,
+              8.0,
+              "3/9"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "LAC",
+              "B. Beal",
+              "out",
+              "didn't play"
+            ],
+            [
+              "LAC",
+              "B. Ingram",
+              "out",
+              "didn't play"
+            ],
+            [
+              "LAC",
+              "J. Miller",
+              "out",
+              "didn't play"
+            ],
+            [
+              "LAC",
+              "M. Strus",
+              "out",
+              "didn't play"
+            ],
+            [
+              "LAC",
+              "Y. Niederh\u00e4user",
+              "out",
+              "didn't play"
+            ],
+            [
+              "LAC",
+              "R. Hachimura",
+              "questionable",
+              "played 26 min"
+            ],
+            [
+              "MIN",
+              "A. Edwards",
+              "out",
+              "didn't play"
+            ],
+            [
+              "MIN",
+              "D. DiVincenzo",
+              "out",
+              "didn't play"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600023": {
+      "title": "LAL @ GSW",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "LAL",
+        "abbr": "LAL"
+      },
+      "home": {
+        "name": "GSW",
+        "abbr": "GSW"
+      },
+      "score": {
+        "away": "95",
+        "home": "112",
+        "label": "Final \u00b7 projected 118.8 \u2013 113.3"
+      },
+      "win": {
+        "away": 0.6737,
+        "home": 0.3263,
+        "note": "Before tip-off \u00b7 GSW won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected LAL 118.8 \u2013 GSW 113.3 (LAL by 5.5, 232.1 in all); it ended 95\u2013112, GSW by 17.",
+            "Off by 22.5 points on the margin and 25.1 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "LAL 67% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "LAL -3.5 57% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Under 234.5 56% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 LAL ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-135",
+              "2.00 u",
+              "-2.00 u",
+              "-0.4%"
+            ],
+            [
+              {
+                "v": "\u2605 LAL -2.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-112",
+              "2.00 u",
+              "-2.00 u",
+              "-1.9%"
+            ],
+            [
+              {
+                "v": "\u2605 Under 234.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-110",
+              "1.90 u",
+              "+1.72 u",
+              "-3.7%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 118.8,
+                "actual": 95.0
+              },
+              "home": {
+                "proj": 113.32,
+                "actual": 112.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 98.5,
+              "home": 98.5,
+              "awayText": "98",
+              "homeText": "98"
+            },
+            {
+              "label": "Points per 100",
+              "away": 96.44670050761421,
+              "home": 113.70558375634518,
+              "awayText": "96.4",
+              "homeText": "113.7"
+            },
+            {
+              "label": "3-pointers",
+              "away": 11.0,
+              "home": 22.0,
+              "awayText": "11",
+              "homeText": "22"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.28205128205128205,
+              "home": 0.4782608695652174,
+              "awayText": "28%",
+              "homeText": "48%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 24.0,
+              "home": 17.0,
+              "awayText": "24",
+              "homeText": "17"
+            },
+            {
+              "label": "Turnovers",
+              "away": 22.0,
+              "home": 17.0,
+              "awayText": "22",
+              "homeText": "17",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 16.0,
+              "home": 15.0,
+              "awayText": "16",
+              "homeText": "15"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "LAL",
+              "L. Don\u010di\u0107",
+              "37",
+              37.0,
+              7.0,
+              5.0,
+              "6/16"
+            ],
+            [
+              "LAL",
+              "A. Reaves",
+              "37",
+              21.0,
+              4.0,
+              5.0,
+              "1/6"
+            ],
+            [
+              "LAL",
+              "M. Thybulle",
+              "28",
+              10.0,
+              3.0,
+              0.0,
+              "1/3"
+            ],
+            [
+              "GSW",
+              "S. Curry",
+              "31",
+              31.0,
+              4.0,
+              6.0,
+              "8/14"
+            ],
+            [
+              "GSW",
+              "B. Podziemski",
+              "33",
+              21.0,
+              5.0,
+              6.0,
+              "4/9"
+            ],
+            [
+              "GSW",
+              "D. Melton",
+              "21",
+              16.0,
+              5.0,
+              3.0,
+              "4/6"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "LAL",
+              "A. Thiero",
+              "out",
+              "didn't play"
+            ],
+            [
+              "LAL",
+              "C. Carr",
+              "out",
+              "didn't play"
+            ],
+            [
+              "LAL",
+              "Z. Williams",
+              "questionable",
+              "didn't play"
+            ],
+            [
+              "GSW",
+              "J. Butler III",
+              "out",
+              "didn't play"
+            ],
+            [
+              "GSW",
+              "K. Porzi\u0146\u0123is",
+              "out",
+              "didn't play"
+            ],
+            [
+              "GSW",
+              "M. Moody",
+              "out",
+              "didn't play"
+            ],
+            [
+              "GSW",
+              "G. Santos",
+              "doubtful",
+              "played 16 min"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    },
+    "0022600024": {
+      "title": "DEN @ PHX",
+      "subtitle": "Fri Oct 30 \u00b7 Final",
+      "away": {
+        "name": "DEN",
+        "abbr": "DEN"
+      },
+      "home": {
+        "name": "PHX",
+        "abbr": "PHX"
+      },
+      "score": {
+        "away": "127",
+        "home": "120",
+        "label": "Final \u00b7 projected 119.1 \u2013 111.0"
+      },
+      "win": {
+        "away": 0.7523,
+        "home": 0.2477,
+        "note": "Before tip-off \u00b7 DEN won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected DEN 119.1 \u2013 PHX 111.0 (DEN by 8.2, 230.1 in all); it ended 127\u2013120, DEN by 7.",
+            "Off by 1.2 points on the margin and 16.9 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "DEN 75% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "DEN -4.5 61% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Under 231.5 54% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 DEN ML \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-180",
+              "2.00 u",
+              "+1.11 u",
+              "-4.1%"
+            ],
+            [
+              {
+                "v": "\u2605 DEN -4.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-105",
+              "2.00 u",
+              "+1.90 u",
+              "-4.5%"
+            ],
+            [
+              {
+                "v": "\u2605 Under 231.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-110",
+              "0.86 u",
+              "-0.86 u",
+              "-4.5%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 119.12,
+                "actual": 127.0
+              },
+              "home": {
+                "proj": 110.96,
+                "actual": 120.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 99.5,
+              "home": 99.5,
+              "awayText": "100",
+              "homeText": "100"
+            },
+            {
+              "label": "Points per 100",
+              "away": 127.63819095477388,
+              "home": 120.60301507537689,
+              "awayText": "127.6",
+              "homeText": "120.6"
+            },
+            {
+              "label": "3-pointers",
+              "away": 20.0,
+              "home": 18.0,
+              "awayText": "20",
+              "homeText": "18"
+            },
+            {
+              "label": "3-point %",
+              "away": 0.5405405405405406,
+              "home": 0.42857142857142855,
+              "awayText": "54%",
+              "homeText": "43%",
+              "max": 1
+            },
+            {
+              "label": "Free throw attempts",
+              "away": 30.0,
+              "home": 11.0,
+              "awayText": "30",
+              "homeText": "11"
+            },
+            {
+              "label": "Turnovers",
+              "away": 19.0,
+              "home": 15.0,
+              "awayText": "19",
+              "homeText": "15",
+              "lower": true
+            },
+            {
+              "label": "Offensive rebounds",
+              "away": 12.0,
+              "home": 15.0,
+              "awayText": "12",
+              "homeText": "15"
+            }
+          ],
+          "note": "From the box score; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "DEN",
+              "J. Murray",
+              "37",
+              39.0,
+              8.0,
+              5.0,
+              "7/9"
+            ],
+            [
+              "DEN",
+              "C. Braun",
+              "37",
+              31.0,
+              3.0,
+              1.0,
+              "7/9"
+            ],
+            [
+              "DEN",
+              "N. Joki\u0107",
+              "37",
+              18.0,
+              7.0,
+              10.0,
+              "0/1"
+            ],
+            [
+              "PHX",
+              "M. Bridges",
+              "37",
+              24.0,
+              10.0,
+              2.0,
+              "2/7"
+            ],
+            [
+              "PHX",
+              "D. Brooks",
+              "21",
+              22.0,
+              1.0,
+              2.0,
+              "4/6"
+            ],
+            [
+              "PHX",
+              "D. Booker",
+              "39",
+              20.0,
+              2.0,
+              5.0,
+              "3/7"
+            ]
+          ]
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "DEN",
+              "J. Strawther",
+              "out",
+              "didn't play"
+            ],
+            [
+              "DEN",
+              "S. Jones",
+              "out",
+              "didn't play"
+            ],
+            [
+              "DEN",
+              "A. Diallo",
+              "questionable",
+              "didn't play"
+            ],
+            [
+              "DEN",
+              "C. Johnson",
+              "questionable",
+              "played 34 min"
+            ],
+            [
+              "PHX",
+              "D. Timme",
+              "out",
+              "didn't play"
+            ],
+            [
+              "PHX",
+              "M. Williams",
+              "out",
+              "didn't play"
+            ],
+            [
+              "PHX",
+              "O. Ighodaro",
+              "questionable",
+              "played 21 min"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    }
+  }
+}

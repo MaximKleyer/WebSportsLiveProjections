@@ -1496,9 +1496,9 @@
               "Romeo Doubs",
               "WR",
               "Rec yds",
-              "16 \u00b7 1 rec",
+              null,
               "47 \u00b7 2.5 rec",
-              "\u25bc 66%"
+              null
             ],
             [
               "NE",
@@ -4236,8 +4236,7 @@
           "kind": "notes",
           "items": [
             "The model projected BUF 25.5 \u2013 LAR 28.5 (LAR by 3.0); it ended BUF 37 \u2013 LAR 34, BUF by 3.",
-            "Off by 5.9 points on the margin and 17.0 on the total (71 scored against 54.0 projected).",
-            "Yardage and player lines fill in once week 5's FantasyPoints exports include this game (data/raw/2026/week_05)."
+            "Off by 5.9 points on the margin and 17.0 on the total (71 scored against 54.0 projected)."
           ]
         },
         {
@@ -4274,6 +4273,240 @@
             ]
           ],
           "note": "\u2605 a flagged play; graded at the closing line the model projected against."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 25.5,
+                "actual": 37.0
+              },
+              "home": {
+                "proj": 28.5,
+                "actual": 34.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Passing yards",
+              "away": {
+                "proj": 252.9,
+                "actual": 210.0
+              },
+              "home": {
+                "proj": 287.8,
+                "actual": 383.0
+              }
+            },
+            {
+              "label": "Rushing yards",
+              "away": {
+                "proj": 113.3,
+                "actual": 234.0
+              },
+              "home": {
+                "proj": 100.6,
+                "actual": 77.0
+              }
+            },
+            {
+              "label": "Total yards",
+              "away": {
+                "proj": 366.2,
+                "actual": 444.0
+              },
+              "home": {
+                "proj": 388.4,
+                "actual": 460.0
+              }
+            },
+            {
+              "label": "Pass attempts",
+              "away": {
+                "proj": 31.8,
+                "actual": 19.0
+              },
+              "home": {
+                "proj": 37.9,
+                "actual": 54.0
+              }
+            },
+            {
+              "label": "Carries",
+              "away": {
+                "proj": 22.5,
+                "actual": 37.0
+              },
+              "home": {
+                "proj": 24.3,
+                "actual": 23.0
+              }
+            },
+            {
+              "label": "Sacks taken",
+              "away": {
+                "proj": 2.1,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 2.1,
+                "actual": 1.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Interceptions",
+              "away": {
+                "proj": 0.97,
+                "actual": 1.0
+              },
+              "home": {
+                "proj": 0.73,
+                "actual": 0.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "Each bar is what the team did, the tick what the model projected: its players' lines added up (rushing includes the quarterbacks')."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Stat",
+            "Actual",
+            "Proj.",
+            "\u00b1"
+          ],
+          "rows": [
+            [
+              "BUF",
+              "Josh Allen",
+              "QB",
+              "Pass yds",
+              "210",
+              "253",
+              "\u25bc 17%"
+            ],
+            [
+              "BUF",
+              "Josh Allen",
+              "QB",
+              "Rush yds",
+              "121",
+              "17",
+              "\u25b2 104 yds"
+            ],
+            [
+              "BUF",
+              "James Cook III",
+              "RB",
+              "Rush yds",
+              "111",
+              "61",
+              "\u25b2 82%"
+            ],
+            [
+              "BUF",
+              "Ray Davis",
+              "RB",
+              "Rush yds",
+              "2",
+              "20",
+              "\u25bc 90%"
+            ],
+            [
+              "BUF",
+              "Dalton Kincaid",
+              "TE",
+              "Rec yds",
+              "7 \u00b7 1 rec",
+              "65 \u00b7 4.1 rec",
+              "\u25bc 89%"
+            ],
+            [
+              "BUF",
+              "DJ Moore",
+              "WR",
+              "Rec yds",
+              null,
+              "52 \u00b7 3.9 rec",
+              null
+            ],
+            [
+              "BUF",
+              "Khalil Shakir",
+              "WR",
+              "Rec yds",
+              "80 \u00b7 3 rec",
+              "34 \u00b7 3.1 rec",
+              "\u25b2 139%"
+            ],
+            [
+              "LAR",
+              "Matthew Stafford",
+              "QB",
+              "Pass yds",
+              "383",
+              "288",
+              "\u25b2 33%"
+            ],
+            [
+              "LAR",
+              "Kyren Williams",
+              "RB",
+              "Rush yds",
+              "49",
+              "53",
+              "\u25bc 7%"
+            ],
+            [
+              "LAR",
+              "Blake Corum",
+              "RB",
+              "Rush yds",
+              "19",
+              "33",
+              "\u25bc 42%"
+            ],
+            [
+              "LAR",
+              "Puka Nacua",
+              "WR",
+              "Rec yds",
+              "138 \u00b7 17 rec",
+              "93 \u00b7 7.0 rec",
+              "\u25b2 49%"
+            ],
+            [
+              "LAR",
+              "Davante Adams",
+              "WR",
+              "Rec yds",
+              "51 \u00b7 5 rec",
+              "85 \u00b7 5.6 rec",
+              "\u25bc 40%"
+            ],
+            [
+              "LAR",
+              "Colby Parkinson",
+              "TE",
+              "Rec yds",
+              "3 \u00b7 1 rec",
+              "27 \u00b7 2.2 rec",
+              "\u25bc 89%"
+            ]
+          ],
+          "note": "\u2014 with no actual: no line in the exports (he didn't record the stat, or sat)."
         }
       ]
     }

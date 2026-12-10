@@ -1,0 +1,176 @@
+{
+  "subtitle": "Tue Dec 8, 2026\u201327 \u2014 2 games \u00b7 times ET \u00b7 score = expected points \u00b7 fair ML is the home side's \u00b7 vs spread / total = the side of the market's line the model favours \u00b7 \u2605 = flagged bet",
+  "updated": "2026-12-08",
+  "search": "Search teams or players",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "spread",
+      "label": "Proj. Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet (edge)",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-12-09T00:00:00Z"
+      },
+      "awayTeam": "BOS",
+      "awayScore": "115.0",
+      "sep": "\u2013",
+      "homeScore": "109.9",
+      "homeTeam": {
+        "v": "ATL",
+        "sub": "C. McCollum out, L. Dort out +1"
+      },
+      "homeWin": 0.3348,
+      "fair": "+199",
+      "spread": {
+        "v": "BOS -5.0",
+        "sort": -5.02
+      },
+      "total": {
+        "v": "224.9",
+        "sort": 224.9
+      },
+      "mktHome": 0.3626,
+      "ats": {
+        "v": "ATL +5.5 \u00b7 51%",
+        "sort": 0.5101
+      },
+      "ou": {
+        "v": "Over 217.5 \u00b7 65%",
+        "sort": 0.6498
+      },
+      "id": "0022601229",
+      "bet": {
+        "v": "\u2605 Over 217.5 (+15.1%) +1",
+        "sort": 0.151
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:30 PM",
+        "sort": "2026-12-09T02:30:00Z"
+      },
+      "awayTeam": {
+        "v": "SAS",
+        "sub": "T. Harris out, L. Kornet out"
+      },
+      "awayScore": "118.7",
+      "sep": "\u2013",
+      "homeScore": "112.4",
+      "homeTeam": {
+        "v": "MEM",
+        "sub": "C. Boozer out, T. Jerome out +2"
+      },
+      "homeWin": 0.3,
+      "fair": "+233",
+      "spread": {
+        "v": "SAS -6.2",
+        "sort": -6.23
+      },
+      "total": {
+        "v": "231.1",
+        "sort": 231.07
+      },
+      "mktHome": 0.2332,
+      "ats": {
+        "v": "MEM +9.5 \u00b7 59%",
+        "sort": 0.5938
+      },
+      "ou": {
+        "v": "Over 217.5 \u00b7 76%",
+        "sort": 0.7614
+      },
+      "id": "0022601230",
+      "bet": {
+        "v": "\u2605 Over 219.5 (+24.9%) +2",
+        "sort": 0.2491
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-12-08.details.json"
+}

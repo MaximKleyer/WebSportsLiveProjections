@@ -1,0 +1,251 @@
+{
+  "subtitle": "Thu Nov 19, 2026\u201327 \u2014 4 games \u00b7 times ET \u00b7 score = expected points \u00b7 fair ML is the home side's \u00b7 vs spread / total = the side of the market's line the model favours \u00b7 \u2605 = flagged bet",
+  "updated": "2026-11-19",
+  "search": "Search teams or players",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "spread",
+      "label": "Proj. Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet (edge)",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-20T01:00:00Z"
+      },
+      "awayTeam": "GSW",
+      "awayScore": "116.8",
+      "sep": "\u2013",
+      "homeScore": "113.5",
+      "homeTeam": "MEM",
+      "homeWin": 0.3883,
+      "fair": "+158",
+      "spread": {
+        "v": "GSW -3.3",
+        "sort": -3.34
+      },
+      "total": {
+        "v": "230.3",
+        "sort": 230.34
+      },
+      "mktHome": 0.68,
+      "ats": {
+        "v": "GSW +6.5 \u00b7 76%",
+        "sort": 0.7621
+      },
+      "ou": {
+        "v": "Over 225.5 \u00b7 59%",
+        "sort": 0.5915
+      },
+      "id": "0022600270",
+      "bet": {
+        "v": "\u2605 GSW ML (+29.0%) +2",
+        "sort": 0.2899
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-20T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "POR",
+        "sub": "D. Avdija questionable, T. Camara questionable +4"
+      },
+      "awayScore": "121.5",
+      "sep": "\u2013",
+      "homeScore": "109.8",
+      "homeTeam": "MIL",
+      "homeWin": 0.169,
+      "fair": "+492",
+      "spread": {
+        "v": "POR -11.7",
+        "sort": -11.66
+      },
+      "total": {
+        "v": "231.3",
+        "sort": 231.28
+      },
+      "mktHome": 0.2169,
+      "ats": {
+        "v": "POR -10.5 \u00b7 53%",
+        "sort": 0.5292
+      },
+      "ou": {
+        "v": "Over 229.5 \u00b7 53%",
+        "sort": 0.5308
+      },
+      "id": "0022600271",
+      "bet": {
+        "v": "\u2605 POR ML (+5.1%) +2",
+        "sort": 0.0505
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-20T01:00:00Z"
+      },
+      "awayTeam": "NYK",
+      "awayScore": "110.0",
+      "sep": "\u2013",
+      "homeScore": "112.5",
+      "homeTeam": {
+        "v": "MIN",
+        "sub": "A. Edwards out, D. DiVincenzo out +2"
+      },
+      "homeWin": 0.5865,
+      "fair": "-142",
+      "spread": {
+        "v": "MIN -2.5",
+        "sort": 2.49
+      },
+      "total": {
+        "v": "222.4",
+        "sort": 222.45
+      },
+      "mktHome": 0.49,
+      "ats": {
+        "v": "MIN +1.5 \u00b7 60%",
+        "sort": 0.6028
+      },
+      "ou": {
+        "v": "Over 216.5 \u00b7 62%",
+        "sort": 0.6177
+      },
+      "id": "0022600272",
+      "bet": {
+        "v": "\u2605 Over 216.5 (+12.2%) +2",
+        "sort": 0.1222
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-20T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "LAC",
+        "sub": "B. Ingram out, J. Miller out +1"
+      },
+      "awayScore": "103.6",
+      "sep": "\u2013",
+      "homeScore": "120.3",
+      "homeTeam": {
+        "v": "SAS",
+        "sub": "D. Harper out, T. Harris out"
+      },
+      "homeWin": 0.924,
+      "fair": "-1216",
+      "spread": {
+        "v": "SAS -16.8",
+        "sort": 16.76
+      },
+      "total": {
+        "v": "223.9",
+        "sort": 223.94
+      },
+      "mktHome": 0.8754,
+      "ats": {
+        "v": "SAS -15.5 \u00b7 53%",
+        "sort": 0.5337
+      },
+      "ou": {
+        "v": "Under 225.5 \u00b7 54%",
+        "sort": 0.5387
+      },
+      "id": "0022600273",
+      "bet": {
+        "v": "\u2605 SAS ML (+4.7%) +2",
+        "sort": 0.0471
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-11-19.details.json"
+}

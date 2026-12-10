@@ -1,7 +1,13 @@
 {
-  "subtitle": "Fri Nov 6, 2026\u201327 \u2014 59 games \u00b7 EARLY LOOK as of 7:36 AM ET Fri: before game-day news (Barttorvik's morning file, who's out) and without bets; the gameday task's run replaces it 75 minutes before the first tip \u00b7 times ET \u00b7 score = expected points with the twist \u00b7 Barttorvik = his ratings alone through the model; Twist \u0394 = how far the twist moves the home margin \u00b7 open a game for its layers and who's out",
-  "updated": "2026-10-23",
+  "subtitle": "Fri Nov 6, 2026\u201327 \u2014 59 games \u00b7 times ET \u00b7 score = expected points with the twist \u00b7 Barttorvik = his ratings alone through the model; Twist \u0394 = how far the twist moves the home margin \u00b7 vs spread / total = the side of the market's line the twist favours \u00b7 \u2605 = flagged bet \u00b7 open a game for its layers and who's out",
+  "updated": "2026-11-06",
   "search": "Search teams or players",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
   "columns": [
     {
       "key": "start",
@@ -63,6 +69,24 @@
       "label": "Proj. Total",
       "align": "right",
       "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet (edge)",
+      "align": "right",
+      "sortable": true
     }
   ],
   "rows": [
@@ -72,30 +96,48 @@
         "sort": "2026-11-06T21:00:00Z",
         "sub": "neutral"
       },
-      "awayTeam": "UMass",
-      "awayScore": "74.0",
+      "awayTeam": {
+        "v": "UMass",
+        "sub": "Jayden Ndjigue out (box score), Luka Damjanac out (box score)"
+      },
+      "awayScore": "73.6",
       "sep": "\u2013",
-      "homeScore": "83.5",
-      "homeTeam": "Boston College",
-      "homeWin": 0.7925,
+      "homeScore": "83.2",
+      "homeTeam": {
+        "v": "Boston College",
+        "sub": "Aly Tounkara out (box score)"
+      },
+      "homeWin": 0.7956,
       "spread": {
-        "v": "Boston College -9.5",
-        "sort": 9.53
+        "v": "Boston College -9.6",
+        "sort": 9.61
       },
       "total": {
-        "v": "157.5",
-        "sort": 157.51
+        "v": "156.8",
+        "sort": 156.77
       },
       "torvik": {
         "v": "Boston College -6.6",
         "sort": 6.61
       },
       "move": {
-        "v": "+2.9",
-        "sort": 2.92
+        "v": "+3.0",
+        "sort": 3.0
+      },
+      "ats": {
+        "v": "Boston College -5.5 \u00b7 64%",
+        "sort": 0.6391
+      },
+      "ou": {
+        "v": "Over 143.5 \u00b7 79%",
+        "sort": 0.7948
       },
       "id": "401909552",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 145.5 (+25.3%) +2",
+        "sort": 0.2527
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -103,14 +145,14 @@
         "sort": "2026-11-06T22:00:00Z"
       },
       "awayTeam": "AR-Pine Bluff",
-      "awayScore": "60.5",
+      "awayScore": "60.9",
       "sep": "\u2013",
-      "homeScore": "95.8",
+      "homeScore": "95.4",
       "homeTeam": "Baylor",
-      "homeWin": 0.9989,
+      "homeWin": 0.9986,
       "spread": {
-        "v": "Baylor -35.3",
-        "sort": 35.27
+        "v": "Baylor -34.5",
+        "sort": 34.55
       },
       "total": {
         "v": "156.3",
@@ -121,12 +163,23 @@
         "sort": 35.27
       },
       "move": {
-        "v": "+0.0",
-        "sort": 0.0,
-        "tone": "muted"
+        "v": "-0.7",
+        "sort": -0.72
+      },
+      "ats": {
+        "v": "AR-Pine Bluff +37.5 \u00b7 60%",
+        "sort": 0.5983
+      },
+      "ou": {
+        "v": "Under 160.5 \u00b7 60%",
+        "sort": 0.6025
       },
       "id": "401909751",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 AR-Pine Bluff +36.5 (+7.0%) +1",
+        "sort": 0.0695
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -134,14 +187,14 @@
         "sort": "2026-11-06T22:00:00Z"
       },
       "awayTeam": "Northeastern",
-      "awayScore": "62.5",
+      "awayScore": "63.1",
       "sep": "\u2013",
-      "homeScore": "95.4",
+      "homeScore": "94.8",
       "homeTeam": "Virginia",
-      "homeWin": 0.9977,
+      "homeWin": 0.9964,
       "spread": {
-        "v": "Virginia -33.0",
-        "sort": 32.98
+        "v": "Virginia -31.7",
+        "sort": 31.68
       },
       "total": {
         "v": "157.9",
@@ -152,41 +205,152 @@
         "sort": 30.91
       },
       "move": {
-        "v": "+2.1",
-        "sort": 2.07
+        "v": "+0.8",
+        "sort": 0.77
+      },
+      "ats": {
+        "v": "Northeastern +34.5 \u00b7 59%",
+        "sort": 0.5948
+      },
+      "ou": {
+        "v": "Under 161.5 \u00b7 59%",
+        "sort": 0.5857
       },
       "id": "401920423",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Northeastern +34.5 (+11.2%) +1",
+        "sort": 0.1121
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "5:00 PM",
+        "sort": "2026-11-06T22:00:00Z"
+      },
+      "awayTeam": "West Florida",
+      "awayScore": "66.5",
+      "sep": "\u2013",
+      "homeScore": "87.1",
+      "homeTeam": "FIU",
+      "homeWin": 0.9647,
+      "spread": {
+        "v": "FIU -20.6",
+        "sort": 20.6
+      },
+      "total": {
+        "v": "153.6",
+        "sort": 153.64
+      },
+      "torvik": {
+        "v": "FIU -23.1",
+        "sort": 23.15
+      },
+      "move": {
+        "v": "-2.5",
+        "sort": -2.55
+      },
+      "ats": {
+        "v": "FIU -16.5 \u00b7 64%",
+        "sort": 0.6364
+      },
+      "ou": {
+        "v": "Under 161.5 \u00b7 69%",
+        "sort": 0.6938
+      },
+      "id": "401922248",
+      "bet": {
+        "v": "\u2605 FIU -14.5 (+21.5%) +2",
+        "sort": 0.2146
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "6:00 PM",
         "sort": "2026-11-06T23:00:00Z"
       },
-      "awayTeam": "FAU",
-      "awayScore": "78.0",
+      "awayTeam": "E Washington",
+      "awayScore": "69.9",
       "sep": "\u2013",
-      "homeScore": "77.9",
-      "homeTeam": "Wright St",
-      "homeWin": 0.495,
+      "homeScore": "90.1",
+      "homeTeam": {
+        "v": "Oregon",
+        "sub": "Dwayne Aristode out (box score), Drew Carter out (box score)"
+      },
+      "homeWin": 0.9582,
       "spread": {
-        "v": "FAU -0.1",
-        "sort": -0.1
+        "v": "Oregon -20.2",
+        "sort": 20.17
       },
       "total": {
-        "v": "155.9",
-        "sort": 155.88
+        "v": "160.1",
+        "sort": 160.05
       },
       "torvik": {
-        "v": "Wright St -0.8",
-        "sort": 0.83
+        "v": "Oregon -20.9",
+        "sort": 20.9
       },
       "move": {
-        "v": "-0.9",
-        "sort": -0.93
+        "v": "-0.7",
+        "sort": -0.73
       },
-      "id": "401923260",
-      "flagged": false
+      "ats": {
+        "v": "Oregon -16.5 \u00b7 63%",
+        "sort": 0.6253
+      },
+      "ou": {
+        "v": "Over 150.5 \u00b7 73%",
+        "sort": 0.7252
+      },
+      "id": "401920717",
+      "bet": {
+        "v": "\u2605 Over 151.5 (+21.4%) +2",
+        "sort": 0.2143
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "6:30 PM",
+        "sort": "2026-11-06T23:30:00Z"
+      },
+      "awayTeam": "Youngstown St",
+      "awayScore": "61.6",
+      "sep": "\u2013",
+      "homeScore": "91.4",
+      "homeTeam": "Ohio State",
+      "homeWin": 0.9955,
+      "spread": {
+        "v": "Ohio State -29.8",
+        "sort": 29.78
+      },
+      "total": {
+        "v": "153.0",
+        "sort": 153.04
+      },
+      "torvik": {
+        "v": "Ohio State -28.9",
+        "sort": 28.91
+      },
+      "move": {
+        "v": "+0.9",
+        "sort": 0.87
+      },
+      "ats": {
+        "v": "Ohio State -25.5 \u00b7 65%",
+        "sort": 0.6485
+      },
+      "ou": {
+        "v": "Under 154.5 \u00b7 54%",
+        "sort": 0.5373
+      },
+      "id": "401916314",
+      "bet": {
+        "v": "\u2605 Ohio State -25.5 (+14.4%) +2",
+        "sort": 0.1442
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -198,10 +362,10 @@
       "sep": "\u2013",
       "homeScore": "77.5",
       "homeTeam": "SC Upstate",
-      "homeWin": 0.711,
+      "homeWin": 0.7101,
       "spread": {
-        "v": "SC Upstate -6.2",
-        "sort": 6.15
+        "v": "SC Upstate -6.1",
+        "sort": 6.13
       },
       "total": {
         "v": "148.9",
@@ -212,12 +376,24 @@
         "sort": 6.18
       },
       "move": {
-        "v": "-0.0",
-        "sort": -0.03,
+        "v": "-0.1",
+        "sort": -0.05,
         "tone": "muted"
       },
+      "ats": {
+        "v": "SC Upstate -4.5 \u00b7 56%",
+        "sort": 0.5643
+      },
+      "ou": {
+        "v": "Over 148.5 \u00b7 51%",
+        "sort": 0.5069
+      },
       "id": "401922059",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 SC Upstate ML (+7.3%) +1",
+        "sort": 0.0732
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -225,14 +401,14 @@
         "sort": "2026-11-06T23:30:00Z"
       },
       "awayTeam": "Valparaiso",
-      "awayScore": "63.7",
+      "awayScore": "63.5",
       "sep": "\u2013",
-      "homeScore": "81.9",
+      "homeScore": "82.1",
       "homeTeam": "Purdue",
-      "homeWin": 0.9507,
+      "homeWin": 0.9531,
       "spread": {
-        "v": "Purdue -18.2",
-        "sort": 18.24
+        "v": "Purdue -18.5",
+        "sort": 18.52
       },
       "total": {
         "v": "145.6",
@@ -243,42 +419,161 @@
         "sort": 18.01
       },
       "move": {
-        "v": "+0.2",
-        "sort": 0.23,
-        "tone": "muted"
+        "v": "+0.5",
+        "sort": 0.51
+      },
+      "ats": {
+        "v": "Valparaiso +19.5 \u00b7 53%",
+        "sort": 0.5336
+      },
+      "ou": {
+        "v": "Over 144.5 \u00b7 53%",
+        "sort": 0.529
       },
       "id": "401926131",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Under 147.5 (+3.6%) +1",
+        "sort": 0.036
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "7:00 PM",
         "sort": "2026-11-07T00:00:00Z"
       },
-      "awayTeam": "E Michigan",
-      "awayScore": "68.6",
+      "awayTeam": "Presbyterian",
+      "awayScore": "65.4",
       "sep": "\u2013",
-      "homeScore": "88.2",
-      "homeTeam": "Xavier",
-      "homeWin": 0.955,
+      "homeScore": "90.0",
+      "homeTeam": {
+        "v": "Georgia",
+        "sub": "Kareem Stagg out (box score)"
+      },
+      "homeWin": 0.985,
       "spread": {
-        "v": "Xavier -19.6",
-        "sort": 19.64
+        "v": "Georgia -24.7",
+        "sort": 24.68
       },
       "total": {
-        "v": "156.8",
-        "sort": 156.84
+        "v": "155.4",
+        "sort": 155.42
+      },
+      "torvik": {
+        "v": "Georgia -24.1",
+        "sort": 24.06
+      },
+      "move": {
+        "v": "+0.6",
+        "sort": 0.62
+      },
+      "ats": {
+        "v": "Presbyterian +25.5 \u00b7 53%",
+        "sort": 0.5302
+      },
+      "ou": {
+        "v": "Under 156.5 \u00b7 52%",
+        "sort": 0.5241
+      },
+      "id": "401906780",
+      "bet": {
+        "v": "\u2605 Georgia -21.5 (+10.0%) +2",
+        "sort": 0.1003
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-07T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "E Michigan",
+        "sub": "Sencire Harris out (box score), Emanuel Richards out (box score)"
+      },
+      "awayScore": "67.6",
+      "sep": "\u2013",
+      "homeScore": "88.6",
+      "homeTeam": {
+        "v": "Xavier",
+        "sub": "Braden Appelhans out (box score)"
+      },
+      "homeWin": 0.9651,
+      "spread": {
+        "v": "Xavier -21.0",
+        "sort": 20.97
+      },
+      "total": {
+        "v": "156.2",
+        "sort": 156.17
       },
       "torvik": {
         "v": "Xavier -17.9",
         "sort": 17.87
       },
       "move": {
-        "v": "+1.8",
-        "sort": 1.77
+        "v": "+3.1",
+        "sort": 3.1
+      },
+      "ats": {
+        "v": "E Michigan +23.5 \u00b7 59%",
+        "sort": 0.5869
+      },
+      "ou": {
+        "v": "Over 151.5 \u00b7 62%",
+        "sort": 0.6158
       },
       "id": "401909542",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 E Michigan +23.5 (+9.1%) +1",
+        "sort": 0.0912
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-07T00:00:00Z"
+      },
+      "awayTeam": "Troy",
+      "awayScore": "70.7",
+      "sep": "\u2013",
+      "homeScore": "84.4",
+      "homeTeam": {
+        "v": "Florida St",
+        "sub": "AJ Swinton out (box score)"
+      },
+      "homeWin": 0.8856,
+      "spread": {
+        "v": "Florida St -13.8",
+        "sort": 13.75
+      },
+      "total": {
+        "v": "155.1",
+        "sort": 155.07
+      },
+      "torvik": {
+        "v": "Florida St -12.7",
+        "sort": 12.72
+      },
+      "move": {
+        "v": "+1.0",
+        "sort": 1.03
+      },
+      "ats": {
+        "v": "Troy +23.5 \u00b7 80%",
+        "sort": 0.7999
+      },
+      "ou": {
+        "v": "Under 160.5 \u00b7 64%",
+        "sort": 0.6377
+      },
+      "id": "401909695",
+      "bet": {
+        "v": "\u2605 Troy +23.5 (+29.6%) +2",
+        "sort": 0.2956
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -286,30 +581,45 @@
         "sort": "2026-11-07T00:00:00Z"
       },
       "awayTeam": "Indiana St",
-      "awayScore": "74.2",
+      "awayScore": "74.0",
       "sep": "\u2013",
-      "homeScore": "76.6",
-      "homeTeam": "Ball State",
-      "homeWin": 0.5802,
+      "homeScore": "76.2",
+      "homeTeam": {
+        "v": "Ball State",
+        "sub": "Babatunde Durodola out (box score)"
+      },
+      "homeWin": 0.5762,
       "spread": {
-        "v": "Ball State -2.4",
-        "sort": 2.39
+        "v": "Ball State -2.3",
+        "sort": 2.27
       },
       "total": {
-        "v": "150.8",
-        "sort": 150.75
+        "v": "150.2",
+        "sort": 150.21
       },
       "torvik": {
         "v": "Ball State -2.4",
         "sort": 2.36
       },
       "move": {
-        "v": "+0.0",
-        "sort": 0.03,
+        "v": "-0.1",
+        "sort": -0.09,
         "tone": "muted"
       },
+      "ats": {
+        "v": "Ball State -2.5 \u00b7 50%",
+        "sort": 0.5007
+      },
+      "ou": {
+        "v": "Over 147.5 \u00b7 56%",
+        "sort": 0.5613
+      },
       "id": "401911005",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 147.5 (+5.1%) +2",
+        "sort": 0.0505
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -320,28 +630,42 @@
       "awayTeam": "Saint Louis",
       "awayScore": "77.3",
       "sep": "\u2013",
-      "homeScore": "80.3",
-      "homeTeam": "Missouri",
-      "homeWin": 0.5996,
+      "homeScore": "79.6",
+      "homeTeam": {
+        "v": "Missouri",
+        "sub": "Jaylen Carey out (box score)"
+      },
+      "homeWin": 0.5747,
       "spread": {
-        "v": "Missouri -3.0",
-        "sort": 2.97
+        "v": "Missouri -2.3",
+        "sort": 2.26
       },
       "total": {
-        "v": "157.6",
-        "sort": 157.55
+        "v": "156.9",
+        "sort": 156.86
       },
       "torvik": {
         "v": "Missouri -2.8",
         "sort": 2.83
       },
       "move": {
-        "v": "+0.1",
-        "sort": 0.14,
-        "tone": "muted"
+        "v": "-0.6",
+        "sort": -0.57
+      },
+      "ats": {
+        "v": "Missouri -1.5 \u00b7 54%",
+        "sort": 0.5384
+      },
+      "ou": {
+        "v": "Under 161.5 \u00b7 62%",
+        "sort": 0.6178
       },
       "id": "401911249",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Under 161.5 (+12.9%) +2",
+        "sort": 0.1286
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -349,30 +673,45 @@
         "sort": "2026-11-07T00:00:00Z"
       },
       "awayTeam": "Boston U",
-      "awayScore": "65.3",
+      "awayScore": "65.7",
       "sep": "\u2013",
       "homeScore": "72.8",
-      "homeTeam": "Brown",
-      "homeWin": 0.754,
+      "homeTeam": {
+        "v": "Brown",
+        "sub": "Luke Paragon out (box score), Isaiah Langham out (box score) +2"
+      },
+      "homeWin": 0.7439,
       "spread": {
-        "v": "Brown -7.5",
-        "sort": 7.49
+        "v": "Brown -7.2",
+        "sort": 7.15
       },
       "total": {
-        "v": "138.1",
-        "sort": 138.09
+        "v": "138.4",
+        "sort": 138.45
       },
       "torvik": {
         "v": "Brown -7.6",
         "sort": 7.56
       },
       "move": {
-        "v": "-0.1",
-        "sort": -0.07,
+        "v": "-0.4",
+        "sort": -0.41,
         "tone": "muted"
       },
+      "ats": {
+        "v": "Brown -1.5 \u00b7 71%",
+        "sort": 0.7062
+      },
+      "ou": {
+        "v": "Under 147.5 \u00b7 73%",
+        "sort": 0.7261
+      },
       "id": "401911305",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Under 156.5 (+38.4%) +2",
+        "sort": 0.3838
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -382,148 +721,411 @@
       "awayTeam": "American",
       "awayScore": "62.4",
       "sep": "\u2013",
-      "homeScore": "82.8",
-      "homeTeam": "Clemson",
-      "homeWin": 0.9666,
+      "homeScore": "81.7",
+      "homeTeam": {
+        "v": "Clemson",
+        "sub": "Carter Welling out (box score)"
+      },
+      "homeWin": 0.9596,
       "spread": {
-        "v": "Clemson -20.4",
-        "sort": 20.37
+        "v": "Clemson -19.3",
+        "sort": 19.32
       },
       "total": {
-        "v": "145.2",
-        "sort": 145.17
+        "v": "144.1",
+        "sort": 144.14
       },
       "torvik": {
         "v": "Clemson -19.3",
         "sort": 19.31
       },
       "move": {
-        "v": "+1.1",
-        "sort": 1.06
+        "v": "+0.0",
+        "sort": 0.01,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "Clemson -15.5 \u00b7 63%",
+        "sort": 0.6338
+      },
+      "ou": {
+        "v": "Over 141.5 \u00b7 57%",
+        "sort": 0.5728
       },
       "id": "401912208",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 141.5 (+7.3%) +2",
+        "sort": 0.0728
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "7:00 PM",
         "sort": "2026-11-07T00:00:00Z"
       },
-      "awayTeam": "Wofford",
-      "awayScore": "63.8",
+      "awayTeam": {
+        "v": "Wofford",
+        "sub": "Brian Sumpter out (box score)"
+      },
+      "awayScore": "63.6",
       "sep": "\u2013",
-      "homeScore": "91.2",
-      "homeTeam": "North Carolina",
-      "homeWin": 0.9917,
+      "homeScore": "89.5",
+      "homeTeam": {
+        "v": "North Carolina",
+        "sub": "Cameron Fens out (box score)"
+      },
+      "homeWin": 0.988,
       "spread": {
-        "v": "North Carolina -27.4",
-        "sort": 27.42
+        "v": "North Carolina -25.9",
+        "sort": 25.88
       },
       "total": {
-        "v": "155.0",
-        "sort": 154.98
+        "v": "153.2",
+        "sort": 153.16
       },
       "torvik": {
         "v": "North Carolina -24.6",
         "sort": 24.62
       },
       "move": {
-        "v": "+2.8",
-        "sort": 2.8
+        "v": "+1.3",
+        "sort": 1.26
+      },
+      "ats": {
+        "v": "North Carolina -21.5 \u00b7 64%",
+        "sort": 0.6447
+      },
+      "ou": {
+        "v": "Under 156.5 \u00b7 58%",
+        "sort": 0.5845
       },
       "id": "401913100",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 North Carolina -22.5 (+10.2%) +2",
+        "sort": 0.1015
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "7:00 PM",
         "sort": "2026-11-07T00:00:00Z"
       },
-      "awayTeam": "Coppin St",
-      "awayScore": "59.5",
+      "awayTeam": "Austin Peay",
+      "awayScore": "76.4",
       "sep": "\u2013",
-      "homeScore": "88.1",
-      "homeTeam": "George Mason",
-      "homeWin": 0.9959,
+      "homeScore": "82.5",
+      "homeTeam": "Kennesaw St",
+      "homeWin": 0.6969,
       "spread": {
-        "v": "George Mason -28.6",
-        "sort": 28.58
+        "v": "Kennesaw St -6.0",
+        "sort": 6.04
       },
       "total": {
-        "v": "147.7",
-        "sort": 147.66
+        "v": "158.9",
+        "sort": 158.92
+      },
+      "torvik": {
+        "v": "Kennesaw St -6.3",
+        "sort": 6.32
+      },
+      "move": {
+        "v": "-0.3",
+        "sort": -0.28,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "Kennesaw St -5.5 \u00b7 52%",
+        "sort": 0.5211
+      },
+      "ou": {
+        "v": "Under 161.5 \u00b7 57%",
+        "sort": 0.5667
+      },
+      "id": "401917949",
+      "bet": {
+        "v": "\u2605 Under 161.5 (+6.2%)",
+        "sort": 0.0624
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-07T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "ETSU",
+        "sub": "Jordan McCullum out (box score)"
+      },
+      "awayScore": "67.2",
+      "sep": "\u2013",
+      "homeScore": "90.5",
+      "homeTeam": {
+        "v": "NC State",
+        "sub": "Comeh Emuobor out (box score)"
+      },
+      "homeWin": 0.9782,
+      "spread": {
+        "v": "NC State -23.4",
+        "sort": 23.35
+      },
+      "total": {
+        "v": "157.7",
+        "sort": 157.71
+      },
+      "torvik": {
+        "v": "NC State -20.6",
+        "sort": 20.57
+      },
+      "move": {
+        "v": "+2.8",
+        "sort": 2.78
+      },
+      "ats": {
+        "v": "NC State -17.5 \u00b7 69%",
+        "sort": 0.6922
+      },
+      "ou": {
+        "v": "Over 152.5 \u00b7 63%",
+        "sort": 0.6262
+      },
+      "id": "401918956",
+      "bet": {
+        "v": "\u2605 NC State -16.5 (+22.2%) +2",
+        "sort": 0.2222
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-07T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "Coppin St",
+        "sub": "Tyler Koenig out (box score), Nelson Lamizana out (box score)"
+      },
+      "awayScore": "59.3",
+      "sep": "\u2013",
+      "homeScore": "87.7",
+      "homeTeam": {
+        "v": "George Mason",
+        "sub": "Lilian Marville out (box score)"
+      },
+      "homeWin": 0.9958,
+      "spread": {
+        "v": "George Mason -28.4",
+        "sort": 28.39
+      },
+      "total": {
+        "v": "147.0",
+        "sort": 146.99
       },
       "torvik": {
         "v": "George Mason -26.0",
         "sort": 25.97
       },
       "move": {
-        "v": "+2.6",
-        "sort": 2.61
+        "v": "+2.4",
+        "sort": 2.42
+      },
+      "ats": {
+        "v": "Coppin St +28.5 \u00b7 51%",
+        "sort": 0.5058
+      },
+      "ou": {
+        "v": "Over 140.5 \u00b7 66%",
+        "sort": 0.6628
       },
       "id": "401920072",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 142.5 (+12.5%) +1",
+        "sort": 0.1247
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "7:00 PM",
         "sort": "2026-11-07T00:00:00Z"
       },
-      "awayTeam": "Loyola MD",
-      "awayScore": "70.8",
+      "awayTeam": {
+        "v": "GA Southern",
+        "sub": "Dwayne Williams Jr. out (box score), Tsvet Sotirov out (box score)"
+      },
+      "awayScore": "67.0",
       "sep": "\u2013",
-      "homeScore": "78.8",
-      "homeTeam": "Mount St Marys",
-      "homeWin": 0.7651,
+      "homeScore": "90.4",
+      "homeTeam": "Georgia Tech",
+      "homeWin": 0.9778,
       "spread": {
-        "v": "Mount St Marys -8.1",
-        "sort": 8.09
+        "v": "Georgia Tech -23.4",
+        "sort": 23.4
       },
       "total": {
-        "v": "149.6",
-        "sort": 149.59
+        "v": "157.3",
+        "sort": 157.34
+      },
+      "torvik": {
+        "v": "Georgia Tech -22.3",
+        "sort": 22.27
+      },
+      "move": {
+        "v": "+1.1",
+        "sort": 1.13
+      },
+      "ats": {
+        "v": "Georgia Tech -18.5 \u00b7 66%",
+        "sort": 0.6636
+      },
+      "ou": {
+        "v": "Under 158.5 \u00b7 53%",
+        "sort": 0.5314
+      },
+      "id": "401920305",
+      "bet": {
+        "v": "\u2605 Georgia Tech -18.5 (+16.8%) +2",
+        "sort": 0.1679
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-07T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "Loyola MD",
+        "sub": "Sam Springer out (box score)"
+      },
+      "awayScore": "71.1",
+      "sep": "\u2013",
+      "homeScore": "78.8",
+      "homeTeam": {
+        "v": "Mount St Marys",
+        "sub": "Yakhya Diop out (box score), Mason So out (box score)"
+      },
+      "homeWin": 0.7552,
+      "spread": {
+        "v": "Mount St Marys -7.7",
+        "sort": 7.72
+      },
+      "total": {
+        "v": "149.9",
+        "sort": 149.88
       },
       "torvik": {
         "v": "Mount St Marys -7.9",
         "sort": 7.89
       },
       "move": {
-        "v": "+0.2",
-        "sort": 0.2,
+        "v": "-0.2",
+        "sort": -0.17,
         "tone": "muted"
       },
+      "ats": {
+        "v": "Mount St Marys -5.5 \u00b7 58%",
+        "sort": 0.5806
+      },
+      "ou": {
+        "v": "Over 149.5 \u00b7 50%",
+        "sort": 0.5011
+      },
       "id": "401920920",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Mount St Marys ML (+7.5%) +1",
+        "sort": 0.0747
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "7:00 PM",
         "sort": "2026-11-07T00:00:00Z"
       },
-      "awayTeam": "Holy Cross",
-      "awayScore": "59.5",
+      "awayTeam": "UNC Greensboro",
+      "awayScore": "71.2",
       "sep": "\u2013",
-      "homeScore": "94.7",
-      "homeTeam": "Villanova",
-      "homeWin": 0.9992,
+      "homeScore": "80.9",
+      "homeTeam": "Elon",
+      "homeWin": 0.8046,
       "spread": {
-        "v": "Villanova -35.2",
-        "sort": 35.21
+        "v": "Elon -9.7",
+        "sort": 9.73
       },
       "total": {
-        "v": "154.1",
-        "sort": 154.11
+        "v": "152.1",
+        "sort": 152.11
+      },
+      "torvik": {
+        "v": "Elon -10.7",
+        "sort": 10.7
+      },
+      "move": {
+        "v": "-1.0",
+        "sort": -0.97
+      },
+      "ats": {
+        "v": "Elon -9.5 \u00b7 51%",
+        "sort": 0.5069
+      },
+      "ou": {
+        "v": "Under 153.5 \u00b7 54%",
+        "sort": 0.538
+      },
+      "id": "401921140",
+      "bet": {
+        "v": "\u2605 Under 153.5 (+4.2%)",
+        "sort": 0.0423
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-07T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "Holy Cross",
+        "sub": "Joe Nugent out (box score), Declan Ryan out (box score)"
+      },
+      "awayScore": "58.4",
+      "sep": "\u2013",
+      "homeScore": "94.5",
+      "homeTeam": "Villanova",
+      "homeWin": 0.9993,
+      "spread": {
+        "v": "Villanova -36.2",
+        "sort": 36.18
+      },
+      "total": {
+        "v": "152.9",
+        "sort": 152.9
       },
       "torvik": {
         "v": "Villanova -31.8",
         "sort": 31.77
       },
       "move": {
-        "v": "+3.4",
-        "sort": 3.44
+        "v": "+4.4",
+        "sort": 4.41
+      },
+      "ats": {
+        "v": "Villanova -34.5 \u00b7 56%",
+        "sort": 0.5592
+      },
+      "ou": {
+        "v": "Over 151.5 \u00b7 53%",
+        "sort": 0.5337
       },
       "id": "401921285",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Villanova -31.5 (+14.9%) +1",
+        "sort": 0.1491
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -531,89 +1133,401 @@
         "sort": "2026-11-07T00:00:00Z"
       },
       "awayTeam": "Yale",
-      "awayScore": "67.3",
+      "awayScore": "69.0",
       "sep": "\u2013",
-      "homeScore": "89.3",
+      "homeScore": "87.7",
       "homeTeam": "UCF",
-      "homeWin": 0.9707,
+      "homeWin": 0.9459,
       "spread": {
-        "v": "UCF -22.0",
-        "sort": 22.01
+        "v": "UCF -18.8",
+        "sort": 18.76
       },
       "total": {
         "v": "156.7",
-        "sort": 156.67
+        "sort": 156.72
       },
       "torvik": {
         "v": "UCF -20.0",
         "sort": 20.04
       },
       "move": {
-        "v": "+2.0",
-        "sort": 1.97
+        "v": "-1.3",
+        "sort": -1.28
+      },
+      "ats": {
+        "v": "UCF -9.5 \u00b7 79%",
+        "sort": 0.7853
+      },
+      "ou": {
+        "v": "Over 152.5 \u00b7 60%",
+        "sort": 0.6047
       },
       "id": "401921754",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 UCF -9.5 (+29.0%) +2",
+        "sort": 0.2896
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "7:00 PM",
         "sort": "2026-11-07T00:00:00Z"
       },
-      "awayTeam": "James Madison",
-      "awayScore": "68.0",
+      "awayTeam": "Stetson",
+      "awayScore": "60.8",
       "sep": "\u2013",
-      "homeScore": "90.5",
-      "homeTeam": "Kentucky",
-      "homeWin": 0.9728,
+      "homeScore": "85.7",
+      "homeTeam": {
+        "v": "West Virginia",
+        "sub": "Amir Jenkins out (box score)"
+      },
+      "homeWin": 0.988,
       "spread": {
-        "v": "Kentucky -22.5",
-        "sort": 22.51
+        "v": "West Virginia -25.0",
+        "sort": 24.98
       },
       "total": {
-        "v": "158.6",
-        "sort": 158.57
+        "v": "146.5",
+        "sort": 146.5
+      },
+      "torvik": {
+        "v": "West Virginia -22.8",
+        "sort": 22.83
+      },
+      "move": {
+        "v": "+2.1",
+        "sort": 2.15
+      },
+      "ats": {
+        "v": "Stetson +28.5 \u00b7 62%",
+        "sort": 0.6196
+      },
+      "ou": {
+        "v": "Over 141.5 \u00b7 63%",
+        "sort": 0.6296
+      },
+      "id": "401921767",
+      "bet": {
+        "v": "\u2605 Over 141.5 (+11.9%) +2",
+        "sort": 0.1187
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-07T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "James Madison",
+        "sub": "Daniel Johnson out (box score)"
+      },
+      "awayScore": "67.1",
+      "sep": "\u2013",
+      "homeScore": "89.4",
+      "homeTeam": {
+        "v": "Kentucky",
+        "sub": "Jerone Morton out (box score), Kam Williams out (box score)"
+      },
+      "homeWin": 0.9731,
+      "spread": {
+        "v": "Kentucky -22.3",
+        "sort": 22.33
+      },
+      "total": {
+        "v": "156.5",
+        "sort": 156.53
       },
       "torvik": {
         "v": "Kentucky -20.2",
         "sort": 20.17
       },
       "move": {
-        "v": "+2.3",
-        "sort": 2.34
+        "v": "+2.2",
+        "sort": 2.16
+      },
+      "ats": {
+        "v": "James Madison +25.5 \u00b7 61%",
+        "sort": 0.6079
+      },
+      "ou": {
+        "v": "Under 156.5 \u00b7 50%",
+        "sort": 0.5001
       },
       "id": "401921802",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 James Madison +25.5 (+10.4%)",
+        "sort": 0.1036
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "7:00 PM",
         "sort": "2026-11-07T00:00:00Z"
       },
-      "awayTeam": "New Haven",
-      "awayScore": "58.9",
+      "awayTeam": {
+        "v": "New Haven",
+        "sub": "Kheni Briggs out (box score)"
+      },
+      "awayScore": "59.1",
       "sep": "\u2013",
-      "homeScore": "87.1",
+      "homeScore": "86.8",
       "homeTeam": "Rutgers",
-      "homeWin": 0.9939,
+      "homeWin": 0.993,
       "spread": {
-        "v": "Rutgers -28.2",
-        "sort": 28.25
+        "v": "Rutgers -27.7",
+        "sort": 27.67
       },
       "total": {
-        "v": "146.0",
-        "sort": 145.99
+        "v": "145.8",
+        "sort": 145.83
       },
       "torvik": {
         "v": "Rutgers -25.2",
         "sort": 25.2
       },
       "move": {
-        "v": "+3.0",
-        "sort": 3.05
+        "v": "+2.5",
+        "sort": 2.47
+      },
+      "ats": {
+        "v": "Rutgers -24.5 \u00b7 61%",
+        "sort": 0.6131
+      },
+      "ou": {
+        "v": "Over 138.5 \u00b7 68%",
+        "sort": 0.6844
       },
       "id": "401926135",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Rutgers -24.5 (+12.4%) +2",
+        "sort": 0.124
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-07T00:30:00Z"
+      },
+      "awayTeam": "Arkansas St",
+      "awayScore": "73.0",
+      "sep": "\u2013",
+      "homeScore": "97.4",
+      "homeTeam": {
+        "v": "Alabama",
+        "sub": "Aden Holloway out (box score)"
+      },
+      "homeWin": 0.9798,
+      "spread": {
+        "v": "Alabama -24.4",
+        "sort": 24.38
+      },
+      "total": {
+        "v": "170.4",
+        "sort": 170.4
+      },
+      "torvik": {
+        "v": "Alabama -26.2",
+        "sort": 26.22
+      },
+      "move": {
+        "v": "-1.8",
+        "sort": -1.84
+      },
+      "ats": {
+        "v": "Arkansas St +25.5 \u00b7 54%",
+        "sort": 0.5409
+      },
+      "ou": {
+        "v": "Under 176.5 \u00b7 64%",
+        "sort": 0.6447
+      },
+      "id": "401906758",
+      "bet": {
+        "v": "\u2605 Under 175.5 (+12.2%) +1",
+        "sort": 0.1223
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-07T00:30:00Z"
+      },
+      "awayTeam": "Nicholls",
+      "awayScore": "69.7",
+      "sep": "\u2013",
+      "homeScore": "84.0",
+      "homeTeam": {
+        "v": "UAB",
+        "sub": "KyeRon Lindsay-Martin out (box score)"
+      },
+      "homeWin": 0.8941,
+      "spread": {
+        "v": "UAB -14.2",
+        "sort": 14.23
+      },
+      "total": {
+        "v": "153.7",
+        "sort": 153.71
+      },
+      "torvik": {
+        "v": "UAB -15.2",
+        "sort": 15.16
+      },
+      "move": {
+        "v": "-0.9",
+        "sort": -0.93
+      },
+      "ats": {
+        "v": "Nicholls +16.5 \u00b7 58%",
+        "sort": 0.582
+      },
+      "ou": {
+        "v": "Under 155.5 \u00b7 55%",
+        "sort": 0.5497
+      },
+      "id": "401919015",
+      "bet": {
+        "v": "\u2605 Under 155.5 (+5.0%) +1",
+        "sort": 0.0496
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-07T00:30:00Z"
+      },
+      "awayTeam": "Delaware",
+      "awayScore": "64.9",
+      "sep": "\u2013",
+      "homeScore": "89.7",
+      "homeTeam": "Wisconsin",
+      "homeWin": 0.9847,
+      "spread": {
+        "v": "Wisconsin -24.8",
+        "sort": 24.83
+      },
+      "total": {
+        "v": "154.6",
+        "sort": 154.65
+      },
+      "torvik": {
+        "v": "Wisconsin -23.9",
+        "sort": 23.92
+      },
+      "move": {
+        "v": "+0.9",
+        "sort": 0.91
+      },
+      "ats": {
+        "v": "Delaware +25.5 \u00b7 52%",
+        "sort": 0.5246
+      },
+      "ou": {
+        "v": "Under 156.5 \u00b7 55%",
+        "sort": 0.5506
+      },
+      "id": "401920894",
+      "bet": {
+        "v": "\u2605 Over 152.5 (+4.2%)",
+        "sort": 0.0415
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-07T00:30:00Z"
+      },
+      "awayTeam": {
+        "v": "FAU",
+        "sub": "Jelani Hamilton out (box score)"
+      },
+      "awayScore": "75.8",
+      "sep": "\u2013",
+      "homeScore": "78.1",
+      "homeTeam": "Wright St",
+      "homeWin": 0.5769,
+      "spread": {
+        "v": "Wright St -2.3",
+        "sort": 2.32
+      },
+      "total": {
+        "v": "153.8",
+        "sort": 153.82
+      },
+      "torvik": {
+        "v": "Wright St -0.8",
+        "sort": 0.83
+      },
+      "move": {
+        "v": "+1.5",
+        "sort": 1.49
+      },
+      "ats": {
+        "v": "FAU +3.5 \u00b7 53%",
+        "sort": 0.5336
+      },
+      "ou": {
+        "v": "Under 158.5 \u00b7 62%",
+        "sort": 0.6193
+      },
+      "id": "401923260",
+      "bet": {
+        "v": "\u2605 Under 158.5 (+11.9%) +2",
+        "sort": 0.1192
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-07T01:00:00Z"
+      },
+      "awayTeam": "Miss Valley St",
+      "awayScore": "53.9",
+      "sep": "\u2013",
+      "homeScore": "93.5",
+      "homeTeam": {
+        "v": "Oklahoma",
+        "sub": "Xzayvier Brown out (box score)"
+      },
+      "homeWin": 0.9998,
+      "spread": {
+        "v": "Oklahoma -39.6",
+        "sort": 39.59
+      },
+      "total": {
+        "v": "147.4",
+        "sort": 147.37
+      },
+      "torvik": {
+        "v": "Oklahoma -40.4",
+        "sort": 40.37
+      },
+      "move": {
+        "v": "-0.8",
+        "sort": -0.78
+      },
+      "ats": {
+        "v": "Miss Valley St +41.5 \u00b7 57%",
+        "sort": 0.5681
+      },
+      "ou": {
+        "v": "Under 152.5 \u00b7 63%",
+        "sort": 0.6303
+      },
+      "id": "401906802",
+      "bet": {
+        "v": "\u2605 Under 148.5 (+3.7%) +1",
+        "sort": 0.0372
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -621,29 +1535,44 @@
         "sort": "2026-11-07T01:00:00Z"
       },
       "awayTeam": "Detroit Mercy",
-      "awayScore": "66.4",
+      "awayScore": "66.2",
       "sep": "\u2013",
-      "homeScore": "94.8",
-      "homeTeam": "Marquette",
-      "homeWin": 0.9925,
+      "homeScore": "95.0",
+      "homeTeam": {
+        "v": "Marquette",
+        "sub": "Caedin Hamilton out (box score)"
+      },
+      "homeWin": 0.9931,
       "spread": {
-        "v": "Marquette -28.5",
-        "sort": 28.49
+        "v": "Marquette -28.8",
+        "sort": 28.79
       },
       "total": {
         "v": "161.2",
-        "sort": 161.21
+        "sort": 161.15
       },
       "torvik": {
         "v": "Marquette -25.4",
         "sort": 25.43
       },
       "move": {
-        "v": "+3.1",
-        "sort": 3.06
+        "v": "+3.4",
+        "sort": 3.36
+      },
+      "ats": {
+        "v": "Detroit Mercy +32.5 \u00b7 62%",
+        "sort": 0.622
+      },
+      "ou": {
+        "v": "Over 154.5 \u00b7 66%",
+        "sort": 0.6567
       },
       "id": "401909523",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 155.5 (+13.9%) +1",
+        "sort": 0.1392
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -651,60 +1580,44 @@
         "sort": "2026-11-07T01:00:00Z"
       },
       "awayTeam": "Southern Miss",
-      "awayScore": "63.2",
+      "awayScore": "63.0",
       "sep": "\u2013",
-      "homeScore": "93.6",
-      "homeTeam": "Iowa State",
-      "homeWin": 0.9959,
+      "homeScore": "92.9",
+      "homeTeam": {
+        "v": "Iowa State",
+        "sub": "Killyan Toure out (box score)"
+      },
+      "homeWin": 0.9954,
       "spread": {
-        "v": "Iowa State -30.4",
-        "sort": 30.41
+        "v": "Iowa State -29.8",
+        "sort": 29.81
       },
       "total": {
-        "v": "156.8",
-        "sort": 156.85
+        "v": "155.9",
+        "sort": 155.91
       },
       "torvik": {
         "v": "Iowa State -27.5",
         "sort": 27.53
       },
       "move": {
-        "v": "+2.9",
-        "sort": 2.88
+        "v": "+2.3",
+        "sort": 2.28
+      },
+      "ats": {
+        "v": "Southern Miss +30.5 \u00b7 52%",
+        "sort": 0.525
+      },
+      "ou": {
+        "v": "Over 145.5 \u00b7 74%",
+        "sort": 0.7431
       },
       "id": "401909772",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "8:00 PM",
-        "sort": "2026-11-07T01:00:00Z"
+      "bet": {
+        "v": "\u2605 Over 150.5 (+13.6%) +1",
+        "sort": 0.1362
       },
-      "awayTeam": "CSU Northridge",
-      "awayScore": "76.0",
-      "sep": "\u2013",
-      "homeScore": "93.6",
-      "homeTeam": "Kansas St",
-      "homeWin": 0.9308,
-      "spread": {
-        "v": "Kansas St -17.6",
-        "sort": 17.62
-      },
-      "total": {
-        "v": "169.6",
-        "sort": 169.56
-      },
-      "torvik": {
-        "v": "Kansas St -17.3",
-        "sort": 17.3
-      },
-      "move": {
-        "v": "+0.3",
-        "sort": 0.32,
-        "tone": "muted"
-      },
-      "id": "401909797",
-      "flagged": false
+      "flagged": true
     },
     {
       "start": {
@@ -712,29 +1625,86 @@
         "sort": "2026-11-07T01:00:00Z"
       },
       "awayTeam": "St Thomas",
-      "awayScore": "65.9",
+      "awayScore": "65.8",
       "sep": "\u2013",
       "homeScore": "78.3",
       "homeTeam": "Minnesota",
-      "homeWin": 0.8692,
+      "homeWin": 0.8714,
       "spread": {
-        "v": "Minnesota -12.4",
-        "sort": 12.36
+        "v": "Minnesota -12.5",
+        "sort": 12.49
       },
       "total": {
-        "v": "144.2",
-        "sort": 144.16
+        "v": "144.1",
+        "sort": 144.15
       },
       "torvik": {
         "v": "Minnesota -11.6",
         "sort": 11.61
       },
       "move": {
-        "v": "+0.8",
-        "sort": 0.75
+        "v": "+0.9",
+        "sort": 0.88
+      },
+      "ats": {
+        "v": "St Thomas +14.5 \u00b7 58%",
+        "sort": 0.5767
+      },
+      "ou": {
+        "v": "Under 150.5 \u00b7 66%",
+        "sort": 0.6625
       },
       "id": "401916304",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Under 150.5 (+15.8%) +2",
+        "sort": 0.1582
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-07T01:00:00Z"
+      },
+      "awayTeam": "Southern",
+      "awayScore": "62.3",
+      "sep": "\u2013",
+      "homeScore": "87.3",
+      "homeTeam": {
+        "v": "TCU",
+        "sub": "Gavin Sykes out (box score)"
+      },
+      "homeWin": 0.985,
+      "spread": {
+        "v": "TCU -25.0",
+        "sort": 25.02
+      },
+      "total": {
+        "v": "149.5",
+        "sort": 149.54
+      },
+      "torvik": {
+        "v": "TCU -26.0",
+        "sort": 26.03
+      },
+      "move": {
+        "v": "-1.0",
+        "sort": -1.01
+      },
+      "ats": {
+        "v": "Southern +27.5 \u00b7 58%",
+        "sort": 0.5809
+      },
+      "ou": {
+        "v": "Under 152.5 \u00b7 58%",
+        "sort": 0.5761
+      },
+      "id": "401919048",
+      "bet": {
+        "v": "\u2605 Under 152.5 (+7.6%) +2",
+        "sort": 0.076
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -743,30 +1713,187 @@
         "sub": "neutral"
       },
       "awayTeam": "UConn",
-      "awayScore": "73.8",
+      "awayScore": "74.3",
       "sep": "\u2013",
-      "homeScore": "74.0",
-      "homeTeam": "Michigan",
-      "homeWin": 0.5081,
+      "homeScore": "71.9",
+      "homeTeam": {
+        "v": "Michigan",
+        "sub": "Moustapha Thiam out (box score)"
+      },
+      "homeWin": 0.4097,
       "spread": {
-        "v": "Michigan -0.2",
-        "sort": 0.22
+        "v": "UConn -2.4",
+        "sort": -2.42
       },
       "total": {
-        "v": "147.8",
-        "sort": 147.76
+        "v": "146.3",
+        "sort": 146.26
       },
       "torvik": {
         "v": "UConn -0.1",
         "sort": -0.13
       },
       "move": {
-        "v": "+0.3",
-        "sort": 0.35,
-        "tone": "muted"
+        "v": "-2.3",
+        "sort": -2.29
+      },
+      "ats": {
+        "v": "Michigan +7.5 \u00b7 67%",
+        "sort": 0.6732
+      },
+      "ou": {
+        "v": "Over 141.5 \u00b7 61%",
+        "sort": 0.6107
       },
       "id": "401920685",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Michigan +7.5 (+16.9%) +2",
+        "sort": 0.1689
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-07T01:00:00Z"
+      },
+      "awayTeam": "Stony Brook",
+      "awayScore": "64.0",
+      "sep": "\u2013",
+      "homeScore": "81.9",
+      "homeTeam": {
+        "v": "Northwestern",
+        "sub": "Luke McEldon out (box score)"
+      },
+      "homeWin": 0.9456,
+      "spread": {
+        "v": "Northwestern -18.0",
+        "sort": 17.99
+      },
+      "total": {
+        "v": "145.9",
+        "sort": 145.89
+      },
+      "torvik": {
+        "v": "Northwestern -16.9",
+        "sort": 16.92
+      },
+      "move": {
+        "v": "+1.1",
+        "sort": 1.07
+      },
+      "ats": {
+        "v": "Northwestern -12.5 \u00b7 68%",
+        "sort": 0.6825
+      },
+      "ou": {
+        "v": "Over 144.5 \u00b7 54%",
+        "sort": 0.5351
+      },
+      "id": "401920733",
+      "bet": {
+        "v": "\u2605 Northwestern -13.5 (+13.4%) +2",
+        "sort": 0.1343
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-07T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "N Kentucky",
+        "sub": "Ethan Elliott out (box score)"
+      },
+      "awayScore": "67.5",
+      "sep": "\u2013",
+      "homeScore": "92.5",
+      "homeTeam": {
+        "v": "Texas A&M",
+        "sub": "Rylan Griffen out (box score)"
+      },
+      "homeWin": 0.9839,
+      "spread": {
+        "v": "Texas A&M -24.9",
+        "sort": 24.9
+      },
+      "total": {
+        "v": "160.0",
+        "sort": 160.0
+      },
+      "torvik": {
+        "v": "Texas A&M -24.7",
+        "sort": 24.72
+      },
+      "move": {
+        "v": "+0.2",
+        "sort": 0.18,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "N Kentucky +27.5 \u00b7 58%",
+        "sort": 0.5848
+      },
+      "ou": {
+        "v": "Under 172.5 \u00b7 78%",
+        "sort": 0.7804
+      },
+      "id": "401920807",
+      "bet": {
+        "v": "\u2605 Under 171.5 (+25.8%) +1",
+        "sort": 0.2578
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-07T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "Texas Southern",
+        "sub": "Anthony Andrews out (box score)"
+      },
+      "awayScore": "61.4",
+      "sep": "\u2013",
+      "homeScore": "90.7",
+      "homeTeam": {
+        "v": "LSU",
+        "sub": "Austin Nunez out (box score)"
+      },
+      "homeWin": 0.9958,
+      "spread": {
+        "v": "LSU -29.4",
+        "sort": 29.36
+      },
+      "total": {
+        "v": "152.1",
+        "sort": 152.12
+      },
+      "torvik": {
+        "v": "LSU -29.0",
+        "sort": 29.02
+      },
+      "move": {
+        "v": "+0.3",
+        "sort": 0.34,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "Texas Southern +36.5 \u00b7 73%",
+        "sort": 0.7314
+      },
+      "ou": {
+        "v": "Under 162.5 \u00b7 75%",
+        "sort": 0.7464
+      },
+      "id": "401921809",
+      "bet": {
+        "v": "\u2605 Under 159.5 (+19.2%) +1",
+        "sort": 0.1922
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -774,30 +1901,45 @@
         "sort": "2026-11-07T01:00:00Z"
       },
       "awayTeam": "Texas A&M-CC",
-      "awayScore": "67.2",
+      "awayScore": "67.4",
       "sep": "\u2013",
-      "homeScore": "70.6",
-      "homeTeam": "Louisiana",
-      "homeWin": 0.6222,
+      "homeScore": "70.3",
+      "homeTeam": {
+        "v": "Louisiana",
+        "sub": "Todd Jones Jr. out (box score)"
+      },
+      "homeWin": 0.6051,
       "spread": {
-        "v": "Louisiana -3.4",
-        "sort": 3.35
+        "v": "Louisiana -2.9",
+        "sort": 2.85
       },
       "total": {
-        "v": "137.8",
-        "sort": 137.77
+        "v": "137.7",
+        "sort": 137.71
       },
       "torvik": {
         "v": "Louisiana -3.0",
         "sort": 2.98
       },
       "move": {
-        "v": "+0.4",
-        "sort": 0.37,
+        "v": "-0.1",
+        "sort": -0.13,
         "tone": "muted"
       },
+      "ats": {
+        "v": "Texas A&M-CC +3.5 \u00b7 52%",
+        "sort": 0.5155
+      },
+      "ou": {
+        "v": "Over 129.5 \u00b7 70%",
+        "sort": 0.7045
+      },
       "id": "401925097",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 134.5 (+7.1%) +2",
+        "sort": 0.0707
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -805,30 +1947,86 @@
         "sort": "2026-11-07T01:00:00Z"
       },
       "awayTeam": "Robert Morris",
-      "awayScore": "68.4",
+      "awayScore": "68.3",
       "sep": "\u2013",
-      "homeScore": "80.5",
+      "homeScore": "80.6",
       "homeTeam": "UIC",
-      "homeWin": 0.8587,
+      "homeWin": 0.8633,
       "spread": {
-        "v": "UIC -12.0",
-        "sort": 12.04
+        "v": "UIC -12.3",
+        "sort": 12.3
       },
       "total": {
         "v": "148.9",
-        "sort": 148.9
+        "sort": 148.86
       },
       "torvik": {
         "v": "UIC -11.6",
         "sort": 11.56
       },
       "move": {
-        "v": "+0.5",
-        "sort": 0.48,
-        "tone": "muted"
+        "v": "+0.7",
+        "sort": 0.74
+      },
+      "ats": {
+        "v": "UIC -10.5 \u00b7 56%",
+        "sort": 0.5622
+      },
+      "ou": {
+        "v": "Over 143.5 \u00b7 63%",
+        "sort": 0.6301
       },
       "id": "401928823",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 143.5 (+13.0%) +2",
+        "sort": 0.1301
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:30 PM",
+        "sort": "2026-11-07T01:30:00Z"
+      },
+      "awayTeam": "C Arkansas",
+      "awayScore": "67.0",
+      "sep": "\u2013",
+      "homeScore": "85.3",
+      "homeTeam": {
+        "v": "Ole Miss",
+        "sub": "Micah Handlogten out (box score)"
+      },
+      "homeWin": 0.9464,
+      "spread": {
+        "v": "Ole Miss -18.3",
+        "sort": 18.26
+      },
+      "total": {
+        "v": "152.3",
+        "sort": 152.32
+      },
+      "torvik": {
+        "v": "Ole Miss -16.5",
+        "sort": 16.47
+      },
+      "move": {
+        "v": "+1.8",
+        "sort": 1.79
+      },
+      "ats": {
+        "v": "C Arkansas +18.5 \u00b7 51%",
+        "sort": 0.5107
+      },
+      "ou": {
+        "v": "Under 154.5 \u00b7 56%",
+        "sort": 0.5607
+      },
+      "id": "401917914",
+      "bet": {
+        "v": "\u2605 Under 154.5 (+6.1%) +1",
+        "sort": 0.0607
+      },
+      "flagged": true
     },
     {
       "start": {
@@ -836,736 +2034,59 @@
         "sort": "2026-11-07T01:30:00Z"
       },
       "awayTeam": "E Illinois",
-      "awayScore": "54.9",
+      "awayScore": "54.5",
       "sep": "\u2013",
-      "homeScore": "83.8",
-      "homeTeam": "Iowa",
-      "homeWin": 0.9955,
+      "homeScore": "83.0",
+      "homeTeam": {
+        "v": "Iowa",
+        "sub": "Andrew McKeever out (box score)"
+      },
+      "homeWin": 0.9951,
       "spread": {
-        "v": "Iowa -29.0",
-        "sort": 28.98
+        "v": "Iowa -28.5",
+        "sort": 28.46
       },
       "total": {
-        "v": "138.7",
-        "sort": 138.7
+        "v": "137.5",
+        "sort": 137.48
       },
       "torvik": {
         "v": "Iowa -27.6",
         "sort": 27.64
       },
       "move": {
-        "v": "+1.3",
-        "sort": 1.34
+        "v": "+0.8",
+        "sort": 0.82
+      },
+      "ats": {
+        "v": "E Illinois +35.5 \u00b7 74%",
+        "sort": 0.7404
+      },
+      "ou": {
+        "v": "Over 136.5 \u00b7 53%",
+        "sort": 0.5252
       },
       "id": "401920726",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 E Illinois +35.5 (+24.5%) +1",
+        "sort": 0.2448
+      },
+      "flagged": true
     },
     {
       "start": {
         "v": "8:30 PM",
         "sort": "2026-11-07T01:30:00Z"
       },
-      "awayTeam": "Idaho St",
-      "awayScore": "63.7",
-      "sep": "\u2013",
-      "homeScore": "81.4",
-      "homeTeam": "Wyoming",
-      "homeWin": 0.9445,
-      "spread": {
-        "v": "Wyoming -17.7",
-        "sort": 17.67
-      },
-      "total": {
-        "v": "145.2",
-        "sort": 145.15
-      },
-      "torvik": {
-        "v": "Wyoming -17.7",
-        "sort": 17.67
-      },
-      "move": {
-        "v": "+0.0",
-        "sort": 0.0,
-        "tone": "muted"
-      },
-      "id": "401922021",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "9:00 PM",
-        "sort": "2026-11-07T02:00:00Z"
-      },
-      "awayTeam": "MTSU",
-      "awayScore": "63.8",
-      "sep": "\u2013",
-      "homeScore": "89.5",
-      "homeTeam": "Kansas",
-      "homeWin": 0.9877,
-      "spread": {
-        "v": "Kansas -25.7",
-        "sort": 25.68
-      },
-      "total": {
-        "v": "153.2",
-        "sort": 153.22
-      },
-      "torvik": {
-        "v": "Kansas -22.7",
-        "sort": 22.68
-      },
-      "move": {
-        "v": "+3.0",
-        "sort": 3.0
-      },
-      "id": "401909785",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "9:00 PM",
-        "sort": "2026-11-07T02:00:00Z"
-      },
-      "awayTeam": "Wagner",
-      "awayScore": "57.2",
-      "sep": "\u2013",
-      "homeScore": "96.4",
-      "homeTeam": "Miami",
-      "homeWin": 0.9997,
-      "spread": {
-        "v": "Miami -39.2",
-        "sort": 39.17
-      },
-      "total": {
-        "v": "153.6",
-        "sort": 153.61
-      },
-      "torvik": {
-        "v": "Miami -35.4",
-        "sort": 35.37
-      },
-      "move": {
-        "v": "+3.8",
-        "sort": 3.8
-      },
-      "id": "401921719",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "9:30 PM",
-        "sort": "2026-11-07T02:30:00Z"
-      },
-      "awayTeam": "Tarleton St",
-      "awayScore": "75.1",
-      "sep": "\u2013",
-      "homeScore": "80.7",
-      "homeTeam": "San Diego",
-      "homeWin": 0.6887,
-      "spread": {
-        "v": "San Diego -5.6",
-        "sort": 5.62
-      },
-      "total": {
-        "v": "155.8",
-        "sort": 155.78
-      },
-      "torvik": {
-        "v": "San Diego -5.0",
-        "sort": 5.0
-      },
-      "move": {
-        "v": "+0.6",
-        "sort": 0.62
-      },
-      "id": "401917515",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "10:30 PM",
-        "sort": "2026-11-07T03:30:00Z"
-      },
-      "awayTeam": "North Florida",
-      "awayScore": "61.8",
-      "sep": "\u2013",
-      "homeScore": "95.5",
-      "homeTeam": "UCLA",
-      "homeWin": 0.9984,
-      "spread": {
-        "v": "UCLA -33.7",
-        "sort": 33.68
-      },
-      "total": {
-        "v": "157.3",
-        "sort": 157.3
-      },
-      "torvik": {
-        "v": "UCLA -32.2",
-        "sort": 32.22
-      },
-      "move": {
-        "v": "+1.5",
-        "sort": 1.46
-      },
-      "id": "401922219",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "10:30 PM",
-        "sort": "2026-11-07T03:30:00Z",
-        "sub": "neutral"
-      },
-      "awayTeam": "Portland",
-      "awayScore": "76.1",
-      "sep": "\u2013",
-      "homeScore": "73.3",
-      "homeTeam": "UT Arlington",
-      "homeWin": 0.4048,
-      "spread": {
-        "v": "Portland -2.8",
-        "sort": -2.79
-      },
-      "total": {
-        "v": "149.4",
-        "sort": 149.41
-      },
-      "torvik": {
-        "v": "Portland -2.3",
-        "sort": -2.27
-      },
-      "move": {
-        "v": "-0.5",
-        "sort": -0.52
-      },
-      "id": "401929356",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Arkansas St",
-      "awayScore": "72.8",
-      "sep": "\u2013",
-      "homeScore": "100.8",
-      "homeTeam": "Alabama",
-      "homeWin": 0.9906,
-      "spread": {
-        "v": "Alabama -28.0",
-        "sort": 28.01
-      },
-      "total": {
-        "v": "173.6",
-        "sort": 173.57
-      },
-      "torvik": {
-        "v": "Alabama -26.2",
-        "sort": 26.22
-      },
-      "move": {
-        "v": "+1.8",
-        "sort": 1.79
-      },
-      "id": "401906758",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Presbyterian",
-      "awayScore": "65.1",
-      "sep": "\u2013",
-      "homeScore": "90.5",
-      "homeTeam": "Georgia",
-      "homeWin": 0.9869,
-      "spread": {
-        "v": "Georgia -25.4",
-        "sort": 25.38
-      },
-      "total": {
-        "v": "155.7",
-        "sort": 155.66
-      },
-      "torvik": {
-        "v": "Georgia -24.1",
-        "sort": 24.06
-      },
-      "move": {
-        "v": "+1.3",
-        "sort": 1.32
-      },
-      "id": "401906780",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Miss Valley St",
-      "awayScore": "53.4",
-      "sep": "\u2013",
-      "homeScore": "97.0",
-      "homeTeam": "Oklahoma",
-      "homeWin": 0.9999,
-      "spread": {
-        "v": "Oklahoma -43.6",
-        "sort": 43.58
-      },
-      "total": {
-        "v": "150.4",
-        "sort": 150.42
-      },
-      "torvik": {
-        "v": "Oklahoma -40.4",
-        "sort": 40.37
-      },
-      "move": {
-        "v": "+3.2",
-        "sort": 3.21
-      },
-      "id": "401906802",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Troy",
-      "awayScore": "70.9",
-      "sep": "\u2013",
-      "homeScore": "84.3",
-      "homeTeam": "Florida St",
-      "homeWin": 0.8787,
-      "spread": {
-        "v": "Florida St -13.4",
-        "sort": 13.38
-      },
-      "total": {
-        "v": "155.2",
-        "sort": 155.18
-      },
-      "torvik": {
-        "v": "Florida St -12.7",
-        "sort": 12.72
-      },
-      "move": {
-        "v": "+0.7",
-        "sort": 0.66
-      },
-      "id": "401909695",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Youngstown St",
-      "awayScore": "60.8",
-      "sep": "\u2013",
-      "homeScore": "92.2",
-      "homeTeam": "Ohio State",
-      "homeWin": 0.9973,
-      "spread": {
-        "v": "Ohio State -31.5",
-        "sort": 31.46
-      },
-      "total": {
-        "v": "153.0",
-        "sort": 153.04
-      },
-      "torvik": {
-        "v": "Ohio State -28.9",
-        "sort": 28.91
-      },
-      "move": {
-        "v": "+2.5",
-        "sort": 2.55
-      },
-      "id": "401916314",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "C Arkansas",
-      "awayScore": "67.4",
-      "sep": "\u2013",
-      "homeScore": "85.4",
-      "homeTeam": "Ole Miss",
-      "homeWin": 0.9441,
-      "spread": {
-        "v": "Ole Miss -18.0",
-        "sort": 18.02
-      },
-      "total": {
-        "v": "152.8",
-        "sort": 152.82
-      },
-      "torvik": {
-        "v": "Ole Miss -16.5",
-        "sort": 16.47
-      },
-      "move": {
-        "v": "+1.6",
-        "sort": 1.55
-      },
-      "id": "401917914",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Austin Peay",
-      "awayScore": "76.6",
-      "sep": "\u2013",
-      "homeScore": "82.4",
-      "homeTeam": "Kennesaw St",
-      "homeWin": 0.6892,
-      "spread": {
-        "v": "Kennesaw St -5.8",
-        "sort": 5.77
-      },
-      "total": {
-        "v": "158.9",
-        "sort": 158.95
-      },
-      "torvik": {
-        "v": "Kennesaw St -6.3",
-        "sort": 6.32
-      },
-      "move": {
-        "v": "-0.6",
-        "sort": -0.55
-      },
-      "id": "401917949",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "ETSU",
-      "awayScore": "67.3",
-      "sep": "\u2013",
-      "homeScore": "91.0",
-      "homeTeam": "NC State",
-      "homeWin": 0.9795,
-      "spread": {
-        "v": "NC State -23.7",
-        "sort": 23.72
-      },
-      "total": {
-        "v": "158.2",
-        "sort": 158.24
-      },
-      "torvik": {
-        "v": "NC State -20.6",
-        "sort": 20.57
-      },
-      "move": {
-        "v": "+3.1",
-        "sort": 3.15
-      },
-      "id": "401918956",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Nicholls",
-      "awayScore": "69.2",
-      "sep": "\u2013",
-      "homeScore": "85.7",
-      "homeTeam": "UAB",
-      "homeWin": 0.9272,
-      "spread": {
-        "v": "UAB -16.6",
-        "sort": 16.55
-      },
-      "total": {
-        "v": "154.9",
-        "sort": 154.85
-      },
-      "torvik": {
-        "v": "UAB -15.2",
-        "sort": 15.16
-      },
-      "move": {
-        "v": "+1.4",
-        "sort": 1.39
-      },
-      "id": "401919015",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Queens",
-      "awayScore": "75.7",
-      "sep": "\u2013",
-      "homeScore": "97.4",
-      "homeTeam": "Oklahoma St",
-      "homeWin": 0.9628,
-      "spread": {
-        "v": "Oklahoma St -21.8",
-        "sort": 21.75
-      },
-      "total": {
-        "v": "173.1",
-        "sort": 173.05
-      },
-      "torvik": {
-        "v": "Oklahoma St -20.8",
-        "sort": 20.81
-      },
-      "move": {
-        "v": "+0.9",
-        "sort": 0.94
-      },
-      "id": "401919040",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Southern",
-      "awayScore": "62.1",
-      "sep": "\u2013",
-      "homeScore": "90.3",
-      "homeTeam": "TCU",
-      "homeWin": 0.9934,
-      "spread": {
-        "v": "TCU -28.1",
-        "sort": 28.12
-      },
-      "total": {
-        "v": "152.4",
-        "sort": 152.42
-      },
-      "torvik": {
-        "v": "TCU -26.0",
-        "sort": 26.03
-      },
-      "move": {
-        "v": "+2.1",
-        "sort": 2.09
-      },
-      "id": "401919048",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "GA Southern",
-      "awayScore": "65.9",
-      "sep": "\u2013",
-      "homeScore": "91.3",
-      "homeTeam": "Georgia Tech",
-      "homeWin": 0.9852,
-      "spread": {
-        "v": "Georgia Tech -25.4",
-        "sort": 25.42
-      },
-      "total": {
-        "v": "157.2",
-        "sort": 157.24
-      },
-      "torvik": {
-        "v": "Georgia Tech -22.3",
-        "sort": 22.27
-      },
-      "move": {
-        "v": "+3.1",
-        "sort": 3.15
-      },
-      "id": "401920305",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "CA Baptist",
-      "awayScore": "66.9",
-      "sep": "\u2013",
-      "homeScore": "81.6",
-      "homeTeam": "Oregon St",
-      "homeWin": 0.9028,
-      "spread": {
-        "v": "Oregon St -14.7",
-        "sort": 14.7
-      },
-      "total": {
-        "v": "148.4",
-        "sort": 148.42
-      },
-      "torvik": {
-        "v": "Oregon St -12.4",
-        "sort": 12.37
-      },
-      "move": {
-        "v": "+2.3",
-        "sort": 2.33
-      },
-      "id": "401920344",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "E Washington",
-      "awayScore": "69.2",
-      "sep": "\u2013",
-      "homeScore": "91.2",
-      "homeTeam": "Oregon",
-      "homeWin": 0.9704,
-      "spread": {
-        "v": "Oregon -22.0",
-        "sort": 22.0
-      },
-      "total": {
-        "v": "160.3",
-        "sort": 160.3
-      },
-      "torvik": {
-        "v": "Oregon -20.9",
-        "sort": 20.9
-      },
-      "move": {
-        "v": "+1.1",
-        "sort": 1.1
-      },
-      "id": "401920717",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Stony Brook",
-      "awayScore": "64.0",
-      "sep": "\u2013",
-      "homeScore": "82.7",
-      "homeTeam": "Northwestern",
-      "homeWin": 0.952,
-      "spread": {
-        "v": "Northwestern -18.7",
-        "sort": 18.69
-      },
-      "total": {
-        "v": "146.8",
-        "sort": 146.77
-      },
-      "torvik": {
-        "v": "Northwestern -16.9",
-        "sort": 16.92
-      },
-      "move": {
-        "v": "+1.8",
-        "sort": 1.77
-      },
-      "id": "401920733",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "N Kentucky",
-      "awayScore": "66.5",
-      "sep": "\u2013",
-      "homeScore": "94.4",
-      "homeTeam": "Texas A&M",
-      "homeWin": 0.9912,
-      "spread": {
-        "v": "Texas A&M -27.9",
-        "sort": 27.9
-      },
-      "total": {
-        "v": "160.9",
-        "sort": 160.94
-      },
-      "torvik": {
-        "v": "Texas A&M -24.7",
-        "sort": 24.72
-      },
-      "move": {
-        "v": "+3.2",
-        "sort": 3.18
-      },
-      "id": "401920807",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Delaware",
-      "awayScore": "64.7",
-      "sep": "\u2013",
-      "homeScore": "90.0",
-      "homeTeam": "Wisconsin",
-      "homeWin": 0.9861,
-      "spread": {
-        "v": "Wisconsin -25.3",
-        "sort": 25.3
-      },
-      "total": {
-        "v": "154.6",
-        "sort": 154.62
-      },
-      "torvik": {
-        "v": "Wisconsin -23.9",
-        "sort": 23.92
-      },
-      "move": {
-        "v": "+1.4",
-        "sort": 1.38
-      },
-      "id": "401920894",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
       "awayTeam": "S Illinois",
-      "awayScore": "73.0",
+      "awayScore": "72.6",
       "sep": "\u2013",
-      "homeScore": "70.7",
+      "homeScore": "71.0",
       "homeTeam": "Kansas City",
-      "homeWin": 0.4168,
+      "homeWin": 0.4417,
       "spread": {
-        "v": "S Illinois -2.3",
-        "sort": -2.31
+        "v": "S Illinois -1.6",
+        "sort": -1.63
       },
       "total": {
         "v": "143.7",
@@ -1576,148 +2097,306 @@
         "sort": -2.5
       },
       "move": {
-        "v": "+0.2",
-        "sort": 0.19,
-        "tone": "muted"
+        "v": "+0.9",
+        "sort": 0.87
+      },
+      "ats": {
+        "v": "S Illinois +1.5 \u00b7 60%",
+        "sort": 0.5974
+      },
+      "ou": {
+        "v": "Over 143.5 \u00b7 50%",
+        "sort": 0.5014
       },
       "id": "401920952",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 S Illinois +1.5 (+6.5%) +2",
+        "sort": 0.0649
+      },
+      "flagged": true
     },
     {
       "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
+        "v": "8:30 PM",
+        "sort": "2026-11-07T01:30:00Z"
       },
-      "awayTeam": "N Dakota St",
-      "awayScore": "71.5",
+      "awayTeam": "Idaho St",
+      "awayScore": "64.0",
       "sep": "\u2013",
-      "homeScore": "73.0",
-      "homeTeam": "San Francisco",
-      "homeWin": 0.5567,
+      "homeScore": "81.2",
+      "homeTeam": "Wyoming",
+      "homeWin": 0.9389,
       "spread": {
-        "v": "San Francisco -1.5",
-        "sort": 1.5
+        "v": "Wyoming -17.1",
+        "sort": 17.15
       },
       "total": {
-        "v": "144.4",
-        "sort": 144.44
+        "v": "145.2",
+        "sort": 145.15
       },
       "torvik": {
-        "v": "San Francisco -2.0",
-        "sort": 1.98
+        "v": "Wyoming -17.7",
+        "sort": 17.67
       },
       "move": {
         "v": "-0.5",
-        "sort": -0.48,
+        "sort": -0.52
+      },
+      "ats": {
+        "v": "Idaho St +18.5 \u00b7 55%",
+        "sort": 0.548
+      },
+      "ou": {
+        "v": "Under 146.5 \u00b7 54%",
+        "sort": 0.5403
+      },
+      "id": "401922021",
+      "bet": {
+        "v": "\u2605 Under 149.5 (+11.1%) +1",
+        "sort": 0.1114
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:00 PM",
+        "sort": "2026-11-07T02:00:00Z"
+      },
+      "awayTeam": "MTSU",
+      "awayScore": "63.7",
+      "sep": "\u2013",
+      "homeScore": "89.4",
+      "homeTeam": {
+        "v": "Kansas",
+        "sub": "Kohl Rosario out (box score)"
+      },
+      "homeWin": 0.9878,
+      "spread": {
+        "v": "Kansas -25.7",
+        "sort": 25.68
+      },
+      "total": {
+        "v": "153.1",
+        "sort": 153.06
+      },
+      "torvik": {
+        "v": "Kansas -22.7",
+        "sort": 22.68
+      },
+      "move": {
+        "v": "+3.0",
+        "sort": 3.0
+      },
+      "ats": {
+        "v": "MTSU +29.5 \u00b7 63%",
+        "sort": 0.6324
+      },
+      "ou": {
+        "v": "Under 156.5 \u00b7 59%",
+        "sort": 0.5895
+      },
+      "id": "401909785",
+      "bet": {
+        "v": "\u2605 MTSU +30.5 (+15.9%) +1",
+        "sort": 0.1593
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:00 PM",
+        "sort": "2026-11-07T02:00:00Z"
+      },
+      "awayTeam": "CSU Northridge",
+      "awayScore": "76.6",
+      "sep": "\u2013",
+      "homeScore": "92.8",
+      "homeTeam": {
+        "v": "Kansas St",
+        "sub": "Timotej Malovec out (box score)"
+      },
+      "homeWin": 0.9142,
+      "spread": {
+        "v": "Kansas St -16.3",
+        "sort": 16.27
+      },
+      "total": {
+        "v": "169.4",
+        "sort": 169.41
+      },
+      "torvik": {
+        "v": "Kansas St -17.3",
+        "sort": 17.3
+      },
+      "move": {
+        "v": "-1.0",
+        "sort": -1.03
+      },
+      "ats": {
+        "v": "Kansas St -10.5 \u00b7 68%",
+        "sort": 0.6846
+      },
+      "ou": {
+        "v": "Over 164.5 \u00b7 62%",
+        "sort": 0.615
+      },
+      "id": "401909797",
+      "bet": {
+        "v": "\u2605 Kansas St -10.5 (+19.5%) +2",
+        "sort": 0.1954
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:00 PM",
+        "sort": "2026-11-07T02:00:00Z"
+      },
+      "awayTeam": "Queens",
+      "awayScore": "75.8",
+      "sep": "\u2013",
+      "homeScore": "94.2",
+      "homeTeam": {
+        "v": "Oklahoma St",
+        "sub": "Parsa Fallah out (box score), Kanye Clary out (box score)"
+      },
+      "homeWin": 0.9355,
+      "spread": {
+        "v": "Oklahoma St -18.4",
+        "sort": 18.36
+      },
+      "total": {
+        "v": "170.0",
+        "sort": 170.0
+      },
+      "torvik": {
+        "v": "Oklahoma St -20.8",
+        "sort": 20.81
+      },
+      "move": {
+        "v": "-2.5",
+        "sort": -2.45
+      },
+      "ats": {
+        "v": "Queens +18.5 \u00b7 50%",
+        "sort": 0.5017
+      },
+      "ou": {
+        "v": "Under 177.5 \u00b7 68%",
+        "sort": 0.6761
+      },
+      "id": "401919040",
+      "bet": {
+        "v": "\u2605 Under 175.5 (+12.6%) +1",
+        "sort": 0.1262
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:00 PM",
+        "sort": "2026-11-07T02:00:00Z"
+      },
+      "awayTeam": "Wagner",
+      "awayScore": "57.3",
+      "sep": "\u2013",
+      "homeScore": "93.1",
+      "homeTeam": {
+        "v": "Miami",
+        "sub": "DeSean Goode out (box score), L.J. Cason out (box score) +1"
+      },
+      "homeWin": 0.9989,
+      "spread": {
+        "v": "Miami -35.8",
+        "sort": 35.84
+      },
+      "total": {
+        "v": "150.4",
+        "sort": 150.36
+      },
+      "torvik": {
+        "v": "Miami -35.4",
+        "sort": 35.37
+      },
+      "move": {
+        "v": "+0.5",
+        "sort": 0.47,
         "tone": "muted"
       },
-      "id": "401921061",
-      "flagged": false
+      "ats": {
+        "v": "Wagner +39.5 \u00b7 63%",
+        "sort": 0.6265
+      },
+      "ou": {
+        "v": "Over 146.5 \u00b7 60%",
+        "sort": 0.6018
+      },
+      "id": "401921719",
+      "bet": {
+        "v": "\u2605 Miami -31.5 (+13.8%) +1",
+        "sort": 0.1376
+      },
+      "flagged": true
     },
     {
       "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "UNC Greensboro",
-      "awayScore": "70.4",
-      "sep": "\u2013",
-      "homeScore": "81.7",
-      "homeTeam": "Elon",
-      "homeWin": 0.8405,
-      "spread": {
-        "v": "Elon -11.3",
-        "sort": 11.27
-      },
-      "total": {
-        "v": "152.0",
-        "sort": 152.03
-      },
-      "torvik": {
-        "v": "Elon -10.7",
-        "sort": 10.7
-      },
-      "move": {
-        "v": "+0.6",
-        "sort": 0.57
-      },
-      "id": "401921140",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Oakland",
-      "awayScore": "65.7",
-      "sep": "\u2013",
-      "homeScore": "84.1",
-      "homeTeam": "Stanford",
-      "homeWin": 0.9484,
-      "spread": {
-        "v": "Stanford -18.4",
-        "sort": 18.42
-      },
-      "total": {
-        "v": "149.9",
-        "sort": 149.86
-      },
-      "torvik": {
-        "v": "Stanford -16.0",
-        "sort": 15.98
-      },
-      "move": {
-        "v": "+2.4",
-        "sort": 2.44
-      },
-      "id": "401921727",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
+        "v": "9:00 PM",
+        "sort": "2026-11-07T02:00:00Z"
       },
       "awayTeam": "N Colorado",
-      "awayScore": "64.9",
+      "awayScore": "65.4",
       "sep": "\u2013",
-      "homeScore": "84.4",
-      "homeTeam": "Arizona St",
-      "homeWin": 0.96,
+      "homeScore": "83.6",
+      "homeTeam": {
+        "v": "Arizona St",
+        "sub": "Jonathan Griman out (box score)"
+      },
+      "homeWin": 0.9485,
       "spread": {
-        "v": "Arizona St -19.5",
-        "sort": 19.53
+        "v": "Arizona St -18.2",
+        "sort": 18.17
       },
       "total": {
-        "v": "149.3",
-        "sort": 149.31
+        "v": "149.0",
+        "sort": 148.97
       },
       "torvik": {
         "v": "Arizona St -17.1",
         "sort": 17.07
       },
       "move": {
-        "v": "+2.5",
-        "sort": 2.46
+        "v": "+1.1",
+        "sort": 1.1
+      },
+      "ats": {
+        "v": "N Colorado +19.5 \u00b7 55%",
+        "sort": 0.5494
+      },
+      "ou": {
+        "v": "Over 144.5 \u00b7 61%",
+        "sort": 0.6109
       },
       "id": "401921732",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Over 145.5 (+9.0%) +1",
+        "sort": 0.0898
+      },
+      "flagged": true
     },
     {
       "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
+        "v": "9:00 PM",
+        "sort": "2026-11-07T02:00:00Z"
       },
       "awayTeam": "Omaha",
-      "awayScore": "61.5",
+      "awayScore": "61.6",
       "sep": "\u2013",
-      "homeScore": "93.5",
+      "homeScore": "93.4",
       "homeTeam": "BYU",
-      "homeWin": 0.9972,
+      "homeWin": 0.9971,
       "spread": {
         "v": "BYU -31.9",
-        "sort": 31.94
+        "sort": 31.88
       },
       "total": {
         "v": "155.0",
@@ -1729,131 +2408,326 @@
       },
       "move": {
         "v": "+2.6",
-        "sort": 2.62
+        "sort": 2.56
+      },
+      "ats": {
+        "v": "Omaha +32.5 \u00b7 52%",
+        "sort": 0.5213
+      },
+      "ou": {
+        "v": "Under 161.5 \u00b7 66%",
+        "sort": 0.6604
       },
       "id": "401921739",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Under 160.5 (+14.7%) +1",
+        "sort": 0.1474
+      },
+      "flagged": true
     },
     {
       "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Stetson",
-      "awayScore": "61.0",
-      "sep": "\u2013",
-      "homeScore": "85.5",
-      "homeTeam": "West Virginia",
-      "homeWin": 0.9866,
-      "spread": {
-        "v": "West Virginia -24.5",
-        "sort": 24.49
-      },
-      "total": {
-        "v": "146.6",
-        "sort": 146.55
-      },
-      "torvik": {
-        "v": "West Virginia -22.8",
-        "sort": 22.83
-      },
-      "move": {
-        "v": "+1.7",
-        "sort": 1.66
-      },
-      "id": "401921767",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "Texas Southern",
-      "awayScore": "60.3",
-      "sep": "\u2013",
-      "homeScore": "91.4",
-      "homeTeam": "LSU",
-      "homeWin": 0.9972,
-      "spread": {
-        "v": "LSU -31.1",
-        "sort": 31.1
-      },
-      "total": {
-        "v": "151.8",
-        "sort": 151.78
-      },
-      "torvik": {
-        "v": "LSU -29.0",
-        "sort": 29.02
-      },
-      "move": {
-        "v": "+2.1",
-        "sort": 2.08
-      },
-      "id": "401921809",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
-      },
-      "awayTeam": "West Florida",
-      "awayScore": "65.2",
-      "sep": "\u2013",
-      "homeScore": "88.4",
-      "homeTeam": "FIU",
-      "homeWin": 0.979,
-      "spread": {
-        "v": "FIU -23.1",
-        "sort": 23.15
-      },
-      "total": {
-        "v": "153.6",
-        "sort": 153.57
-      },
-      "torvik": {
-        "v": "FIU -23.1",
-        "sort": 23.15
-      },
-      "move": {
-        "v": "+0.0",
-        "sort": 0.0,
-        "tone": "muted"
-      },
-      "id": "401922248",
-      "flagged": false
-    },
-    {
-      "start": {
-        "v": "TBD",
-        "sort": "92026-11-06T05:00:00Z"
+        "v": "9:00 PM",
+        "sort": "2026-11-07T02:00:00Z"
       },
       "awayTeam": "Idaho",
-      "awayScore": "63.8",
+      "awayScore": "63.5",
       "sep": "\u2013",
-      "homeScore": "80.6",
+      "homeScore": "80.9",
       "homeTeam": "Colorado St",
-      "homeWin": 0.9388,
+      "homeWin": 0.9464,
       "spread": {
-        "v": "Colorado St -16.8",
-        "sort": 16.79
+        "v": "Colorado St -17.5",
+        "sort": 17.46
       },
       "total": {
         "v": "144.4",
-        "sort": 144.43
+        "sort": 144.38
       },
       "torvik": {
         "v": "Colorado St -14.9",
         "sort": 14.95
       },
       "move": {
-        "v": "+1.8",
-        "sort": 1.84
+        "v": "+2.5",
+        "sort": 2.51
+      },
+      "ats": {
+        "v": "Colorado St -16.5 \u00b7 54%",
+        "sort": 0.5357
+      },
+      "ou": {
+        "v": "Under 151.5 \u00b7 68%",
+        "sort": 0.6805
       },
       "id": "401922261",
-      "flagged": false
+      "bet": {
+        "v": "\u2605 Under 151.5 (+17.6%) +1",
+        "sort": 0.1762
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:30 PM",
+        "sort": "2026-11-07T02:30:00Z"
+      },
+      "awayTeam": "Tarleton St",
+      "awayScore": "75.3",
+      "sep": "\u2013",
+      "homeScore": "80.4",
+      "homeTeam": "San Diego",
+      "homeWin": 0.6724,
+      "spread": {
+        "v": "San Diego -5.1",
+        "sort": 5.08
+      },
+      "total": {
+        "v": "155.7",
+        "sort": 155.74
+      },
+      "torvik": {
+        "v": "San Diego -5.0",
+        "sort": 5.0
+      },
+      "move": {
+        "v": "+0.1",
+        "sort": 0.08,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "Tarleton St +7.5 \u00b7 58%",
+        "sort": 0.5846
+      },
+      "ou": {
+        "v": "Over 148.5 \u00b7 67%",
+        "sort": 0.6669
+      },
+      "id": "401917515",
+      "bet": {
+        "v": "\u2605 Over 148.5 (+17.1%) +2",
+        "sort": 0.1712
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:30 PM",
+        "sort": "2026-11-07T02:30:00Z"
+      },
+      "awayTeam": "CA Baptist",
+      "awayScore": "66.6",
+      "sep": "\u2013",
+      "homeScore": "81.8",
+      "homeTeam": "Oregon St",
+      "homeWin": 0.9096,
+      "spread": {
+        "v": "Oregon St -15.2",
+        "sort": 15.16
+      },
+      "total": {
+        "v": "148.4",
+        "sort": 148.4
+      },
+      "torvik": {
+        "v": "Oregon St -12.4",
+        "sort": 12.37
+      },
+      "move": {
+        "v": "+2.8",
+        "sort": 2.79
+      },
+      "ats": {
+        "v": "CA Baptist +20.5 \u00b7 68%",
+        "sort": 0.6803
+      },
+      "ou": {
+        "v": "Under 157.5 \u00b7 72%",
+        "sort": 0.7209
+      },
+      "id": "401920344",
+      "bet": {
+        "v": "\u2605 Under 155.5 (+18.9%) +2",
+        "sort": 0.1895
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:30 PM",
+        "sort": "2026-11-07T02:30:00Z",
+        "sub": "neutral"
+      },
+      "awayTeam": "UT Arlington",
+      "awayScore": "73.3",
+      "sep": "\u2013",
+      "homeScore": "76.0",
+      "homeTeam": "Portland",
+      "homeWin": 0.5934,
+      "spread": {
+        "v": "Portland -2.8",
+        "sort": 2.77
+      },
+      "total": {
+        "v": "149.3",
+        "sort": 149.33
+      },
+      "torvik": {
+        "v": "Portland -2.6",
+        "sort": 2.61
+      },
+      "move": {
+        "v": "+0.2",
+        "sort": 0.16,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "Portland -1.5 \u00b7 56%",
+        "sort": 0.5575
+      },
+      "ou": {
+        "v": "Under 150.5 \u00b7 53%",
+        "sort": 0.533
+      },
+      "id": "401929356",
+      "bet": {
+        "v": "\u2605 Portland -1.5 (+6.8%) +2",
+        "sort": 0.0683
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "10:00 PM",
+        "sort": "2026-11-07T03:00:00Z"
+      },
+      "awayTeam": "N Dakota St",
+      "awayScore": "70.5",
+      "sep": "\u2013",
+      "homeScore": "73.8",
+      "homeTeam": "San Francisco",
+      "homeWin": 0.6169,
+      "spread": {
+        "v": "San Francisco -3.3",
+        "sort": 3.27
+      },
+      "total": {
+        "v": "144.4",
+        "sort": 144.37
+      },
+      "torvik": {
+        "v": "San Francisco -2.0",
+        "sort": 1.98
+      },
+      "move": {
+        "v": "+1.3",
+        "sort": 1.29
+      },
+      "ats": {
+        "v": "N Dakota St +8.5 \u00b7 68%",
+        "sort": 0.6803
+      },
+      "ou": {
+        "v": "Under 145.5 \u00b7 53%",
+        "sort": 0.5278
+      },
+      "id": "401921061",
+      "bet": {
+        "v": "\u2605 N Dakota St +8.5 (+19.8%) +2",
+        "sort": 0.1976
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "10:00 PM",
+        "sort": "2026-11-07T03:00:00Z"
+      },
+      "awayTeam": {
+        "v": "Oakland",
+        "sub": "Josh Hill out (box score)"
+      },
+      "awayScore": "66.0",
+      "sep": "\u2013",
+      "homeScore": "83.9",
+      "homeTeam": "Stanford",
+      "homeWin": 0.9432,
+      "spread": {
+        "v": "Stanford -17.9",
+        "sort": 17.86
+      },
+      "total": {
+        "v": "149.9",
+        "sort": 149.94
+      },
+      "torvik": {
+        "v": "Stanford -16.0",
+        "sort": 15.98
+      },
+      "move": {
+        "v": "+1.9",
+        "sort": 1.88
+      },
+      "ats": {
+        "v": "Stanford -13.5 \u00b7 65%",
+        "sort": 0.6503
+      },
+      "ou": {
+        "v": "Over 147.5 \u00b7 56%",
+        "sort": 0.5597
+      },
+      "id": "401921727",
+      "bet": {
+        "v": "\u2605 Stanford -14.5 (+12.9%) +2",
+        "sort": 0.1287
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "10:30 PM",
+        "sort": "2026-11-07T03:30:00Z"
+      },
+      "awayTeam": "North Florida",
+      "awayScore": "62.2",
+      "sep": "\u2013",
+      "homeScore": "94.2",
+      "homeTeam": {
+        "v": "UCLA",
+        "sub": "Filip Jovic out (box score), Eric Freeny out (box score)"
+      },
+      "homeWin": 0.9974,
+      "spread": {
+        "v": "UCLA -32.0",
+        "sort": 32.02
+      },
+      "total": {
+        "v": "156.4",
+        "sort": 156.44
+      },
+      "torvik": {
+        "v": "UCLA -32.2",
+        "sort": 32.22
+      },
+      "move": {
+        "v": "-0.2",
+        "sort": -0.2,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "North Florida +34.5 \u00b7 59%",
+        "sort": 0.5867
+      },
+      "ou": {
+        "v": "Over 155.5 \u00b7 52%",
+        "sort": 0.5231
+      },
+      "id": "401922219",
+      "bet": {
+        "v": "\u2605 North Florida +34.5 (+8.7%)",
+        "sort": 0.0867
+      },
+      "flagged": true
     }
   ],
   "details": "2026-11-06.details.json"

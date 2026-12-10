@@ -1,0 +1,95 @@
+{
+  "subtitle": "2026\u201327 \u00b7 951 graded games through Tue Dec 8 \u00b7 every game picked against the closing line (ATS, O/U); margin RMSE and total MAE in points",
+  "updated": "2026-12-09",
+  "columns": [
+    {
+      "key": "variant",
+      "label": ""
+    },
+    {
+      "key": "games",
+      "label": "Games",
+      "align": "right"
+    },
+    {
+      "key": "ats",
+      "label": "ATS",
+      "align": "right"
+    },
+    {
+      "key": "ou",
+      "label": "O/U",
+      "align": "right"
+    },
+    {
+      "key": "margin",
+      "label": "Margin RMSE",
+      "align": "right",
+      "format": "number"
+    },
+    {
+      "key": "total",
+      "label": "Total MAE",
+      "align": "right",
+      "format": "number"
+    },
+    {
+      "key": "logLoss",
+      "label": "Log loss",
+      "align": "right"
+    }
+  ],
+  "rows": [
+    {
+      "variant": "Barttorvik alone",
+      "games": 951,
+      "ats": {
+        "v": "500\u2013451 (53%)",
+        "sort": 0.5258,
+        "tone": "good"
+      },
+      "ou": {
+        "v": "493\u2013458 (52%)",
+        "sort": 0.5184,
+        "tone": "good"
+      },
+      "margin": 12.57,
+      "total": 14.69,
+      "logLoss": {
+        "v": "0.491",
+        "sort": 0.49071,
+        "tone": "good"
+      }
+    },
+    {
+      "variant": "With the twist",
+      "games": 951,
+      "ats": {
+        "v": "500\u2013451 (53%)",
+        "sort": 0.5258,
+        "tone": "good"
+      },
+      "ou": {
+        "v": "487\u2013464 (51%)",
+        "sort": 0.5121,
+        "tone": "good"
+      },
+      "margin": 12.29,
+      "total": 14.42,
+      "logLoss": {
+        "v": "0.479",
+        "sort": 0.479491,
+        "tone": "good"
+      }
+    },
+    {
+      "variant": "The closing line",
+      "games": 951,
+      "ats": null,
+      "ou": null,
+      "margin": 11.6,
+      "total": 13.31,
+      "logLoss": null
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "games": {
+    "401862844": {
+      "title": "Navy vs Army",
+      "subtitle": "Week 15 \u00b7 Sat 12/12 3:00PM ET \u00b7 neutral site",
+      "away": {
+        "name": "Navy",
+        "note": "5\u20136 \u00b7 American Athletic"
+      },
+      "home": {
+        "name": "Army",
+        "note": "6\u20135 \u00b7 American Athletic"
+      },
+      "score": {
+        "away": "22.4",
+        "home": "27.3",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.3862,
+        "home": 0.6138,
+        "note": "Fair odds: Navy +159, Army -159 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects Navy 22.4 \u2013 Army 27.3: Army by 4.9 on a neutral field. That makes Army 61% to win.",
+            "The market expects Navy by 2.0, the model Army by 5.0. Against the spread it takes Army +2 (69% to cover, expected return +0.33 a unit).",
+            "The market's total is 37.5 against the model's 49.7: the over (74%, expected return +0.41).",
+            "Market: 2 books, 0.5 points apart; the line has moved +1.25 since it opened."
+          ]
+        },
+        {
+          "title": "Model vs market",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "Army margin",
+              "+5.0",
+              "-2",
+              "+7.0"
+            ],
+            [
+              "Total",
+              "49.7",
+              "37.5",
+              "+12.2"
+            ]
+          ],
+          "note": "Margins are the home side's: + means a home win by that many."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "Navy to win",
+              "39%"
+            ],
+            [
+              "Army to win",
+              "61%"
+            ],
+            [
+              "Army +2",
+              "69%"
+            ],
+            [
+              "Over 37.5",
+              "74%"
+            ]
+          ]
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 5.369,
+              "home": 6.631,
+              "awayText": "5.4",
+              "homeText": "6.6"
+            },
+            {
+              "label": "Conf. wins",
+              "away": 4.369,
+              "home": 5.631,
+              "awayText": "4.4",
+              "homeText": "5.6"
+            },
+            {
+              "label": "Bowl",
+              "away": 0.369,
+              "home": 1.0,
+              "awayText": "37%",
+              "homeText": "100%",
+              "max": 1
+            }
+          ],
+          "note": "From the season simulation of the remaining schedule."
+        }
+      ]
+    }
+  }
+}

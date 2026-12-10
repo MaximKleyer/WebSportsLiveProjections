@@ -1,0 +1,820 @@
+{
+  "games": {
+    "401906855": {
+      "title": "NC State vs Tennessee",
+      "subtitle": "Sun Dec 6 \u00b7 Final",
+      "away": {
+        "name": "NC State"
+      },
+      "home": {
+        "name": "Tennessee"
+      },
+      "score": {
+        "away": "79",
+        "home": "78",
+        "label": "Final \u00b7 projected 79.0 \u2013 82.7"
+      },
+      "win": {
+        "away": 0.4075,
+        "home": 0.5925,
+        "note": "Before tip-off (the twist's) \u00b7 NC State won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "With the twist the model expected NC State 79.0 \u2013 Tennessee 82.7 (Tennessee by 3.7); Barttorvik alone, NC State 77.7 \u2013 Tennessee 80.6 (Tennessee by 2.8). It ended 79\u201378, NC State by 1.",
+            "Closer to the final margin: Barttorvik, by 0.8."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "Tennessee 59% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "The twist's picks; against the market, the side of the published spread and total it gave over 50%."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points \u00b7 twist",
+              "away": {
+                "proj": 79.04,
+                "actual": 79.0
+              },
+              "home": {
+                "proj": 82.73,
+                "actual": 78.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Points \u00b7 Barttorvik",
+              "away": {
+                "proj": 77.73,
+                "actual": 79.0
+              },
+              "home": {
+                "proj": 80.58,
+                "actual": 78.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick each variant's expected points."
+        },
+        {
+          "title": "The twist's layers",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Moved the margin",
+            "Result"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "Tennessee +0.5",
+              {
+                "v": "away from it \u2717",
+                "tone": "bad"
+              }
+            ],
+            [
+              "Four factors matchup",
+              "NC State +0.4",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ],
+            [
+              "Star boost",
+              "Tennessee +0.7",
+              {
+                "v": "away from it \u2717",
+                "tone": "bad"
+              }
+            ]
+          ],
+          "note": "Each layer's push on the expected margin, and whether the margin came nearer the final with it than without it."
+        },
+        {
+          "title": "Who was out",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "NC State",
+              "Comeh Emuobor",
+              "out (box score)",
+              "didn't play"
+            ],
+            [
+              "Tennessee",
+              "Ethan Burg",
+              "out (box score)",
+              "didn't play"
+            ]
+          ],
+          "note": "Your availability file, else a rotation player who missed his team's last game (box score), as the prediction had them."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 59.8,
+              "home": 59.8,
+              "awayText": "60",
+              "homeText": "60"
+            },
+            {
+              "label": "Points per 100",
+              "away": 132.10702341137124,
+              "home": 130.43478260869566,
+              "awayText": "132.1",
+              "homeText": "130.4"
+            },
+            {
+              "label": "Effective FG%",
+              "away": 0.5614035087719298,
+              "home": 0.6764705882352942,
+              "awayText": "56%",
+              "homeText": "68%",
+              "max": 1
+            },
+            {
+              "label": "Turnover rate",
+              "away": 0.10033444816053512,
+              "home": 0.1505016722408027,
+              "awayText": "10%",
+              "homeText": "15%",
+              "lower": true,
+              "max": 1
+            },
+            {
+              "label": "Off. rebound %",
+              "away": 0.36363636363636365,
+              "home": 0.3333333333333333,
+              "awayText": "36%",
+              "homeText": "33%",
+              "max": 1
+            },
+            {
+              "label": "Free-throw rate",
+              "away": 0.3157894736842105,
+              "home": 0.3333333333333333,
+              "awayText": "32%",
+              "homeText": "33%",
+              "max": 1
+            }
+          ],
+          "note": "From the box score: the four factors (shooting, turnovers, offensive rebounds, free throws) and the pace; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "NC State",
+              "Preston Edmead",
+              "38",
+              22.0,
+              0.0,
+              7.0,
+              "4/7"
+            ],
+            [
+              "NC State",
+              "Paul McNeil Jr.",
+              "36",
+              19.0,
+              1.0,
+              3.0,
+              "5/9"
+            ],
+            [
+              "NC State",
+              "Christian Hammond",
+              "20",
+              17.0,
+              1.0,
+              1.0,
+              "5/6"
+            ],
+            [
+              "Tennessee",
+              "Jalen Haralson",
+              "28",
+              21.0,
+              4.0,
+              1.0,
+              "0/0"
+            ],
+            [
+              "Tennessee",
+              "Terrence Hill Jr.",
+              "31",
+              17.0,
+              1.0,
+              6.0,
+              "2/3"
+            ],
+            [
+              "Tennessee",
+              "DeWayne Brown II",
+              "33",
+              10.0,
+              14.0,
+              3.0,
+              "0/0"
+            ]
+          ]
+        }
+      ]
+    },
+    "401925868": {
+      "title": "Tulsa @ Missouri St",
+      "subtitle": "Sun Dec 6 \u00b7 Final",
+      "away": {
+        "name": "Tulsa"
+      },
+      "home": {
+        "name": "Missouri St"
+      },
+      "score": {
+        "away": "75",
+        "home": "50",
+        "label": "Final \u00b7 projected 77.9 \u2013 67.5"
+      },
+      "win": {
+        "away": 0.7834,
+        "home": 0.2166,
+        "note": "Before tip-off (the twist's) \u00b7 Tulsa won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "With the twist the model expected Tulsa 77.9 \u2013 Missouri St 67.5 (Tulsa by 10.4); Barttorvik alone, Tulsa 78.2 \u2013 Missouri St 70.0 (Tulsa by 8.2). It ended 75\u201350, Tulsa by 25.",
+            "Closer to the final margin: twist, by 2.2."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "Tulsa 78% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "The twist's picks; against the market, the side of the published spread and total it gave over 50%."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points \u00b7 twist",
+              "away": {
+                "proj": 77.94,
+                "actual": 75.0
+              },
+              "home": {
+                "proj": 67.55,
+                "actual": 50.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Points \u00b7 Barttorvik",
+              "away": {
+                "proj": 78.2,
+                "actual": 75.0
+              },
+              "home": {
+                "proj": 69.98,
+                "actual": 50.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick each variant's expected points."
+        },
+        {
+          "title": "The twist's layers",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Moved the margin",
+            "Result"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "Tulsa +0.9",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ],
+            [
+              "Form (this season's games)",
+              "Missouri St +0.9",
+              {
+                "v": "away from it \u2717",
+                "tone": "bad"
+              }
+            ],
+            [
+              "Star boost",
+              "Tulsa +1.3",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ],
+            [
+              "Who's out",
+              "Tulsa +0.9",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ]
+          ],
+          "note": "Each layer's push on the expected margin, and whether the margin came nearer the final with it than without it."
+        },
+        {
+          "title": "Who was out",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "Missouri St",
+              "Trey Williams Jr",
+              "out (box score)",
+              "didn't play"
+            ]
+          ],
+          "note": "Your availability file, else a rotation player who missed his team's last game (box score), as the prediction had them."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 63.7,
+              "home": 63.7,
+              "awayText": "64",
+              "homeText": "64"
+            },
+            {
+              "label": "Points per 100",
+              "away": 117.73940345368916,
+              "home": 78.49293563579278,
+              "awayText": "117.7",
+              "homeText": "78.5"
+            },
+            {
+              "label": "Effective FG%",
+              "away": 0.5272727272727272,
+              "home": 0.42857142857142855,
+              "awayText": "53%",
+              "homeText": "43%",
+              "max": 1
+            },
+            {
+              "label": "Turnover rate",
+              "away": 0.15698587127158556,
+              "home": 0.2668759811616954,
+              "awayText": "16%",
+              "homeText": "27%",
+              "lower": true,
+              "max": 1
+            },
+            {
+              "label": "Off. rebound %",
+              "away": 0.37142857142857144,
+              "home": 0.36363636363636365,
+              "awayText": "37%",
+              "homeText": "36%",
+              "max": 1
+            },
+            {
+              "label": "Free-throw rate",
+              "away": 0.45454545454545453,
+              "home": 0.40816326530612246,
+              "awayText": "45%",
+              "homeText": "41%",
+              "max": 1
+            }
+          ],
+          "note": "From the box score: the four factors (shooting, turnovers, offensive rebounds, free throws) and the pace; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "Tulsa",
+              "Jaylen Lawal",
+              "22",
+              13.0,
+              7.0,
+              5.0,
+              "2/5"
+            ],
+            [
+              "Tulsa",
+              "Chris Loofe",
+              "27",
+              11.0,
+              5.0,
+              1.0,
+              "0/1"
+            ],
+            [
+              "Tulsa",
+              "Kaleb Banks",
+              "15",
+              10.0,
+              1.0,
+              0.0,
+              "2/5"
+            ],
+            [
+              "Missouri St",
+              "Kevin Stubblefield Jr.",
+              "34",
+              18.0,
+              4.0,
+              1.0,
+              "1/4"
+            ],
+            [
+              "Missouri St",
+              "Andrej Acimovic",
+              "27",
+              11.0,
+              6.0,
+              1.0,
+              "0/2"
+            ],
+            [
+              "Missouri St",
+              "Melakih Cunningham",
+              "27",
+              7.0,
+              2.0,
+              0.0,
+              "1/4"
+            ]
+          ]
+        }
+      ]
+    },
+    "401918059": {
+      "title": "Vanderbilt @ California",
+      "subtitle": "Sun Dec 6 \u00b7 Final",
+      "away": {
+        "name": "Vanderbilt"
+      },
+      "home": {
+        "name": "California"
+      },
+      "score": {
+        "away": "87",
+        "home": "70",
+        "label": "Final \u00b7 projected 81.8 \u2013 71.4"
+      },
+      "win": {
+        "away": 0.7758,
+        "home": 0.2242,
+        "note": "Before tip-off (the twist's) \u00b7 Vanderbilt won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "With the twist the model expected Vanderbilt 81.8 \u2013 California 71.4 (Vanderbilt by 10.4); Barttorvik alone, Vanderbilt 79.3 \u2013 California 74.2 (Vanderbilt by 5.1). It ended 87\u201370, Vanderbilt by 17.",
+            "Closer to the final margin: twist, by 5.2."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "Vanderbilt 78% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "The twist's picks; against the market, the side of the published spread and total it gave over 50%."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points \u00b7 twist",
+              "away": {
+                "proj": 81.8,
+                "actual": 87.0
+              },
+              "home": {
+                "proj": 71.44,
+                "actual": 70.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            },
+            {
+              "label": "Points \u00b7 Barttorvik",
+              "away": {
+                "proj": 79.34,
+                "actual": 87.0
+              },
+              "home": {
+                "proj": 74.23,
+                "actual": 70.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick each variant's expected points."
+        },
+        {
+          "title": "The twist's layers",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Moved the margin",
+            "Result"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "Vanderbilt +1.4",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ],
+            [
+              "Form (this season's games)",
+              "Vanderbilt +0.1",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ],
+            [
+              "Four factors matchup",
+              "Vanderbilt +1.0",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ],
+            [
+              "Star boost",
+              "Vanderbilt +2.6",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ],
+            [
+              "Who's out",
+              "Vanderbilt +0.2",
+              {
+                "v": "toward the final \u2713",
+                "tone": "good"
+              }
+            ]
+          ],
+          "note": "Each layer's push on the expected margin, and whether the margin came nearer the final with it than without it."
+        },
+        {
+          "title": "Who was out",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "Vanderbilt",
+              "T.O. Barrett",
+              "out (box score)",
+              "played 15 min"
+            ],
+            [
+              "California",
+              "Nojus Indrusaitis",
+              "out (box score)",
+              "played 32 min"
+            ]
+          ],
+          "note": "Your availability file, else a rotation player who missed his team's last game (box score), as the prediction had them."
+        },
+        {
+          "title": "How it was played",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 67.4,
+              "home": 67.4,
+              "awayText": "67",
+              "homeText": "67"
+            },
+            {
+              "label": "Points per 100",
+              "away": 129.080118694362,
+              "home": 103.85756676557862,
+              "awayText": "129.1",
+              "homeText": "103.9"
+            },
+            {
+              "label": "Effective FG%",
+              "away": 0.626984126984127,
+              "home": 0.46923076923076923,
+              "awayText": "63%",
+              "homeText": "47%",
+              "max": 1
+            },
+            {
+              "label": "Turnover rate",
+              "away": 0.14836795252225518,
+              "home": 0.19287833827893172,
+              "awayText": "15%",
+              "homeText": "19%",
+              "lower": true,
+              "max": 1
+            },
+            {
+              "label": "Off. rebound %",
+              "away": 0.3611111111111111,
+              "home": 0.40476190476190477,
+              "awayText": "36%",
+              "homeText": "40%",
+              "max": 1
+            },
+            {
+              "label": "Free-throw rate",
+              "away": 0.25396825396825395,
+              "home": 0.2,
+              "awayText": "25%",
+              "homeText": "20%",
+              "max": 1
+            }
+          ],
+          "note": "From the box score: the four factors (shooting, turnovers, offensive rebounds, free throws) and the pace; the brighter number is the better one."
+        },
+        {
+          "title": "Top scorers",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Min",
+            "Pts",
+            "Reb",
+            "Ast",
+            "3PT"
+          ],
+          "rows": [
+            [
+              "Vanderbilt",
+              "Ace Glass",
+              "33",
+              18.0,
+              3.0,
+              3.0,
+              "2/7"
+            ],
+            [
+              "Vanderbilt",
+              "Tyler Tanner",
+              "34",
+              16.0,
+              2.0,
+              6.0,
+              "3/6"
+            ],
+            [
+              "Vanderbilt",
+              "Chandler Bing",
+              "25",
+              16.0,
+              4.0,
+              1.0,
+              "2/4"
+            ],
+            [
+              "California",
+              "Jake Wilkins",
+              "29",
+              18.0,
+              4.0,
+              3.0,
+              "4/10"
+            ],
+            [
+              "California",
+              "Jordan Ross",
+              "27",
+              12.0,
+              4.0,
+              2.0,
+              "0/0"
+            ],
+            [
+              "California",
+              "Nojus Indrusaitis",
+              "32",
+              10.0,
+              4.0,
+              5.0,
+              "1/8"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "games": {
+    "2026020478": {
+      "title": "OTT @ MTL",
+      "subtitle": "Sun Dec 6 \u00b7 Final",
+      "away": {
+        "name": "OTT",
+        "abbr": "OTT"
+      },
+      "home": {
+        "name": "MTL",
+        "abbr": "MTL"
+      },
+      "score": {
+        "away": "2",
+        "home": "1",
+        "label": "Final \u00b7 projected 2.95 \u2013 2.81"
+      },
+      "win": {
+        "away": 0.5232,
+        "home": 0.4768,
+        "note": "Before puck drop \u00b7 OTT won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected OTT 2.95 \u2013 MTL 2.81 goals (5.76 in all); it ended 2\u20131, OTT.",
+            "On chances (expected goals from their shots) it was OTT 3.12 \u2013 MTL 4.12: MTL had the better of the play."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "OTT 52% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 5.5",
+              {
+                "v": "UNDER 52% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 6.5",
+              {
+                "v": "UNDER 63% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "Leans: the side of 5.5 and 6.5 goals the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 OTT ML \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "+102",
+              "0.01 u",
+              "+0.01 u",
+              "-4.3%"
+            ],
+            [
+              {
+                "v": "\u2605 OTT +1.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "-245",
+              "0.01 u",
+              "+0.00 u",
+              "-4.2%"
+            ],
+            [
+              {
+                "v": "\u2605 UNDER 5.5 \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "+114",
+              "0.02 u",
+              "+0.02 u",
+              "-4.0%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at the closing line's no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Goals",
+              "away": {
+                "proj": 2.946,
+                "actual": 2.0
+              },
+              "home": {
+                "proj": 2.81,
+                "actual": 1.0
+              },
+              "projDigits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Chances (xG)",
+              "away": {
+                "proj": 2.946,
+                "actual": 3.119
+              },
+              "home": {
+                "proj": 2.81,
+                "actual": 4.121
+              },
+              "digits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Shots",
+              "away": {
+                "actual": 19.0
+              },
+              "home": {
+                "actual": 33.0
+              }
+            },
+            {
+              "label": "5v5 xG",
+              "away": {
+                "actual": 2.238
+              },
+              "home": {
+                "actual": 2.755
+              },
+              "digits": 2
+            }
+          ],
+          "note": "The tick is the goals the model expected; the bars what each team scored, and the expected goals of the shots it took (the model's own xG). The final counts a shootout winner's goal; the expectation includes overtime."
+        },
+        {
+          "title": "Power play",
+          "kind": "table",
+          "columns": [
+            "",
+            "Goals for chances"
+          ],
+          "rows": [
+            [
+              "OTT",
+              "0 for 0"
+            ],
+            [
+              "MTL",
+              "0 for 0"
+            ]
+          ]
+        },
+        {
+          "title": "In goal",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Goalie",
+            "Model's likeliest",
+            "Saves",
+            "GSAx"
+          ],
+          "rows": [
+            [
+              "OTT",
+              "S. Ersson",
+              "S. Ersson 91%",
+              "32 of 33",
+              "+3.12"
+            ],
+            [
+              "MTL",
+              "J. Dobes",
+              "J. Dobes 91%",
+              "17 of 19",
+              "+1.12"
+            ]
+          ],
+          "note": "GSAx: goals saved above expected - the expected goals of the shots he faced, less the goals he allowed."
+        }
+      ]
+    },
+    "2026020479": {
+      "title": "EDM @ CHI",
+      "subtitle": "Sun Dec 6 \u00b7 Final",
+      "away": {
+        "name": "EDM",
+        "abbr": "EDM"
+      },
+      "home": {
+        "name": "CHI",
+        "abbr": "CHI"
+      },
+      "score": {
+        "away": "4",
+        "home": "2",
+        "label": "Final \u00b7 projected 3.30 \u2013 2.62"
+      },
+      "win": {
+        "away": 0.6143,
+        "home": 0.3857,
+        "note": "Before puck drop \u00b7 EDM won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected EDM 3.30 \u2013 CHI 2.62 goals (5.92 in all); it ended 4\u20132, EDM.",
+            "On chances (expected goals from their shots) it was EDM 3.42 \u2013 CHI 2.12: EDM had the better of the play."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "EDM 61% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 5.5",
+              {
+                "v": "OVER 51% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 6.5",
+              {
+                "v": "UNDER 60% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "Leans: the side of 5.5 and 6.5 goals the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 CHI ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "+180",
+              "0.01 u",
+              "-0.01 u",
+              "-4.1%"
+            ],
+            [
+              {
+                "v": "\u2605 CHI +1.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-142",
+              "0.01 u",
+              "-0.01 u",
+              "-4.0%"
+            ],
+            [
+              {
+                "v": "\u2605 UNDER 5.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "+114",
+              "0.01 u",
+              "-0.01 u",
+              "-4.0%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at the closing line's no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Goals",
+              "away": {
+                "proj": 3.301,
+                "actual": 4.0
+              },
+              "home": {
+                "proj": 2.619,
+                "actual": 2.0
+              },
+              "projDigits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Chances (xG)",
+              "away": {
+                "proj": 3.301,
+                "actual": 3.42
+              },
+              "home": {
+                "proj": 2.619,
+                "actual": 2.124
+              },
+              "digits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Shots",
+              "away": {
+                "actual": 34.0
+              },
+              "home": {
+                "actual": 28.0
+              }
+            },
+            {
+              "label": "5v5 xG",
+              "away": {
+                "actual": 2.11
+              },
+              "home": {
+                "actual": 1.482
+              },
+              "digits": 2
+            }
+          ],
+          "note": "The tick is the goals the model expected; the bars what each team scored, and the expected goals of the shots it took (the model's own xG). The final counts a shootout winner's goal; the expectation includes overtime."
+        },
+        {
+          "title": "Power play",
+          "kind": "table",
+          "columns": [
+            "",
+            "Goals for chances"
+          ],
+          "rows": [
+            [
+              "EDM",
+              "0 for 0"
+            ],
+            [
+              "CHI",
+              "0 for 1"
+            ]
+          ]
+        },
+        {
+          "title": "In goal",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Goalie",
+            "Model's likeliest",
+            "Saves",
+            "GSAx"
+          ],
+          "rows": [
+            [
+              "EDM",
+              "D. Levi",
+              "D. Levi 54%",
+              "26 of 28",
+              "+0.12"
+            ],
+            [
+              "CHI",
+              "S. Knight",
+              "S. Knight 86%",
+              "30 of 33",
+              "+0.42"
+            ]
+          ],
+          "note": "GSAx: goals saved above expected - the expected goals of the shots he faced, less the goals he allowed."
+        }
+      ]
+    },
+    "2026020480": {
+      "title": "WPG @ ANA",
+      "subtitle": "Sun Dec 6 \u00b7 Final",
+      "away": {
+        "name": "WPG",
+        "abbr": "WPG"
+      },
+      "home": {
+        "name": "ANA",
+        "abbr": "ANA"
+      },
+      "score": {
+        "away": "3",
+        "home": "4",
+        "label": "Final \u00b7 projected 3.21 \u2013 3.61"
+      },
+      "win": {
+        "away": 0.4355,
+        "home": 0.5645,
+        "note": "Before puck drop \u00b7 ANA won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected WPG 3.21 \u2013 ANA 3.61 goals (6.82 in all); it ended 3\u20134, ANA.",
+            "On chances (expected goals from their shots) it was WPG 2.78 \u2013 ANA 3.67: ANA had the better of the play."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "ANA 56% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 5.5",
+              {
+                "v": "OVER 65% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 6.5",
+              {
+                "v": "OVER 55% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "Leans: the side of 5.5 and 6.5 goals the model gave over 50%."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Goals",
+              "away": {
+                "proj": 3.206,
+                "actual": 3.0
+              },
+              "home": {
+                "proj": 3.612,
+                "actual": 4.0
+              },
+              "projDigits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Chances (xG)",
+              "away": {
+                "proj": 3.206,
+                "actual": 2.782
+              },
+              "home": {
+                "proj": 3.612,
+                "actual": 3.666
+              },
+              "digits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Shots",
+              "away": {
+                "actual": 24.0
+              },
+              "home": {
+                "actual": 27.0
+              }
+            },
+            {
+              "label": "5v5 xG",
+              "away": {
+                "actual": 1.886
+              },
+              "home": {
+                "actual": 2.982
+              },
+              "digits": 2
+            }
+          ],
+          "note": "The tick is the goals the model expected; the bars what each team scored, and the expected goals of the shots it took (the model's own xG). The final counts a shootout winner's goal; the expectation includes overtime."
+        },
+        {
+          "title": "Power play",
+          "kind": "table",
+          "columns": [
+            "",
+            "Goals for chances"
+          ],
+          "rows": [
+            [
+              "WPG",
+              "0 for 0"
+            ],
+            [
+              "ANA",
+              "1 for 3"
+            ]
+          ]
+        },
+        {
+          "title": "In goal",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Goalie",
+            "Model's likeliest",
+            "Saves",
+            "GSAx"
+          ],
+          "rows": [
+            [
+              "ANA",
+              "L. Dostal",
+              "L. Dostal 73%",
+              "21 of 24",
+              "-0.22"
+            ],
+            [
+              "WPG",
+              "S. Skinner",
+              "S. Skinner 91%",
+              "23 of 27",
+              "-0.33"
+            ]
+          ],
+          "note": "GSAx: goals saved above expected - the expected goals of the shots he faced, less the goals he allowed."
+        }
+      ]
+    },
+    "2026020481": {
+      "title": "BUF @ SEA",
+      "subtitle": "Sun Dec 6 \u00b7 Final",
+      "away": {
+        "name": "BUF",
+        "abbr": "BUF"
+      },
+      "home": {
+        "name": "SEA",
+        "abbr": "SEA"
+      },
+      "score": {
+        "away": "3",
+        "home": "5",
+        "label": "Final \u00b7 projected 3.46 \u2013 3.06"
+      },
+      "win": {
+        "away": 0.566,
+        "home": 0.434,
+        "note": "Before puck drop \u00b7 SEA won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected BUF 3.46 \u2013 SEA 3.06 goals (6.52 in all); it ended 3\u20135, SEA.",
+            "On chances (expected goals from their shots) it was BUF 4.25 \u2013 SEA 1.99: BUF had the better of the play."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "BUF 57% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "O/U 5.5",
+              {
+                "v": "OVER 61% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ],
+            [
+              "O/U 6.5",
+              {
+                "v": "OVER 50% \u2713",
+                "tone": "good",
+                "sort": 1
+              }
+            ]
+          ],
+          "note": "Leans: the side of 5.5 and 6.5 goals the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 SEA ML \u2713",
+                "tone": "good",
+                "sort": 1
+              },
+              "+140",
+              "0.01 u",
+              "+0.01 u",
+              "-3.9%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at the closing line's no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Goals",
+              "away": {
+                "proj": 3.464,
+                "actual": 3.0
+              },
+              "home": {
+                "proj": 3.059,
+                "actual": 5.0
+              },
+              "projDigits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Chances (xG)",
+              "away": {
+                "proj": 3.464,
+                "actual": 4.254
+              },
+              "home": {
+                "proj": 3.059,
+                "actual": 1.986
+              },
+              "digits": 2,
+              "delta": "diff"
+            },
+            {
+              "label": "Shots",
+              "away": {
+                "actual": 38.0
+              },
+              "home": {
+                "actual": 22.0
+              }
+            },
+            {
+              "label": "5v5 xG",
+              "away": {
+                "actual": 3.115
+              },
+              "home": {
+                "actual": 1.509
+              },
+              "digits": 2
+            }
+          ],
+          "note": "The tick is the goals the model expected; the bars what each team scored, and the expected goals of the shots it took (the model's own xG). The final counts a shootout winner's goal; the expectation includes overtime."
+        },
+        {
+          "title": "Power play",
+          "kind": "table",
+          "columns": [
+            "",
+            "Goals for chances"
+          ],
+          "rows": [
+            [
+              "BUF",
+              "0 for 0"
+            ],
+            [
+              "SEA",
+              "0 for 0"
+            ]
+          ]
+        },
+        {
+          "title": "In goal",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Goalie",
+            "Model's likeliest",
+            "Saves",
+            "GSAx"
+          ],
+          "rows": [
+            [
+              "SEA",
+              "N. Kokko",
+              "J. Daccord 91%",
+              "35 of 38",
+              "+1.25"
+            ],
+            [
+              "BUF",
+              "U. Luukkonen",
+              "U. Luukkonen 67%",
+              "17 of 21",
+              "-2.01"
+            ]
+          ],
+          "note": "GSAx: goals saved above expected - the expected goals of the shots he faced, less the goals he allowed."
+        }
+      ]
+    }
+  }
+}

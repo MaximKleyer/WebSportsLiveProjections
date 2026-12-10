@@ -1,0 +1,2706 @@
+{
+  "games": {
+    "KC@LAR": {
+      "title": "KC @ LAR",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Kansas City Chiefs",
+        "abbr": "KC"
+      },
+      "home": {
+        "name": "Los Angeles Rams",
+        "abbr": "LAR"
+      },
+      "score": {
+        "away": "23.5",
+        "home": "25.7",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.439,
+        "home": 0.561,
+        "note": "Fair odds: KC +128, LAR -128 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects KC 23.5 \u2013 LAR 25.7: LAR by 2.2, 49.3 points in all. That makes LAR 56% to win.",
+            "Under center: Patrick Mahomes projects 236 passing yards for KC, Matthew Stafford 269 for LAR.",
+            "On the ground: KC 118 yards on 25 carries, LAR 84 on 21."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 235.5,
+              "home": 268.6,
+              "awayText": "236",
+              "homeText": "269"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 118.2,
+              "home": 84.2,
+              "awayText": "118",
+              "homeText": "84"
+            },
+            {
+              "label": "Total yards",
+              "away": 353.7,
+              "home": 352.8,
+              "awayText": "354",
+              "homeText": "353"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 31.5,
+              "home": 39.7,
+              "awayText": "32",
+              "homeText": "40"
+            },
+            {
+              "label": "Carries",
+              "away": 24.6,
+              "home": 21.2,
+              "awayText": "25",
+              "homeText": "21"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 0.9,
+              "home": 1.4,
+              "awayText": "0.9",
+              "homeText": "1.4",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.77,
+              "home": 0.76,
+              "awayText": "0.8",
+              "homeText": "0.8",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "KC",
+              "Patrick Mahomes",
+              "QB",
+              "236 pass yds \u00b7 19/32 \u00b7 0.8 INT"
+            ],
+            [
+              "KC",
+              "Kenneth Walker III",
+              "RB",
+              "56 rush yds on 12.4 carries \u00b7 2.1 rec, 15 yds"
+            ],
+            [
+              "KC",
+              "Ben VanSumeren",
+              "RB",
+              "28 rush yds on 6.7 carries"
+            ],
+            [
+              "KC",
+              "Xavier Worthy",
+              "WR",
+              "3.9 rec, 44 yds \u00b7 16% of targets"
+            ],
+            [
+              "KC",
+              "Travis Kelce",
+              "TE",
+              "3.1 rec, 42 yds \u00b7 12% of targets"
+            ],
+            [
+              "KC",
+              "Rashee Rice",
+              "WR",
+              "2.6 rec, 32 yds \u00b7 10% of targets"
+            ],
+            [
+              "LAR",
+              "Matthew Stafford",
+              "QB",
+              "269 pass yds \u00b7 27/40 \u00b7 0.8 INT"
+            ],
+            [
+              "LAR",
+              "Kyren Williams",
+              "RB",
+              "48 rush yds on 12.1 carries \u00b7 3.1 rec, 27 yds"
+            ],
+            [
+              "LAR",
+              "Blake Corum",
+              "RB",
+              "23 rush yds on 6.3 carries \u00b7 1.2 rec, 12 yds"
+            ],
+            [
+              "LAR",
+              "Puka Nacua",
+              "WR",
+              "6.8 rec, 79 yds \u00b7 22% of targets"
+            ],
+            [
+              "LAR",
+              "Davante Adams",
+              "WR",
+              "4.0 rec, 49 yds \u00b7 14% of targets"
+            ],
+            [
+              "LAR",
+              "Tyler Higbee",
+              "TE",
+              "3.3 rec, 36 yds \u00b7 10% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "KC to win",
+              "44%"
+            ],
+            [
+              "LAR to win",
+              "56%"
+            ]
+          ]
+        }
+      ]
+    },
+    "DET@ATL": {
+      "title": "DET @ ATL",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Detroit Lions",
+        "abbr": "DET"
+      },
+      "home": {
+        "name": "Atlanta Falcons",
+        "abbr": "ATL"
+      },
+      "score": {
+        "away": "30.8",
+        "home": "24.1",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.679,
+        "home": 0.321,
+        "note": "Fair odds: DET -212, ATL +212 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects DET 30.8 \u2013 ATL 24.1: DET by 6.7, 54.9 points in all. That makes DET 68% to win.",
+            "Under center: Jared Goff projects 296 passing yards for DET, Michael Penix Jr. 240 for ATL.",
+            "On the ground: DET 120 yards on 28 carries, ATL 98 on 25."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 296.2,
+              "home": 239.7,
+              "awayText": "296",
+              "homeText": "240"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 120.1,
+              "home": 97.7,
+              "awayText": "120",
+              "homeText": "98"
+            },
+            {
+              "label": "Total yards",
+              "away": 416.3,
+              "home": 337.4,
+              "awayText": "416",
+              "homeText": "337"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 35.9,
+              "home": 30.0,
+              "awayText": "36",
+              "homeText": "30"
+            },
+            {
+              "label": "Carries",
+              "away": 28.4,
+              "home": 24.6,
+              "awayText": "28",
+              "homeText": "25"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 1.8,
+              "home": 2.1,
+              "awayText": "1.8",
+              "homeText": "2.1",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.16,
+              "home": 0.12,
+              "awayText": "0.2",
+              "homeText": "0.1",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "DET",
+              "Jared Goff",
+              "QB",
+              "296 pass yds \u00b7 27/36 \u00b7 0.2 INT"
+            ],
+            [
+              "DET",
+              "Jahmyr Gibbs",
+              "RB",
+              "64 rush yds on 14.3 carries \u00b7 3.7 rec, 36 yds"
+            ],
+            [
+              "DET",
+              "Isiah Pacheco",
+              "RB",
+              "35 rush yds on 10.0 carries \u00b7 2.7 rec, 7 yds"
+            ],
+            [
+              "DET",
+              "Jameson Williams",
+              "WR",
+              "4.7 rec, 66 yds \u00b7 15% of targets"
+            ],
+            [
+              "DET",
+              "Amon-Ra St. Brown",
+              "WR",
+              "5.5 rec, 63 yds \u00b7 18% of targets"
+            ],
+            [
+              "DET",
+              "Sam LaPorta",
+              "TE",
+              "3.9 rec, 53 yds \u00b7 11% of targets"
+            ],
+            [
+              "ATL",
+              "Michael Penix Jr.",
+              "QB",
+              "240 pass yds \u00b7 21/30 \u00b7 0.1 INT"
+            ],
+            [
+              "ATL",
+              "Bijan Robinson",
+              "RB",
+              "54 rush yds on 12.8 carries \u00b7 2.9 rec, 22 yds"
+            ],
+            [
+              "ATL",
+              "Brian Robinson Jr.",
+              "RB",
+              "21 rush yds on 6.6 carries \u00b7 1.0 rec, 8 yds"
+            ],
+            [
+              "ATL",
+              "Drake London",
+              "WR",
+              "5.5 rec, 75 yds \u00b7 20% of targets"
+            ],
+            [
+              "ATL",
+              "Kyle Pitts Sr.",
+              "TE",
+              "3.9 rec, 43 yds \u00b7 13% of targets"
+            ],
+            [
+              "ATL",
+              "Jahan Dotson",
+              "WR",
+              "2.6 rec, 42 yds \u00b7 11% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "DET to win",
+              "68%"
+            ],
+            [
+              "ATL to win",
+              "32%"
+            ]
+          ]
+        }
+      ]
+    },
+    "JAX@CHI": {
+      "title": "JAX @ CHI",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Jacksonville Jaguars",
+        "abbr": "JAX"
+      },
+      "home": {
+        "name": "Chicago Bears",
+        "abbr": "CHI"
+      },
+      "score": {
+        "away": "22.9",
+        "home": "23.0",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.499,
+        "home": 0.501,
+        "note": "Fair odds: JAX +100, CHI -100 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects JAX 22.9 \u2013 CHI 23.0: CHI by 0.1, 45.9 points in all. That makes CHI 50% to win.",
+            "Under center: Trevor Lawrence projects 294 passing yards for JAX, Caleb Williams 261 for CHI.",
+            "On the ground: JAX 109 yards on 24 carries, CHI 115 on 26."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 294.3,
+              "home": 260.9,
+              "awayText": "294",
+              "homeText": "261"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 108.7,
+              "home": 114.8,
+              "awayText": "109",
+              "homeText": "115"
+            },
+            {
+              "label": "Total yards",
+              "away": 403.0,
+              "home": 375.7,
+              "awayText": "403",
+              "homeText": "376"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 33.2,
+              "home": 31.8,
+              "awayText": "33",
+              "homeText": "32"
+            },
+            {
+              "label": "Carries",
+              "away": 24.2,
+              "home": 26.5,
+              "awayText": "24",
+              "homeText": "26"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 2.1,
+              "home": 2.5,
+              "awayText": "2.1",
+              "homeText": "2.5",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.66,
+              "home": 0.3,
+              "awayText": "0.7",
+              "homeText": "0.3",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "JAX",
+              "Trevor Lawrence",
+              "QB",
+              "294 pass yds \u00b7 22/33 \u00b7 0.7 INT"
+            ],
+            [
+              "JAX",
+              "Bhayshul Tuten",
+              "RB",
+              "60 rush yds on 15.2 carries \u00b7 2.5 rec, 25 yds"
+            ],
+            [
+              "JAX",
+              "Chris Rodriguez Jr.",
+              "RB",
+              "37 rush yds on 9.0 carries \u00b7 0.7 rec, 6 yds"
+            ],
+            [
+              "JAX",
+              "Jakobi Meyers",
+              "WR",
+              "5.3 rec, 66 yds \u00b7 17% of targets"
+            ],
+            [
+              "JAX",
+              "Parker Washington",
+              "WR",
+              "3.9 rec, 48 yds \u00b7 13% of targets"
+            ],
+            [
+              "JAX",
+              "Brenton Strange",
+              "TE",
+              "4.4 rec, 47 yds \u00b7 13% of targets"
+            ],
+            [
+              "CHI",
+              "Caleb Williams",
+              "QB",
+              "261 pass yds \u00b7 21/32 \u00b7 0.3 INT"
+            ],
+            [
+              "CHI",
+              "D'Andre Swift",
+              "RB",
+              "42 rush yds on 12.1 carries \u00b7 2.7 rec, 23 yds"
+            ],
+            [
+              "CHI",
+              "Kyle Monangai",
+              "RB",
+              "31 rush yds on 7.7 carries \u00b7 1.2 rec, 11 yds"
+            ],
+            [
+              "CHI",
+              "Rome Odunze",
+              "WR",
+              "4.2 rec, 57 yds \u00b7 15% of targets"
+            ],
+            [
+              "CHI",
+              "Luther Burden III",
+              "WR",
+              "3.4 rec, 53 yds \u00b7 11% of targets"
+            ],
+            [
+              "CHI",
+              "Colston Loveland",
+              "TE",
+              "3.9 rec, 42 yds \u00b7 15% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "JAX to win",
+              "50%"
+            ],
+            [
+              "CHI to win",
+              "50%"
+            ]
+          ]
+        }
+      ]
+    },
+    "CIN@CLE": {
+      "title": "CIN @ CLE",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Cincinnati Bengals",
+        "abbr": "CIN"
+      },
+      "home": {
+        "name": "Cleveland Browns",
+        "abbr": "CLE"
+      },
+      "score": {
+        "away": "16.5",
+        "home": "17.9",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.461,
+        "home": 0.539,
+        "note": "Fair odds: CIN +117, CLE -117 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects CIN 16.5 \u2013 CLE 17.9: CLE by 1.4, 34.3 points in all. That makes CLE 54% to win.",
+            "Under center: Joe Burrow projects 251 passing yards for CIN, Deshaun Watson 238 for CLE.",
+            "On the ground: CIN 82 yards on 18 carries, CLE 129 on 24."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 251.0,
+              "home": 238.1,
+              "awayText": "251",
+              "homeText": "238"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 82.4,
+              "home": 128.7,
+              "awayText": "82",
+              "homeText": "129"
+            },
+            {
+              "label": "Total yards",
+              "away": 333.4,
+              "home": 366.8,
+              "awayText": "333",
+              "homeText": "367"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 37.6,
+              "home": 31.1,
+              "awayText": "38",
+              "homeText": "31"
+            },
+            {
+              "label": "Carries",
+              "away": 18.3,
+              "home": 23.5,
+              "awayText": "18",
+              "homeText": "24"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 1.8,
+              "home": 4.5,
+              "awayText": "1.8",
+              "homeText": "4.5",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.63,
+              "home": 0.3,
+              "awayText": "0.6",
+              "homeText": "0.3",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "CIN",
+              "Joe Burrow",
+              "QB",
+              "251 pass yds \u00b7 25/38 \u00b7 0.6 INT"
+            ],
+            [
+              "CIN",
+              "Chase Brown",
+              "RB",
+              "48 rush yds on 12.1 carries \u00b7 2.8 rec, 23 yds"
+            ],
+            [
+              "CIN",
+              "Samaje Perine",
+              "RB",
+              "26 rush yds on 6.2 carries \u00b7 1.0 rec, 9 yds"
+            ],
+            [
+              "CIN",
+              "Tee Higgins",
+              "WR",
+              "4.6 rec, 65 yds \u00b7 17% of targets"
+            ],
+            [
+              "CIN",
+              "Ja'Marr Chase",
+              "WR",
+              "4.5 rec, 52 yds \u00b7 16% of targets"
+            ],
+            [
+              "CIN",
+              "Mike Gesicki",
+              "TE",
+              "2.5 rec, 25 yds \u00b7 9% of targets"
+            ],
+            [
+              "CLE",
+              "Deshaun Watson",
+              "QB",
+              "238 pass yds \u00b7 19/31 \u00b7 0.3 INT"
+            ],
+            [
+              "CLE",
+              "Quinshon Judkins",
+              "RB",
+              "54 rush yds on 11.7 carries \u00b7 2.2 rec, 16 yds"
+            ],
+            [
+              "CLE",
+              "Audric Estime",
+              "RB",
+              "24 rush yds on 5.0 carries \u00b7 1.1 rec, 9 yds"
+            ],
+            [
+              "CLE",
+              "Denzel Boston",
+              "WR",
+              "2.9 rec, 43 yds \u00b7 16% of targets"
+            ],
+            [
+              "CLE",
+              "KC Concepcion",
+              "WR",
+              "3.6 rec, 38 yds \u00b7 15% of targets"
+            ],
+            [
+              "CLE",
+              "Jerry Jeudy",
+              "WR",
+              "2.7 rec, 31 yds \u00b7 10% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "CIN to win",
+              "46%"
+            ],
+            [
+              "CLE to win",
+              "54%"
+            ]
+          ]
+        }
+      ]
+    },
+    "GB@NO": {
+      "title": "GB @ NO",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Green Bay Packers",
+        "abbr": "GB"
+      },
+      "home": {
+        "name": "New Orleans Saints",
+        "abbr": "NO"
+      },
+      "score": {
+        "away": "29.0",
+        "home": "20.2",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.731,
+        "home": 0.269,
+        "note": "Fair odds: GB -272, NO +272 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects GB 29.0 \u2013 NO 20.2: GB by 8.8, 49.2 points in all. That makes GB 73% to win.",
+            "Under center: Jordan Love projects 313 passing yards for GB, Tyler Shough 180 for NO.",
+            "On the ground: GB 100 yards on 23 carries, NO 91 on 24."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 313.4,
+              "home": 179.5,
+              "awayText": "313",
+              "homeText": "180"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 99.8,
+              "home": 90.7,
+              "awayText": "100",
+              "homeText": "91"
+            },
+            {
+              "label": "Total yards",
+              "away": 413.2,
+              "home": 270.2,
+              "awayText": "413",
+              "homeText": "270"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 34.9,
+              "home": 35.2,
+              "awayText": "35",
+              "homeText": "35"
+            },
+            {
+              "label": "Carries",
+              "away": 23.4,
+              "home": 24.0,
+              "awayText": "23",
+              "homeText": "24"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 1.4,
+              "home": 1.4,
+              "awayText": "1.4",
+              "homeText": "1.4",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.62,
+              "home": 0.84,
+              "awayText": "0.6",
+              "homeText": "0.8",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "GB",
+              "Jordan Love",
+              "QB",
+              "313 pass yds \u00b7 24/35 \u00b7 0.6 INT"
+            ],
+            [
+              "GB",
+              "Josh Jacobs",
+              "RB",
+              "44 rush yds on 11.3 carries \u00b7 2.6 rec, 20 yds"
+            ],
+            [
+              "GB",
+              "MarShawn Lloyd",
+              "RB",
+              "22 rush yds on 6.0 carries \u00b7 1.5 rec, 13 yds"
+            ],
+            [
+              "GB",
+              "Matthew Golden",
+              "WR",
+              "5.1 rec, 65 yds \u00b7 18% of targets"
+            ],
+            [
+              "GB",
+              "Christian Watson",
+              "WR",
+              "4.2 rec, 63 yds \u00b7 13% of targets"
+            ],
+            [
+              "GB",
+              "Tucker Kraft",
+              "TE",
+              "4.2 rec, 45 yds \u00b7 12% of targets"
+            ],
+            [
+              "NO",
+              "Tyler Shough",
+              "QB",
+              "180 pass yds \u00b7 23/35 \u00b7 0.8 INT"
+            ],
+            [
+              "NO",
+              "Travis Etienne Jr.",
+              "RB",
+              "41 rush yds on 10.6 carries \u00b7 1.7 rec, 17 yds"
+            ],
+            [
+              "NO",
+              "Alvin Kamara",
+              "RB",
+              "19 rush yds on 5.8 carries \u00b7 1.8 rec, 15 yds"
+            ],
+            [
+              "NO",
+              "Chris Olave",
+              "WR",
+              "3.2 rec, 38 yds \u00b7 17% of targets"
+            ],
+            [
+              "NO",
+              "Devaughn Vele",
+              "WR",
+              "3.0 rec, 31 yds \u00b7 14% of targets"
+            ],
+            [
+              "NO",
+              "Jordyn Tyson",
+              "WR",
+              "1.5 rec, 18 yds \u00b7 8% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "GB to win",
+              "73%"
+            ],
+            [
+              "NO to win",
+              "27%"
+            ]
+          ]
+        }
+      ]
+    },
+    "SF@NYG": {
+      "title": "SF @ NYG",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "San Francisco 49ers",
+        "abbr": "SF"
+      },
+      "home": {
+        "name": "New York Giants",
+        "abbr": "NYG"
+      },
+      "score": {
+        "away": "23.4",
+        "home": "17.9",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.651,
+        "home": 0.349,
+        "note": "Fair odds: SF -187, NYG +187 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects SF 23.4 \u2013 NYG 17.9: SF by 5.5, 41.3 points in all. That makes SF 65% to win.",
+            "Under center: Brock Purdy projects 208 passing yards for SF, J.J. McCarthy 171 for NYG.",
+            "On the ground: SF 127 yards on 25 carries, NYG 86 on 23."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 207.7,
+              "home": 171.1,
+              "awayText": "208",
+              "homeText": "171"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 127.3,
+              "home": 85.8,
+              "awayText": "127",
+              "homeText": "86"
+            },
+            {
+              "label": "Total yards",
+              "away": 335.0,
+              "home": 256.9,
+              "awayText": "335",
+              "homeText": "257"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 31.2,
+              "home": 22.4,
+              "awayText": "31",
+              "homeText": "22"
+            },
+            {
+              "label": "Carries",
+              "away": 24.6,
+              "home": 23.1,
+              "awayText": "25",
+              "homeText": "23"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 1.4,
+              "home": 1.7,
+              "awayText": "1.4",
+              "homeText": "1.7",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.86,
+              "home": 0.75,
+              "awayText": "0.9",
+              "homeText": "0.8",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "SF",
+              "Brock Purdy",
+              "QB",
+              "208 pass yds \u00b7 20/31 \u00b7 0.9 INT"
+            ],
+            [
+              "SF",
+              "Christian McCaffrey",
+              "RB",
+              "52 rush yds on 9.9 carries \u00b7 2.4 rec, 21 yds"
+            ],
+            [
+              "SF",
+              "Isaac Guerendo",
+              "RB",
+              "37 rush yds on 8.1 carries \u00b7 1.6 rec, 14 yds"
+            ],
+            [
+              "SF",
+              "Brandon Aiyuk",
+              "WR",
+              "2.7 rec, 46 yds \u00b7 20% of targets"
+            ],
+            [
+              "SF",
+              "George Kittle",
+              "TE",
+              "2.6 rec, 31 yds \u00b7 15% of targets"
+            ],
+            [
+              "SF",
+              "Ricky Pearsall",
+              "WR",
+              "2.5 rec, 25 yds \u00b7 15% of targets"
+            ],
+            [
+              "NYG",
+              "J.J. McCarthy",
+              "QB",
+              "171 pass yds \u00b7 14/22 \u00b7 0.8 INT"
+            ],
+            [
+              "NYG",
+              "Cam Skattebo",
+              "RB",
+              "47 rush yds on 12.8 carries \u00b7 1.1 rec, 7 yds"
+            ],
+            [
+              "NYG",
+              "Devin Singletary",
+              "RB",
+              "14 rush yds on 3.9 carries \u00b7 0.9 rec, 9 yds"
+            ],
+            [
+              "NYG",
+              "Malik Nabers",
+              "WR",
+              "3.7 rec, 50 yds \u00b7 22% of targets"
+            ],
+            [
+              "NYG",
+              "Malachi Fields",
+              "WR",
+              "1.8 rec, 26 yds \u00b7 11% of targets"
+            ],
+            [
+              "NYG",
+              "Isaiah Likely",
+              "TE",
+              "2.4 rec, 25 yds \u00b7 14% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "SF to win",
+              "65%"
+            ],
+            [
+              "NYG to win",
+              "35%"
+            ]
+          ]
+        }
+      ]
+    },
+    "LAC@TB": {
+      "title": "LAC @ TB",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Los Angeles Chargers",
+        "abbr": "LAC"
+      },
+      "home": {
+        "name": "Tampa Bay Buccaneers",
+        "abbr": "TB"
+      },
+      "score": {
+        "away": "20.5",
+        "home": "25.9",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.353,
+        "home": 0.647,
+        "note": "Fair odds: LAC +183, TB -183 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects LAC 20.5 \u2013 TB 25.9: TB by 5.4, 46.5 points in all. That makes TB 65% to win.",
+            "Under center: Justin Herbert projects 185 passing yards for LAC, Baker Mayfield 189 for TB.",
+            "On the ground: LAC 108 yards on 23 carries, TB 160 on 30."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 184.7,
+              "home": 189.0,
+              "awayText": "185",
+              "homeText": "189"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 108.0,
+              "home": 160.2,
+              "awayText": "108",
+              "homeText": "160"
+            },
+            {
+              "label": "Total yards",
+              "away": 292.7,
+              "home": 349.2,
+              "awayText": "293",
+              "homeText": "349"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 32.6,
+              "home": 28.1,
+              "awayText": "33",
+              "homeText": "28"
+            },
+            {
+              "label": "Carries",
+              "away": 23.1,
+              "home": 29.5,
+              "awayText": "23",
+              "homeText": "30"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 2.9,
+              "home": 2.9,
+              "awayText": "2.9",
+              "homeText": "2.9",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 1.18,
+              "home": 0.56,
+              "awayText": "1.2",
+              "homeText": "0.6",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "LAC",
+              "Justin Herbert",
+              "QB",
+              "185 pass yds \u00b7 20/33 \u00b7 1.2 INT"
+            ],
+            [
+              "LAC",
+              "Alec Ingold",
+              "RB",
+              "31 rush yds on 8.1 carries \u00b7 1.0 rec, 12 yds"
+            ],
+            [
+              "LAC",
+              "Omarion Hampton",
+              "RB",
+              "28 rush yds on 7.6 carries \u00b7 0.9 rec, 7 yds"
+            ],
+            [
+              "LAC",
+              "Quentin Johnston",
+              "WR",
+              "1.9 rec, 32 yds \u00b7 14% of targets"
+            ],
+            [
+              "LAC",
+              "Theo Wease Jr.",
+              "WR",
+              "1.5 rec, 31 yds \u00b7 8% of targets"
+            ],
+            [
+              "LAC",
+              "Tre' Harris",
+              "WR",
+              "1.9 rec, 26 yds \u00b7 12% of targets"
+            ],
+            [
+              "TB",
+              "Baker Mayfield",
+              "QB",
+              "189 pass yds \u00b7 18/28 \u00b7 0.6 INT"
+            ],
+            [
+              "TB",
+              "Bucky Irving",
+              "RB",
+              "90 rush yds on 18.4 carries \u00b7 1.6 rec, 12 yds"
+            ],
+            [
+              "TB",
+              "Kenny Gainwell",
+              "RB",
+              "57 rush yds on 11.1 carries \u00b7 1.2 rec, 10 yds"
+            ],
+            [
+              "TB",
+              "Chris Godwin Jr.",
+              "WR",
+              "4.3 rec, 43 yds \u00b7 19% of targets"
+            ],
+            [
+              "TB",
+              "Emeka Egbuka",
+              "WR",
+              "3.3 rec, 35 yds \u00b7 17% of targets"
+            ],
+            [
+              "TB",
+              "Tez Johnson",
+              "WR",
+              "1.9 rec, 35 yds \u00b7 8% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "LAC to win",
+              "35%"
+            ],
+            [
+              "TB to win",
+              "65%"
+            ]
+          ]
+        }
+      ]
+    },
+    "WAS@TEN": {
+      "title": "WAS @ TEN",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Washington Commanders",
+        "abbr": "WAS"
+      },
+      "home": {
+        "name": "Tennessee Titans",
+        "abbr": "TEN"
+      },
+      "score": {
+        "away": "17.6",
+        "home": "12.8",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.631,
+        "home": 0.369,
+        "note": "Fair odds: WAS -171, TEN +171 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects WAS 17.6 \u2013 TEN 12.8: WAS by 4.8, 30.3 points in all. That makes WAS 63% to win.",
+            "Under center: Jayden Daniels projects 222 passing yards for WAS, Cam Ward 169 for TEN.",
+            "On the ground: WAS 128 yards on 23 carries, TEN 84 on 22."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 222.0,
+              "home": 169.3,
+              "awayText": "222",
+              "homeText": "169"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 127.8,
+              "home": 84.4,
+              "awayText": "128",
+              "homeText": "84"
+            },
+            {
+              "label": "Total yards",
+              "away": 349.8,
+              "home": 253.7,
+              "awayText": "350",
+              "homeText": "254"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 29.3,
+              "home": 30.7,
+              "awayText": "29",
+              "homeText": "31"
+            },
+            {
+              "label": "Carries",
+              "away": 22.6,
+              "home": 21.5,
+              "awayText": "23",
+              "homeText": "22"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 2.3,
+              "home": 1.6,
+              "awayText": "2.3",
+              "homeText": "1.6",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.11,
+              "home": 0.88,
+              "awayText": "0.1",
+              "homeText": "0.9",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "WAS",
+              "Jayden Daniels",
+              "QB",
+              "222 pass yds \u00b7 20/29 \u00b7 0.1 INT"
+            ],
+            [
+              "WAS",
+              "Rachaad White",
+              "RB",
+              "43 rush yds on 9.4 carries \u00b7 2.0 rec, 16 yds"
+            ],
+            [
+              "WAS",
+              "Jacory Croskey-Merritt",
+              "RB",
+              "33 rush yds on 7.5 carries \u00b7 0.9 rec, 8 yds"
+            ],
+            [
+              "WAS",
+              "Antonio Williams",
+              "WR",
+              "3.0 rec, 35 yds \u00b7 14% of targets"
+            ],
+            [
+              "WAS",
+              "Terry McLaurin",
+              "WR",
+              "2.3 rec, 34 yds \u00b7 10% of targets"
+            ],
+            [
+              "WAS",
+              "Stefon Diggs",
+              "WR",
+              "3.3 rec, 34 yds \u00b7 15% of targets"
+            ],
+            [
+              "TEN",
+              "Cam Ward",
+              "QB",
+              "169 pass yds \u00b7 19/31 \u00b7 0.9 INT"
+            ],
+            [
+              "TEN",
+              "Tony Pollard",
+              "RB",
+              "48 rush yds on 13.2 carries \u00b7 1.3 rec, 10 yds"
+            ],
+            [
+              "TEN",
+              "Michael Carter",
+              "RB",
+              "15 rush yds on 4.3 carries \u00b7 1.1 rec, 8 yds"
+            ],
+            [
+              "TEN",
+              "Carnell Tate",
+              "WR",
+              "3.5 rec, 42 yds \u00b7 20% of targets"
+            ],
+            [
+              "TEN",
+              "Elic Ayomanor",
+              "WR",
+              "1.7 rec, 24 yds \u00b7 10% of targets"
+            ],
+            [
+              "TEN",
+              "Wan'Dale Robinson",
+              "WR",
+              "2.5 rec, 22 yds \u00b7 14% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "WAS to win",
+              "63%"
+            ],
+            [
+              "TEN to win",
+              "37%"
+            ]
+          ]
+        }
+      ]
+    },
+    "PHI@ARI": {
+      "title": "PHI @ ARI",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Philadelphia Eagles",
+        "abbr": "PHI"
+      },
+      "home": {
+        "name": "Arizona Cardinals",
+        "abbr": "ARI"
+      },
+      "score": {
+        "away": "26.8",
+        "home": "23.7",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.584,
+        "home": 0.416,
+        "note": "Fair odds: PHI -140, ARI +140 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects PHI 26.8 \u2013 ARI 23.7: PHI by 3.1, 50.5 points in all. That makes PHI 58% to win.",
+            "Under center: Tanner McKee projects 264 passing yards for PHI, Jacoby Brissett 245 for ARI.",
+            "On the ground: PHI 99 yards on 22 carries, ARI 111 on 26."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 263.6,
+              "home": 244.9,
+              "awayText": "264",
+              "homeText": "245"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 98.7,
+              "home": 110.7,
+              "awayText": "99",
+              "homeText": "111"
+            },
+            {
+              "label": "Total yards",
+              "away": 362.3,
+              "home": 355.6,
+              "awayText": "362",
+              "homeText": "356"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 40.2,
+              "home": 39.4,
+              "awayText": "40",
+              "homeText": "39"
+            },
+            {
+              "label": "Carries",
+              "away": 22.2,
+              "home": 25.9,
+              "awayText": "22",
+              "homeText": "26"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 2.8,
+              "home": 2.2,
+              "awayText": "2.8",
+              "homeText": "2.2",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.44,
+              "home": 1.0,
+              "awayText": "0.4",
+              "homeText": "1.0",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "PHI",
+              "Tanner McKee",
+              "QB",
+              "264 pass yds \u00b7 24/40 \u00b7 0.4 INT"
+            ],
+            [
+              "PHI",
+              "Dameon Pierce",
+              "RB",
+              "29 rush yds on 7.7 carries \u00b7 1.9 rec, 10 yds"
+            ],
+            [
+              "PHI",
+              "Jaydon Blue",
+              "RB",
+              "26 rush yds on 6.3 carries \u00b7 0.3 rec, 0 yds"
+            ],
+            [
+              "PHI",
+              "DeVonta Smith",
+              "WR",
+              "5.8 rec, 71 yds \u00b7 20% of targets"
+            ],
+            [
+              "PHI",
+              "Dallas Goedert",
+              "TE",
+              "3.8 rec, 38 yds \u00b7 12% of targets"
+            ],
+            [
+              "PHI",
+              "Makai Lemon",
+              "WR",
+              "3.5 rec, 34 yds \u00b7 12% of targets"
+            ],
+            [
+              "ARI",
+              "Jacoby Brissett",
+              "QB",
+              "245 pass yds \u00b7 22/39 \u00b7 1.0 INT"
+            ],
+            [
+              "ARI",
+              "Tyler Allgeier",
+              "RB",
+              "28 rush yds on 7.4 carries \u00b7 1.9 rec, 17 yds"
+            ],
+            [
+              "ARI",
+              "Trey Benson",
+              "RB",
+              "27 rush yds on 5.0 carries \u00b7 3.4 rec, 17 yds"
+            ],
+            [
+              "ARI",
+              "Michael Wilson",
+              "WR",
+              "4.3 rec, 50 yds \u00b7 16% of targets"
+            ],
+            [
+              "ARI",
+              "Trey McBride",
+              "TE",
+              "4.7 rec, 46 yds \u00b7 16% of targets"
+            ],
+            [
+              "ARI",
+              "Kendrick Bourne",
+              "WR",
+              "3.1 rec, 33 yds \u00b7 11% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "PHI to win",
+              "58%"
+            ],
+            [
+              "ARI to win",
+              "42%"
+            ]
+          ]
+        }
+      ]
+    },
+    "MIA@DEN": {
+      "title": "MIA @ DEN",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Miami Dolphins",
+        "abbr": "MIA"
+      },
+      "home": {
+        "name": "Denver Broncos",
+        "abbr": "DEN"
+      },
+      "score": {
+        "away": "18.9",
+        "home": "24.8",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.34,
+        "home": 0.66,
+        "note": "Fair odds: MIA +194, DEN -194 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects MIA 18.9 \u2013 DEN 24.8: DEN by 5.9, 43.6 points in all. That makes DEN 66% to win.",
+            "Under center: Malik Willis projects 139 passing yards for MIA, Bo Nix 206 for DEN.",
+            "On the ground: MIA 129 yards on 25 carries, DEN 102 on 23."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 139.2,
+              "home": 205.6,
+              "awayText": "139",
+              "homeText": "206"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 128.7,
+              "home": 102.3,
+              "awayText": "129",
+              "homeText": "102"
+            },
+            {
+              "label": "Total yards",
+              "away": 267.9,
+              "home": 307.9,
+              "awayText": "268",
+              "homeText": "308"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 23.1,
+              "home": 32.1,
+              "awayText": "23",
+              "homeText": "32"
+            },
+            {
+              "label": "Carries",
+              "away": 25.3,
+              "home": 22.8,
+              "awayText": "25",
+              "homeText": "23"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 2.0,
+              "home": 0.9,
+              "awayText": "2.0",
+              "homeText": "0.9",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.75,
+              "home": 0.16,
+              "awayText": "0.8",
+              "homeText": "0.2",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "MIA",
+              "Malik Willis",
+              "QB",
+              "139 pass yds \u00b7 12/23 \u00b7 0.8 INT"
+            ],
+            [
+              "MIA",
+              "Ollie Gordon II",
+              "RB",
+              "54 rush yds on 11.9 carries \u00b7 1.0 rec, 6 yds"
+            ],
+            [
+              "MIA",
+              "De'Von Achane",
+              "RB",
+              "31 rush yds on 7.1 carries \u00b7 0.9 rec, 9 yds"
+            ],
+            [
+              "MIA",
+              "Caleb Douglas",
+              "WR",
+              "1.8 rec, 30 yds \u00b7 13% of targets"
+            ],
+            [
+              "MIA",
+              "Malik Washington",
+              "WR",
+              "2.6 rec, 27 yds \u00b7 17% of targets"
+            ],
+            [
+              "MIA",
+              "Greg Dulcich",
+              "TE",
+              "1.7 rec, 20 yds \u00b7 11% of targets"
+            ],
+            [
+              "DEN",
+              "Bo Nix",
+              "QB",
+              "206 pass yds \u00b7 22/32 \u00b7 0.2 INT"
+            ],
+            [
+              "DEN",
+              "Jonah Coleman",
+              "RB",
+              "43 rush yds on 9.5 carries \u00b7 2.1 rec, 18 yds"
+            ],
+            [
+              "DEN",
+              "J.K. Dobbins",
+              "RB",
+              "33 rush yds on 8.7 carries \u00b7 1.3 rec, 8 yds"
+            ],
+            [
+              "DEN",
+              "Jaylen Waddle",
+              "WR",
+              "3.3 rec, 35 yds \u00b7 14% of targets"
+            ],
+            [
+              "DEN",
+              "Courtland Sutton",
+              "WR",
+              "2.9 rec, 33 yds \u00b7 14% of targets"
+            ],
+            [
+              "DEN",
+              "Pat Bryant",
+              "WR",
+              "1.9 rec, 25 yds \u00b7 8% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "MIA to win",
+              "34%"
+            ],
+            [
+              "DEN to win",
+              "66%"
+            ]
+          ]
+        }
+      ]
+    },
+    "CAR@MIN": {
+      "title": "CAR @ MIN",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Carolina Panthers",
+        "abbr": "CAR"
+      },
+      "home": {
+        "name": "Minnesota Vikings",
+        "abbr": "MIN"
+      },
+      "score": {
+        "away": "18.9",
+        "home": "21.9",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.417,
+        "home": 0.583,
+        "note": "Fair odds: CAR +140, MIN -140 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects CAR 18.9 \u2013 MIN 21.9: MIN by 3.0, 40.8 points in all. That makes MIN 58% to win.",
+            "Under center: Bryce Young projects 207 passing yards for CAR, Kyler Murray 176 for MIN.",
+            "On the ground: CAR 106 yards on 23 carries, MIN 105 on 22."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 207.3,
+              "home": 176.5,
+              "awayText": "207",
+              "homeText": "176"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 106.4,
+              "home": 104.6,
+              "awayText": "106",
+              "homeText": "105"
+            },
+            {
+              "label": "Total yards",
+              "away": 313.7,
+              "home": 281.1,
+              "awayText": "314",
+              "homeText": "281"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 36.7,
+              "home": 31.0,
+              "awayText": "37",
+              "homeText": "31"
+            },
+            {
+              "label": "Carries",
+              "away": 23.3,
+              "home": 22.3,
+              "awayText": "23",
+              "homeText": "22"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 3.5,
+              "home": 2.4,
+              "awayText": "3.5",
+              "homeText": "2.4",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.83,
+              "home": 0.43,
+              "awayText": "0.8",
+              "homeText": "0.4",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "CAR",
+              "Bryce Young",
+              "QB",
+              "207 pass yds \u00b7 18/37 \u00b7 0.8 INT"
+            ],
+            [
+              "CAR",
+              "Chuba Hubbard",
+              "RB",
+              "70 rush yds on 15.4 carries \u00b7 1.8 rec, 14 yds"
+            ],
+            [
+              "CAR",
+              "Jonathon Brooks",
+              "RB",
+              "29 rush yds on 7.9 carries \u00b7 0.9 rec, 9 yds"
+            ],
+            [
+              "CAR",
+              "Tetairoa McMillan",
+              "WR",
+              "3.9 rec, 48 yds \u00b7 18% of targets"
+            ],
+            [
+              "CAR",
+              "Jalen Coker",
+              "WR",
+              "2.8 rec, 32 yds \u00b7 13% of targets"
+            ],
+            [
+              "CAR",
+              "Darren Waller",
+              "TE",
+              "1.6 rec, 27 yds \u00b7 8% of targets"
+            ],
+            [
+              "MIN",
+              "Kyler Murray",
+              "QB",
+              "176 pass yds \u00b7 19/31 \u00b7 0.4 INT"
+            ],
+            [
+              "MIN",
+              "Aaron Jones Sr.",
+              "RB",
+              "49 rush yds on 12.8 carries \u00b7 2.0 rec, 15 yds"
+            ],
+            [
+              "MIN",
+              "Jordan Mason",
+              "RB",
+              "29 rush yds on 7.2 carries \u00b7 0.6 rec, 4 yds"
+            ],
+            [
+              "MIN",
+              "Jordan Addison",
+              "WR",
+              "3.0 rec, 37 yds \u00b7 16% of targets"
+            ],
+            [
+              "MIN",
+              "Justin Jefferson",
+              "WR",
+              "2.8 rec, 36 yds \u00b7 14% of targets"
+            ],
+            [
+              "MIN",
+              "T.J. Hockenson",
+              "TE",
+              "2.7 rec, 27 yds \u00b7 13% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "CAR to win",
+              "42%"
+            ],
+            [
+              "MIN to win",
+              "58%"
+            ]
+          ]
+        }
+      ]
+    },
+    "BUF@NE": {
+      "title": "BUF @ NE",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Buffalo Bills",
+        "abbr": "BUF"
+      },
+      "home": {
+        "name": "New England Patriots",
+        "abbr": "NE"
+      },
+      "score": {
+        "away": "26.1",
+        "home": "27.0",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.474,
+        "home": 0.526,
+        "note": "Fair odds: BUF +111, NE -111 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects BUF 26.1 \u2013 NE 27.0: NE by 0.9, 53.1 points in all. That makes NE 53% to win.",
+            "Under center: Josh Allen projects 280 passing yards for BUF, Drake Maye 280 for NE.",
+            "On the ground: BUF 103 yards on 22 carries, NE 103 on 22."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 280.2,
+              "home": 279.8,
+              "awayText": "280",
+              "homeText": "280"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 103.2,
+              "home": 103.1,
+              "awayText": "103",
+              "homeText": "103"
+            },
+            {
+              "label": "Total yards",
+              "away": 383.4,
+              "home": 382.9,
+              "awayText": "383",
+              "homeText": "383"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 29.3,
+              "home": 32.2,
+              "awayText": "29",
+              "homeText": "32"
+            },
+            {
+              "label": "Carries",
+              "away": 22.2,
+              "home": 22.4,
+              "awayText": "22",
+              "homeText": "22"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 1.8,
+              "home": 1.3,
+              "awayText": "1.8",
+              "homeText": "1.3",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.78,
+              "home": 0.57,
+              "awayText": "0.8",
+              "homeText": "0.6",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "BUF",
+              "Josh Allen",
+              "QB",
+              "280 pass yds \u00b7 20/29 \u00b7 0.8 INT"
+            ],
+            [
+              "BUF",
+              "James Cook III",
+              "RB",
+              "63 rush yds on 15.4 carries \u00b7 2.1 rec, 22 yds"
+            ],
+            [
+              "BUF",
+              "Ty Johnson",
+              "RB",
+              "24 rush yds on 6.8 carries \u00b7 2.2 rec, 25 yds"
+            ],
+            [
+              "BUF",
+              "Keon Coleman",
+              "WR",
+              "4.1 rec, 60 yds \u00b7 14% of targets"
+            ],
+            [
+              "BUF",
+              "Khalil Shakir",
+              "WR",
+              "4.1 rec, 52 yds \u00b7 13% of targets"
+            ],
+            [
+              "BUF",
+              "Dalton Kincaid",
+              "TE",
+              "3.3 rec, 36 yds \u00b7 11% of targets"
+            ],
+            [
+              "NE",
+              "Drake Maye",
+              "QB",
+              "280 pass yds \u00b7 21/32 \u00b7 0.6 INT"
+            ],
+            [
+              "NE",
+              "Rhamondre Stevenson",
+              "RB",
+              "39 rush yds on 10.6 carries \u00b7 2.2 rec, 24 yds"
+            ],
+            [
+              "NE",
+              "TreVeyon Henderson",
+              "RB",
+              "23 rush yds on 6.0 carries \u00b7 1.0 rec, 10 yds"
+            ],
+            [
+              "NE",
+              "A.J. Brown",
+              "WR",
+              "3.7 rec, 43 yds \u00b7 17% of targets"
+            ],
+            [
+              "NE",
+              "Mack Hollins",
+              "WR",
+              "3.1 rec, 39 yds \u00b7 13% of targets"
+            ],
+            [
+              "NE",
+              "Hunter Henry",
+              "TE",
+              "3.2 rec, 38 yds \u00b7 12% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "BUF to win",
+              "47%"
+            ],
+            [
+              "NE to win",
+              "53%"
+            ]
+          ]
+        }
+      ]
+    },
+    "HOU@PIT": {
+      "title": "HOU @ PIT",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Houston Texans",
+        "abbr": "HOU"
+      },
+      "home": {
+        "name": "Pittsburgh Steelers",
+        "abbr": "PIT"
+      },
+      "score": {
+        "away": "14.5",
+        "home": "17.4",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.421,
+        "home": 0.579,
+        "note": "Fair odds: HOU +138, PIT -138 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects HOU 14.5 \u2013 PIT 17.4: PIT by 2.9, 31.9 points in all. That makes PIT 58% to win.",
+            "Under center: C.J. Stroud projects 232 passing yards for HOU, Aaron Rodgers 249 for PIT.",
+            "On the ground: HOU 83 yards on 21 carries, PIT 90 on 21."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 231.6,
+              "home": 249.0,
+              "awayText": "232",
+              "homeText": "249"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 82.7,
+              "home": 90.4,
+              "awayText": "83",
+              "homeText": "90"
+            },
+            {
+              "label": "Total yards",
+              "away": 314.3,
+              "home": 339.4,
+              "awayText": "314",
+              "homeText": "339"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 31.9,
+              "home": 36.2,
+              "awayText": "32",
+              "homeText": "36"
+            },
+            {
+              "label": "Carries",
+              "away": 21.2,
+              "home": 20.9,
+              "awayText": "21",
+              "homeText": "21"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 1.4,
+              "home": 2.7,
+              "awayText": "1.4",
+              "homeText": "2.7",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 0.36,
+              "home": 0.68,
+              "awayText": "0.4",
+              "homeText": "0.7",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "HOU",
+              "C.J. Stroud",
+              "QB",
+              "232 pass yds \u00b7 22/32 \u00b7 0.4 INT"
+            ],
+            [
+              "HOU",
+              "Woody Marks",
+              "RB",
+              "38 rush yds on 11.4 carries \u00b7 1.2 rec, 13 yds"
+            ],
+            [
+              "HOU",
+              "David Montgomery",
+              "RB",
+              "20 rush yds on 6.5 carries \u00b7 0.9 rec, 8 yds"
+            ],
+            [
+              "HOU",
+              "Nico Collins",
+              "WR",
+              "3.1 rec, 44 yds \u00b7 16% of targets"
+            ],
+            [
+              "HOU",
+              "Jayden Higgins",
+              "WR",
+              "2.6 rec, 42 yds \u00b7 15% of targets"
+            ],
+            [
+              "HOU",
+              "Tank Dell",
+              "WR",
+              "1.9 rec, 34 yds \u00b7 9% of targets"
+            ],
+            [
+              "PIT",
+              "Aaron Rodgers",
+              "QB",
+              "249 pass yds \u00b7 24/36 \u00b7 0.7 INT"
+            ],
+            [
+              "PIT",
+              "Jaylen Warren",
+              "RB",
+              "52 rush yds on 11.7 carries \u00b7 2.8 rec, 31 yds"
+            ],
+            [
+              "PIT",
+              "Rico Dowdle",
+              "RB",
+              "24 rush yds on 6.4 carries \u00b7 2.0 rec, 16 yds"
+            ],
+            [
+              "PIT",
+              "DK Metcalf",
+              "WR",
+              "4.5 rec, 58 yds \u00b7 18% of targets"
+            ],
+            [
+              "PIT",
+              "Germie Bernard",
+              "WR",
+              "4.1 rec, 41 yds \u00b7 13% of targets"
+            ],
+            [
+              "PIT",
+              "Michael Pittman Jr.",
+              "WR",
+              "2.7 rec, 32 yds \u00b7 10% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "HOU to win",
+              "42%"
+            ],
+            [
+              "PIT to win",
+              "58%"
+            ]
+          ]
+        }
+      ]
+    },
+    "DAL@SEA": {
+      "title": "DAL @ SEA",
+      "subtitle": "Week 13",
+      "away": {
+        "name": "Dallas Cowboys",
+        "abbr": "DAL"
+      },
+      "home": {
+        "name": "Seattle Seahawks",
+        "abbr": "SEA"
+      },
+      "score": {
+        "away": "19.1",
+        "home": "26.7",
+        "label": "Projected score"
+      },
+      "win": {
+        "away": 0.297,
+        "home": 0.703,
+        "note": "Fair odds: DAL +237, SEA -237 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model projects DAL 19.1 \u2013 SEA 26.7: SEA by 7.6, 45.8 points in all. That makes SEA 70% to win.",
+            "Under center: Dak Prescott projects 242 passing yards for DAL, Sam Darnold 260 for SEA.",
+            "On the ground: DAL 90 yards on 24 carries, SEA 135 on 32."
+          ]
+        },
+        {
+          "title": "Projected offense",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Passing yards",
+              "away": 241.7,
+              "home": 259.6,
+              "awayText": "242",
+              "homeText": "260"
+            },
+            {
+              "label": "Rushing yards",
+              "away": 89.7,
+              "home": 135.0,
+              "awayText": "90",
+              "homeText": "135"
+            },
+            {
+              "label": "Total yards",
+              "away": 331.4,
+              "home": 394.6,
+              "awayText": "331",
+              "homeText": "395"
+            },
+            {
+              "label": "Pass attempts",
+              "away": 40.2,
+              "home": 31.9,
+              "awayText": "40",
+              "homeText": "32"
+            },
+            {
+              "label": "Carries",
+              "away": 24.3,
+              "home": 31.7,
+              "awayText": "24",
+              "homeText": "32"
+            },
+            {
+              "label": "Sacks taken",
+              "away": 1.2,
+              "home": 2.6,
+              "awayText": "1.2",
+              "homeText": "2.6",
+              "lower": true
+            },
+            {
+              "label": "Interceptions",
+              "away": 1.07,
+              "home": 1.17,
+              "awayText": "1.1",
+              "homeText": "1.2",
+              "lower": true
+            }
+          ],
+          "note": "The players' projected lines added up: rushing includes the quarterback's scrambles."
+        },
+        {
+          "title": "Key players",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Pos",
+            "Projection"
+          ],
+          "rows": [
+            [
+              "DAL",
+              "Dak Prescott",
+              "QB",
+              "242 pass yds \u00b7 24/40 \u00b7 1.1 INT"
+            ],
+            [
+              "DAL",
+              "Javonte Williams",
+              "RB",
+              "45 rush yds on 12.5 carries \u00b7 2.1 rec, 17 yds"
+            ],
+            [
+              "DAL",
+              "Malik Davis",
+              "RB",
+              "27 rush yds on 8.6 carries \u00b7 0.9 rec, 2 yds"
+            ],
+            [
+              "DAL",
+              "George Pickens",
+              "WR",
+              "4.5 rec, 68 yds \u00b7 17% of targets"
+            ],
+            [
+              "DAL",
+              "CeeDee Lamb",
+              "WR",
+              "4.9 rec, 56 yds \u00b7 19% of targets"
+            ],
+            [
+              "DAL",
+              "Ryan Flournoy",
+              "WR",
+              "2.8 rec, 35 yds \u00b7 9% of targets"
+            ],
+            [
+              "SEA",
+              "Sam Darnold",
+              "QB",
+              "260 pass yds \u00b7 20/32 \u00b7 1.2 INT"
+            ],
+            [
+              "SEA",
+              "Emanuel Wilson",
+              "RB",
+              "50 rush yds on 12.7 carries \u00b7 1.9 rec, 19 yds"
+            ],
+            [
+              "SEA",
+              "Zach Charbonnet",
+              "RB",
+              "49 rush yds on 11.7 carries \u00b7 2.8 rec, 14 yds"
+            ],
+            [
+              "SEA",
+              "Jaxon Smith-Njigba",
+              "WR",
+              "6.0 rec, 82 yds \u00b7 21% of targets"
+            ],
+            [
+              "SEA",
+              "Cooper Kupp",
+              "WR",
+              "3.2 rec, 36 yds \u00b7 12% of targets"
+            ],
+            [
+              "SEA",
+              "Rashid Shaheed",
+              "WR",
+              "2.4 rec, 28 yds \u00b7 10% of targets"
+            ]
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model"
+          ],
+          "rows": [
+            [
+              "DAL to win",
+              "30%"
+            ],
+            [
+              "SEA to win",
+              "70%"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

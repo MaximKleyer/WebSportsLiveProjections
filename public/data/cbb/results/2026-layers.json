@@ -1,0 +1,169 @@
+{
+  "subtitle": "2026\u201327 \u00b7 951 graded games through Tue Dec 8 \u00b7 each layer with it / without it, on the games it moved (lower is better; green: it helped)",
+  "updated": "2026-12-09",
+  "columns": [
+    {
+      "key": "layer",
+      "label": "Layer"
+    },
+    {
+      "key": "games",
+      "label": "Games",
+      "align": "right"
+    },
+    {
+      "key": "move",
+      "label": "Avg move",
+      "align": "right",
+      "format": "number"
+    },
+    {
+      "key": "margin",
+      "label": "Margin RMSE",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "atsWith",
+      "label": "ATS with",
+      "align": "right"
+    },
+    {
+      "key": "atsWithout",
+      "label": "ATS without",
+      "align": "right"
+    },
+    {
+      "key": "total",
+      "label": "Total MAE",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "layer": "ESPN BPI (second guide)",
+      "games": 921,
+      "move": 0.83,
+      "margin": {
+        "v": "12.37 / 12.57",
+        "sort": 0.2072,
+        "tone": "good"
+      },
+      "atsWith": {
+        "v": "481\u2013440 (52%)",
+        "sort": 0.5223,
+        "tone": "good"
+      },
+      "atsWithout": {
+        "v": "480\u2013441 (52%)",
+        "sort": 0.5212,
+        "tone": "good"
+      },
+      "total": {
+        "v": "14.48 / 14.48",
+        "sort": 0.0
+      }
+    },
+    {
+      "layer": "Form (this season's games)",
+      "games": 449,
+      "move": 0.84,
+      "margin": {
+        "v": "12.06 / 12.21",
+        "sort": 0.1507,
+        "tone": "good"
+      },
+      "atsWith": {
+        "v": "234\u2013215 (52%)",
+        "sort": 0.5212,
+        "tone": "good"
+      },
+      "atsWithout": {
+        "v": "229\u2013220 (51%)",
+        "sort": 0.51,
+        "tone": "good"
+      },
+      "total": {
+        "v": "14.81 / 15.12",
+        "sort": 0.3171,
+        "tone": "good"
+      }
+    },
+    {
+      "layer": "Four factors matchup",
+      "games": 255,
+      "move": 1.02,
+      "margin": {
+        "v": "11.58 / 11.63",
+        "sort": 0.0495,
+        "tone": "good"
+      },
+      "atsWith": {
+        "v": "132\u2013123 (52%)",
+        "sort": 0.5176,
+        "tone": "good"
+      },
+      "atsWithout": {
+        "v": "134\u2013121 (53%)",
+        "sort": 0.5255,
+        "tone": "good"
+      },
+      "total": {
+        "v": "15.12 / 15.25",
+        "sort": 0.1341,
+        "tone": "good"
+      }
+    },
+    {
+      "layer": "Star boost",
+      "games": 931,
+      "move": 1.12,
+      "margin": {
+        "v": "12.21 / 12.21",
+        "sort": 0.0044,
+        "tone": "good"
+      },
+      "atsWith": {
+        "v": "491\u2013440 (53%)",
+        "sort": 0.5274,
+        "tone": "good"
+      },
+      "atsWithout": {
+        "v": "492\u2013439 (53%)",
+        "sort": 0.5285,
+        "tone": "good"
+      },
+      "total": {
+        "v": "14.49 / 14.47",
+        "sort": -0.0237,
+        "tone": "bad"
+      }
+    },
+    {
+      "layer": "Who's out",
+      "games": 625,
+      "move": 0.94,
+      "margin": {
+        "v": "12.32 / 12.29",
+        "sort": -0.0219,
+        "tone": "bad"
+      },
+      "atsWith": {
+        "v": "339\u2013286 (54%)",
+        "sort": 0.5424,
+        "tone": "good"
+      },
+      "atsWithout": {
+        "v": "336\u2013289 (54%)",
+        "sort": 0.5376,
+        "tone": "good"
+      },
+      "total": {
+        "v": "14.46 / 14.66",
+        "sort": 0.2027,
+        "tone": "good"
+      }
+    }
+  ]
+}

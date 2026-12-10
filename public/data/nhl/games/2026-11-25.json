@@ -1,0 +1,595 @@
+{
+  "subtitle": "Wed Nov 25, 2026\u201327 \u2014 14 games \u00b7 times ET \u00b7 score = expected goals \u00b7 fair ML is the home side's",
+  "updated": "2026-11-25",
+  "search": "Search teams or goalies",
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "puck",
+      "label": "Fav -1.5",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "p_over_5.5",
+      "label": "Over 5.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "p_over_6.5",
+      "label": "Over 6.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktTotal",
+      "label": "Mkt Total",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "WPG",
+        "sub": "S. Skinner 79%"
+      },
+      "awayScore": "2.8",
+      "sep": "\u2013",
+      "homeScore": "3.5",
+      "homeTeam": {
+        "v": "BOS",
+        "sub": "J. Swayman 80%"
+      },
+      "homeWin": 0.6127,
+      "fair": "-158",
+      "puck": {
+        "v": "BOS 40%",
+        "sort": 0.4019
+      },
+      "total": {
+        "v": "6.34",
+        "sort": 6.34
+      },
+      "p_over_5.5": 0.5806,
+      "p_over_6.5": 0.4715,
+      "mktHome": 0.6038,
+      "mktTotal": {
+        "v": "6.5: over 47%",
+        "sort": 0.4715
+      },
+      "id": "2026020386",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "NYR",
+        "sub": "D. Garand 82%"
+      },
+      "awayScore": "3.1",
+      "sep": "\u2013",
+      "homeScore": "3.0",
+      "homeTeam": {
+        "v": "BUF",
+        "sub": "U. Luukkonen 64%"
+      },
+      "homeWin": 0.4843,
+      "fair": "+106",
+      "puck": {
+        "v": "NYR 32%",
+        "sort": 0.3172
+      },
+      "total": {
+        "v": "6.16",
+        "sort": 6.16
+      },
+      "p_over_5.5": 0.5505,
+      "p_over_6.5": 0.4425,
+      "mktHome": 0.5514,
+      "mktTotal": {
+        "v": "6.5: over 44%",
+        "sort": 0.4425
+      },
+      "id": "2026020387",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "CAR",
+        "sub": "P. Kochetkov 52%"
+      },
+      "awayScore": "3.5",
+      "sep": "\u2013",
+      "homeScore": "2.9",
+      "homeTeam": {
+        "v": "TBL",
+        "sub": "A. Vasilevskiy 82%"
+      },
+      "homeWin": 0.4115,
+      "fair": "+143",
+      "puck": {
+        "v": "CAR 38%",
+        "sort": 0.3822
+      },
+      "total": {
+        "v": "6.42",
+        "sort": 6.42
+      },
+      "p_over_5.5": 0.5943,
+      "p_over_6.5": 0.4864,
+      "mktHome": 0.4892,
+      "mktTotal": {
+        "v": "6.5: over 49%",
+        "sort": 0.4864
+      },
+      "id": "2026020388",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "OTT",
+        "sub": "L. Ullmark 70%"
+      },
+      "awayScore": "3.0",
+      "sep": "\u2013",
+      "homeScore": "2.7",
+      "homeTeam": {
+        "v": "FLA",
+        "sub": "J. Markstrom 54%"
+      },
+      "homeWin": 0.4343,
+      "fair": "+130",
+      "puck": {
+        "v": "OTT 35%",
+        "sort": 0.3499
+      },
+      "total": {
+        "v": "5.69",
+        "sort": 5.69
+      },
+      "p_over_5.5": 0.4705,
+      "p_over_6.5": 0.3634,
+      "mktHome": 0.5325,
+      "mktTotal": {
+        "v": "5.5: over 47%",
+        "sort": 0.4705
+      },
+      "id": "2026020389",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "STL",
+        "sub": "J. Hofer 66%"
+      },
+      "awayScore": "3.1",
+      "sep": "\u2013",
+      "homeScore": "3.2",
+      "homeTeam": {
+        "v": "NYI",
+        "sub": "I. Sorokin 79%"
+      },
+      "homeWin": 0.5109,
+      "fair": "-104",
+      "puck": {
+        "v": "NYI 32%",
+        "sort": 0.3155
+      },
+      "total": {
+        "v": "6.32",
+        "sort": 6.32
+      },
+      "p_over_5.5": 0.577,
+      "p_over_6.5": 0.4696,
+      "mktHome": 0.5427,
+      "mktTotal": {
+        "v": "5.5: over 58%",
+        "sort": 0.577
+      },
+      "id": "2026020390",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "CGY",
+        "sub": "D. Wolf 59%"
+      },
+      "awayScore": "2.8",
+      "sep": "\u2013",
+      "homeScore": "3.5",
+      "homeTeam": {
+        "v": "PIT",
+        "sub": "A. Silovs 68%"
+      },
+      "homeWin": 0.616,
+      "fair": "-160",
+      "puck": {
+        "v": "PIT 40%",
+        "sort": 0.4045
+      },
+      "total": {
+        "v": "6.32",
+        "sort": 6.32
+      },
+      "p_over_5.5": 0.5777,
+      "p_over_6.5": 0.4684,
+      "mktHome": 0.6092,
+      "mktTotal": {
+        "v": "6.5: over 47%",
+        "sort": 0.4684
+      },
+      "id": "2026020391",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "PHI",
+        "sub": "D. Vladar 65%"
+      },
+      "awayScore": "2.9",
+      "sep": "\u2013",
+      "homeScore": "3.5",
+      "homeTeam": {
+        "v": "WSH",
+        "sub": "L. Thompson 70%"
+      },
+      "homeWin": 0.5931,
+      "fair": "-146",
+      "puck": {
+        "v": "WSH 39%",
+        "sort": 0.3857
+      },
+      "total": {
+        "v": "6.41",
+        "sort": 6.41
+      },
+      "p_over_5.5": 0.5921,
+      "p_over_6.5": 0.484,
+      "mktHome": 0.5934,
+      "mktTotal": {
+        "v": "6.5: over 48%",
+        "sort": 0.484
+      },
+      "id": "2026020392",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-11-26T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "NJD",
+        "sub": "J. Allen 61%"
+      },
+      "awayScore": "3.3",
+      "sep": "\u2013",
+      "homeScore": "2.9",
+      "homeTeam": {
+        "v": "CBJ",
+        "sub": "J. Greaves 61%"
+      },
+      "homeWin": 0.4361,
+      "fair": "+129",
+      "puck": {
+        "v": "NJD 36%",
+        "sort": 0.3578
+      },
+      "total": {
+        "v": "6.22",
+        "sort": 6.22
+      },
+      "p_over_5.5": 0.5613,
+      "p_over_6.5": 0.453,
+      "mktHome": 0.4279,
+      "mktTotal": {
+        "v": "6.5: over 45%",
+        "sort": 0.453
+      },
+      "id": "2026020393",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-11-26T00:30:00Z"
+      },
+      "awayTeam": {
+        "v": "VAN",
+        "sub": "L. Meril\u00e4inen 53%"
+      },
+      "awayScore": "2.7",
+      "sep": "\u2013",
+      "homeScore": "3.8",
+      "homeTeam": {
+        "v": "DET",
+        "sub": "J. Gibson 71%"
+      },
+      "homeWin": 0.6724,
+      "fair": "-205",
+      "puck": {
+        "v": "DET 46%",
+        "sort": 0.4593
+      },
+      "total": {
+        "v": "6.44",
+        "sort": 6.44
+      },
+      "p_over_5.5": 0.5991,
+      "p_over_6.5": 0.4883,
+      "mktHome": 0.669,
+      "mktTotal": {
+        "v": "6.5: over 49%",
+        "sort": 0.4883
+      },
+      "id": "2026020394",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-26T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "NSH",
+        "sub": "J. Saros 70%"
+      },
+      "awayScore": "2.7",
+      "sep": "\u2013",
+      "homeScore": "3.1",
+      "homeTeam": {
+        "v": "DAL",
+        "sub": "J. Oettinger 75%"
+      },
+      "homeWin": 0.5574,
+      "fair": "-126",
+      "puck": {
+        "v": "DAL 34%",
+        "sort": 0.3441
+      },
+      "total": {
+        "v": "5.77",
+        "sort": 5.77
+      },
+      "p_over_5.5": 0.4842,
+      "p_over_6.5": 0.3766,
+      "mktHome": 0.6038,
+      "mktTotal": {
+        "v": "5.5: over 48%",
+        "sort": 0.4842
+      },
+      "id": "2026020395",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-26T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "UTA",
+        "sub": "K. Vejmelka 72%"
+      },
+      "awayScore": "2.8",
+      "sep": "\u2013",
+      "homeScore": "3.3",
+      "homeTeam": {
+        "v": "MIN",
+        "sub": "J. Wallstedt 78%"
+      },
+      "homeWin": 0.5682,
+      "fair": "-132",
+      "puck": {
+        "v": "MIN 36%",
+        "sort": 0.3592
+      },
+      "total": {
+        "v": "6.11",
+        "sort": 6.11
+      },
+      "p_over_5.5": 0.5423,
+      "p_over_6.5": 0.4337,
+      "mktHome": 0.5721,
+      "mktTotal": {
+        "v": "6.5: over 43%",
+        "sort": 0.4337
+      },
+      "id": "2026020396",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "9:30 PM",
+        "sort": "2026-11-26T02:30:00Z"
+      },
+      "awayTeam": {
+        "v": "MTL",
+        "sub": "J. Dobes 53%"
+      },
+      "awayScore": "2.9",
+      "sep": "\u2013",
+      "homeScore": "3.3",
+      "homeTeam": {
+        "v": "COL",
+        "sub": "M. Blackwood 61%"
+      },
+      "homeWin": 0.561,
+      "fair": "-128",
+      "puck": {
+        "v": "COL 35%",
+        "sort": 0.354
+      },
+      "total": {
+        "v": "6.16",
+        "sort": 6.16
+      },
+      "p_over_5.5": 0.5509,
+      "p_over_6.5": 0.4424,
+      "mktHome": 0.5217,
+      "mktTotal": {
+        "v": "6.5: over 44%",
+        "sort": 0.4424
+      },
+      "id": "2026020397",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "9:40 PM",
+        "sort": "2026-11-26T02:40:00Z"
+      },
+      "awayTeam": {
+        "v": "CHI",
+        "sub": "S. Knight 94%"
+      },
+      "awayScore": "3.0",
+      "sep": "\u2013",
+      "homeScore": "3.4",
+      "homeTeam": {
+        "v": "SEA",
+        "sub": "P. Grubauer 52%"
+      },
+      "homeWin": 0.5768,
+      "fair": "-136",
+      "puck": {
+        "v": "SEA 37%",
+        "sort": 0.371
+      },
+      "total": {
+        "v": "6.38",
+        "sort": 6.38
+      },
+      "p_over_5.5": 0.5872,
+      "p_over_6.5": 0.4792,
+      "mktHome": 0.583,
+      "mktTotal": {
+        "v": "6.5: over 48%",
+        "sort": 0.4792
+      },
+      "id": "2026020399",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "10:00 PM",
+        "sort": "2026-11-26T03:00:00Z"
+      },
+      "awayTeam": {
+        "v": "SJS",
+        "sub": "Y. Askarov 60%"
+      },
+      "awayScore": "3.1",
+      "sep": "\u2013",
+      "homeScore": "3.7",
+      "homeTeam": {
+        "v": "ANA",
+        "sub": "L. Dostal 67%"
+      },
+      "homeWin": 0.5907,
+      "fair": "-144",
+      "puck": {
+        "v": "ANA 39%",
+        "sort": 0.3891
+      },
+      "total": {
+        "v": "6.77",
+        "sort": 6.77
+      },
+      "p_over_5.5": 0.6462,
+      "p_over_6.5": 0.5414,
+      "mktHome": 0.5514,
+      "mktTotal": {
+        "v": "6.5: over 54%",
+        "sort": 0.5414
+      },
+      "id": "2026020398",
+      "flagged": false
+    }
+  ],
+  "details": "2026-11-25.details.json"
+}

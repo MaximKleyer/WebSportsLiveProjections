@@ -1,70 +1,5 @@
 {
   "games": {
-    "401924646": {
-      "title": "Iona at St John's",
-      "subtitle": "Sun Nov 8 \u00b7 12:00 PM ET",
-      "away": {
-        "name": "Iona"
-      },
-      "home": {
-        "name": "St John's"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "St John's win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "St John's -27.4",
-              "160.3",
-              "99%"
-            ],
-            [
-              "With the twist",
-              "St John's -29.9",
-              "161.9",
-              "99%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to St John's"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "+2.5"
-            ],
-            [
-              "All layers",
-              "+2.5"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "66.0",
-        "home": "95.9",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.0055,
-        "home": 0.9945
-      }
-    },
     "401920424": {
       "title": "Arkansas vs. Virginia",
       "subtitle": "Sun Nov 8 \u00b7 1:00 PM ET \u00b7 neutral site",
@@ -93,9 +28,9 @@
             ],
             [
               "With the twist",
-              "Virginia -5.3",
+              "Virginia -3.7",
               "155.7",
-              "68%"
+              "63%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -109,25 +44,419 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "-1.6"
+            ],
+            [
               "Star boost",
               "+1.0"
             ],
             [
               "All layers",
-              "+1.0"
+              "-0.6"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Virginia -3.5 \u00b7 the twist gives Virginia 52% to cover",
+            "Total: 162.5 \u00b7 over 33%, under 67%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Under 162.5",
+              "-110",
+              "67%",
+              "50%",
+              "+16.8%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "75.2",
-        "home": "80.5",
+        "away": "76.0",
+        "home": "79.7",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.3223,
-        "home": 0.6777
+        "away": 0.3725,
+        "home": 0.6275
+      }
+    },
+    "401921683": {
+      "title": "Fairfield at Bryant",
+      "subtitle": "Sun Nov 8 \u00b7 1:00 PM ET",
+      "away": {
+        "name": "Fairfield"
+      },
+      "home": {
+        "name": "Bryant"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Bryant win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Fairfield -2.4",
+              "145.1",
+              "41%"
+            ],
+            [
+              "With the twist",
+              "Fairfield -2.8",
+              "144.1",
+              "40%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Bryant"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+0.4"
+            ],
+            [
+              "Star boost",
+              "-0.7"
+            ],
+            [
+              "All layers",
+              "-0.3"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Fairfield -1.5 \u00b7 the twist gives Fairfield 56% to cover",
+            "Total: 146.5 \u00b7 over 43%, under 57%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Fairfield ML",
+              "-122",
+              "60%",
+              "53%",
+              "+7.6%",
+              "2.00"
+            ],
+            [
+              "Fairfield -1.5",
+              "-108",
+              "56%",
+              "50%",
+              "+6.8%",
+              "2.00"
+            ],
+            [
+              "Under 146.5",
+              "-115",
+              "57%",
+              "51%",
+              "+5.4%",
+              "1.63"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "73.4",
+        "home": "70.7",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.6025,
+        "home": 0.3975
+      }
+    },
+    "401921684": {
+      "title": "Manhattan at Maine",
+      "subtitle": "Sun Nov 8 \u00b7 1:00 PM ET",
+      "away": {
+        "name": "Manhattan"
+      },
+      "home": {
+        "name": "Maine"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Maine win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Maine -5.7",
+              "145.7",
+              "70%"
+            ],
+            [
+              "With the twist",
+              "Maine -5.5",
+              "143.6",
+              "69%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Maine"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+0.2"
+            ],
+            [
+              "Star boost",
+              "-0.4"
+            ],
+            [
+              "All layers",
+              "-0.2"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Maine -3.5 \u00b7 the twist gives Maine 58% to cover",
+            "Total: 136.5 \u00b7 over 67%, under 33%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Maine ML",
+              "-155",
+              "69%",
+              "58%",
+              "+10.8%",
+              "2.00"
+            ],
+            [
+              "Maine -3.5",
+              "-102",
+              "58%",
+              "48%",
+              "+9.3%",
+              "2.00"
+            ],
+            [
+              "Over 136.5",
+              "-115",
+              "67%",
+              "51%",
+              "+16.3%",
+              "2.00"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "69.0",
+        "home": "74.5",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.3093,
+        "home": 0.6907
+      }
+    },
+    "401921685": {
+      "title": "Sacred Heart at New Hampshire",
+      "subtitle": "Sun Nov 8 \u00b7 1:00 PM ET",
+      "away": {
+        "name": "Sacred Heart",
+        "note": "Abdou Yadd out (box score)"
+      },
+      "home": {
+        "name": "New Hampshire",
+        "note": "Davide Poser out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "New Hampshire win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "New Hampshire -4.0",
+              "156.1",
+              "64%"
+            ],
+            [
+              "With the twist",
+              "New Hampshire -3.8",
+              "154.1",
+              "63%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to New Hampshire"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "-0.2"
+            ],
+            [
+              "Star boost",
+              "+0.1"
+            ],
+            [
+              "All layers",
+              "-0.2"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Sacred Heart: Abdou Yadd out (box score)",
+            "New Hampshire: Davide Poser out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: New Hampshire -1.5 \u00b7 the twist gives New Hampshire 60% to cover",
+            "Total: 145.5 \u00b7 over 70%, under 30%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "New Hampshire ML",
+              "-118",
+              "63%",
+              "52%",
+              "+11.4%",
+              "2.00"
+            ],
+            [
+              "New Hampshire -1.5",
+              "-102",
+              "60%",
+              "48%",
+              "+11.3%",
+              "2.00"
+            ],
+            [
+              "Over 145.5",
+              "-112",
+              "70%",
+              "50%",
+              "+19.8%",
+              "2.00"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "75.1",
+        "home": "78.9",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.3686,
+        "home": 0.6314
       }
     },
     "401921687": {
@@ -158,36 +487,209 @@
             ],
             [
               "With the twist",
-              "Marist -3.1",
+              "Marist -0.8",
               "142.5",
-              "39%"
+              "47%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
         },
         {
           "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to UMass Lowell"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+2.4"
+            ],
+            [
+              "All layers",
+              "+2.4"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
           "kind": "notes",
           "items": [
-            "No layer moves this game yet: form and four factors start once both teams have played 5 games"
+            "Spread: UMass Lowell -1.5 \u00b7 the twist gives UMass Lowell 43% to cover",
+            "Total: 142.5 \u00b7 over 50%, under 50%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Marist ML",
+              "+110",
+              "53%",
+              "46%",
+              "+7.4%",
+              "2.00"
+            ],
+            [
+              "Marist +1.5",
+              "-105",
+              "57%",
+              "49%",
+              "+7.9%",
+              "2.00"
+            ]
           ]
         }
       ],
       "score": {
-        "away": "72.8",
-        "home": "69.7",
+        "away": "71.7",
+        "home": "70.9",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.6126,
-        "home": 0.3874
+        "away": 0.5308,
+        "home": 0.4692
+      }
+    },
+    "401921820": {
+      "title": "SE Missouri at South Carolina",
+      "subtitle": "Sun Nov 8 \u00b7 1:00 PM ET",
+      "away": {
+        "name": "SE Missouri"
+      },
+      "home": {
+        "name": "South Carolina",
+        "note": "Grant Polk out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "South Carolina win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "South Carolina -16.6",
+              "148.0",
+              "93%"
+            ],
+            [
+              "With the twist",
+              "South Carolina -18.2",
+              "147.2",
+              "95%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to South Carolina"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+0.5"
+            ],
+            [
+              "Star boost",
+              "+1.3"
+            ],
+            [
+              "Who's out",
+              "-0.1"
+            ],
+            [
+              "All layers",
+              "+1.6"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "South Carolina: Grant Polk out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: South Carolina -17.5 \u00b7 the twist gives South Carolina 52% to cover",
+            "Total: 144.5 \u00b7 over 56%, under 44%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "South Carolina -17.5",
+              "-105",
+              "52%",
+              "49%",
+              "+3.5%",
+              "0.60"
+            ],
+            [
+              "Over 144.5",
+              "-108",
+              "56%",
+              "50%",
+              "+6.9%",
+              "2.00"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "64.5",
+        "home": "82.7",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.0518,
+        "home": 0.9482
       }
     },
     "401924734": {
       "title": "Princeton at Siena",
       "subtitle": "Sun Nov 8 \u00b7 1:00 PM ET",
       "away": {
-        "name": "Princeton"
+        "name": "Princeton",
+        "note": "Sebastian Whitfield out (box score)"
       },
       "home": {
         "name": "Siena"
@@ -211,9 +713,9 @@
             ],
             [
               "With the twist",
-              "Princeton -2.4",
-              "144.9",
-              "42%"
+              "Princeton -3.2",
+              "145.0",
+              "39%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -227,32 +729,212 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "-0.7"
+            ],
+            [
               "Star boost",
               "-1.5"
             ],
             [
+              "Who's out",
+              "-0.1"
+            ],
+            [
               "All layers",
-              "-1.5"
+              "-2.4"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Princeton: Sebastian Whitfield out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Princeton -2.5 \u00b7 the twist gives Princeton 54% to cover",
+            "Total: 154.5 \u00b7 over 27%, under 73%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Princeton ML",
+              "-130",
+              "61%",
+              "54%",
+              "+7.0%",
+              "2.00"
+            ],
+            [
+              "Princeton -2.5",
+              "-102",
+              "54%",
+              "48%",
+              "+5.5%",
+              "1.65"
+            ],
+            [
+              "Under 154.5",
+              "-110",
+              "73%",
+              "50%",
+              "+23.4%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "73.6",
-        "home": "71.3",
+        "away": "74.1",
+        "home": "70.9",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.5836,
-        "home": 0.4164
+        "away": 0.6127,
+        "home": 0.3873
+      }
+    },
+    "401902277": {
+      "title": "Butler at Boise St",
+      "subtitle": "Sun Nov 8 \u00b7 2:00 PM ET",
+      "away": {
+        "name": "Butler"
+      },
+      "home": {
+        "name": "Boise St"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Boise St win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Boise St -4.3",
+              "148.9",
+              "65%"
+            ],
+            [
+              "With the twist",
+              "Boise St -4.9",
+              "149.4",
+              "67%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Boise St"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+0.3"
+            ],
+            [
+              "Star boost",
+              "+0.3"
+            ],
+            [
+              "All layers",
+              "+0.6"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Boise St -2.5 \u00b7 the twist gives Boise St 60% to cover",
+            "Total: 159.5 \u00b7 over 26%, under 74%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Boise St ML",
+              "-148",
+              "67%",
+              "57%",
+              "+9.4%",
+              "2.00"
+            ],
+            [
+              "Boise St -2.5",
+              "-110",
+              "60%",
+              "50%",
+              "+9.5%",
+              "2.00"
+            ],
+            [
+              "Under 159.5",
+              "-115",
+              "74%",
+              "51%",
+              "+22.9%",
+              "2.00"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "72.3",
+        "home": "77.2",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.334,
+        "home": 0.666
       }
     },
     "401911306": {
       "title": "Brown at Lehigh",
       "subtitle": "Sun Nov 8 \u00b7 2:00 PM ET",
       "away": {
-        "name": "Brown"
+        "name": "Brown",
+        "note": "Luke Paragon out (box score), Adrian Uchidiuno out (box score)"
       },
       "home": {
         "name": "Lehigh"
@@ -276,9 +958,9 @@
             ],
             [
               "With the twist",
-              "Lehigh -2.7",
-              "143.4",
-              "59%"
+              "Lehigh -3.6",
+              "143.1",
+              "62%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -292,32 +974,96 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+0.6"
+            ],
+            [
               "Star boost",
               "+0.8"
             ],
             [
+              "Who's out",
+              "+0.3"
+            ],
+            [
               "All layers",
-              "+0.8"
+              "+1.6"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Brown: Luke Paragon out (box score), Adrian Uchidiuno out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Lehigh -5.5 \u00b7 the twist gives Lehigh 43% to cover",
+            "Total: 139.5 \u00b7 over 58%, under 42%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Brown ML",
+              "+185",
+              "38%",
+              "34%",
+              "+3.9%",
+              "0.94"
+            ],
+            [
+              "Brown +5.5",
+              "-115",
+              "57%",
+              "51%",
+              "+5.8%",
+              "1.80"
+            ],
+            [
+              "Over 139.5",
+              "-110",
+              "58%",
+              "50%",
+              "+8.5%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "70.4",
-        "home": "73.0",
+        "away": "69.8",
+        "home": "73.3",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.4072,
-        "home": 0.5928
+        "away": 0.3753,
+        "home": 0.6247
       }
     },
     "401920233": {
       "title": "C Connecticut at Dartmouth",
       "subtitle": "Sun Nov 8 \u00b7 2:00 PM ET",
       "away": {
-        "name": "C Connecticut"
+        "name": "C Connecticut",
+        "note": "Daniel Etiosa James out (box score)"
       },
       "home": {
         "name": "Dartmouth"
@@ -341,9 +1087,9 @@
             ],
             [
               "With the twist",
-              "Dartmouth -7.1",
-              "138.0",
-              "75%"
+              "Dartmouth -7.8",
+              "137.8",
+              "77%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -357,25 +1103,72 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+0.7"
+            ],
+            [
               "Star boost",
               "+0.1"
             ],
             [
-              "All layers",
+              "Who's out",
               "+0.1"
+            ],
+            [
+              "All layers",
+              "+0.9"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "C Connecticut: Daniel Etiosa James out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Dartmouth -8.5 \u00b7 the twist gives Dartmouth 48% to cover",
+            "Total: 140.5 \u00b7 over 43%, under 57%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Under 140.5",
+              "-110",
+              "57%",
+              "50%",
+              "+7.0%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "65.5",
-        "home": "72.5",
+        "away": "65.0",
+        "home": "72.8",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.2526,
-        "home": 0.7474
+        "away": 0.2295,
+        "home": 0.7705
       }
     },
     "401920692": {
@@ -406,9 +1199,9 @@
             ],
             [
               "With the twist",
-              "Vermont -7.1",
+              "Vermont -7.5",
               "147.7",
-              "74%"
+              "75%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -422,32 +1215,205 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+0.4"
+            ],
+            [
               "Star boost",
               "+0.6"
             ],
             [
               "All layers",
-              "+0.6"
+              "+1.0"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Vermont -8.5 \u00b7 the twist gives Vermont 46% to cover",
+            "Total: 139.5 \u00b7 over 69%, under 31%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Quinnipiac +8.5",
+              "-108",
+              "54%",
+              "50%",
+              "+4.0%",
+              "0.87"
+            ],
+            [
+              "Over 139.5",
+              "-112",
+              "69%",
+              "50%",
+              "+19.0%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "70.3",
-        "home": "77.4",
+        "away": "70.1",
+        "home": "77.6",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.2615,
-        "home": 0.7385
+        "away": 0.25,
+        "home": 0.75
+      }
+    },
+    "401920739": {
+      "title": "Campbell at W Michigan",
+      "subtitle": "Sun Nov 8 \u00b7 2:00 PM ET",
+      "away": {
+        "name": "Campbell"
+      },
+      "home": {
+        "name": "W Michigan",
+        "note": "Isaac Finlinson out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "W Michigan win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "W Michigan -7.8",
+              "162.5",
+              "75%"
+            ],
+            [
+              "With the twist",
+              "W Michigan -9.0",
+              "161.7",
+              "78%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to W Michigan"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+0.3"
+            ],
+            [
+              "Star boost",
+              "+1.6"
+            ],
+            [
+              "Who's out",
+              "-0.6"
+            ],
+            [
+              "All layers",
+              "+1.2"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "W Michigan: Isaac Finlinson out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: W Michigan -4.5 \u00b7 the twist gives W Michigan 65% to cover",
+            "Total: 151.5 \u00b7 over 73%, under 27%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "W Michigan ML",
+              "-205",
+              "78%",
+              "64%",
+              "+13.5%",
+              "2.00"
+            ],
+            [
+              "W Michigan -4.5",
+              "-112",
+              "65%",
+              "50%",
+              "+14.7%",
+              "2.00"
+            ],
+            [
+              "Over 151.5",
+              "-110",
+              "73%",
+              "50%",
+              "+23.0%",
+              "2.00"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "76.3",
+        "home": "85.3",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.2202,
+        "home": 0.7798
       }
     },
     "401920843": {
       "title": "Green Bay at St Thomas",
       "subtitle": "Sun Nov 8 \u00b7 2:00 PM ET",
       "away": {
-        "name": "Green Bay"
+        "name": "Green Bay",
+        "note": "Jaxon Edwards out (box score)"
       },
       "home": {
         "name": "St Thomas"
@@ -471,9 +1437,9 @@
             ],
             [
               "With the twist",
-              "St Thomas -3.4",
-              "152.3",
-              "62%"
+              "St Thomas -4.8",
+              "151.5",
+              "66%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -487,35 +1453,100 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+0.6"
+            ],
+            [
               "Star boost",
               "-1.4"
             ],
             [
+              "Who's out",
+              "+0.8"
+            ],
+            [
               "All layers",
-              "-1.4"
+              "-0.0"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Green Bay: Jaxon Edwards out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: St Thomas -7.5 \u00b7 the twist gives St Thomas 41% to cover",
+            "Total: 148.5 \u00b7 over 57%, under 43%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Green Bay ML",
+              "+285",
+              "34%",
+              "25%",
+              "+9.1%",
+              "2.00"
+            ],
+            [
+              "Green Bay +7.5",
+              "-110",
+              "59%",
+              "50%",
+              "+9.2%",
+              "2.00"
+            ],
+            [
+              "Over 148.5",
+              "-115",
+              "57%",
+              "51%",
+              "+6.1%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "74.5",
-        "home": "77.9",
+        "away": "73.3",
+        "home": "78.2",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.3843,
-        "home": 0.6157
+        "away": 0.3399,
+        "home": 0.6601
       }
     },
-    "401921684": {
-      "title": "Manhattan at Maine",
+    "401921686": {
+      "title": "Merrimack at UAlbany",
       "subtitle": "Sun Nov 8 \u00b7 2:00 PM ET",
       "away": {
-        "name": "Manhattan"
+        "name": "Merrimack",
+        "note": "Tye Dorset out (box score)"
       },
       "home": {
-        "name": "Maine"
+        "name": "UAlbany",
+        "note": "Isaac Abidde out (box score), Pedro Santos out (box score), Ben Michaels out (box score)"
       },
       "sections": [
         {
@@ -525,20 +1556,20 @@
             "",
             "Line",
             "Total",
-            "Maine win"
+            "UAlbany win"
           ],
           "rows": [
             [
               "Barttorvik alone",
-              "Maine -5.7",
-              "145.7",
-              "70%"
+              "Merrimack -3.5",
+              "143.6",
+              "37%"
             ],
             [
               "With the twist",
-              "Maine -5.3",
-              "143.6",
-              "68%"
+              "Merrimack -2.4",
+              "140.4",
+              "41%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -548,29 +1579,93 @@
           "kind": "table",
           "columns": [
             "Layer",
-            "Points to Maine"
+            "Points to UAlbany"
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+0.8"
+            ],
+            [
               "Star boost",
-              "-0.4"
+              "-0.2"
+            ],
+            [
+              "Who's out",
+              "+0.6"
             ],
             [
               "All layers",
-              "-0.4"
+              "+1.1"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Merrimack: Tye Dorset out (box score)",
+            "UAlbany: Isaac Abidde out (box score), Pedro Santos out (box score), Ben Michaels out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Merrimack -1.5 \u00b7 the twist gives Merrimack 55% to cover",
+            "Total: 135.5 \u00b7 over 62%, under 38%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Merrimack ML",
+              "-130",
+              "59%",
+              "54%",
+              "+4.8%",
+              "1.48"
+            ],
+            [
+              "Merrimack -1.5",
+              "-115",
+              "55%",
+              "51%",
+              "+4.0%",
+              "0.87"
+            ],
+            [
+              "Over 135.5",
+              "-105",
+              "62%",
+              "49%",
+              "+13.6%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "69.2",
-        "home": "74.4",
+        "away": "71.4",
+        "home": "69.0",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.3172,
-        "home": 0.6828
+        "away": 0.5909,
+        "home": 0.4091
       }
     },
     "401911335": {
@@ -601,29 +1696,88 @@
             ],
             [
               "With the twist",
-              "Air Force -8.2",
+              "Air Force -7.3",
               "145.2",
-              "77%"
+              "75%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
         },
         {
           "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Air Force"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "-0.9"
+            ],
+            [
+              "All layers",
+              "-0.9"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
           "kind": "notes",
           "items": [
-            "No layer moves this game yet: form and four factors start once both teams have played 5 games"
+            "Spread: Air Force -6.5 \u00b7 the twist gives Air Force 53% to cover",
+            "Total: 161.5 \u00b7 over 15%, under 85%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Air Force ML",
+              "-258",
+              "75%",
+              "69%",
+              "+5.6%",
+              "2.00"
+            ],
+            [
+              "Air Force -6.5",
+              "-105",
+              "53%",
+              "49%",
+              "+4.1%",
+              "0.94"
+            ],
+            [
+              "Under 161.5",
+              "-115",
+              "85%",
+              "51%",
+              "+34.3%",
+              "2.00"
+            ]
           ]
         }
       ],
       "score": {
-        "away": "68.5",
-        "home": "76.7",
+        "away": "69.0",
+        "home": "76.2",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.2269,
-        "home": 0.7731
+        "away": 0.2535,
+        "home": 0.7465
       }
     },
     "401926215": {
@@ -633,7 +1787,8 @@
         "name": "Western KY"
       },
       "home": {
-        "name": "Tennessee Tech"
+        "name": "Tennessee Tech",
+        "note": "Dane Christensen out (box score)"
       },
       "sections": [
         {
@@ -654,9 +1809,9 @@
             ],
             [
               "With the twist",
-              "Western KY -6.6",
+              "Western KY -6.2",
               "160.9",
-              "28%"
+              "30%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -670,35 +1825,212 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+0.4"
+            ],
+            [
               "Star boost",
               "-0.6"
             ],
             [
               "All layers",
-              "-0.6"
+              "-0.3"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Tennessee Tech: Dane Christensen out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Western KY -3.5 \u00b7 the twist gives Western KY 60% to cover",
+            "Total: 164.5 \u00b7 over 41%, under 59%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Western KY ML",
+              "-155",
+              "70%",
+              "58%",
+              "+12.1%",
+              "2.00"
+            ],
+            [
+              "Western KY -3.5",
+              "-102",
+              "60%",
+              "48%",
+              "+11.3%",
+              "2.00"
+            ],
+            [
+              "Under 164.5",
+              "-110",
+              "59%",
+              "50%",
+              "+9.3%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "83.7",
-        "home": "77.2",
+        "away": "83.5",
+        "home": "77.4",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.7158,
-        "home": 0.2842
+        "away": 0.7036,
+        "home": 0.2964
+      }
+    },
+    "401927362": {
+      "title": "Southern at Drake",
+      "subtitle": "Sun Nov 8 \u00b7 3:00 PM ET",
+      "away": {
+        "name": "Southern"
+      },
+      "home": {
+        "name": "Drake"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Drake win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Drake -14.2",
+              "154.4",
+              "89%"
+            ],
+            [
+              "With the twist",
+              "Drake -15.8",
+              "153.4",
+              "92%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Drake"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+0.7"
+            ],
+            [
+              "Star boost",
+              "+1.0"
+            ],
+            [
+              "All layers",
+              "+1.7"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Drake -13.5 \u00b7 the twist gives Drake 58% to cover",
+            "Total: 151.5 \u00b7 over 55%, under 45%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Drake ML",
+              "-1050",
+              "92%",
+              "88%",
+              "+4.1%",
+              "1.31"
+            ],
+            [
+              "Drake -13.5",
+              "-108",
+              "58%",
+              "50%",
+              "+8.2%",
+              "2.00"
+            ],
+            [
+              "Over 151.5",
+              "-105",
+              "55%",
+              "49%",
+              "+6.0%",
+              "1.88"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "68.8",
+        "home": "84.6",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.0824,
+        "home": 0.9176
       }
     },
     "401911274": {
       "title": "Rider at Binghamton",
       "subtitle": "Sun Nov 8 \u00b7 4:00 PM ET",
       "away": {
-        "name": "Rider"
+        "name": "Rider",
+        "note": "AB Coulibaly out (box score)"
       },
       "home": {
-        "name": "Binghamton"
+        "name": "Binghamton",
+        "note": "KiJan Robinson out (box score), Evan Ashe out (box score)"
       },
       "sections": [
         {
@@ -719,9 +2051,9 @@
             ],
             [
               "With the twist",
-              "Binghamton -9.9",
-              "145.8",
-              "81%"
+              "Binghamton -9.1",
+              "145.6",
+              "79%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -735,25 +2067,218 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "-0.4"
+            ],
+            [
               "Star boost",
               "+0.5"
             ],
             [
+              "Who's out",
+              "-0.4"
+            ],
+            [
               "All layers",
-              "+0.5"
+              "-0.3"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Rider: AB Coulibaly out (box score)",
+            "Binghamton: KiJan Robinson out (box score), Evan Ashe out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Binghamton -7.5 \u00b7 the twist gives Binghamton 56% to cover",
+            "Total: 138.5 \u00b7 over 68%, under 32%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Binghamton ML",
+              "-360",
+              "79%",
+              "75%",
+              "+4.1%",
+              "1.05"
+            ],
+            [
+              "Binghamton -7.5",
+              "-112",
+              "56%",
+              "50%",
+              "+5.3%",
+              "1.55"
+            ],
+            [
+              "Over 138.5",
+              "-108",
+              "68%",
+              "50%",
+              "+18.1%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "68.0",
-        "home": "77.8",
+        "away": "68.3",
+        "home": "77.3",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.1879,
-        "home": 0.8121
+        "away": 0.2083,
+        "home": 0.7917
+      }
+    },
+    "401920865": {
+      "title": "Saint Peter's at NJIT",
+      "subtitle": "Sun Nov 8 \u00b7 4:00 PM ET",
+      "away": {
+        "name": "Saint Peter's"
+      },
+      "home": {
+        "name": "NJIT",
+        "note": "Quentin Duncan out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "NJIT win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "NJIT -1.6",
+              "142.7",
+              "56%"
+            ],
+            [
+              "With the twist",
+              "NJIT -1.1",
+              "140.8",
+              "54%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to NJIT"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "-0.4"
+            ],
+            [
+              "Star boost",
+              "-0.1"
+            ],
+            [
+              "Who's out",
+              "-0.1"
+            ],
+            [
+              "All layers",
+              "-0.5"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "NJIT: Quentin Duncan out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Saint Peter's -1.5 \u00b7 the twist gives Saint Peter's 42% to cover",
+            "Total: 131.5 \u00b7 over 72%, under 28%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "NJIT ML",
+              "+102",
+              "54%",
+              "47%",
+              "+6.8%",
+              "2.00"
+            ],
+            [
+              "NJIT +1.5",
+              "-112",
+              "58%",
+              "50%",
+              "+7.9%",
+              "2.00"
+            ],
+            [
+              "Over 131.5",
+              "-108",
+              "72%",
+              "50%",
+              "+22.8%",
+              "2.00"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "69.9",
+        "home": "71.0",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.458,
+        "home": 0.542
       }
     },
     "401911453": {
@@ -763,7 +2288,8 @@
         "name": "Saint Mary's"
       },
       "home": {
-        "name": "Nevada"
+        "name": "Nevada",
+        "note": "Keyon Kensie Jr. out (box score)"
       },
       "sections": [
         {
@@ -784,9 +2310,9 @@
             ],
             [
               "With the twist",
-              "Saint Mary's -1.4",
-              "143.1",
-              "45%"
+              "Saint Mary's -1.0",
+              "142.7",
+              "46%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -800,25 +2326,204 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+0.8"
+            ],
+            [
               "Star boost",
               "+0.8"
             ],
             [
+              "Who's out",
+              "-0.4"
+            ],
+            [
               "All layers",
-              "+0.8"
+              "+1.2"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Nevada: Keyon Kensie Jr. out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Nevada -1.5 \u00b7 the twist gives Nevada 43% to cover",
+            "Total: 146.5 \u00b7 over 40%, under 60%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Saint Mary's ML",
+              "+105",
+              "54%",
+              "47%",
+              "+7.0%",
+              "2.00"
+            ],
+            [
+              "Saint Mary's +1.5",
+              "-110",
+              "57%",
+              "50%",
+              "+7.4%",
+              "2.00"
+            ],
+            [
+              "Under 146.5",
+              "-112",
+              "60%",
+              "50%",
+              "+10.0%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "72.2",
+        "away": "71.8",
         "home": "70.8",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.5495,
-        "home": 0.4505
+        "away": 0.5377,
+        "home": 0.4623
+      }
+    },
+    "401911238": {
+      "title": "Richmond vs. Temple",
+      "subtitle": "Sun Nov 8 \u00b7 5:00 PM ET \u00b7 neutral site",
+      "away": {
+        "name": "Richmond"
+      },
+      "home": {
+        "name": "Temple"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Temple win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Richmond -1.6",
+              "152.4",
+              "44%"
+            ],
+            [
+              "With the twist",
+              "Richmond -1.5",
+              "153.2",
+              "44%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Temple"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "-0.1"
+            ],
+            [
+              "Star boost",
+              "+0.2"
+            ],
+            [
+              "All layers",
+              "+0.0"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Richmond -1.5 \u00b7 the twist gives Richmond 52% to cover",
+            "Total: 151.5 \u00b7 over 54%, under 46%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Richmond ML",
+              "-120",
+              "56%",
+              "52%",
+              "+3.5%",
+              "0.63"
+            ],
+            [
+              "Richmond -1.5",
+              "+100",
+              "52%",
+              "48%",
+              "+4.3%",
+              "1.04"
+            ],
+            [
+              "Over 151.5",
+              "-108",
+              "54%",
+              "50%",
+              "+4.1%",
+              "0.89"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "77.4",
+        "home": "75.8",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.5569,
+        "home": 0.4431
       }
     },
     "401920134": {
@@ -849,9 +2554,9 @@
             ],
             [
               "With the twist",
-              "N Dakota St -6.8",
+              "N Dakota St -5.2",
               "149.4",
-              "27%"
+              "32%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -865,875 +2570,81 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "+1.6"
+            ],
+            [
               "Star boost",
               "-0.4"
             ],
             [
               "All layers",
-              "-0.4"
+              "+1.2"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "78.1",
-        "home": "71.3",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.73,
-        "home": 0.27
-      }
-    },
-    "401929352": {
-      "title": "Incarnate Word at UTEP",
-      "subtitle": "Sun Nov 8 \u00b7 6:00 PM ET",
-      "away": {
-        "name": "Incarnate Word"
-      },
-      "home": {
-        "name": "UTEP"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "UTEP win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "UTEP -13.7",
-              "148.9",
-              "89%"
-            ],
-            [
-              "With the twist",
-              "UTEP -14.1",
-              "147.6",
-              "90%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
         },
         {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to UTEP"
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: N Dakota St -2.5 \u00b7 the twist gives N Dakota St 61% to cover",
+            "Total: 152.5 \u00b7 over 42%, under 58%"
           ],
-          "rows": [
-            [
-              "Star boost",
-              "+0.4"
-            ],
-            [
-              "All layers",
-              "+0.4"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "66.8",
-        "home": "80.8",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.1029,
-        "home": 0.8971
-      }
-    },
-    "401909707": {
-      "title": "Penn State vs. Pitt",
-      "subtitle": "Sun Nov 8 \u00b7 8:00 PM ET \u00b7 neutral site",
-      "away": {
-        "name": "Penn State"
-      },
-      "home": {
-        "name": "Pitt"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "Pitt win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "Pitt -0.8",
-              "155.1",
-              "52%"
-            ],
-            [
-              "With the twist",
-              "Pitt -0.9",
-              "157.4",
-              "53%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+          "note": "the book's line known when the game was predicted (pushes left out)"
         },
         {
-          "title": "The twist, layer by layer",
+          "title": "Bets",
           "kind": "table",
           "columns": [
-            "Layer",
-            "Points to Pitt"
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
           ],
           "rows": [
             [
-              "Star boost",
-              "+0.2"
+              "N Dakota St ML",
+              "-148",
+              "68%",
+              "57%",
+              "+10.9%",
+              "2.00"
             ],
             [
-              "All layers",
-              "+0.2"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "78.3",
-        "home": "79.2",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.4706,
-        "home": 0.5294
-      }
-    },
-    "401918053": {
-      "title": "Houston vs. California",
-      "subtitle": "Sun Nov 8 \u00b7 8:30 PM ET \u00b7 neutral site",
-      "away": {
-        "name": "Houston"
-      },
-      "home": {
-        "name": "California"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "California win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "Houston -11.2",
-              "142.2",
-              "15%"
+              "N Dakota St -2.5",
+              "-115",
+              "61%",
+              "51%",
+              "+9.5%",
+              "2.00"
             ],
             [
-              "With the twist",
-              "Houston -13.6",
-              "143.6",
-              "11%"
+              "Under 152.5",
+              "-108",
+              "58%",
+              "50%",
+              "+8.7%",
+              "2.00"
             ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to California"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "-2.4"
-            ],
-            [
-              "All layers",
-              "-2.4"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "78.6",
-        "home": "65.0",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.8939,
-        "home": 0.1061
-      }
-    },
-    "401929002": {
-      "title": "UT Arlington at Hawai'i",
-      "subtitle": "Sun Nov 8 \u00b7 11:00 PM ET",
-      "away": {
-        "name": "UT Arlington"
-      },
-      "home": {
-        "name": "Hawai'i"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "Hawai'i win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "Hawai'i -9.7",
-              "149.3",
-              "81%"
-            ],
-            [
-              "With the twist",
-              "Hawai'i -10.4",
-              "148.1",
-              "83%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to Hawai'i"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "+0.7"
-            ],
-            [
-              "All layers",
-              "+0.7"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "68.9",
-        "home": "79.3",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.174,
-        "home": 0.826
-      }
-    },
-    "401902277": {
-      "title": "Butler at Boise St",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
-      "away": {
-        "name": "Butler"
-      },
-      "home": {
-        "name": "Boise St"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "Boise St win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "Boise St -4.3",
-              "148.9",
-              "65%"
-            ],
-            [
-              "With the twist",
-              "Boise St -4.6",
-              "149.5",
-              "66%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to Boise St"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "+0.3"
-            ],
-            [
-              "All layers",
-              "+0.3"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "72.4",
-        "home": "77.0",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.3425,
-        "home": 0.6575
-      }
-    },
-    "401911238": {
-      "title": "Richmond vs. Temple",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET \u00b7 neutral site",
-      "away": {
-        "name": "Richmond"
-      },
-      "home": {
-        "name": "Temple"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "Temple win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "Richmond -1.6",
-              "152.4",
-              "44%"
-            ],
-            [
-              "With the twist",
-              "Richmond -1.4",
-              "153.2",
-              "45%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to Temple"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "+0.2"
-            ],
-            [
-              "All layers",
-              "+0.2"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
+          ]
         }
       ],
       "score": {
         "away": "77.3",
-        "home": "75.9",
+        "home": "72.1",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.5519,
-        "home": 0.4481
-      }
-    },
-    "401919029": {
-      "title": "USC vs. Wichita St",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET \u00b7 neutral site",
-      "away": {
-        "name": "USC"
-      },
-      "home": {
-        "name": "Wichita St"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "Wichita St win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "USC -4.1",
-              "155.2",
-              "36%"
-            ],
-            [
-              "With the twist",
-              "USC -4.9",
-              "158.0",
-              "33%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to Wichita St"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "-0.8"
-            ],
-            [
-              "All layers",
-              "-0.8"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "81.5",
-        "home": "76.5",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.6653,
-        "home": 0.3347
-      }
-    },
-    "401920739": {
-      "title": "Campbell at W Michigan",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
-      "away": {
-        "name": "Campbell"
-      },
-      "home": {
-        "name": "W Michigan"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "W Michigan win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "W Michigan -7.8",
-              "162.5",
-              "75%"
-            ],
-            [
-              "With the twist",
-              "W Michigan -9.4",
-              "162.2",
-              "79%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to W Michigan"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "+1.6"
-            ],
-            [
-              "All layers",
-              "+1.6"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "76.4",
-        "home": "85.8",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.2121,
-        "home": 0.7879
-      }
-    },
-    "401920865": {
-      "title": "Saint Peter's at NJIT",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
-      "away": {
-        "name": "Saint Peter's"
-      },
-      "home": {
-        "name": "NJIT"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "NJIT win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "NJIT -1.6",
-              "142.7",
-              "56%"
-            ],
-            [
-              "With the twist",
-              "NJIT -1.6",
-              "140.9",
-              "56%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to NJIT"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "-0.1"
-            ],
-            [
-              "All layers",
-              "-0.1"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "69.7",
-        "home": "71.2",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.4409,
-        "home": 0.5591
-      }
-    },
-    "401921683": {
-      "title": "Fairfield at Bryant",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
-      "away": {
-        "name": "Fairfield"
-      },
-      "home": {
-        "name": "Bryant"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "Bryant win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "Fairfield -2.4",
-              "145.1",
-              "41%"
-            ],
-            [
-              "With the twist",
-              "Fairfield -3.1",
-              "144.0",
-              "38%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to Bryant"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "-0.7"
-            ],
-            [
-              "All layers",
-              "-0.7"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "73.6",
-        "home": "70.4",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.6159,
-        "home": 0.3841
-      }
-    },
-    "401921685": {
-      "title": "Sacred Heart at New Hampshire",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
-      "away": {
-        "name": "Sacred Heart"
-      },
-      "home": {
-        "name": "New Hampshire"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "New Hampshire win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "New Hampshire -4.0",
-              "156.1",
-              "64%"
-            ],
-            [
-              "With the twist",
-              "New Hampshire -4.0",
-              "153.9",
-              "64%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to New Hampshire"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "+0.1"
-            ],
-            [
-              "All layers",
-              "+0.1"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "75.0",
-        "home": "79.0",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.3593,
-        "home": 0.6407
-      }
-    },
-    "401921686": {
-      "title": "Merrimack at UAlbany",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
-      "away": {
-        "name": "Merrimack"
-      },
-      "home": {
-        "name": "UAlbany"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "UAlbany win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "Merrimack -3.5",
-              "143.6",
-              "37%"
-            ],
-            [
-              "With the twist",
-              "Merrimack -3.8",
-              "142.2",
-              "36%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to UAlbany"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "-0.2"
-            ],
-            [
-              "All layers",
-              "-0.2"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "73.0",
-        "home": "69.2",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.6351,
-        "home": 0.3649
-      }
-    },
-    "401921820": {
-      "title": "SE Missouri at South Carolina",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
-      "away": {
-        "name": "SE Missouri"
-      },
-      "home": {
-        "name": "South Carolina"
-      },
-      "sections": [
-        {
-          "title": "Barttorvik alone vs with the twist",
-          "kind": "table",
-          "columns": [
-            "",
-            "Line",
-            "Total",
-            "South Carolina win"
-          ],
-          "rows": [
-            [
-              "Barttorvik alone",
-              "South Carolina -16.6",
-              "148.0",
-              "93%"
-            ],
-            [
-              "With the twist",
-              "South Carolina -17.9",
-              "147.4",
-              "95%"
-            ]
-          ],
-          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
-        },
-        {
-          "title": "The twist, layer by layer",
-          "kind": "table",
-          "columns": [
-            "Layer",
-            "Points to South Carolina"
-          ],
-          "rows": [
-            [
-              "Star boost",
-              "+1.3"
-            ],
-            [
-              "All layers",
-              "+1.3"
-            ]
-          ],
-          "note": "each layer's points on the home margin, on top of the ones before it"
-        }
-      ],
-      "score": {
-        "away": "64.8",
-        "home": "82.6",
-        "label": "Expected, with the twist"
-      },
-      "win": {
-        "away": 0.0545,
-        "home": 0.9455
+        "away": 0.6814,
+        "home": 0.3186
       }
     },
     "401925894": {
       "title": "Norfolk St at William & Mary",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
+      "subtitle": "Sun Nov 8 \u00b7 6:00 PM ET",
       "away": {
         "name": "Norfolk St"
       },
@@ -1759,9 +2670,9 @@
             ],
             [
               "With the twist",
-              "William & Mary -13.7",
-              "152.1",
-              "89%"
+              "William & Mary -12.2",
+              "152.2",
+              "86%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -1775,35 +2686,86 @@
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "-1.5"
+            ],
+            [
               "Star boost",
               "+0.3"
             ],
             [
               "All layers",
-              "+0.3"
+              "-1.2"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: William & Mary -9.5 \u00b7 the twist gives William & Mary 59% to cover",
+            "Total: 158.5 \u00b7 over 34%, under 66%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "William & Mary ML",
+              "-485",
+              "86%",
+              "80%",
+              "+6.4%",
+              "2.00"
+            ],
+            [
+              "William & Mary -9.5",
+              "-108",
+              "59%",
+              "50%",
+              "+9.8%",
+              "2.00"
+            ],
+            [
+              "Under 158.5",
+              "-110",
+              "66%",
+              "50%",
+              "+15.7%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "69.2",
-        "home": "82.9",
+        "away": "70.0",
+        "home": "82.2",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.1132,
-        "home": 0.8868
+        "away": 0.1402,
+        "home": 0.8598
       }
     },
-    "401927362": {
-      "title": "Southern at Drake",
-      "subtitle": "Sun Nov 8 \u00b7 TBD ET",
+    "401929352": {
+      "title": "Incarnate Word at UTEP",
+      "subtitle": "Sun Nov 8 \u00b7 7:00 PM ET",
       "away": {
-        "name": "Southern"
+        "name": "Incarnate Word"
       },
       "home": {
-        "name": "Drake"
+        "name": "UTEP"
       },
       "sections": [
         {
@@ -1813,20 +2775,20 @@
             "",
             "Line",
             "Total",
-            "Drake win"
+            "UTEP win"
           ],
           "rows": [
             [
               "Barttorvik alone",
-              "Drake -14.2",
-              "154.4",
+              "UTEP -13.7",
+              "148.9",
               "89%"
             ],
             [
               "With the twist",
-              "Drake -15.2",
-              "153.4",
-              "91%"
+              "UTEP -13.5",
+              "147.7",
+              "89%"
             ]
           ],
           "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
@@ -1836,29 +2798,526 @@
           "kind": "table",
           "columns": [
             "Layer",
-            "Points to Drake"
+            "Points to UTEP"
           ],
           "rows": [
             [
+              "ESPN BPI (second guide)",
+              "-0.6"
+            ],
+            [
               "Star boost",
-              "+1.0"
+              "+0.4"
             ],
             [
               "All layers",
-              "+1.0"
+              "-0.2"
             ]
           ],
           "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: UTEP -12.5 \u00b7 the twist gives UTEP 54% to cover",
+            "Total: 141.5 \u00b7 over 65%, under 35%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "UTEP -12.5",
+              "-110",
+              "54%",
+              "50%",
+              "+3.8%",
+              "0.72"
+            ],
+            [
+              "Over 141.5",
+              "-105",
+              "65%",
+              "49%",
+              "+16.0%",
+              "2.00"
+            ]
+          ]
         }
       ],
       "score": {
-        "away": "69.1",
-        "home": "84.3",
+        "away": "67.1",
+        "home": "80.6",
         "label": "Expected, with the twist"
       },
       "win": {
-        "away": 0.0918,
-        "home": 0.9082
+        "away": 0.1118,
+        "home": 0.8882
+      }
+    },
+    "401909707": {
+      "title": "Pitt vs. Penn State",
+      "subtitle": "Sun Nov 8 \u00b7 8:00 PM ET \u00b7 neutral site",
+      "away": {
+        "name": "Pitt",
+        "note": "Timofei Rudovskii out (box score), Colin Hawkins out (box score)"
+      },
+      "home": {
+        "name": "Penn State",
+        "note": "Roberts Blums out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Penn State win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Pitt -1.1",
+              "155.0",
+              "46%"
+            ],
+            [
+              "With the twist",
+              "Pitt -2.2",
+              "155.9",
+              "42%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Penn State"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "-0.2"
+            ],
+            [
+              "Star boost",
+              "-0.2"
+            ],
+            [
+              "Who's out",
+              "-0.8"
+            ],
+            [
+              "All layers",
+              "-1.1"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Pitt: Timofei Rudovskii out (box score), Colin Hawkins out (box score)",
+            "Penn State: Roberts Blums out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Pitt -2.5 \u00b7 the twist gives Pitt 50% to cover",
+            "Total: 153.5 \u00b7 over 55%, under 45%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Over 153.5",
+              "-110",
+              "55%",
+              "50%",
+              "+5.2%",
+              "1.46"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "79.1",
+        "home": "76.8",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.5787,
+        "home": 0.4213
+      }
+    },
+    "401918053": {
+      "title": "Houston vs. California",
+      "subtitle": "Sun Nov 8 \u00b7 8:30 PM ET \u00b7 neutral site",
+      "away": {
+        "name": "Houston",
+        "note": "Chendall Weaver out (box score)"
+      },
+      "home": {
+        "name": "California",
+        "note": "Lee Dort out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "California win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Houston -11.2",
+              "142.2",
+              "15%"
+            ],
+            [
+              "With the twist",
+              "Houston -15.0",
+              "141.9",
+              "8%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to California"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "-1.1"
+            ],
+            [
+              "Star boost",
+              "-2.4"
+            ],
+            [
+              "Who's out",
+              "-0.2"
+            ],
+            [
+              "All layers",
+              "-3.8"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "Houston: Chendall Weaver out (box score)",
+            "California: Lee Dort out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Houston -19.5 \u00b7 the twist gives Houston 34% to cover",
+            "Total: 143.5 \u00b7 over 46%, under 54%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "California +19.5",
+              "-112",
+              "66%",
+              "50%",
+              "+15.7%",
+              "2.00"
+            ],
+            [
+              "Under 143.5",
+              "-115",
+              "54%",
+              "51%",
+              "+3.1%",
+              "0.36"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "78.4",
+        "home": "63.5",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.9152,
+        "home": 0.0848
+      }
+    },
+    "401919029": {
+      "title": "USC vs. Wichita St",
+      "subtitle": "Sun Nov 8 \u00b7 11:00 PM ET \u00b7 neutral site",
+      "away": {
+        "name": "USC",
+        "note": "Eric Reibe out (box score)"
+      },
+      "home": {
+        "name": "Wichita St",
+        "note": "TJ Williams out (box score), Dillon Battie out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Wichita St win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "USC -4.1",
+              "155.2",
+              "36%"
+            ],
+            [
+              "With the twist",
+              "USC -6.2",
+              "156.1",
+              "29%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Wichita St"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "-0.4"
+            ],
+            [
+              "Star boost",
+              "-0.8"
+            ],
+            [
+              "Who's out",
+              "-0.8"
+            ],
+            [
+              "All layers",
+              "-2.0"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "USC: Eric Reibe out (box score)",
+            "Wichita St: TJ Williams out (box score), Dillon Battie out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: USC -6.5 \u00b7 the twist gives USC 49% to cover",
+            "Total: 155.5 \u00b7 over 51%, under 49%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        }
+      ],
+      "score": {
+        "away": "81.1",
+        "home": "75.0",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.7065,
+        "home": 0.2935
+      }
+    },
+    "401929002": {
+      "title": "UT Arlington at Hawai'i",
+      "subtitle": "Sun Nov 8 \u00b7 11:00 PM ET",
+      "away": {
+        "name": "UT Arlington",
+        "note": "Marcus Rigsby Jr. out (box score)"
+      },
+      "home": {
+        "name": "Hawai'i",
+        "note": "Isaiah Kerr out (box score), Houran Dan out (box score)"
+      },
+      "sections": [
+        {
+          "title": "Barttorvik alone vs with the twist",
+          "kind": "table",
+          "columns": [
+            "",
+            "Line",
+            "Total",
+            "Hawai'i win"
+          ],
+          "rows": [
+            [
+              "Barttorvik alone",
+              "Hawai'i -9.7",
+              "149.3",
+              "81%"
+            ],
+            [
+              "With the twist",
+              "Hawai'i -10.2",
+              "147.8",
+              "82%"
+            ]
+          ],
+          "note": "Barttorvik's ratings through the model's game model, then the user's twist on top"
+        },
+        {
+          "title": "The twist, layer by layer",
+          "kind": "table",
+          "columns": [
+            "Layer",
+            "Points to Hawai'i"
+          ],
+          "rows": [
+            [
+              "ESPN BPI (second guide)",
+              "+0.4"
+            ],
+            [
+              "Star boost",
+              "+0.7"
+            ],
+            [
+              "Who's out",
+              "-0.5"
+            ],
+            [
+              "All layers",
+              "+0.6"
+            ]
+          ],
+          "note": "each layer's points on the home margin, on top of the ones before it"
+        },
+        {
+          "title": "Who's out",
+          "kind": "notes",
+          "items": [
+            "UT Arlington: Marcus Rigsby Jr. out (box score)",
+            "Hawai'i: Isaiah Kerr out (box score), Houran Dan out (box score)"
+          ],
+          "note": "your availability list, then players who missed their team's last game (box score)"
+        },
+        {
+          "title": "The market",
+          "kind": "notes",
+          "items": [
+            "Spread: Hawai'i -8.5 \u00b7 the twist gives Hawai'i 56% to cover",
+            "Total: 148.5 \u00b7 over 48%, under 52%"
+          ],
+          "note": "the book's line known when the game was predicted (pushes left out)"
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Model",
+            "Market",
+            "Edge",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "Hawai'i ML",
+              "-455",
+              "82%",
+              "79%",
+              "+3.6%",
+              "0.40"
+            ],
+            [
+              "Hawai'i -8.5",
+              "-105",
+              "56%",
+              "49%",
+              "+7.0%",
+              "2.00"
+            ]
+          ]
+        }
+      ],
+      "score": {
+        "away": "68.8",
+        "home": "79.0",
+        "label": "Expected, with the twist"
+      },
+      "win": {
+        "away": 0.1773,
+        "home": 0.8227
       }
     }
   }

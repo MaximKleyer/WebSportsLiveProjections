@@ -1,0 +1,462 @@
+{
+  "subtitle": "Sun Nov 29, 2026\u201327 \u2014 10 games \u00b7 straight up 5\u20135 \u00b7 log loss 0.723 \u00b7 margin MAE 12.2 \u00b7 margins are the home side's",
+  "updated": "2026-12-09",
+  "search": "Search teams",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "Final",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "proj",
+      "label": "Proj.",
+      "align": "right"
+    },
+    {
+      "key": "pick",
+      "label": "Win Pick",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "margin",
+      "label": "Margin: proj \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Total: proj \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "0022600305",
+      "awayTeam": "MIA",
+      "awayScore": "124",
+      "sep": "\u2013",
+      "homeScore": "119",
+      "homeTeam": "CLE",
+      "proj": "116.1 \u2013 123.2",
+      "pick": {
+        "v": "CLE 72% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+7.0 \u2192 -5",
+        "sort": 12.0112
+      },
+      "total": {
+        "v": "239.3 \u2192 243",
+        "sort": 3.6974
+      },
+      "ats": {
+        "v": "CLE +1.5 72% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 240.5 53% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 CLE ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600302",
+      "awayTeam": "LAL",
+      "awayScore": "103",
+      "sep": "\u2013",
+      "homeScore": "95",
+      "homeTeam": "MEM",
+      "proj": "121.4 \u2013 117.9",
+      "pick": {
+        "v": "LAL 61% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-3.5 \u2192 -8",
+        "sort": 4.4918
+      },
+      "total": {
+        "v": "239.2 \u2192 198",
+        "sort": 41.2292
+      },
+      "ats": {
+        "v": "MEM +4.5 52% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 230.5 66% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 MEM ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600303",
+      "awayTeam": "BOS",
+      "awayScore": "105",
+      "sep": "\u2013",
+      "homeScore": "126",
+      "homeTeam": "SAS",
+      "proj": "109.1 \u2013 111.5",
+      "pick": {
+        "v": "SAS 58% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+2.4 \u2192 +21",
+        "sort": 18.6411
+      },
+      "total": {
+        "v": "220.6 \u2192 231",
+        "sort": 10.4255
+      },
+      "ats": {
+        "v": "BOS +4.5 55% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 214.5 62% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 BOS ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600304",
+      "awayTeam": "PHX",
+      "awayScore": "105",
+      "sep": "\u2013",
+      "homeScore": "112",
+      "homeTeam": "UTA",
+      "proj": "114.6 \u2013 112.5",
+      "pick": {
+        "v": "PHX 57% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "-2.2 \u2192 +7",
+        "sort": 9.1542
+      },
+      "total": {
+        "v": "227.1 \u2192 217",
+        "sort": 10.0684
+      },
+      "ats": {
+        "v": "UTA +4.5 56% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 221.5 61% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 UTA ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600306",
+      "awayTeam": "ORL",
+      "awayScore": "108",
+      "sep": "\u2013",
+      "homeScore": "101",
+      "homeTeam": "DET",
+      "proj": "108.8 \u2013 113.7",
+      "pick": {
+        "v": "DET 66% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+4.9 \u2192 -7",
+        "sort": 11.8822
+      },
+      "total": {
+        "v": "222.6 \u2192 209",
+        "sort": 13.5528
+      },
+      "ats": {
+        "v": "DET -4.5 52% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 206.5 81% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Over 204.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600307",
+      "awayTeam": "ATL",
+      "awayScore": "132",
+      "sep": "\u2013",
+      "homeScore": "108",
+      "homeTeam": "NYK",
+      "proj": "110.3 \u2013 114.5",
+      "pick": {
+        "v": "NYK 64% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+4.2 \u2192 -24",
+        "sort": 28.1608
+      },
+      "total": {
+        "v": "224.8 \u2192 240",
+        "sort": 15.1762
+      },
+      "ats": {
+        "v": "ATL +5.5 53% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 218.5 63% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 ATL +5.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600308",
+      "awayTeam": "DEN",
+      "awayScore": "105",
+      "sep": "\u2013",
+      "homeScore": "118",
+      "homeTeam": "TOR",
+      "proj": "117.7 \u2013 113.2",
+      "pick": {
+        "v": "DEN 65% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "-4.5 \u2192 +13",
+        "sort": 17.5234
+      },
+      "total": {
+        "v": "230.9 \u2192 223",
+        "sort": 7.9102
+      },
+      "ats": {
+        "v": "DEN -2.5 57% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 223.5 64% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 DEN ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600309",
+      "awayTeam": "NOP",
+      "awayScore": "109",
+      "sep": "\u2013",
+      "homeScore": "112",
+      "homeTeam": "POR",
+      "proj": "114.6 \u2013 121.9",
+      "pick": {
+        "v": "POR 72% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+7.2 \u2192 +3",
+        "sort": 4.2464
+      },
+      "total": {
+        "v": "236.5 \u2192 221",
+        "sort": 15.5268
+      },
+      "ats": {
+        "v": "NOP +11.5 62% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 227.5 68% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 NOP ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600310",
+      "awayTeam": "LAC",
+      "awayScore": "103",
+      "sep": "\u2013",
+      "homeScore": "105",
+      "homeTeam": "GSW",
+      "proj": "106.7 \u2013 114.1",
+      "pick": {
+        "v": "GSW 74% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+7.4 \u2192 +2",
+        "sort": 5.3779
+      },
+      "total": {
+        "v": "220.7 \u2192 208",
+        "sort": 12.7253
+      },
+      "ats": {
+        "v": "GSW -3.5 63% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 215.5 60% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 GSW ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "0022600311",
+      "awayTeam": "MIN",
+      "awayScore": "116",
+      "sep": "\u2013",
+      "homeScore": "98",
+      "homeTeam": "SAC",
+      "proj": "118.0 \u2013 110.2",
+      "pick": {
+        "v": "MIN 74% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-7.7 \u2192 -18",
+        "sort": 10.2512
+      },
+      "total": {
+        "v": "228.2 \u2192 214",
+        "sort": 14.1952
+      },
+      "ats": {
+        "v": "SAC +9.5 55% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 219.5 68% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 SAC +9.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-11-29.details.json"
+}

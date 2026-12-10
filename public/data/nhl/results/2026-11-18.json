@@ -1,0 +1,157 @@
+{
+  "subtitle": "Wed Nov 18, 2026\u201327 \u2014 3 games \u00b7 straight up 1\u20132 \u00b7 log loss 0.721 \u00b7 totals MAE 1.31",
+  "updated": "2026-12-09",
+  "search": "Search teams",
+  "columns": [
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "Final",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "proj",
+      "label": "Proj.",
+      "align": "right"
+    },
+    {
+      "key": "pick",
+      "label": "Win Pick",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Total: proj \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou55",
+      "label": "O/U 5.5",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou65",
+      "label": "O/U 6.5",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "2026020344",
+      "awayTeam": "BOS",
+      "awayScore": "4",
+      "sep": "\u2013",
+      "homeScore": "1",
+      "homeTeam": "DET",
+      "proj": "3.1 \u2013 2.9",
+      "pick": {
+        "v": "BOS 52% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "total": {
+        "v": "6.04 \u2192 5",
+        "sort": 1.04
+      },
+      "ou55": {
+        "v": "OVER 53% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou65": {
+        "v": "UNDER 58% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": false
+    },
+    {
+      "id": "2026020345",
+      "awayTeam": "MTL",
+      "awayScore": "3",
+      "sep": "\u2013",
+      "homeScore": "2",
+      "homeTeam": "NJD",
+      "proj": "3.0 \u2013 3.2",
+      "pick": {
+        "v": "NJD 53% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "total": {
+        "v": "6.17 \u2192 5",
+        "sort": 1.1743
+      },
+      "ou55": {
+        "v": "OVER 55% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou65": {
+        "v": "UNDER 55% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": false
+    },
+    {
+      "id": "2026020346",
+      "awayTeam": "COL",
+      "awayScore": "1",
+      "sep": "\u2013",
+      "homeScore": "4",
+      "homeTeam": "UTA",
+      "proj": "3.4 \u2013 3.3",
+      "pick": {
+        "v": "COL 53% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "total": {
+        "v": "6.71 \u2192 5",
+        "sort": 1.7069
+      },
+      "ou55": {
+        "v": "OVER 64% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou65": {
+        "v": "OVER 53% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": false
+    }
+  ],
+  "details": "2026-11-18.details.json"
+}

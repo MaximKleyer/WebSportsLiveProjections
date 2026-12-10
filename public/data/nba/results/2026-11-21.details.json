@@ -1,0 +1,200 @@
+{
+  "games": {
+    "0022600279": {
+      "title": "BOS @ SAC",
+      "subtitle": "Sat Nov 21 \u00b7 Final",
+      "away": {
+        "name": "BOS",
+        "abbr": "BOS"
+      },
+      "home": {
+        "name": "SAC",
+        "abbr": "SAC"
+      },
+      "score": {
+        "away": "96",
+        "home": "97",
+        "label": "Final \u00b7 projected 117.4 \u2013 104.7"
+      },
+      "win": {
+        "away": 0.8595,
+        "home": 0.1405,
+        "note": "Before tip-off \u00b7 SAC won"
+      },
+      "sections": [
+        {
+          "title": "How it went",
+          "kind": "notes",
+          "items": [
+            "The model expected BOS 117.4 \u2013 SAC 104.7 (BOS by 12.7, 222.1 in all); it ended 96\u201397, SAC by 1.",
+            "Off by 13.7 points on the margin and 29.1 on the total."
+          ]
+        },
+        {
+          "title": "The picks",
+          "kind": "table",
+          "columns": [
+            "",
+            "Pick"
+          ],
+          "rows": [
+            [
+              "Win pick",
+              {
+                "v": "BOS 86% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Spread",
+              {
+                "v": "BOS -11.5 54% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ],
+            [
+              "vs Total",
+              {
+                "v": "Over 215.5 63% \u2717",
+                "tone": "bad",
+                "sort": 0
+              }
+            ]
+          ],
+          "note": "Against the market: the side of the published spread and total the model gave over 50%."
+        },
+        {
+          "title": "Bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Stake",
+            "Profit",
+            "CLV"
+          ],
+          "rows": [
+            [
+              {
+                "v": "\u2605 BOS ML \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-600",
+              "0.41 u",
+              "-0.41 u",
+              "-3.9%"
+            ],
+            [
+              {
+                "v": "\u2605 Over 215.5 \u2717",
+                "tone": "bad",
+                "sort": 0
+              },
+              "-115",
+              "2.00 u",
+              "-2.00 u",
+              "-4.5%"
+            ]
+          ],
+          "note": "CLV: the bet's expected return at DraftKings' closing no-vig odds."
+        },
+        {
+          "title": "Projected against actual",
+          "kind": "versus",
+          "rows": [
+            {
+              "label": "Points",
+              "away": {
+                "proj": 117.42,
+                "actual": 96.0
+              },
+              "home": {
+                "proj": 104.71,
+                "actual": 97.0
+              },
+              "projDigits": 1,
+              "delta": "diff"
+            }
+          ],
+          "note": "The bar is what each team scored (overtime included), the tick its expected points."
+        },
+        {
+          "title": "Injury report",
+          "kind": "table",
+          "columns": [
+            "Team",
+            "Player",
+            "Listed",
+            "In the game"
+          ],
+          "rows": [
+            [
+              "BOS",
+              "A. Williams",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BOS",
+              "D. Mitchell",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BOS",
+              "D. White",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BOS",
+              "J. Tatum",
+              "out",
+              "didn't play"
+            ],
+            [
+              "BOS",
+              "M. Robinson",
+              "out",
+              "didn't play"
+            ],
+            [
+              "SAC",
+              "B. Simmons",
+              "out",
+              "didn't play"
+            ],
+            [
+              "SAC",
+              "J. Mogbo",
+              "out",
+              "didn't play"
+            ],
+            [
+              "SAC",
+              "M. Raynaud",
+              "out",
+              "didn't play"
+            ],
+            [
+              "SAC",
+              "S. Pedulla",
+              "out",
+              "didn't play"
+            ],
+            [
+              "SAC",
+              "P. Achiuwa",
+              "questionable",
+              "didn't play"
+            ]
+          ],
+          "note": "Each player's last status on the NBA's report before the prediction it was graded on."
+        }
+      ]
+    }
+  }
+}

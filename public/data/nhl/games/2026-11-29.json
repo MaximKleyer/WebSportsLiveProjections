@@ -1,0 +1,163 @@
+{
+  "subtitle": "Sun Nov 29, 2026\u201327 \u2014 2 games \u00b7 times ET \u00b7 score = expected goals \u00b7 fair ML is the home side's",
+  "updated": "2026-11-29",
+  "search": "Search teams or goalies",
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "puck",
+      "label": "Fav -1.5",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "p_over_5.5",
+      "label": "Over 5.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "p_over_6.5",
+      "label": "Over 6.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktTotal",
+      "label": "Mkt Total",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "2:00 PM",
+        "sort": "2026-11-29T19:00:00Z"
+      },
+      "awayTeam": {
+        "v": "MIN",
+        "sub": "J. Wallstedt 80%"
+      },
+      "awayScore": "3.5",
+      "sep": "\u2013",
+      "homeScore": "2.4",
+      "homeTeam": {
+        "v": "CHI",
+        "sub": "S. Knight 94%"
+      },
+      "homeWin": 0.3104,
+      "fair": "+222",
+      "puck": {
+        "v": "MIN 47%",
+        "sort": 0.4672
+      },
+      "total": {
+        "v": "5.93",
+        "sort": 5.93
+      },
+      "p_over_5.5": 0.5149,
+      "p_over_6.5": 0.4018,
+      "mktHome": 0.3146,
+      "mktTotal": {
+        "v": "5.5: over 51%",
+        "sort": 0.5149
+      },
+      "id": "2026020428",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "5:00 PM",
+        "sort": "2026-11-29T22:00:00Z"
+      },
+      "awayTeam": {
+        "v": "VAN",
+        "sub": "L. Meril\u00e4inen 56%"
+      },
+      "awayScore": "2.4",
+      "sep": "\u2013",
+      "homeScore": "4.1",
+      "homeTeam": {
+        "v": "BOS",
+        "sub": "J. Swayman 82%"
+      },
+      "homeWin": 0.7702,
+      "fair": "-335",
+      "puck": {
+        "v": "BOS 56%",
+        "sort": 0.5631
+      },
+      "total": {
+        "v": "6.53",
+        "sort": 6.53
+      },
+      "p_over_5.5": 0.6156,
+      "p_over_6.5": 0.4991,
+      "mktHome": 0.718,
+      "mktTotal": {
+        "v": "6.5: over 50%",
+        "sort": 0.4991
+      },
+      "id": "2026020429",
+      "flagged": false
+    }
+  ],
+  "details": "2026-11-29.details.json"
+}

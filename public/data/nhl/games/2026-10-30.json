@@ -1,0 +1,199 @@
+{
+  "subtitle": "Fri Oct 30, 2026\u201327 \u2014 3 games \u00b7 times ET \u00b7 score = expected goals \u00b7 fair ML is the home side's",
+  "updated": "2026-10-30",
+  "search": "Search teams or goalies",
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "puck",
+      "label": "Fav -1.5",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "p_over_5.5",
+      "label": "Over 5.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "p_over_6.5",
+      "label": "Over 6.5",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "mktTotal",
+      "label": "Mkt Total",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "6:00 PM",
+        "sort": "2026-10-30T22:00:00Z"
+      },
+      "awayTeam": {
+        "v": "NJD",
+        "sub": "J. Allen 93%"
+      },
+      "awayScore": "3.0",
+      "sep": "\u2013",
+      "homeScore": "3.2",
+      "homeTeam": {
+        "v": "VGK",
+        "sub": "C. Hart 63%"
+      },
+      "homeWin": 0.5484,
+      "fair": "-121",
+      "puck": {
+        "v": "VGK 34%",
+        "sort": 0.3441
+      },
+      "total": {
+        "v": "6.20",
+        "sort": 6.2
+      },
+      "p_over_5.5": 0.5571,
+      "p_over_6.5": 0.4489,
+      "mktHome": 0.5108,
+      "mktTotal": {
+        "v": "6.5: over 45%",
+        "sort": 0.4489
+      },
+      "id": "2026020214",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-10-30T23:00:00Z"
+      },
+      "awayTeam": {
+        "v": "WPG",
+        "sub": "C. Stevenson 91%"
+      },
+      "awayScore": "2.6",
+      "sep": "\u2013",
+      "homeScore": "3.3",
+      "homeTeam": {
+        "v": "FLA",
+        "sub": "A. Schmid 86%"
+      },
+      "homeWin": 0.6238,
+      "fair": "-166",
+      "puck": {
+        "v": "FLA 40%",
+        "sort": 0.404
+      },
+      "total": {
+        "v": "5.88",
+        "sort": 5.88
+      },
+      "p_over_5.5": 0.5054,
+      "p_over_6.5": 0.3955,
+      "mktHome": 0.6636,
+      "mktTotal": {
+        "v": "6.5: over 40%",
+        "sort": 0.3955
+      },
+      "id": "2026020215",
+      "flagged": false
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-10-31T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "SEA",
+        "sub": "J. Daccord 51%"
+      },
+      "awayScore": "3.2",
+      "sep": "\u2013",
+      "homeScore": "3.0",
+      "homeTeam": {
+        "v": "CGY",
+        "sub": "D. Wolf 55%"
+      },
+      "homeWin": 0.4656,
+      "fair": "+115",
+      "puck": {
+        "v": "SEA 33%",
+        "sort": 0.3338
+      },
+      "total": {
+        "v": "6.25",
+        "sort": 6.25
+      },
+      "p_over_5.5": 0.5657,
+      "p_over_6.5": 0.4579,
+      "mktHome": 0.4892,
+      "mktTotal": {
+        "v": "6.5: over 46%",
+        "sort": 0.4579
+      },
+      "id": "2026020216",
+      "flagged": false
+    }
+  ],
+  "details": "2026-10-30.details.json"
+}

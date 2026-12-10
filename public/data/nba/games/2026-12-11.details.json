@@ -1,0 +1,189 @@
+{
+  "games": {
+    "0062600001": {
+      "title": "SAS @ BOS",
+      "subtitle": "Fri Dec 11 \u00b7 8:00 PM ET \u00b7 Cup final",
+      "away": {
+        "name": "San Antonio Spurs",
+        "abbr": "SAS",
+        "note": "20\u20135"
+      },
+      "home": {
+        "name": "Boston Celtics",
+        "abbr": "BOS",
+        "note": "16\u20138"
+      },
+      "score": {
+        "away": "109.8",
+        "home": "110.0",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.4932,
+        "home": 0.5068,
+        "note": "Fair odds: SAS +103, BOS -103 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects SAS 109.8 \u2013 BOS 110.0: BOS by 0.2, 219.8 points in all. That makes BOS 51% to win.",
+            "Pace: SAS plays about 100.7 possessions a game against an average team, BOS 98.3.",
+            "SAS's offense is +2.2 points per 100 possessions against an average team, meeting BOS's defense at +2.3; BOS's offense +2.5 meets SAS's defense at +2.5 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 89.0,
+              "home": 89.0,
+              "max": 100,
+              "awayText": "89",
+              "homeText": "89"
+            },
+            {
+              "label": "Offense",
+              "away": 79.0,
+              "home": 82.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "82"
+            },
+            {
+              "label": "Defense",
+              "away": 89.0,
+              "home": 87.0,
+              "max": 100,
+              "awayText": "89",
+              "homeText": "87"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 68.0,
+              "home": 83.0,
+              "max": 100,
+              "awayText": "68",
+              "homeText": "83"
+            },
+            {
+              "label": "Turnovers",
+              "away": 79.0,
+              "home": 74.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "74"
+            },
+            {
+              "label": "Rebounding",
+              "away": 82.0,
+              "home": 60.0,
+              "max": 100,
+              "awayText": "82",
+              "homeText": "60"
+            },
+            {
+              "label": "Free throws",
+              "away": 80.0,
+              "home": 59.0,
+              "max": 100,
+              "awayText": "80",
+              "homeText": "59"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 100.7,
+              "home": 98.3,
+              "awayText": "100.7",
+              "homeText": "98.3"
+            },
+            {
+              "label": "Points scored",
+              "away": 114.7,
+              "home": 112.2,
+              "awayText": "114.7",
+              "homeText": "112.2"
+            },
+            {
+              "label": "Points allowed",
+              "away": 109.9,
+              "home": 107.6,
+              "awayText": "109.9",
+              "homeText": "107.6",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "SAS to win",
+              "49%",
+              "\u2014"
+            ],
+            [
+              "BOS to win",
+              "51%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 56.4725,
+              "home": 53.6373,
+              "awayText": "56",
+              "homeText": "54"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.9778,
+              "home": 0.9945,
+              "awayText": "98%",
+              "homeText": "99%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0997,
+              "home": 0.1526,
+              "awayText": "10%",
+              "homeText": "15%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    }
+  }
+}

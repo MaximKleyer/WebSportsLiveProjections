@@ -1,0 +1,120 @@
+{
+  "games": {
+    "0022600279": {
+      "title": "BOS @ SAC",
+      "subtitle": "Sat Nov 21 \u00b7 10:00 PM ET",
+      "away": {
+        "name": "Boston Celtics",
+        "abbr": "BOS",
+        "note": "3 on the injury report"
+      },
+      "home": {
+        "name": "Sacramento Kings",
+        "abbr": "SAC",
+        "note": "3 on the injury report"
+      },
+      "score": {
+        "away": "117.4",
+        "home": "104.7",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.8595,
+        "home": 0.1405,
+        "note": "Fair odds: BOS -612, SAC +612 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects BOS 117.4 \u2013 SAC 104.7: BOS by 12.7, 222.1 points in all. That makes BOS 86% to win.",
+            "On the injury report \u2014 BOS: J. Tatum out, D. White out, M. Robinson out; SAC: M. Raynaud out, P. Achiuwa questionable, B. Simmons out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has SAC +11.5; the model's line is BOS -12.7, so it gives BOS -11.5 54% to cover.",
+            "The market's total is 215.5 against the model's 222.1: the over, 63%.",
+            "The market (margin removed) gives SAC 18% to win; the model 14%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
+          ]
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "BOS to win",
+              "86%",
+              "82%"
+            ],
+            [
+              "SAC to win",
+              "14%",
+              "18%"
+            ],
+            [
+              "SAC +11.5",
+              "46%",
+              "\u2014"
+            ],
+            [
+              "BOS -11.5",
+              "54%",
+              "\u2014"
+            ],
+            [
+              "Over 215.5",
+              "63%",
+              "\u2014"
+            ],
+            [
+              "Under 215.5",
+              "37%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
+          ],
+          "rows": [
+            [
+              "\u2605 Over 215.5",
+              "-115",
+              "DraftKings",
+              "63%",
+              "51%",
+              {
+                "v": "+12.3%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 BOS ML",
+              "-600",
+              "DraftKings",
+              "86%",
+              "82%",
+              {
+                "v": "+3.5%",
+                "tone": "good"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

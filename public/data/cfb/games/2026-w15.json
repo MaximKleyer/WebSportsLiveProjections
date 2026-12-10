@@ -1,0 +1,89 @@
+{
+  "subtitle": "2026 \u00b7 Week 15 \u2014 kickoffs ET \u00b7 \u2605 = flagged play",
+  "updated": "2026-12-08",
+  "search": "Search teams",
+  "columns": [
+    {
+      "key": "kickoff",
+      "label": "Kickoff",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "format": "number",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "ATS (edge)",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "O/U (edge)",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "401862844",
+      "kickoff": {
+        "v": "Sat 12/12 3:00PM",
+        "sort": "2026-12-12T20:00:00+00:00"
+      },
+      "awayTeam": "Navy",
+      "awayScore": "22.4",
+      "sep": "\u2013",
+      "homeScore": "27.3",
+      "homeTeam": "Army",
+      "homeWin": 0.6138,
+      "total": 49.7,
+      "ats": {
+        "v": "Army +7.0",
+        "sort": 6.97
+      },
+      "ou": {
+        "v": "OVER +12.2",
+        "sort": 12.22
+      },
+      "flagged": false
+    }
+  ],
+  "details": "2026-w15.details.json"
+}

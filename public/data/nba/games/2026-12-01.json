@@ -1,0 +1,431 @@
+{
+  "subtitle": "Tue Dec 1, 2026\u201327 \u2014 8 games \u00b7 times ET \u00b7 score = expected points \u00b7 fair ML is the home side's \u00b7 vs spread / total = the side of the market's line the model favours \u00b7 \u2605 = flagged bet",
+  "updated": "2026-12-01",
+  "search": "Search teams or players",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "spread",
+      "label": "Proj. Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet (edge)",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-12-02T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "IND",
+        "sub": "T. Haliburton probable, B. Sheppard out"
+      },
+      "awayScore": "113.1",
+      "sep": "\u2013",
+      "homeScore": "121.1",
+      "homeTeam": {
+        "v": "CLE",
+        "sub": "E. Mobley out, N. Tomlin out"
+      },
+      "homeWin": 0.7492,
+      "fair": "-299",
+      "spread": {
+        "v": "CLE -8.0",
+        "sort": 8.02
+      },
+      "total": {
+        "v": "234.1",
+        "sort": 234.14
+      },
+      "mktHome": 0.5928,
+      "ats": {
+        "v": "CLE -3.5 \u00b7 64%",
+        "sort": 0.6439
+      },
+      "ou": {
+        "v": "Under 238.5 \u00b7 60%",
+        "sort": 0.6006
+      },
+      "id": "0022600319",
+      "bet": {
+        "v": "\u2605 CLE ML (+17.1%) +2",
+        "sort": 0.1706
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:00 PM",
+        "sort": "2026-12-02T00:00:00Z"
+      },
+      "awayTeam": {
+        "v": "MEM",
+        "sub": "C. Boozer out, J. Grant out +4"
+      },
+      "awayScore": "116.6",
+      "sep": "\u2013",
+      "homeScore": "118.8",
+      "homeTeam": {
+        "v": "PHI",
+        "sub": "J. Brown out, D. Wade out +1"
+      },
+      "homeWin": 0.5761,
+      "fair": "-136",
+      "spread": {
+        "v": "PHI -2.2",
+        "sort": 2.17
+      },
+      "total": {
+        "v": "235.4",
+        "sort": 235.39
+      },
+      "mktHome": 0.616,
+      "ats": {
+        "v": "MEM +4.5 \u00b7 56%",
+        "sort": 0.557
+      },
+      "ou": {
+        "v": "Over 225.5 \u00b7 69%",
+        "sort": 0.6946
+      },
+      "id": "0022600320",
+      "bet": {
+        "v": "\u2605 Over 226.5 (+18.1%) +2",
+        "sort": 0.1806
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "7:30 PM",
+        "sort": "2026-12-02T00:30:00Z"
+      },
+      "awayTeam": {
+        "v": "ATL",
+        "sub": "N. Alexander-Walker questionable, C. McCollum out +3"
+      },
+      "awayScore": "118.0",
+      "sep": "\u2013",
+      "homeScore": "118.5",
+      "homeTeam": {
+        "v": "MIA",
+        "sub": "G. Antetokounmpo probable, P. Larsson questionable"
+      },
+      "homeWin": 0.5205,
+      "fair": "-109",
+      "spread": {
+        "v": "MIA -0.5",
+        "sort": 0.5
+      },
+      "total": {
+        "v": "236.4",
+        "sort": 236.44
+      },
+      "mktHome": 0.6047,
+      "ats": {
+        "v": "ATL +3.5 \u00b7 57%",
+        "sort": 0.5706
+      },
+      "ou": {
+        "v": "Over 235.5 \u00b7 51%",
+        "sort": 0.5088
+      },
+      "id": "0022600321",
+      "bet": {
+        "v": "\u2605 ATL +1.5 (+8.9%) +2",
+        "sort": 0.0892
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-12-02T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "NYK",
+        "sub": "J. Hart out, A. Drummond out +1"
+      },
+      "awayScore": "119.8",
+      "sep": "\u2013",
+      "homeScore": "113.2",
+      "homeTeam": {
+        "v": "CHI",
+        "sub": "N. Powell out, C. Wilson out +1"
+      },
+      "homeWin": 0.2927,
+      "fair": "+242",
+      "spread": {
+        "v": "NYK -6.5",
+        "sort": -6.53
+      },
+      "total": {
+        "v": "233.0",
+        "sort": 233.03
+      },
+      "mktHome": 0.2661,
+      "ats": {
+        "v": "CHI +8.5 \u00b7 56%",
+        "sort": 0.5576
+      },
+      "ou": {
+        "v": "Over 221.5 \u00b7 73%",
+        "sort": 0.7264
+      },
+      "id": "0022600322",
+      "bet": {
+        "v": "\u2605 Over 222.5 (+19.9%) +2",
+        "sort": 0.1988
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:30 PM",
+        "sort": "2026-12-02T01:30:00Z"
+      },
+      "awayTeam": {
+        "v": "TOR",
+        "sub": "R. Barrett out, K. Leonard out +1"
+      },
+      "awayScore": "109.3",
+      "sep": "\u2013",
+      "homeScore": "113.8",
+      "homeTeam": {
+        "v": "HOU",
+        "sub": "F. VanVleet out"
+      },
+      "homeWin": 0.653,
+      "fair": "-188",
+      "spread": {
+        "v": "HOU -4.6",
+        "sort": 4.58
+      },
+      "total": {
+        "v": "223.1",
+        "sort": 223.12
+      },
+      "mktHome": 0.6677,
+      "ats": {
+        "v": "TOR +6.5 \u00b7 56%",
+        "sort": 0.556
+      },
+      "ou": {
+        "v": "Over 214.5 \u00b7 68%",
+        "sort": 0.6757
+      },
+      "id": "0022600323",
+      "bet": {
+        "v": "\u2605 Over 216.5 (+13.8%) +1",
+        "sort": 0.1378
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "9:00 PM",
+        "sort": "2026-12-02T02:00:00Z"
+      },
+      "awayTeam": {
+        "v": "LAC",
+        "sub": "J. Miller out, B. Beal out"
+      },
+      "awayScore": "109.6",
+      "sep": "\u2013",
+      "homeScore": "116.5",
+      "homeTeam": {
+        "v": "PHX",
+        "sub": "M. Williams out"
+      },
+      "homeWin": 0.7221,
+      "fair": "-260",
+      "spread": {
+        "v": "PHX -6.9",
+        "sort": 6.88
+      },
+      "total": {
+        "v": "226.0",
+        "sort": 226.02
+      },
+      "mktHome": 0.6859,
+      "ats": {
+        "v": "PHX -6.5 \u00b7 52%",
+        "sort": 0.5194
+      },
+      "ou": {
+        "v": "Over 222.5 \u00b7 57%",
+        "sort": 0.57
+      },
+      "id": "0022600324",
+      "bet": {
+        "v": "\u2605 Over 222.5 (+7.6%) +1",
+        "sort": 0.0762
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "10:00 PM",
+        "sort": "2026-12-02T03:00:00Z"
+      },
+      "awayTeam": {
+        "v": "UTA",
+        "sub": "L. Markkanen out, J. Jackson Jr. out"
+      },
+      "awayScore": "107.2",
+      "sep": "\u2013",
+      "homeScore": "114.7",
+      "homeTeam": {
+        "v": "GSW",
+        "sub": "B. Podziemski questionable, J. Butler III out +4"
+      },
+      "homeWin": 0.7428,
+      "fair": "-289",
+      "spread": {
+        "v": "GSW -7.6",
+        "sort": 7.56
+      },
+      "total": {
+        "v": "221.9",
+        "sort": 221.88
+      },
+      "mktHome": 0.6234,
+      "ats": {
+        "v": "GSW -4.5 \u00b7 60%",
+        "sort": 0.5994
+      },
+      "ou": {
+        "v": "Over 216.5 \u00b7 61%",
+        "sort": 0.6104
+      },
+      "id": "0022600326",
+      "bet": {
+        "v": "\u2605 Over 216.5 (+11.5%) +2",
+        "sort": 0.1146
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "11:00 PM",
+        "sort": "2026-12-02T04:00:00Z"
+      },
+      "awayTeam": {
+        "v": "MIN",
+        "sub": "A. Edwards out, D. DiVincenzo out +2"
+      },
+      "awayScore": "114.3",
+      "sep": "\u2013",
+      "homeScore": "116.8",
+      "homeTeam": {
+        "v": "POR",
+        "sub": "D. Avdija questionable, S. Sharpe out +3"
+      },
+      "homeWin": 0.5862,
+      "fair": "-142",
+      "spread": {
+        "v": "POR -2.5",
+        "sort": 2.53
+      },
+      "total": {
+        "v": "231.2",
+        "sort": 231.17
+      },
+      "mktHome": 0.5514,
+      "ats": {
+        "v": "POR -2.5 \u00b7 51%",
+        "sort": 0.5137
+      },
+      "ou": {
+        "v": "Over 217.5 \u00b7 76%",
+        "sort": 0.7603
+      },
+      "id": "0022600325",
+      "bet": {
+        "v": "\u2605 Over 216.5 (+28.8%) +2",
+        "sort": 0.2884
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-12-01.details.json"
+}

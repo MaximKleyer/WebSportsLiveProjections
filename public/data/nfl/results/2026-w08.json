@@ -1,0 +1,413 @@
+{
+  "subtitle": "2026 \u00b7 Week 8 \u2014 14 games \u00b7 SU 10\u20134 \u00b7 ATS 8\u20136 \u00b7 O/U 6\u20138 \u00b7 \u2605 plays 7\u20138",
+  "updated": "2026-12-08",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 plays only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "Final",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "proj",
+      "label": "Proj.",
+      "align": "right"
+    },
+    {
+      "key": "su",
+      "label": "SU Pick",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "ATS",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "O/U",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "CAR@GB",
+      "awayTeam": "CAR",
+      "awayScore": "19",
+      "sep": "\u2013",
+      "homeScore": "27",
+      "homeTeam": "GB",
+      "proj": "20.9 \u2013 24.3",
+      "su": {
+        "v": "GB \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "CAR +3.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "UNDER 47.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": false
+    },
+    {
+      "id": "BAL@BUF",
+      "awayTeam": "BAL",
+      "awayScore": "10",
+      "sep": "\u2013",
+      "homeScore": "36",
+      "homeTeam": "BUF",
+      "proj": "26.8 \u2013 29.4",
+      "su": {
+        "v": "BUF \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "BAL +3 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "OVER 54.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": false
+    },
+    {
+      "id": "TEN@CIN",
+      "awayTeam": "TEN",
+      "awayScore": "36",
+      "sep": "\u2013",
+      "homeScore": "43",
+      "homeTeam": "CIN",
+      "proj": "20.6 \u2013 32.0",
+      "su": {
+        "v": "CIN \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "TEN +12.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "\u2605 OVER 46.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "ARI@DAL",
+      "awayTeam": "ARI",
+      "awayScore": "33",
+      "sep": "\u2013",
+      "homeScore": "30",
+      "homeTeam": "DAL",
+      "proj": "24.1 \u2013 33.4",
+      "su": {
+        "v": "DAL \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ats": {
+        "v": "\u2605 DAL -7 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "\u2605 OVER 54.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "MIN@DET",
+      "awayTeam": "MIN",
+      "awayScore": "15",
+      "sep": "\u2013",
+      "homeScore": "19",
+      "homeTeam": "DET",
+      "proj": "22.1 \u2013 29.3",
+      "su": {
+        "v": "DET \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "\u2605 DET -3 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "\u2605 OVER 46.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "IND@JAX",
+      "awayTeam": "IND",
+      "awayScore": "7",
+      "sep": "\u2013",
+      "homeScore": "42",
+      "homeTeam": "JAX",
+      "proj": "19.4 \u2013 25.3",
+      "su": {
+        "v": "JAX \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "\u2605 IND +10 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "UNDER 46.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "LV@NYJ",
+      "awayTeam": "LV",
+      "awayScore": "38",
+      "sep": "\u2013",
+      "homeScore": "33",
+      "homeTeam": "NYJ",
+      "proj": "24.0 \u2013 25.1",
+      "su": {
+        "v": "NYJ \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ats": {
+        "v": "LV +1.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "OVER 46.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": false
+    },
+    {
+      "id": "CLE@PIT",
+      "awayTeam": "CLE",
+      "awayScore": "6",
+      "sep": "\u2013",
+      "homeScore": "27",
+      "homeTeam": "PIT",
+      "proj": "18.7 \u2013 22.6",
+      "su": {
+        "v": "PIT \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "PIT -3.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "OVER 38.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": false
+    },
+    {
+      "id": "ATL@TB",
+      "awayTeam": "ATL",
+      "awayScore": "0",
+      "sep": "\u2013",
+      "homeScore": "16",
+      "homeTeam": "TB",
+      "proj": "18.0 \u2013 22.6",
+      "su": {
+        "v": "TB \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "\u2605 TB -2.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "UNDER 43.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "LAC@LAR",
+      "awayTeam": "LAC",
+      "awayScore": "9",
+      "sep": "\u2013",
+      "homeScore": "24",
+      "homeTeam": "LAR",
+      "proj": "21.2 \u2013 30.5",
+      "su": {
+        "v": "LAR \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "\u2605 LAR -6.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "\u2605 OVER 45.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "KC@DEN",
+      "awayTeam": "KC",
+      "awayScore": "24",
+      "sep": "\u2013",
+      "homeScore": "28",
+      "homeTeam": "DEN",
+      "proj": "19.2 \u2013 18.2",
+      "su": {
+        "v": "KC \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ats": {
+        "v": "DEN +1.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "\u2605 UNDER 41.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "NE@MIA",
+      "awayTeam": "NE",
+      "awayScore": "24",
+      "sep": "\u2013",
+      "homeScore": "19",
+      "homeTeam": "MIA",
+      "proj": "22.7 \u2013 18.1",
+      "su": {
+        "v": "NE \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "\u2605 MIA +7 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "UNDER 41.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "PHI@WAS",
+      "awayTeam": "PHI",
+      "awayScore": "10",
+      "sep": "\u2013",
+      "homeScore": "27",
+      "homeTeam": "WAS",
+      "proj": "23.3 \u2013 24.6",
+      "su": {
+        "v": "WAS \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ats": {
+        "v": "\u2605 PHI +6.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "\u2605 OVER 40.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "CHI@SEA",
+      "awayTeam": "CHI",
+      "awayScore": "34",
+      "sep": "\u2013",
+      "homeScore": "17",
+      "homeTeam": "SEA",
+      "proj": "21.3 \u2013 28.3",
+      "su": {
+        "v": "SEA \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ats": {
+        "v": "\u2605 SEA -3 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "\u2605 OVER 46.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-w08.details.json"
+}

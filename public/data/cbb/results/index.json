@@ -2,6 +2,179 @@
   "season": 2026,
   "label": "2026\u201327 Season",
   "unit": "day",
-  "latest": null,
-  "slates": []
+  "latest": "2026-12-08.json",
+  "summary": {
+    "title": "2026\u201327 season to date \u00b7 951 games graded",
+    "stats": [
+      {
+        "label": "Straight up",
+        "value": "688\u2013263",
+        "detail": "72.3%",
+        "tone": "good"
+      },
+      {
+        "label": "Log loss",
+        "value": "0.480",
+        "detail": "coin flip 0.693",
+        "tone": "good"
+      },
+      {
+        "label": "Margin MAE",
+        "value": "9.7",
+        "detail": "twist \u00b7 Barttorvik alone 10.0",
+        "tone": "good"
+      },
+      {
+        "label": "vs Spread",
+        "value": "431\u2013387",
+        "detail": "52.7%",
+        "tone": "good"
+      },
+      {
+        "label": "vs Total",
+        "value": "413\u2013404",
+        "detail": "50.6%",
+        "tone": "good"
+      },
+      {
+        "label": "\u2605 Bets",
+        "value": "988\u2013998",
+        "detail": "ROI -4.0% \u00b7 CLV -0.8%",
+        "tone": "bad"
+      }
+    ],
+    "note": "Graded the way the model grades itself: straight up is the home side at 50% or more, else the away side; log loss scores the win probability (lower is better); margin MAE compares the expected margin with the final (overtime included), the twist's beside Barttorvik alone's. Against the market, the published spread and total are graded as the side the twist gives over 50%. 'Torvik vs twist' and 'Twist layers' are the model's own records against the closing line."
+  },
+  "slates": [
+    {
+      "id": "2026-all",
+      "label": "All days",
+      "file": "2026-all.json"
+    },
+    {
+      "id": "2026-twist",
+      "label": "Torvik vs twist",
+      "file": "2026-twist.json"
+    },
+    {
+      "id": "2026-layers",
+      "label": "Twist layers",
+      "file": "2026-layers.json"
+    },
+    {
+      "id": "2026-11-02",
+      "label": "Mon Nov 2",
+      "file": "2026-11-02.json"
+    },
+    {
+      "id": "2026-11-05",
+      "label": "Thu Nov 5",
+      "file": "2026-11-05.json"
+    },
+    {
+      "id": "2026-11-06",
+      "label": "Fri Nov 6",
+      "file": "2026-11-06.json"
+    },
+    {
+      "id": "2026-11-08",
+      "label": "Sun Nov 8",
+      "file": "2026-11-08.json"
+    },
+    {
+      "id": "2026-11-12",
+      "label": "Thu Nov 12",
+      "file": "2026-11-12.json"
+    },
+    {
+      "id": "2026-11-17",
+      "label": "Tue Nov 17",
+      "file": "2026-11-17.json"
+    },
+    {
+      "id": "2026-11-18",
+      "label": "Wed Nov 18",
+      "file": "2026-11-18.json"
+    },
+    {
+      "id": "2026-11-19",
+      "label": "Thu Nov 19",
+      "file": "2026-11-19.json"
+    },
+    {
+      "id": "2026-11-20",
+      "label": "Fri Nov 20",
+      "file": "2026-11-20.json"
+    },
+    {
+      "id": "2026-11-21",
+      "label": "Sat Nov 21",
+      "file": "2026-11-21.json"
+    },
+    {
+      "id": "2026-11-22",
+      "label": "Sun Nov 22",
+      "file": "2026-11-22.json"
+    },
+    {
+      "id": "2026-11-23",
+      "label": "Mon Nov 23",
+      "file": "2026-11-23.json"
+    },
+    {
+      "id": "2026-11-24",
+      "label": "Tue Nov 24",
+      "file": "2026-11-24.json"
+    },
+    {
+      "id": "2026-11-25",
+      "label": "Wed Nov 25",
+      "file": "2026-11-25.json"
+    },
+    {
+      "id": "2026-11-26",
+      "label": "Thu Nov 26",
+      "file": "2026-11-26.json"
+    },
+    {
+      "id": "2026-11-28",
+      "label": "Sat Nov 28",
+      "file": "2026-11-28.json"
+    },
+    {
+      "id": "2026-11-29",
+      "label": "Sun Nov 29",
+      "file": "2026-11-29.json"
+    },
+    {
+      "id": "2026-12-01",
+      "label": "Tue Dec 1",
+      "file": "2026-12-01.json"
+    },
+    {
+      "id": "2026-12-03",
+      "label": "Thu Dec 3",
+      "file": "2026-12-03.json"
+    },
+    {
+      "id": "2026-12-04",
+      "label": "Fri Dec 4",
+      "file": "2026-12-04.json"
+    },
+    {
+      "id": "2026-12-06",
+      "label": "Sun Dec 6",
+      "file": "2026-12-06.json"
+    },
+    {
+      "id": "2026-12-07",
+      "label": "Mon Dec 7",
+      "file": "2026-12-07.json"
+    },
+    {
+      "id": "2026-12-08",
+      "label": "Tue Dec 8",
+      "file": "2026-12-08.json"
+    }
+  ]
 }

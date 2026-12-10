@@ -1,0 +1,2039 @@
+{
+  "games": {
+    "0022600355": {
+      "title": "TOR @ CHA",
+      "subtitle": "Mon Dec 14 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Toronto Raptors",
+        "abbr": "TOR",
+        "note": "9\u201313"
+      },
+      "home": {
+        "name": "Charlotte Hornets",
+        "abbr": "CHA",
+        "note": "5\u201316"
+      },
+      "score": {
+        "away": "112.8",
+        "home": "109.9",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.5946,
+        "home": 0.4054,
+        "note": "Fair odds: TOR -147, CHA +147 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects TOR 112.8 \u2013 CHA 109.9: TOR by 2.8, 222.7 points in all. That makes TOR 59% to win.",
+            "Pace: TOR plays about 101.9 possessions a game against an average team, CHA 98.8.",
+            "TOR's offense is +1.3 points per 100 possessions against an average team, meeting CHA's defense at -0.5; CHA's offense -1.9 meets TOR's defense at +1.2 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 74.0,
+              "home": 27.0,
+              "max": 100,
+              "awayText": "74",
+              "homeText": "27"
+            },
+            {
+              "label": "Offense",
+              "away": 68.0,
+              "home": 24.0,
+              "max": 100,
+              "awayText": "68",
+              "homeText": "24"
+            },
+            {
+              "label": "Defense",
+              "away": 73.0,
+              "home": 41.0,
+              "max": 100,
+              "awayText": "73",
+              "homeText": "41"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 21.0,
+              "home": 5.0,
+              "max": 100,
+              "awayText": "21",
+              "homeText": "5"
+            },
+            {
+              "label": "Turnovers",
+              "away": 98.0,
+              "home": 5.0,
+              "max": 100,
+              "awayText": "98",
+              "homeText": "5"
+            },
+            {
+              "label": "Rebounding",
+              "away": 71.0,
+              "home": 98.0,
+              "max": 100,
+              "awayText": "71",
+              "homeText": "98"
+            },
+            {
+              "label": "Free throws",
+              "away": 7.0,
+              "home": 29.0,
+              "max": 100,
+              "awayText": "7",
+              "homeText": "29"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 101.9,
+              "home": 98.8,
+              "awayText": "101.9",
+              "homeText": "98.8"
+            },
+            {
+              "label": "Points scored",
+              "away": 115.2,
+              "home": 108.5,
+              "awayText": "115.2",
+              "homeText": "108.5"
+            },
+            {
+              "label": "Points allowed",
+              "away": 112.6,
+              "home": 110.9,
+              "awayText": "112.6",
+              "homeText": "110.9",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "TOR to win",
+              "59%",
+              "\u2014"
+            ],
+            [
+              "CHA to win",
+              "41%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 44.0234,
+              "home": 30.1914,
+              "awayText": "44",
+              "homeText": "30"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.8357,
+              "home": 0.0857,
+              "awayText": "84%",
+              "homeText": "9%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0426,
+              "home": 0.0005,
+              "awayText": "4%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600356": {
+      "title": "BKN @ DET",
+      "subtitle": "Mon Dec 14 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Brooklyn Nets",
+        "abbr": "BKN",
+        "note": "7\u201315"
+      },
+      "home": {
+        "name": "Detroit Pistons",
+        "abbr": "DET",
+        "note": "14\u20138"
+      },
+      "score": {
+        "away": "108.8",
+        "home": "119.6",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.1778,
+        "home": 0.8222,
+        "note": "Fair odds: BKN +462, DET -462 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects BKN 108.8 \u2013 DET 119.6: DET by 10.8, 228.3 points in all. That makes DET 82% to win.",
+            "Pace: BKN plays about 101.9 possessions a game against an average team, DET 101.5.",
+            "BKN's offense is -2.8 points per 100 possessions against an average team, meeting DET's defense at +1.3; DET's offense +1.2 meets BKN's defense at -1.7 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 12.0,
+              "home": 73.0,
+              "max": 100,
+              "awayText": "12",
+              "homeText": "73"
+            },
+            {
+              "label": "Offense",
+              "away": 15.0,
+              "home": 67.0,
+              "max": 100,
+              "awayText": "15",
+              "homeText": "67"
+            },
+            {
+              "label": "Defense",
+              "away": 20.0,
+              "home": 74.0,
+              "max": 100,
+              "awayText": "20",
+              "homeText": "74"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 36.0,
+              "home": 82.0,
+              "max": 100,
+              "awayText": "36",
+              "homeText": "82"
+            },
+            {
+              "label": "Turnovers",
+              "away": 40.0,
+              "home": 85.0,
+              "max": 100,
+              "awayText": "40",
+              "homeText": "85"
+            },
+            {
+              "label": "Rebounding",
+              "away": 60.0,
+              "home": 33.0,
+              "max": 100,
+              "awayText": "60",
+              "homeText": "33"
+            },
+            {
+              "label": "Free throws",
+              "away": 46.0,
+              "home": 48.0,
+              "max": 100,
+              "awayText": "46",
+              "homeText": "48"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 101.9,
+              "home": 101.5,
+              "awayText": "101.9",
+              "homeText": "101.5"
+            },
+            {
+              "label": "Points scored",
+              "away": 111.0,
+              "home": 114.6,
+              "awayText": "111.0",
+              "homeText": "114.6"
+            },
+            {
+              "label": "Points allowed",
+              "away": 115.6,
+              "home": 112.1,
+              "awayText": "115.6",
+              "homeText": "112.1",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "BKN to win",
+              "18%",
+              "\u2014"
+            ],
+            [
+              "DET to win",
+              "82%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 28.8582,
+              "home": 49.0596,
+              "awayText": "29",
+              "homeText": "49"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.0449,
+              "home": 0.9579,
+              "awayText": "4%",
+              "homeText": "96%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0,
+              "home": 0.0495,
+              "awayText": "0%",
+              "homeText": "5%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600357": {
+      "title": "PHI @ ORL",
+      "subtitle": "Mon Dec 14 \u00b7 7:00 PM ET",
+      "away": {
+        "name": "Philadelphia 76ers",
+        "abbr": "PHI",
+        "note": "18\u20136"
+      },
+      "home": {
+        "name": "Orlando Magic",
+        "abbr": "ORL",
+        "note": "11\u201310"
+      },
+      "score": {
+        "away": "112.5",
+        "home": "112.5",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.4936,
+        "home": 0.5064,
+        "note": "Fair odds: PHI +103, ORL -103 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects PHI 112.5 \u2013 ORL 112.5: even, 224.9 points in all. That makes ORL 51% to win.",
+            "Pace: PHI plays about 101.6 possessions a game against an average team, ORL 100.9.",
+            "PHI's offense is +0.2 points per 100 possessions against an average team, meeting ORL's defense at +0.8; ORL's offense -1.2 meets PHI's defense at +0.9 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 61.0,
+              "home": 46.0,
+              "max": 100,
+              "awayText": "61",
+              "homeText": "46"
+            },
+            {
+              "label": "Offense",
+              "away": 53.0,
+              "home": 32.0,
+              "max": 100,
+              "awayText": "53",
+              "homeText": "32"
+            },
+            {
+              "label": "Defense",
+              "away": 66.0,
+              "home": 66.0,
+              "max": 100,
+              "awayText": "66",
+              "homeText": "66"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 43.0,
+              "home": 32.0,
+              "max": 100,
+              "awayText": "43",
+              "homeText": "32"
+            },
+            {
+              "label": "Turnovers",
+              "away": 84.0,
+              "home": 24.0,
+              "max": 100,
+              "awayText": "84",
+              "homeText": "24"
+            },
+            {
+              "label": "Rebounding",
+              "away": 29.0,
+              "home": 67.0,
+              "max": 100,
+              "awayText": "29",
+              "homeText": "67"
+            },
+            {
+              "label": "Free throws",
+              "away": 68.0,
+              "home": 34.0,
+              "max": 100,
+              "awayText": "68",
+              "homeText": "34"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 101.6,
+              "home": 100.9,
+              "awayText": "101.6",
+              "homeText": "100.9"
+            },
+            {
+              "label": "Points scored",
+              "away": 113.7,
+              "home": 111.4,
+              "awayText": "113.7",
+              "homeText": "111.4"
+            },
+            {
+              "label": "Points allowed",
+              "away": 112.6,
+              "home": 111.9,
+              "awayText": "112.6",
+              "homeText": "111.9",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "PHI to win",
+              "49%",
+              "\u2014"
+            ],
+            [
+              "ORL to win",
+              "51%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 49.2612,
+              "home": 41.4162,
+              "awayText": "49",
+              "homeText": "41"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.9601,
+              "home": 0.6799,
+              "awayText": "96%",
+              "homeText": "68%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0259,
+              "home": 0.0072,
+              "awayText": "3%",
+              "homeText": "1%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600358": {
+      "title": "WAS @ BOS",
+      "subtitle": "Mon Dec 14 \u00b7 7:30 PM ET",
+      "away": {
+        "name": "Washington Wizards",
+        "abbr": "WAS",
+        "note": "8\u201315"
+      },
+      "home": {
+        "name": "Boston Celtics",
+        "abbr": "BOS",
+        "note": "16\u20138"
+      },
+      "score": {
+        "away": "104.3",
+        "home": "114.9",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.1767,
+        "home": 0.8233,
+        "note": "Fair odds: WAS +466, BOS -466 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects WAS 104.3 \u2013 BOS 114.9: BOS by 10.6, 219.2 points in all. That makes BOS 82% to win.",
+            "Pace: WAS plays about 100.9 possessions a game against an average team, BOS 98.3.",
+            "WAS's offense is -2.6 points per 100 possessions against an average team, meeting BOS's defense at +2.3; BOS's offense +2.5 meets WAS's defense at -1.5 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 14.0,
+              "home": 89.0,
+              "max": 100,
+              "awayText": "14",
+              "homeText": "89"
+            },
+            {
+              "label": "Offense",
+              "away": 16.0,
+              "home": 82.0,
+              "max": 100,
+              "awayText": "16",
+              "homeText": "82"
+            },
+            {
+              "label": "Defense",
+              "away": 22.0,
+              "home": 87.0,
+              "max": 100,
+              "awayText": "22",
+              "homeText": "87"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 48.0,
+              "home": 83.0,
+              "max": 100,
+              "awayText": "48",
+              "homeText": "83"
+            },
+            {
+              "label": "Turnovers",
+              "away": 26.0,
+              "home": 74.0,
+              "max": 100,
+              "awayText": "26",
+              "homeText": "74"
+            },
+            {
+              "label": "Rebounding",
+              "away": 13.0,
+              "home": 60.0,
+              "max": 100,
+              "awayText": "13",
+              "homeText": "60"
+            },
+            {
+              "label": "Free throws",
+              "away": 78.0,
+              "home": 59.0,
+              "max": 100,
+              "awayText": "78",
+              "homeText": "59"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 100.9,
+              "home": 98.3,
+              "awayText": "100.9",
+              "homeText": "98.3"
+            },
+            {
+              "label": "Points scored",
+              "away": 110.0,
+              "home": 112.2,
+              "awayText": "110.0",
+              "homeText": "112.2"
+            },
+            {
+              "label": "Points allowed",
+              "away": 114.3,
+              "home": 107.6,
+              "awayText": "114.3",
+              "homeText": "107.6",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "WAS to win",
+              "18%",
+              "\u2014"
+            ],
+            [
+              "BOS to win",
+              "82%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 30.5927,
+              "home": 53.6373,
+              "awayText": "31",
+              "homeText": "54"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.0767,
+              "home": 0.9945,
+              "awayText": "8%",
+              "homeText": "99%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0001,
+              "home": 0.1526,
+              "awayText": "0%",
+              "homeText": "15%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600359": {
+      "title": "MIA @ CHI",
+      "subtitle": "Mon Dec 14 \u00b7 8:00 PM ET",
+      "away": {
+        "name": "Miami Heat",
+        "abbr": "MIA",
+        "note": "14\u20138"
+      },
+      "home": {
+        "name": "Chicago Bulls",
+        "abbr": "CHI",
+        "note": "8\u201314"
+      },
+      "score": {
+        "away": "125.0",
+        "home": "120.7",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.6367,
+        "home": 0.3633,
+        "note": "Fair odds: MIA -175, CHI +175 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects MIA 125.0 \u2013 CHI 120.7: MIA by 4.3, 245.8 points in all. That makes MIA 64% to win.",
+            "Pace: MIA plays about 103.9 possessions a game against an average team, CHI 106.0.",
+            "MIA's offense is -0.3 points per 100 possessions against an average team, meeting CHI's defense at -2.4; CHI's offense -2.1 meets MIA's defense at -1.0 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 37.0,
+              "home": 12.0,
+              "max": 100,
+              "awayText": "37",
+              "homeText": "12"
+            },
+            {
+              "label": "Offense",
+              "away": 45.0,
+              "home": 22.0,
+              "max": 100,
+              "awayText": "45",
+              "homeText": "22"
+            },
+            {
+              "label": "Defense",
+              "away": 31.0,
+              "home": 12.0,
+              "max": 100,
+              "awayText": "31",
+              "homeText": "12"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 19.0,
+              "home": 11.0,
+              "max": 100,
+              "awayText": "19",
+              "homeText": "11"
+            },
+            {
+              "label": "Turnovers",
+              "away": 79.0,
+              "home": 16.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "16"
+            },
+            {
+              "label": "Rebounding",
+              "away": 30.0,
+              "home": 24.0,
+              "max": 100,
+              "awayText": "30",
+              "homeText": "24"
+            },
+            {
+              "label": "Free throws",
+              "away": 70.0,
+              "home": 65.0,
+              "max": 100,
+              "awayText": "70",
+              "homeText": "65"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 103.9,
+              "home": 106.0,
+              "awayText": "103.9",
+              "homeText": "106.0"
+            },
+            {
+              "label": "Points scored",
+              "away": 115.8,
+              "home": 116.2,
+              "awayText": "115.8",
+              "homeText": "116.2"
+            },
+            {
+              "label": "Points allowed",
+              "away": 117.2,
+              "home": 121.0,
+              "awayText": "117.2",
+              "homeText": "121.0",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "MIA to win",
+              "64%",
+              "\u2014"
+            ],
+            [
+              "CHI to win",
+              "36%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 42.5465,
+              "home": 29.3076,
+              "awayText": "43",
+              "homeText": "29"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.7229,
+              "home": 0.053,
+              "awayText": "72%",
+              "homeText": "5%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0043,
+              "home": 0.0,
+              "awayText": "0%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600360": {
+      "title": "MIL @ DAL",
+      "subtitle": "Mon Dec 14 \u00b7 8:00 PM ET",
+      "away": {
+        "name": "Milwaukee Bucks",
+        "abbr": "MIL",
+        "note": "5\u201319"
+      },
+      "home": {
+        "name": "Dallas Mavericks",
+        "abbr": "DAL",
+        "note": "12\u201310"
+      },
+      "score": {
+        "away": "110.1",
+        "home": "116.5",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.2906,
+        "home": 0.7094,
+        "note": "Fair odds: MIL +244, DAL -244 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects MIL 110.1 \u2013 DAL 116.5: DAL by 6.4, 226.6 points in all. That makes DAL 71% to win.",
+            "Pace: MIL plays about 101.6 possessions a game against an average team, DAL 102.2.",
+            "MIL's offense is -3.6 points per 100 possessions against an average team, meeting DAL's defense at +0.2; DAL's offense -2.5 meets MIL's defense at -2.3 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 6.0,
+              "home": 28.0,
+              "max": 100,
+              "awayText": "6",
+              "homeText": "28"
+            },
+            {
+              "label": "Offense",
+              "away": 9.0,
+              "home": 17.0,
+              "max": 100,
+              "awayText": "9",
+              "homeText": "17"
+            },
+            {
+              "label": "Defense",
+              "away": 13.0,
+              "home": 55.0,
+              "max": 100,
+              "awayText": "13",
+              "homeText": "55"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 25.0,
+              "home": 57.0,
+              "max": 100,
+              "awayText": "25",
+              "homeText": "57"
+            },
+            {
+              "label": "Turnovers",
+              "away": 7.0,
+              "home": 38.0,
+              "max": 100,
+              "awayText": "7",
+              "homeText": "38"
+            },
+            {
+              "label": "Rebounding",
+              "away": 22.0,
+              "home": 61.0,
+              "max": 100,
+              "awayText": "22",
+              "homeText": "61"
+            },
+            {
+              "label": "Free throws",
+              "away": 22.0,
+              "home": 49.0,
+              "max": 100,
+              "awayText": "22",
+              "homeText": "49"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 101.6,
+              "home": 102.2,
+              "awayText": "101.6",
+              "homeText": "102.2"
+            },
+            {
+              "label": "Points scored",
+              "away": 109.9,
+              "home": 111.6,
+              "awayText": "109.9",
+              "homeText": "111.6"
+            },
+            {
+              "label": "Points allowed",
+              "away": 115.9,
+              "home": 114.0,
+              "awayText": "115.9",
+              "homeText": "114.0",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "MIL to win",
+              "29%",
+              "\u2014"
+            ],
+            [
+              "DAL to win",
+              "71%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 24.5625,
+              "home": 37.649,
+              "awayText": "25",
+              "homeText": "38"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.0082,
+              "home": 0.1393,
+              "awayText": "1%",
+              "homeText": "14%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0,
+              "home": 0.0002,
+              "awayText": "0%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600361": {
+      "title": "GSW @ MEM",
+      "subtitle": "Mon Dec 14 \u00b7 8:00 PM ET",
+      "away": {
+        "name": "Golden State Warriors",
+        "abbr": "GSW",
+        "note": "12\u201310"
+      },
+      "home": {
+        "name": "Memphis Grizzlies",
+        "abbr": "MEM",
+        "note": "16\u20139"
+      },
+      "score": {
+        "away": "117.0",
+        "home": "114.1",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.5973,
+        "home": 0.4027,
+        "note": "Fair odds: GSW -148, MEM +148 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects GSW 117.0 \u2013 MEM 114.1: GSW by 2.9, 231.1 points in all. That makes GSW 60% to win.",
+            "Pace: GSW plays about 101.0 possessions a game against an average team, MEM 101.7.",
+            "GSW's offense is +2.2 points per 100 possessions against an average team, meeting MEM's defense at -1.0; MEM's offense +1.1 meets GSW's defense at +1.5 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 83.0,
+              "home": 51.0,
+              "max": 100,
+              "awayText": "83",
+              "homeText": "51"
+            },
+            {
+              "label": "Offense",
+              "away": 79.0,
+              "home": 66.0,
+              "max": 100,
+              "awayText": "79",
+              "homeText": "66"
+            },
+            {
+              "label": "Defense",
+              "away": 77.0,
+              "home": 31.0,
+              "max": 100,
+              "awayText": "77",
+              "homeText": "31"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 78.0,
+              "home": 72.0,
+              "max": 100,
+              "awayText": "78",
+              "homeText": "72"
+            },
+            {
+              "label": "Turnovers",
+              "away": 54.0,
+              "home": 21.0,
+              "max": 100,
+              "awayText": "54",
+              "homeText": "21"
+            },
+            {
+              "label": "Rebounding",
+              "away": 71.0,
+              "home": 81.0,
+              "max": 100,
+              "awayText": "71",
+              "homeText": "81"
+            },
+            {
+              "label": "Free throws",
+              "away": 77.0,
+              "home": 66.0,
+              "max": 100,
+              "awayText": "77",
+              "homeText": "66"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 101.0,
+              "home": 101.7,
+              "awayText": "101.0",
+              "homeText": "101.7"
+            },
+            {
+              "label": "Points scored",
+              "away": 115.1,
+              "home": 114.7,
+              "awayText": "115.1",
+              "homeText": "114.7"
+            },
+            {
+              "label": "Points allowed",
+              "away": 111.3,
+              "home": 114.6,
+              "awayText": "111.3",
+              "homeText": "114.6",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "GSW to win",
+              "60%",
+              "\u2014"
+            ],
+            [
+              "MEM to win",
+              "40%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 48.7636,
+              "home": 44.4484,
+              "awayText": "49",
+              "homeText": "44"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.8024,
+              "home": 0.4978,
+              "awayText": "80%",
+              "homeText": "50%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.045,
+              "home": 0.0055,
+              "awayText": "4%",
+              "homeText": "1%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600362": {
+      "title": "NYK @ HOU",
+      "subtitle": "Mon Dec 14 \u00b7 8:30 PM ET",
+      "away": {
+        "name": "New York Knicks",
+        "abbr": "NYK",
+        "note": "12\u201311"
+      },
+      "home": {
+        "name": "Houston Rockets",
+        "abbr": "HOU",
+        "note": "18\u20135"
+      },
+      "score": {
+        "away": "106.1",
+        "home": "110.4",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.3528,
+        "home": 0.6472,
+        "note": "Fair odds: NYK +183, HOU -183 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects NYK 106.1 \u2013 HOU 110.4: HOU by 4.3, 216.5 points in all. That makes HOU 65% to win.",
+            "Pace: NYK plays about 98.1 possessions a game against an average team, HOU 99.6.",
+            "NYK's offense is +0.8 points per 100 possessions against an average team, meeting HOU's defense at +2.8; HOU's offense +1.9 meets NYK's defense at +0.8 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 66.0,
+              "home": 89.0,
+              "max": 100,
+              "awayText": "66",
+              "homeText": "89"
+            },
+            {
+              "label": "Offense",
+              "away": 62.0,
+              "home": 76.0,
+              "max": 100,
+              "awayText": "62",
+              "homeText": "76"
+            },
+            {
+              "label": "Defense",
+              "away": 65.0,
+              "home": 92.0,
+              "max": 100,
+              "awayText": "65",
+              "homeText": "92"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 55.0,
+              "home": 75.0,
+              "max": 100,
+              "awayText": "55",
+              "homeText": "75"
+            },
+            {
+              "label": "Turnovers",
+              "away": 42.0,
+              "home": 64.0,
+              "max": 100,
+              "awayText": "42",
+              "homeText": "64"
+            },
+            {
+              "label": "Rebounding",
+              "away": 95.0,
+              "home": 72.0,
+              "max": 100,
+              "awayText": "95",
+              "homeText": "72"
+            },
+            {
+              "label": "Free throws",
+              "away": 61.0,
+              "home": 85.0,
+              "max": 100,
+              "awayText": "61",
+              "homeText": "85"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 98.1,
+              "home": 99.6,
+              "awayText": "98.1",
+              "homeText": "99.6"
+            },
+            {
+              "label": "Points scored",
+              "away": 110.3,
+              "home": 113.2,
+              "awayText": "110.3",
+              "homeText": "113.2"
+            },
+            {
+              "label": "Points allowed",
+              "away": 108.8,
+              "home": 108.4,
+              "awayText": "108.8",
+              "homeText": "108.4",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "NYK to win",
+              "35%",
+              "\u2014"
+            ],
+            [
+              "HOU to win",
+              "65%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 44.4226,
+              "home": 55.7852,
+              "awayText": "44",
+              "homeText": "56"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.8481,
+              "home": 0.9703,
+              "awayText": "85%",
+              "homeText": "97%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0257,
+              "home": 0.0961,
+              "awayText": "3%",
+              "homeText": "10%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600363": {
+      "title": "ATL @ PHX",
+      "subtitle": "Mon Dec 14 \u00b7 9:00 PM ET",
+      "away": {
+        "name": "Atlanta Hawks",
+        "abbr": "ATL",
+        "note": "14\u20139"
+      },
+      "home": {
+        "name": "Phoenix Suns",
+        "abbr": "PHX",
+        "note": "10\u201312"
+      },
+      "score": {
+        "away": "115.4",
+        "home": "117.8",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.4158,
+        "home": 0.5842,
+        "note": "Fair odds: ATL +141, PHX -141 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects ATL 115.4 \u2013 PHX 117.8: PHX by 2.4, 233.3 points in all. That makes PHX 58% to win.",
+            "Pace: ATL plays about 104.6 possessions a game against an average team, PHX 101.5.",
+            "ATL's offense is -2.2 points per 100 possessions against an average team, meeting PHX's defense at -0.6; PHX's offense -0.1 meets ATL's defense at +0.9 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 37.0,
+              "home": 42.0,
+              "max": 100,
+              "awayText": "37",
+              "homeText": "42"
+            },
+            {
+              "label": "Offense",
+              "away": 21.0,
+              "home": 48.0,
+              "max": 100,
+              "awayText": "21",
+              "homeText": "48"
+            },
+            {
+              "label": "Defense",
+              "away": 67.0,
+              "home": 38.0,
+              "max": 100,
+              "awayText": "67",
+              "homeText": "38"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 33.0,
+              "home": 47.0,
+              "max": 100,
+              "awayText": "33",
+              "homeText": "47"
+            },
+            {
+              "label": "Turnovers",
+              "away": 89.0,
+              "home": 84.0,
+              "max": 100,
+              "awayText": "89",
+              "homeText": "84"
+            },
+            {
+              "label": "Rebounding",
+              "away": 63.0,
+              "home": 6.0,
+              "max": 100,
+              "awayText": "63",
+              "homeText": "6"
+            },
+            {
+              "label": "Free throws",
+              "away": 5.0,
+              "home": 10.0,
+              "max": 100,
+              "awayText": "5",
+              "homeText": "10"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 104.6,
+              "home": 101.5,
+              "awayText": "104.6",
+              "homeText": "101.5"
+            },
+            {
+              "label": "Points scored",
+              "away": 114.6,
+              "home": 113.3,
+              "awayText": "114.6",
+              "homeText": "113.3"
+            },
+            {
+              "label": "Points allowed",
+              "away": 116.0,
+              "home": 114.0,
+              "awayText": "116.0",
+              "homeText": "114.0",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "ATL to win",
+              "42%",
+              "\u2014"
+            ],
+            [
+              "PHX to win",
+              "58%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 41.6603,
+              "home": 37.9404,
+              "awayText": "42",
+              "homeText": "38"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.6858,
+              "home": 0.1549,
+              "awayText": "69%",
+              "homeText": "15%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0046,
+              "home": 0.0011,
+              "awayText": "0%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600364": {
+      "title": "MIN @ UTA",
+      "subtitle": "Mon Dec 14 \u00b7 9:00 PM ET",
+      "away": {
+        "name": "Minnesota Timberwolves",
+        "abbr": "MIN",
+        "note": "18\u20136"
+      },
+      "home": {
+        "name": "Utah Jazz",
+        "abbr": "UTA",
+        "note": "6\u201318"
+      },
+      "score": {
+        "away": "118.8",
+        "home": "110.1",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.7644,
+        "home": 0.2356,
+        "note": "Fair odds: MIN -324, UTA +324 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects MIN 118.8 \u2013 UTA 110.1: MIN by 8.7, 228.9 points in all. That makes MIN 76% to win.",
+            "Pace: MIN plays about 102.3 possessions a game against an average team, UTA 101.9.",
+            "MIN's offense is +1.5 points per 100 possessions against an average team, meeting UTA's defense at -1.4; UTA's offense -3.1 meets MIN's defense at +2.4 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 84.0,
+              "home": 12.0,
+              "max": 100,
+              "awayText": "84",
+              "homeText": "12"
+            },
+            {
+              "label": "Offense",
+              "away": 71.0,
+              "home": 12.0,
+              "max": 100,
+              "awayText": "71",
+              "homeText": "12"
+            },
+            {
+              "label": "Defense",
+              "away": 89.0,
+              "home": 24.0,
+              "max": 100,
+              "awayText": "89",
+              "homeText": "24"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 94.0,
+              "home": 32.0,
+              "max": 100,
+              "awayText": "94",
+              "homeText": "32"
+            },
+            {
+              "label": "Turnovers",
+              "away": 62.0,
+              "home": 12.0,
+              "max": 100,
+              "awayText": "62",
+              "homeText": "12"
+            },
+            {
+              "label": "Rebounding",
+              "away": 84.0,
+              "home": 56.0,
+              "max": 100,
+              "awayText": "84",
+              "homeText": "56"
+            },
+            {
+              "label": "Free throws",
+              "away": 36.0,
+              "home": 6.0,
+              "max": 100,
+              "awayText": "36",
+              "homeText": "6"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 102.3,
+              "home": 101.9,
+              "awayText": "102.3",
+              "homeText": "101.9"
+            },
+            {
+              "label": "Points scored",
+              "away": 115.9,
+              "home": 110.7,
+              "awayText": "115.9",
+              "homeText": "110.7"
+            },
+            {
+              "label": "Points allowed",
+              "away": 111.8,
+              "home": 115.3,
+              "awayText": "111.8",
+              "homeText": "115.3",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "MIN to win",
+              "76%",
+              "\u2014"
+            ],
+            [
+              "UTA to win",
+              "24%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 53.3264,
+              "home": 27.6512,
+              "awayText": "53",
+              "homeText": "28"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.9341,
+              "home": 0.0043,
+              "awayText": "93%",
+              "homeText": "0%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0629,
+              "home": 0.0,
+              "awayText": "6%",
+              "homeText": "0%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    },
+    "0022600365": {
+      "title": "NOP @ LAL",
+      "subtitle": "Mon Dec 14 \u00b7 10:00 PM ET",
+      "away": {
+        "name": "New Orleans Pelicans",
+        "abbr": "NOP",
+        "note": "7\u201317"
+      },
+      "home": {
+        "name": "Los Angeles Lakers",
+        "abbr": "LAL",
+        "note": "18\u20135"
+      },
+      "score": {
+        "away": "111.3",
+        "home": "126.4",
+        "label": "Expected points"
+      },
+      "win": {
+        "away": 0.107,
+        "home": 0.893,
+        "note": "Fair odds: NOP +835, LAL -835 (no margin)."
+      },
+      "sections": [
+        {
+          "title": "What drives the projection",
+          "kind": "notes",
+          "items": [
+            "The model expects NOP 111.3 \u2013 LAL 126.4: LAL by 15.1, 237.7 points in all. That makes LAL 89% to win.",
+            "Pace: NOP plays about 102.4 possessions a game against an average team, LAL 101.6.",
+            "NOP's offense is -0.4 points per 100 possessions against an average team, meeting LAL's defense at +0.7; LAL's offense +5.2 meets NOP's defense at -2.7 (+ is better than average)."
+          ]
+        },
+        {
+          "title": "The model's ratings",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Overall",
+              "away": 21.0,
+              "home": 93.0,
+              "max": 100,
+              "awayText": "21",
+              "homeText": "93"
+            },
+            {
+              "label": "Offense",
+              "away": 44.0,
+              "home": 97.0,
+              "max": 100,
+              "awayText": "44",
+              "homeText": "97"
+            },
+            {
+              "label": "Defense",
+              "away": 9.0,
+              "home": 64.0,
+              "max": 100,
+              "awayText": "9",
+              "homeText": "64"
+            }
+          ],
+          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
+        },
+        {
+          "title": "The Four Factors",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Shooting",
+              "away": 17.0,
+              "home": 85.0,
+              "max": 100,
+              "awayText": "17",
+              "homeText": "85"
+            },
+            {
+              "label": "Turnovers",
+              "away": 39.0,
+              "home": 71.0,
+              "max": 100,
+              "awayText": "39",
+              "homeText": "71"
+            },
+            {
+              "label": "Rebounding",
+              "away": 28.0,
+              "home": 34.0,
+              "max": 100,
+              "awayText": "28",
+              "homeText": "34"
+            },
+            {
+              "label": "Free throws",
+              "away": 78.0,
+              "home": 79.0,
+              "max": 100,
+              "awayText": "78",
+              "homeText": "79"
+            }
+          ],
+          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
+        },
+        {
+          "title": "Pace and scoring",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Possessions",
+              "away": 102.4,
+              "home": 101.6,
+              "awayText": "102.4",
+              "homeText": "101.6"
+            },
+            {
+              "label": "Points scored",
+              "away": 114.0,
+              "home": 118.7,
+              "awayText": "114.0",
+              "homeText": "118.7"
+            },
+            {
+              "label": "Points allowed",
+              "away": 117.2,
+              "home": 112.8,
+              "awayText": "117.2",
+              "homeText": "112.8",
+              "lower": true
+            }
+          ],
+          "note": "A game against an average team on a neutral floor."
+        },
+        {
+          "title": "Probabilities",
+          "kind": "table",
+          "columns": [
+            "",
+            "Model",
+            "Market"
+          ],
+          "rows": [
+            [
+              "NOP to win",
+              "11%",
+              "\u2014"
+            ],
+            [
+              "LAL to win",
+              "89%",
+              "\u2014"
+            ]
+          ],
+          "note": "Covers and overs leave pushes out."
+        },
+        {
+          "title": "Season outlook",
+          "kind": "compare",
+          "rows": [
+            {
+              "label": "Proj. wins",
+              "away": 29.5349,
+              "home": 56.9177,
+              "awayText": "30",
+              "homeText": "57"
+            },
+            {
+              "label": "Playoffs",
+              "away": 0.0119,
+              "home": 0.9774,
+              "awayText": "1%",
+              "homeText": "98%",
+              "max": 1
+            },
+            {
+              "label": "Title",
+              "away": 0.0001,
+              "home": 0.1504,
+              "awayText": "0%",
+              "homeText": "15%"
+            }
+          ],
+          "note": "From the season forecast: the rest of the season played out 10,000 times."
+        }
+      ]
+    }
+  }
+}

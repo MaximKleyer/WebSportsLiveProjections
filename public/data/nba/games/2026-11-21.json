@@ -1,0 +1,137 @@
+{
+  "subtitle": "Sat Nov 21, 2026\u201327 \u2014 1 game \u00b7 times ET \u00b7 score = expected points \u00b7 fair ML is the home side's \u00b7 vs spread / total = the side of the market's line the model favours \u00b7 \u2605 = flagged bet",
+  "updated": "2026-11-21",
+  "search": "Search teams or players",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "fair",
+      "label": "Fair ML",
+      "align": "right"
+    },
+    {
+      "key": "spread",
+      "label": "Proj. Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "mktHome",
+      "label": "Mkt Home",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet (edge)",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "10:00 PM",
+        "sort": "2026-11-22T03:00:00Z"
+      },
+      "awayTeam": {
+        "v": "BOS",
+        "sub": "J. Tatum out, D. White out +1"
+      },
+      "awayScore": "117.4",
+      "sep": "\u2013",
+      "homeScore": "104.7",
+      "homeTeam": {
+        "v": "SAC",
+        "sub": "M. Raynaud out, P. Achiuwa questionable +1"
+      },
+      "homeWin": 0.1405,
+      "fair": "+612",
+      "spread": {
+        "v": "BOS -12.7",
+        "sort": -12.71
+      },
+      "total": {
+        "v": "222.1",
+        "sort": 222.13
+      },
+      "mktHome": 0.1761,
+      "ats": {
+        "v": "BOS -11.5 \u00b7 54%",
+        "sort": 0.536
+      },
+      "ou": {
+        "v": "Over 215.5 \u00b7 63%",
+        "sort": 0.634
+      },
+      "id": "0022600279",
+      "bet": {
+        "v": "\u2605 Over 215.5 (+12.3%) +1",
+        "sort": 0.1232
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-11-21.details.json"
+}

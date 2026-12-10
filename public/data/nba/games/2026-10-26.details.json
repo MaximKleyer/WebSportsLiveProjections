@@ -6,131 +6,35 @@
       "away": {
         "name": "Washington Wizards",
         "abbr": "WAS",
-        "note": "1\u20130"
+        "note": "2 on the injury report"
       },
       "home": {
         "name": "Charlotte Hornets",
         "abbr": "CHA",
-        "note": "1\u20130"
+        "note": "3 on the injury report"
       },
       "score": {
-        "away": "110.6",
-        "home": "118.2",
+        "away": "112.5",
+        "home": "114.4",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.2603,
-        "home": 0.7397,
-        "note": "Fair odds: WAS +284, CHA -284 (no margin)."
+        "away": 0.4346,
+        "home": 0.5654,
+        "note": "Fair odds: WAS +130, CHA -130 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects WAS 110.6 \u2013 CHA 118.2: CHA by 7.6, 228.8 points in all. That makes CHA 74% to win.",
-            "Pace: WAS plays about 104.1 possessions a game against an average team, CHA 102.6.",
-            "WAS's offense is -2.5 points per 100 possessions against an average team, meeting CHA's defense at -0.1; CHA's offense +0.6 meets WAS's defense at -1.0 (+ is better than average)."
+            "The model expects WAS 112.5 \u2013 CHA 114.4: CHA by 2.0, 226.9 points in all. That makes CHA 57% to win.",
+            "On the injury report \u2014 WAS: A. Dybantsa out, J. Watkins out; CHA: K. Knueppel out, N. Reid probable, C. White out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has CHA -2.5; the model's line is CHA -2.0, so it gives WAS +2.5 50% to cover.",
+            "The market's total is 227.5 against the model's 226.9: the under, 53%.",
+            "The market (margin removed) gives CHA 56% to win; the model 57%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 18.0,
-              "home": 55.0,
-              "max": 100,
-              "awayText": "18",
-              "homeText": "55"
-            },
-            {
-              "label": "Offense",
-              "away": 17.0,
-              "home": 59.0,
-              "max": 100,
-              "awayText": "17",
-              "homeText": "59"
-            },
-            {
-              "label": "Defense",
-              "away": 32.0,
-              "home": 48.0,
-              "max": 100,
-              "awayText": "32",
-              "homeText": "48"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 53.0,
-              "home": 50.0,
-              "max": 100,
-              "awayText": "53",
-              "homeText": "50"
-            },
-            {
-              "label": "Turnovers",
-              "away": 61.0,
-              "home": 57.0,
-              "max": 100,
-              "awayText": "61",
-              "homeText": "57"
-            },
-            {
-              "label": "Rebounding",
-              "away": 51.0,
-              "home": 59.0,
-              "max": 100,
-              "awayText": "51",
-              "homeText": "59"
-            },
-            {
-              "label": "Free throws",
-              "away": 67.0,
-              "home": 40.0,
-              "max": 100,
-              "awayText": "67",
-              "homeText": "40"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 104.1,
-              "home": 102.6,
-              "awayText": "104.1",
-              "homeText": "102.6"
-            },
-            {
-              "label": "Points scored",
-              "away": 112.1,
-              "home": 113.7,
-              "awayText": "112.1",
-              "homeText": "113.7"
-            },
-            {
-              "label": "Points allowed",
-              "away": 115.7,
-              "home": 113.1,
-              "awayText": "115.7",
-              "homeText": "113.1",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -143,45 +47,72 @@
           "rows": [
             [
               "WAS to win",
-              "26%",
-              "\u2014"
+              "43%",
+              "44%"
             ],
             [
               "CHA to win",
-              "74%",
+              "57%",
+              "56%"
+            ],
+            [
+              "CHA -2.5",
+              "50%",
+              "\u2014"
+            ],
+            [
+              "WAS +2.5",
+              "50%",
+              "\u2014"
+            ],
+            [
+              "Over 227.5",
+              "47%",
+              "\u2014"
+            ],
+            [
+              "Under 227.5",
+              "53%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 33.162,
-              "home": 43.5757,
-              "awayText": "33",
-              "homeText": "44"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.1728,
-              "home": 0.6781,
-              "awayText": "17%",
-              "homeText": "68%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0004,
-              "home": 0.0132,
-              "awayText": "0%",
-              "homeText": "1%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 Under 228.5",
+              "-112",
+              "DraftKings",
+              "55%",
+              "50%",
+              {
+                "v": "+5.0%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 CHA ML",
+              "-130",
+              "DraftKings",
+              "57%",
+              "54%",
+              {
+                "v": "+3.1%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -191,131 +122,35 @@
       "away": {
         "name": "Minnesota Timberwolves",
         "abbr": "MIN",
-        "note": "1\u20130"
+        "note": "2 on the injury report"
       },
       "home": {
         "name": "Cleveland Cavaliers",
         "abbr": "CLE",
-        "note": "0\u20131"
+        "note": "1 on the injury report"
       },
       "score": {
-        "away": "113.9",
-        "home": "121.8",
+        "away": "114.3",
+        "home": "121.2",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.2519,
-        "home": 0.7481,
-        "note": "Fair odds: MIN +297, CLE -297 (no margin)."
+        "away": 0.2777,
+        "home": 0.7223,
+        "note": "Fair odds: MIN +260, CLE -260 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects MIN 113.9 \u2013 CLE 121.8: CLE by 7.9, 235.7 points in all. That makes CLE 75% to win.",
-            "Pace: MIN plays about 104.1 possessions a game against an average team, CLE 104.1.",
-            "MIN's offense is +0.7 points per 100 possessions against an average team, meeting CLE's defense at +0.8; CLE's offense +3.1 meets MIN's defense at +0.5 (+ is better than average)."
+            "The model expects MIN 114.3 \u2013 CLE 121.2: CLE by 7.0, 235.5 points in all. That makes CLE 72% to win.",
+            "On the injury report \u2014 MIN: A. Edwards questionable, D. DiVincenzo out; CLE: N. Tomlin out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has CLE -5.5; the model's line is CLE -7.0, so it gives CLE -5.5 55% to cover.",
+            "The market's total is 232.5 against the model's 235.5: the over, 56%.",
+            "The market (margin removed) gives CLE 64% to win; the model 72%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 63.0,
-              "home": 84.0,
-              "max": 100,
-              "awayText": "63",
-              "homeText": "84"
-            },
-            {
-              "label": "Offense",
-              "away": 61.0,
-              "home": 88.0,
-              "max": 100,
-              "awayText": "61",
-              "homeText": "88"
-            },
-            {
-              "label": "Defense",
-              "away": 60.0,
-              "home": 65.0,
-              "max": 100,
-              "awayText": "60",
-              "homeText": "65"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 56.0,
-              "home": 49.0,
-              "max": 100,
-              "awayText": "56",
-              "homeText": "49"
-            },
-            {
-              "label": "Turnovers",
-              "away": 64.0,
-              "home": 38.0,
-              "max": 100,
-              "awayText": "64",
-              "homeText": "38"
-            },
-            {
-              "label": "Rebounding",
-              "away": 75.0,
-              "home": 53.0,
-              "max": 100,
-              "awayText": "75",
-              "homeText": "53"
-            },
-            {
-              "label": "Free throws",
-              "away": 43.0,
-              "home": 49.0,
-              "max": 100,
-              "awayText": "43",
-              "homeText": "49"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 104.1,
-              "home": 104.1,
-              "awayText": "104.1",
-              "homeText": "104.1"
-            },
-            {
-              "label": "Points scored",
-              "away": 115.6,
-              "home": 118.0,
-              "awayText": "115.6",
-              "homeText": "118.0"
-            },
-            {
-              "label": "Points allowed",
-              "away": 114.2,
-              "home": 114.0,
-              "awayText": "114.2",
-              "homeText": "114.0",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -328,45 +163,83 @@
           "rows": [
             [
               "MIN to win",
-              "25%",
-              "\u2014"
+              "28%",
+              "36%"
             ],
             [
               "CLE to win",
-              "75%",
+              "72%",
+              "64%"
+            ],
+            [
+              "CLE -5.5",
+              "55%",
+              "\u2014"
+            ],
+            [
+              "MIN +5.5",
+              "45%",
+              "\u2014"
+            ],
+            [
+              "Over 232.5",
+              "56%",
+              "\u2014"
+            ],
+            [
+              "Under 232.5",
+              "44%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 43.935,
-              "home": 50.7945,
-              "awayText": "44",
-              "homeText": "51"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.6939,
-              "home": 0.9197,
-              "awayText": "69%",
-              "homeText": "92%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0141,
-              "home": 0.0839,
-              "awayText": "1%",
-              "homeText": "8%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 CLE ML",
+              "-162",
+              "DraftKings",
+              "70%",
+              "59%",
+              {
+                "v": "+10.5%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 CLE -3.5",
+              "-112",
+              "DraftKings",
+              "59%",
+              "50%",
+              {
+                "v": "+8.7%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Over 232.5",
+              "-105",
+              "DraftKings",
+              "56%",
+              "49%",
+              {
+                "v": "+6.9%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -376,131 +249,35 @@
       "away": {
         "name": "Chicago Bulls",
         "abbr": "CHI",
-        "note": "0\u20131"
+        "note": "2 on the injury report"
       },
       "home": {
         "name": "Boston Celtics",
         "abbr": "BOS",
-        "note": "0\u20131"
+        "note": "1 on the injury report"
       },
       "score": {
-        "away": "108.4",
-        "home": "120.6",
+        "away": "109.6",
+        "home": "122.5",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.1522,
-        "home": 0.8478,
-        "note": "Fair odds: CHI +557, BOS -557 (no margin)."
+        "away": 0.1418,
+        "home": 0.8582,
+        "note": "Fair odds: CHI +605, BOS -605 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects CHI 108.4 \u2013 BOS 120.6: BOS by 12.2, 229.0 points in all. That makes BOS 85% to win.",
-            "Pace: CHI plays about 105.1 possessions a game against an average team, BOS 101.6.",
-            "CHI's offense is -1.7 points per 100 possessions against an average team, meeting BOS's defense at +2.0; BOS's offense +2.5 meets CHI's defense at -0.9 (+ is better than average)."
+            "The model expects CHI 109.6 \u2013 BOS 122.5: BOS by 12.9, 232.1 points in all. That makes BOS 86% to win.",
+            "On the injury report \u2014 CHI: N. Claxton out, P. Williams questionable; BOS: D. Carter out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has BOS -14.5; the model's line is BOS -12.9, so it gives CHI +14.5 54% to cover.",
+            "The market's total is 233.5 against the model's 232.1: the under, 54%.",
+            "The market (margin removed) gives BOS 85% to win; the model 86%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 25.0,
-              "home": 87.0,
-              "max": 100,
-              "awayText": "25",
-              "homeText": "87"
-            },
-            {
-              "label": "Offense",
-              "away": 26.0,
-              "home": 83.0,
-              "max": 100,
-              "awayText": "26",
-              "homeText": "83"
-            },
-            {
-              "label": "Defense",
-              "away": 34.0,
-              "home": 83.0,
-              "max": 100,
-              "awayText": "34",
-              "homeText": "83"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 29.0,
-              "home": 51.0,
-              "max": 100,
-              "awayText": "29",
-              "homeText": "51"
-            },
-            {
-              "label": "Turnovers",
-              "away": 19.0,
-              "home": 55.0,
-              "max": 100,
-              "awayText": "19",
-              "homeText": "55"
-            },
-            {
-              "label": "Rebounding",
-              "away": 57.0,
-              "home": 42.0,
-              "max": 100,
-              "awayText": "57",
-              "homeText": "42"
-            },
-            {
-              "label": "Free throws",
-              "away": 53.0,
-              "home": 35.0,
-              "max": 100,
-              "awayText": "53",
-              "homeText": "35"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 105.1,
-              "home": 101.6,
-              "awayText": "105.1",
-              "homeText": "101.6"
-            },
-            {
-              "label": "Points scored",
-              "away": 114.0,
-              "home": 114.6,
-              "awayText": "114.0",
-              "homeText": "114.6"
-            },
-            {
-              "label": "Points allowed",
-              "away": 116.7,
-              "home": 110.0,
-              "awayText": "116.7",
-              "homeText": "110.0",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -513,45 +290,72 @@
           "rows": [
             [
               "CHI to win",
-              "15%",
-              "\u2014"
+              "14%",
+              "15%"
             ],
             [
               "BOS to win",
-              "85%",
+              "86%",
+              "85%"
+            ],
+            [
+              "BOS -14.5",
+              "46%",
+              "\u2014"
+            ],
+            [
+              "CHI +14.5",
+              "54%",
+              "\u2014"
+            ],
+            [
+              "Over 233.5",
+              "46%",
+              "\u2014"
+            ],
+            [
+              "Under 233.5",
+              "54%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 33.5951,
-              "home": 51.6615,
-              "awayText": "34",
-              "homeText": "52"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.1945,
-              "home": 0.9382,
-              "awayText": "19%",
-              "homeText": "94%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0004,
-              "home": 0.1133,
-              "awayText": "0%",
-              "homeText": "11%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 CHI +14.5",
+              "-112",
+              "DraftKings",
+              "55%",
+              "50%",
+              {
+                "v": "+4.4%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Under 233.5",
+              "-115",
+              "DraftKings",
+              "54%",
+              "51%",
+              {
+                "v": "+2.6%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -561,131 +365,34 @@
       "away": {
         "name": "Dallas Mavericks",
         "abbr": "DAL",
-        "note": "0\u20131"
+        "note": "3 on the injury report"
       },
       "home": {
         "name": "Miami Heat",
-        "abbr": "MIA",
-        "note": "0\u20131"
+        "abbr": "MIA"
       },
       "score": {
-        "away": "113.3",
-        "home": "118.6",
+        "away": "113.2",
+        "home": "119.2",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.3272,
-        "home": 0.6728,
-        "note": "Fair odds: DAL +206, MIA -206 (no margin)."
+        "away": 0.3012,
+        "home": 0.6988,
+        "note": "Fair odds: DAL +232, MIA -232 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects DAL 113.3 \u2013 MIA 118.6: MIA by 5.3, 232.0 points in all. That makes MIA 67% to win.",
-            "Pace: DAL plays about 103.9 possessions a game against an average team, MIA 105.1.",
-            "DAL's offense is -2.6 points per 100 possessions against an average team, meeting MIA's defense at -0.3; MIA's offense -0.4 meets DAL's defense at -0.1 (+ is better than average)."
+            "The model expects DAL 113.2 \u2013 MIA 119.2: MIA by 6.1, 232.4 points in all. That makes MIA 70% to win.",
+            "On the injury report \u2014 DAL: C. Flagg probable, N. Marshall out, S. Aldama out; MIA: nobody. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has MIA -7.5; the model's line is MIA -6.1, so it gives DAL +7.5 54% to cover.",
+            "The market's total is 240.5 against the model's 232.4: the under, 68%.",
+            "The market (margin removed) gives MIA 71% to win; the model 70%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 24.0,
-              "home": 44.0,
-              "max": 100,
-              "awayText": "24",
-              "homeText": "44"
-            },
-            {
-              "label": "Offense",
-              "away": 16.0,
-              "home": 45.0,
-              "max": 100,
-              "awayText": "16",
-              "homeText": "45"
-            },
-            {
-              "label": "Defense",
-              "away": 48.0,
-              "home": 45.0,
-              "max": 100,
-              "awayText": "48",
-              "homeText": "45"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 45.0,
-              "home": 44.0,
-              "max": 100,
-              "awayText": "45",
-              "homeText": "44"
-            },
-            {
-              "label": "Turnovers",
-              "away": 35.0,
-              "home": 36.0,
-              "max": 100,
-              "awayText": "35",
-              "homeText": "36"
-            },
-            {
-              "label": "Rebounding",
-              "away": 34.0,
-              "home": 26.0,
-              "max": 100,
-              "awayText": "34",
-              "homeText": "26"
-            },
-            {
-              "label": "Free throws",
-              "away": 51.0,
-              "home": 57.0,
-              "max": 100,
-              "awayText": "51",
-              "homeText": "57"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 103.9,
-              "home": 105.1,
-              "awayText": "103.9",
-              "homeText": "105.1"
-            },
-            {
-              "label": "Points scored",
-              "away": 111.7,
-              "home": 115.5,
-              "awayText": "111.7",
-              "homeText": "115.5"
-            },
-            {
-              "label": "Points allowed",
-              "away": 114.6,
-              "home": 116.2,
-              "awayText": "114.6",
-              "homeText": "116.2",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -698,45 +405,72 @@
           "rows": [
             [
               "DAL to win",
-              "33%",
-              "\u2014"
+              "30%",
+              "29%"
             ],
             [
               "MIA to win",
-              "67%",
+              "70%",
+              "71%"
+            ],
+            [
+              "MIA -7.5",
+              "46%",
+              "\u2014"
+            ],
+            [
+              "DAL +7.5",
+              "54%",
+              "\u2014"
+            ],
+            [
+              "Over 240.5",
+              "32%",
+              "\u2014"
+            ],
+            [
+              "Under 240.5",
+              "68%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 33.4078,
-              "home": 39.6968,
-              "awayText": "33",
-              "homeText": "40"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.1797,
-              "home": 0.4968,
-              "awayText": "18%",
-              "homeText": "50%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0005,
-              "home": 0.0058,
-              "awayText": "0%",
-              "homeText": "1%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 Under 238.5",
+              "-105",
+              "DraftKings",
+              "63%",
+              "49%",
+              {
+                "v": "+14.2%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 DAL +8.5",
+              "-115",
+              "DraftKings",
+              "56%",
+              "51%",
+              {
+                "v": "+4.4%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -745,132 +479,33 @@
       "subtitle": "Mon Oct 26 \u00b7 8:00 PM ET",
       "away": {
         "name": "Indiana Pacers",
-        "abbr": "IND",
-        "note": "1\u20130"
+        "abbr": "IND"
       },
       "home": {
         "name": "Milwaukee Bucks",
-        "abbr": "MIL",
-        "note": "0\u20131"
+        "abbr": "MIL"
       },
       "score": {
-        "away": "113.8",
-        "home": "114.8",
+        "away": "116.6",
+        "home": "117.3",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.4637,
-        "home": 0.5363,
-        "note": "Fair odds: IND +116, MIL -116 (no margin)."
+        "away": 0.4779,
+        "home": 0.5221,
+        "note": "Fair odds: IND +109, MIL -109 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects IND 113.8 \u2013 MIL 114.8: MIL by 1.0, 228.6 points in all. That makes MIL 54% to win.",
-            "Pace: IND plays about 104.1 possessions a game against an average team, MIL 102.7.",
-            "IND's offense is -1.0 points per 100 possessions against an average team, meeting MIL's defense at -1.4; MIL's offense -2.7 meets IND's defense at -1.1 (+ is better than average)."
+            "The model expects IND 116.6 \u2013 MIL 117.3: MIL by 0.7, 233.9 points in all. That makes MIL 52% to win.",
+            "The market has MIL +4.5; the model's line is MIL -0.7, so it gives MIL +4.5 64% to cover.",
+            "The market's total is 238.5 against the model's 233.9: the under, 61%.",
+            "The market (margin removed) gives MIL 38% to win; the model 52%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 30.0,
-              "home": 15.0,
-              "max": 100,
-              "awayText": "30",
-              "homeText": "15"
-            },
-            {
-              "label": "Offense",
-              "away": 35.0,
-              "home": 16.0,
-              "max": 100,
-              "awayText": "35",
-              "homeText": "16"
-            },
-            {
-              "label": "Defense",
-              "away": 30.0,
-              "home": 25.0,
-              "max": 100,
-              "awayText": "30",
-              "homeText": "25"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 62.0,
-              "home": 47.0,
-              "max": 100,
-              "awayText": "62",
-              "homeText": "47"
-            },
-            {
-              "label": "Turnovers",
-              "away": 51.0,
-              "home": 39.0,
-              "max": 100,
-              "awayText": "51",
-              "homeText": "39"
-            },
-            {
-              "label": "Rebounding",
-              "away": 42.0,
-              "home": 49.0,
-              "max": 100,
-              "awayText": "42",
-              "homeText": "49"
-            },
-            {
-              "label": "Free throws",
-              "away": 33.0,
-              "home": 33.0,
-              "max": 100,
-              "awayText": "33",
-              "homeText": "33"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 104.1,
-              "home": 102.7,
-              "awayText": "104.1",
-              "homeText": "102.7"
-            },
-            {
-              "label": "Points scored",
-              "away": 113.7,
-              "home": 110.4,
-              "awayText": "113.7",
-              "homeText": "110.4"
-            },
-            {
-              "label": "Points allowed",
-              "away": 115.8,
-              "home": 114.6,
-              "awayText": "115.8",
-              "homeText": "114.6",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -883,45 +518,83 @@
           "rows": [
             [
               "IND to win",
-              "46%",
-              "\u2014"
+              "48%",
+              "62%"
             ],
             [
               "MIL to win",
-              "54%",
+              "52%",
+              "38%"
+            ],
+            [
+              "MIL +4.5",
+              "64%",
+              "\u2014"
+            ],
+            [
+              "IND -4.5",
+              "36%",
+              "\u2014"
+            ],
+            [
+              "Over 238.5",
+              "39%",
+              "\u2014"
+            ],
+            [
+              "Under 238.5",
+              "61%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 36.5962,
-              "home": 30.7105,
-              "awayText": "37",
-              "homeText": "31"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.3281,
-              "home": 0.1055,
-              "awayText": "33%",
-              "homeText": "11%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0021,
-              "home": 0.0002,
-              "awayText": "0%",
-              "homeText": "0%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 MIL +4.5",
+              "-112",
+              "DraftKings",
+              "64%",
+              "50%",
+              {
+                "v": "+13.6%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Under 240.5",
+              "-112",
+              "DraftKings",
+              "64%",
+              "50%",
+              {
+                "v": "+13.6%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 MIL ML",
+              "+140",
+              "DraftKings",
+              "53%",
+              "40%",
+              {
+                "v": "+12.8%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -931,131 +604,34 @@
       "away": {
         "name": "Phoenix Suns",
         "abbr": "PHX",
-        "note": "0\u20131"
+        "note": "2 on the injury report"
       },
       "home": {
         "name": "Oklahoma City Thunder",
-        "abbr": "OKC",
-        "note": "2\u20130"
+        "abbr": "OKC"
       },
       "score": {
-        "away": "106.2",
-        "home": "117.3",
+        "away": "106.4",
+        "home": "118.4",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.1672,
-        "home": 0.8328,
-        "note": "Fair odds: PHX +498, OKC -498 (no margin)."
+        "away": 0.1504,
+        "home": 0.8496,
+        "note": "Fair odds: PHX +565, OKC -565 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects PHX 106.2 \u2013 OKC 117.3: OKC by 11.1, 223.4 points in all. That makes OKC 83% to win.",
-            "Pace: PHX plays about 102.4 possessions a game against an average team, OKC 102.7.",
-            "PHX's offense is -0.7 points per 100 possessions against an average team, meeting OKC's defense at +4.4; OKC's offense +2.5 meets PHX's defense at -0.2 (+ is better than average)."
+            "The model expects PHX 106.4 \u2013 OKC 118.4: OKC by 12.0, 224.9 points in all. That makes OKC 85% to win.",
+            "On the injury report \u2014 PHX: M. Williams out, O. Ighodaro doubtful; OKC: nobody. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has OKC -10.5; the model's line is OKC -12.0, so it gives OKC -10.5 54% to cover.",
+            "The market's total is 220.5 against the model's 224.9: the over, 59%.",
+            "The market (margin removed) gives OKC 77% to win; the model 85%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 41.0,
-              "home": 96.0,
-              "max": 100,
-              "awayText": "41",
-              "homeText": "96"
-            },
-            {
-              "label": "Offense",
-              "away": 40.0,
-              "home": 83.0,
-              "max": 100,
-              "awayText": "40",
-              "homeText": "83"
-            },
-            {
-              "label": "Defense",
-              "away": 46.0,
-              "home": 99.0,
-              "max": 100,
-              "awayText": "46",
-              "homeText": "99"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 26.0,
-              "home": 62.0,
-              "max": 100,
-              "awayText": "26",
-              "homeText": "62"
-            },
-            {
-              "label": "Turnovers",
-              "away": 51.0,
-              "home": 74.0,
-              "max": 100,
-              "awayText": "51",
-              "homeText": "74"
-            },
-            {
-              "label": "Rebounding",
-              "away": 37.0,
-              "home": 45.0,
-              "max": 100,
-              "awayText": "37",
-              "homeText": "45"
-            },
-            {
-              "label": "Free throws",
-              "away": 55.0,
-              "home": 39.0,
-              "max": 100,
-              "awayText": "55",
-              "homeText": "39"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 102.4,
-              "home": 102.7,
-              "awayText": "102.4",
-              "homeText": "102.7"
-            },
-            {
-              "label": "Points scored",
-              "away": 112.1,
-              "home": 115.8,
-              "awayText": "112.1",
-              "homeText": "115.8"
-            },
-            {
-              "label": "Points allowed",
-              "away": 113.1,
-              "home": 108.7,
-              "awayText": "113.1",
-              "homeText": "108.7",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -1068,45 +644,83 @@
           "rows": [
             [
               "PHX to win",
-              "17%",
-              "\u2014"
+              "15%",
+              "23%"
             ],
             [
               "OKC to win",
-              "83%",
+              "85%",
+              "77%"
+            ],
+            [
+              "OKC -10.5",
+              "54%",
+              "\u2014"
+            ],
+            [
+              "PHX +10.5",
+              "46%",
+              "\u2014"
+            ],
+            [
+              "Over 220.5",
+              "59%",
+              "\u2014"
+            ],
+            [
+              "Under 220.5",
+              "41%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 38.0372,
-              "home": 58.3627,
-              "awayText": "38",
-              "homeText": "58"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.3732,
-              "home": 0.9862,
-              "awayText": "37%",
-              "homeText": "99%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0027,
-              "home": 0.2539,
-              "awayText": "0%",
-              "homeText": "25%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 Over 219.5",
+              "-105",
+              "DraftKings",
+              "61%",
+              "49%",
+              {
+                "v": "+11.9%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 OKC ML",
+              "-410",
+              "DraftKings",
+              "85%",
+              "77%",
+              {
+                "v": "+7.6%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 OKC -10.5",
+              "-108",
+              "DraftKings",
+              "55%",
+              "50%",
+              {
+                "v": "+5.3%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -1116,131 +730,35 @@
       "away": {
         "name": "Atlanta Hawks",
         "abbr": "ATL",
-        "note": "1\u20130"
+        "note": "1 on the injury report"
       },
       "home": {
         "name": "Houston Rockets",
         "abbr": "HOU",
-        "note": "1\u20130"
+        "note": "2 on the injury report"
       },
       "score": {
-        "away": "109.4",
-        "home": "116.4",
+        "away": "108.6",
+        "home": "118.2",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.2757,
-        "home": 0.7243,
-        "note": "Fair odds: ATL +263, HOU -263 (no margin)."
+        "away": 0.2045,
+        "home": 0.7955,
+        "note": "Fair odds: ATL +389, HOU -389 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects ATL 109.4 \u2013 HOU 116.4: HOU by 7.0, 225.9 points in all. That makes HOU 72% to win.",
-            "Pace: ATL plays about 104.8 possessions a game against an average team, HOU 102.0.",
-            "ATL's offense is -1.9 points per 100 possessions against an average team, meeting HOU's defense at +1.8; HOU's offense +0.6 meets ATL's defense at +0.6 (+ is better than average)."
+            "The model expects ATL 108.6 \u2013 HOU 118.2: HOU by 9.7, 226.8 points in all. That makes HOU 80% to win.",
+            "On the injury report \u2014 ATL: K. Gilbert doubtful; HOU: M. Smart out, S. Adams out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has HOU -4.5; the model's line is HOU -9.7, so it gives HOU -4.5 66% to cover.",
+            "The market's total is 229.5 against the model's 226.8: the under, 57%.",
+            "The market (margin removed) gives HOU 64% to win; the model 80%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 36.0,
-              "home": 73.0,
-              "max": 100,
-              "awayText": "36",
-              "homeText": "73"
-            },
-            {
-              "label": "Offense",
-              "away": 23.0,
-              "home": 59.0,
-              "max": 100,
-              "awayText": "23",
-              "homeText": "59"
-            },
-            {
-              "label": "Defense",
-              "away": 61.0,
-              "home": 82.0,
-              "max": 100,
-              "awayText": "61",
-              "homeText": "82"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 51.0,
-              "home": 55.0,
-              "max": 100,
-              "awayText": "51",
-              "homeText": "55"
-            },
-            {
-              "label": "Turnovers",
-              "away": 57.0,
-              "home": 65.0,
-              "max": 100,
-              "awayText": "57",
-              "homeText": "65"
-            },
-            {
-              "label": "Rebounding",
-              "away": 55.0,
-              "home": 66.0,
-              "max": 100,
-              "awayText": "55",
-              "homeText": "66"
-            },
-            {
-              "label": "Free throws",
-              "away": 48.0,
-              "home": 49.0,
-              "max": 100,
-              "awayText": "48",
-              "homeText": "49"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 104.8,
-              "home": 102.0,
-              "awayText": "104.8",
-              "homeText": "102.0"
-            },
-            {
-              "label": "Points scored",
-              "away": 113.5,
-              "home": 113.1,
-              "awayText": "113.5",
-              "homeText": "113.1"
-            },
-            {
-              "label": "Points allowed",
-              "away": 114.9,
-              "home": 110.6,
-              "awayText": "114.9",
-              "homeText": "110.6",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -1253,45 +771,83 @@
           "rows": [
             [
               "ATL to win",
-              "28%",
-              "\u2014"
+              "20%",
+              "36%"
             ],
             [
               "HOU to win",
-              "72%",
+              "80%",
+              "64%"
+            ],
+            [
+              "HOU -4.5",
+              "66%",
+              "\u2014"
+            ],
+            [
+              "ATL +4.5",
+              "34%",
+              "\u2014"
+            ],
+            [
+              "Over 229.5",
+              "43%",
+              "\u2014"
+            ],
+            [
+              "Under 229.5",
+              "57%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 38.2735,
-              "home": 47.1227,
-              "awayText": "38",
-              "homeText": "47"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.4179,
-              "home": 0.8197,
-              "awayText": "42%",
-              "homeText": "82%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0027,
-              "home": 0.0288,
-              "awayText": "0%",
-              "homeText": "3%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 HOU ML",
+              "-205",
+              "DraftKings",
+              "77%",
+              "64%",
+              {
+                "v": "+12.7%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 HOU -5.5",
+              "-105",
+              "DraftKings",
+              "60%",
+              "49%",
+              {
+                "v": "+11.1%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Under 229.5",
+              "-110",
+              "DraftKings",
+              "57%",
+              "50%",
+              {
+                "v": "+6.9%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -1300,132 +856,33 @@
       "subtitle": "Mon Oct 26 \u00b7 9:00 PM ET",
       "away": {
         "name": "Memphis Grizzlies",
-        "abbr": "MEM",
-        "note": "1\u20130"
+        "abbr": "MEM"
       },
       "home": {
         "name": "Utah Jazz",
-        "abbr": "UTA",
-        "note": "0\u20131"
+        "abbr": "UTA"
       },
       "score": {
-        "away": "116.3",
-        "home": "119.4",
+        "away": "116.0",
+        "home": "117.8",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.3966,
-        "home": 0.6034,
-        "note": "Fair odds: MEM +152, UTA -152 (no margin)."
+        "away": 0.4337,
+        "home": 0.5663,
+        "note": "Fair odds: MEM +131, UTA -131 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects MEM 116.3 \u2013 UTA 119.4: UTA by 3.1, 235.7 points in all. That makes UTA 60% to win.",
-            "Pace: MEM plays about 104.1 possessions a game against an average team, UTA 104.3.",
-            "MEM's offense is -1.4 points per 100 possessions against an average team, meeting UTA's defense at -2.4; UTA's offense -0.4 meets MEM's defense at -1.4 (+ is better than average)."
+            "The model expects MEM 116.0 \u2013 UTA 117.8: UTA by 1.8, 233.8 points in all. That makes UTA 57% to win.",
+            "The market has UTA +1.5; the model's line is UTA -1.8, so it gives UTA +1.5 58% to cover.",
+            "The market's total is 237.5 against the model's 233.8: the under, 59%.",
+            "The market (margin removed) gives UTA 50% to win; the model 57%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 24.0,
-              "home": 23.0,
-              "max": 100,
-              "awayText": "24",
-              "homeText": "23"
-            },
-            {
-              "label": "Offense",
-              "away": 29.0,
-              "home": 44.0,
-              "max": 100,
-              "awayText": "29",
-              "homeText": "44"
-            },
-            {
-              "label": "Defense",
-              "away": 25.0,
-              "home": 12.0,
-              "max": 100,
-              "awayText": "25",
-              "homeText": "12"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 50.0,
-              "home": 50.0,
-              "max": 100,
-              "awayText": "50",
-              "homeText": "50"
-            },
-            {
-              "label": "Turnovers",
-              "away": 65.0,
-              "home": 34.0,
-              "max": 100,
-              "awayText": "65",
-              "homeText": "34"
-            },
-            {
-              "label": "Rebounding",
-              "away": 70.0,
-              "home": 31.0,
-              "max": 100,
-              "awayText": "70",
-              "homeText": "31"
-            },
-            {
-              "label": "Free throws",
-              "away": 44.0,
-              "home": 56.0,
-              "max": 100,
-              "awayText": "44",
-              "homeText": "56"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 104.1,
-              "home": 104.3,
-              "awayText": "104.1",
-              "homeText": "104.3"
-            },
-            {
-              "label": "Points scored",
-              "away": 113.2,
-              "home": 114.5,
-              "awayText": "113.2",
-              "homeText": "114.5"
-            },
-            {
-              "label": "Points allowed",
-              "away": 116.1,
-              "home": 117.5,
-              "awayText": "116.1",
-              "homeText": "117.5",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -1438,45 +895,83 @@
           "rows": [
             [
               "MEM to win",
-              "40%",
-              "\u2014"
+              "43%",
+              "50%"
             ],
             [
               "UTA to win",
-              "60%",
+              "57%",
+              "50%"
+            ],
+            [
+              "UTA +1.5",
+              "58%",
+              "\u2014"
+            ],
+            [
+              "MEM -1.5",
+              "42%",
+              "\u2014"
+            ],
+            [
+              "Over 237.5",
+              "41%",
+              "\u2014"
+            ],
+            [
+              "Under 237.5",
+              "59%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 34.0371,
-              "home": 34.3118,
-              "awayText": "34",
-              "homeText": "34"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.1983,
-              "home": 0.2052,
-              "awayText": "20%",
-              "homeText": "21%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0005,
-              "home": 0.0005,
-              "awayText": "0%",
-              "homeText": "0%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 Under 237.5",
+              "-112",
+              "DraftKings",
+              "59%",
+              "50%",
+              {
+                "v": "+8.7%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 UTA ML",
+              "-112",
+              "DraftKings",
+              "56%",
+              "50%",
+              {
+                "v": "+5.5%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 UTA -1.5",
+              "-102",
+              "DraftKings",
+              "52%",
+              "48%",
+              {
+                "v": "+3.8%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -1486,131 +981,35 @@
       "away": {
         "name": "Golden State Warriors",
         "abbr": "GSW",
-        "note": "0\u20131"
+        "note": "5 on the injury report"
       },
       "home": {
         "name": "Denver Nuggets",
         "abbr": "DEN",
-        "note": "0\u20131"
+        "note": "3 on the injury report"
       },
       "score": {
-        "away": "114.4",
-        "home": "120.8",
+        "away": "110.1",
+        "home": "122.9",
         "label": "Expected points"
       },
       "win": {
-        "away": 0.2906,
-        "home": 0.7094,
-        "note": "Fair odds: GSW +244, DEN -244 (no margin)."
+        "away": 0.1407,
+        "home": 0.8593,
+        "note": "Fair odds: GSW +611, DEN -611 (no margin)."
       },
       "sections": [
         {
           "title": "What drives the projection",
           "kind": "notes",
           "items": [
-            "The model expects GSW 114.4 \u2013 DEN 120.8: DEN by 6.4, 235.2 points in all. That makes DEN 71% to win.",
-            "Pace: GSW plays about 103.2 possessions a game against an average team, DEN 102.1.",
-            "GSW's offense is +1.9 points per 100 possessions against an average team, meeting DEN's defense at -1.4; DEN's offense +6.1 meets GSW's defense at +0.7 (+ is better than average)."
+            "The model expects GSW 110.1 \u2013 DEN 122.9: DEN by 12.8, 233.0 points in all. That makes DEN 86% to win.",
+            "On the injury report \u2014 GSW: J. Butler III out, M. Moody out, K. Porzi\u0146\u0123is out, G. Santos questionable, B. Williams probable; DEN: C. Johnson doubtful, S. Jones out, J. Strawther out. Each plays with his status's chance, and the minutes he may miss go to his teammates.",
+            "The market has DEN -7.5; the model's line is DEN -12.8, so it gives DEN -7.5 65% to cover.",
+            "The market's total is 236.5 against the model's 233.0: the under, 58%.",
+            "The market (margin removed) gives DEN 70% to win; the model 86%.",
+            "Ratings as they stood on game day aren't kept, so this card shows only what the prediction itself recorded."
           ]
-        },
-        {
-          "title": "The model's ratings",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Overall",
-              "away": 75.0,
-              "home": 89.0,
-              "max": 100,
-              "awayText": "75",
-              "homeText": "89"
-            },
-            {
-              "label": "Offense",
-              "away": 75.0,
-              "home": 99.0,
-              "max": 100,
-              "awayText": "75",
-              "homeText": "99"
-            },
-            {
-              "label": "Defense",
-              "away": 64.0,
-              "home": 25.0,
-              "max": 100,
-              "awayText": "64",
-              "homeText": "25"
-            }
-          ],
-          "note": "Percentiles among earlier team-seasons (50 = average): offense and defense, in points per 100 possessions against an average team, add up to the overall rating the predictions use."
-        },
-        {
-          "title": "The Four Factors",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Shooting",
-              "away": 27.0,
-              "home": 49.0,
-              "max": 100,
-              "awayText": "27",
-              "homeText": "49"
-            },
-            {
-              "label": "Turnovers",
-              "away": 60.0,
-              "home": 27.0,
-              "max": 100,
-              "awayText": "60",
-              "homeText": "27"
-            },
-            {
-              "label": "Rebounding",
-              "away": 49.0,
-              "home": 57.0,
-              "max": 100,
-              "awayText": "49",
-              "homeText": "57"
-            },
-            {
-              "label": "Free throws",
-              "away": 43.0,
-              "home": 54.0,
-              "max": 100,
-              "awayText": "43",
-              "homeText": "54"
-            }
-          ],
-          "note": "This season's margins over opponents, shown for context: the model doesn't use them."
-        },
-        {
-          "title": "Pace and scoring",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Possessions",
-              "away": 103.2,
-              "home": 102.1,
-              "awayText": "103.2",
-              "homeText": "102.1"
-            },
-            {
-              "label": "Points scored",
-              "away": 115.6,
-              "home": 118.7,
-              "awayText": "115.6",
-              "homeText": "118.7"
-            },
-            {
-              "label": "Points allowed",
-              "away": 112.9,
-              "home": 113.9,
-              "awayText": "112.9",
-              "homeText": "113.9",
-              "lower": true
-            }
-          ],
-          "note": "A game against an average team on a neutral floor."
         },
         {
           "title": "Probabilities",
@@ -1623,45 +1022,83 @@
           "rows": [
             [
               "GSW to win",
-              "29%",
-              "\u2014"
+              "14%",
+              "30%"
             ],
             [
               "DEN to win",
-              "71%",
+              "86%",
+              "70%"
+            ],
+            [
+              "DEN -7.5",
+              "65%",
+              "\u2014"
+            ],
+            [
+              "GSW +7.5",
+              "35%",
+              "\u2014"
+            ],
+            [
+              "Over 236.5",
+              "42%",
+              "\u2014"
+            ],
+            [
+              "Under 236.5",
+              "58%",
               "\u2014"
             ]
           ],
           "note": "Covers and overs leave pushes out."
         },
         {
-          "title": "Season outlook",
-          "kind": "compare",
-          "rows": [
-            {
-              "label": "Proj. wins",
-              "away": 47.2886,
-              "home": 52.7411,
-              "awayText": "47",
-              "homeText": "53"
-            },
-            {
-              "label": "Playoffs",
-              "away": 0.8251,
-              "home": 0.9344,
-              "awayText": "83%",
-              "homeText": "93%",
-              "max": 1
-            },
-            {
-              "label": "Title",
-              "away": 0.0312,
-              "home": 0.1008,
-              "awayText": "3%",
-              "homeText": "10%"
-            }
+          "title": "Flagged bets",
+          "kind": "table",
+          "columns": [
+            "Bet",
+            "Price",
+            "Book",
+            "Model",
+            "Market",
+            "Edge"
           ],
-          "note": "From the season forecast: the rest of the season played out 10,000 times."
+          "rows": [
+            [
+              "\u2605 DEN ML",
+              "-305",
+              "DraftKings",
+              "86%",
+              "72%",
+              {
+                "v": "+13.8%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 DEN -7.5",
+              "-118",
+              "DraftKings",
+              "65%",
+              "52%",
+              {
+                "v": "+13.6%",
+                "tone": "good"
+              }
+            ],
+            [
+              "\u2605 Under 236.5",
+              "-112",
+              "DraftKings",
+              "59%",
+              "50%",
+              {
+                "v": "+8.3%",
+                "tone": "good"
+              }
+            ]
+          ]
         }
       ]
     }

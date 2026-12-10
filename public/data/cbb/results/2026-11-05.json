@@ -1,0 +1,1759 @@
+{
+  "subtitle": "Thu Nov 5, 2026\u201327 \u2014 43 games \u00b7 straight up 35\u20138 \u00b7 log loss 0.394 \u00b7 margin MAE 8.8 (Barttorvik alone 8.7) \u00b7 margins are the home side's; Closer margin = whose expected margin came nearer the final, the twist's or Barttorvik's alone",
+  "updated": "2026-12-09",
+  "search": "Search teams",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "Final",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "proj",
+      "label": "Proj.",
+      "align": "right"
+    },
+    {
+      "key": "pick",
+      "label": "Win Pick",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "margin",
+      "label": "Margin: twist \u2192 final",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "closer",
+      "label": "Closer margin",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "401925031",
+      "awayTeam": "McNeese",
+      "awayScore": "67",
+      "sep": "\u2013",
+      "homeScore": "77",
+      "homeTeam": "North Texas",
+      "proj": "69.4 \u2013 71.2",
+      "pick": {
+        "v": "North Texas 56% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+1.7 \u2192 +10",
+        "sort": 8.2575
+      },
+      "closer": {
+        "v": "twist by 1.4",
+        "sort": 1.35,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "North Texas +2.5 64% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 140.5 50% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 North Texas ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401909726",
+      "awayTeam": "Wake Forest",
+      "awayScore": "51",
+      "sep": "\u2013",
+      "homeScore": "74",
+      "homeTeam": "Vanderbilt",
+      "proj": "70.1 \u2013 84.6",
+      "pick": {
+        "v": "Vanderbilt 90% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+14.6 \u2192 +23",
+        "sort": 8.438
+      },
+      "closer": {
+        "v": "twist by 2.4",
+        "sort": 2.39,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Wake Forest +18.5 63% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 155.5 52% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Wake Forest ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401916287",
+      "awayTeam": "Bellarmine",
+      "awayScore": "69",
+      "sep": "\u2013",
+      "homeScore": "92",
+      "homeTeam": "Indiana",
+      "proj": "62.7 \u2013 93.8",
+      "pick": {
+        "v": "Indiana 100% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+31.0 \u2192 +23",
+        "sort": 8.0449
+      },
+      "closer": {
+        "v": "Barttorvik by 0.8",
+        "sort": -0.77,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Indiana -29.5 56% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 153.5 57% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Indiana -27.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401917177",
+      "awayTeam": "Chattanooga",
+      "awayScore": "93",
+      "sep": "\u2013",
+      "homeScore": "97",
+      "homeTeam": "Penn State",
+      "proj": "66.4 \u2013 90.6",
+      "pick": {
+        "v": "Penn State 98% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+24.2 \u2192 +4",
+        "sort": 20.1999
+      },
+      "closer": {
+        "v": "Barttorvik by 4.4",
+        "sort": -4.38,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Penn State -12.5 85% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 159.5 56% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Penn State ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401919804",
+      "awayTeam": "Long Island",
+      "awayScore": "60",
+      "sep": "\u2013",
+      "homeScore": "67",
+      "homeTeam": "Seton Hall",
+      "proj": "60.8 \u2013 83.7",
+      "pick": {
+        "v": "Seton Hall 98% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+22.9 \u2192 +7",
+        "sort": 15.8881
+      },
+      "closer": {
+        "v": "Barttorvik by 2.4",
+        "sort": -2.36,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Seton Hall -17.5 69% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 135.5 72% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Seton Hall ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401909706",
+      "awayTeam": "Buffalo",
+      "awayScore": "61",
+      "sep": "\u2013",
+      "homeScore": "80",
+      "homeTeam": "Pitt",
+      "proj": "68.4 \u2013 84.1",
+      "pick": {
+        "v": "Pitt 92% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+15.7 \u2192 +19",
+        "sort": 3.2932
+      },
+      "closer": {
+        "v": "twist by 1.5",
+        "sort": 1.53,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Buffalo +18.5 60% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 152.5 50% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Buffalo +18.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401909717",
+      "awayTeam": "C Connecticut",
+      "awayScore": "49",
+      "sep": "\u2013",
+      "homeScore": "102",
+      "homeTeam": "Syracuse",
+      "proj": "57.7 \u2013 79.3",
+      "pick": {
+        "v": "Syracuse 98% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+21.6 \u2192 +53",
+        "sort": 31.4123
+      },
+      "closer": {
+        "v": "Barttorvik by 3.3",
+        "sort": -3.33,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "C Connecticut +23.5 57% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 135.5 54% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Syracuse -20.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401911273",
+      "awayTeam": "Binghamton",
+      "awayScore": "58",
+      "sep": "\u2013",
+      "homeScore": "55",
+      "homeTeam": "Saint Peter's",
+      "proj": "66.8 \u2013 74.8",
+      "pick": {
+        "v": "Saint Peter's 77% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+8.0 \u2192 -3",
+        "sort": 10.9746
+      },
+      "closer": {
+        "v": "even",
+        "sort": 0.0,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "Saint Peter's -7.5 52% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 135.5 65% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Saint Peter's ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401919732",
+      "awayTeam": "Chicago St",
+      "awayScore": "66",
+      "sep": "\u2013",
+      "homeScore": "54",
+      "homeTeam": "Incarnate Word",
+      "proj": "68.0 \u2013 76.0",
+      "pick": {
+        "v": "Incarnate Word 77% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+8.0 \u2192 -12",
+        "sort": 20.0489
+      },
+      "closer": {
+        "v": "Barttorvik by 0.6",
+        "sort": -0.64,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Chicago St +8.5 52% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 143.5 51% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Incarnate Word ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401919823",
+      "awayTeam": "Mercyhurst",
+      "awayScore": "56",
+      "sep": "\u2013",
+      "homeScore": "83",
+      "homeTeam": "Notre Dame",
+      "proj": "60.0 \u2013 83.3",
+      "pick": {
+        "v": "Notre Dame 98% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+23.4 \u2192 +27",
+        "sort": 3.6489
+      },
+      "closer": {
+        "v": "twist by 2.2",
+        "sort": 2.21,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Notre Dame -21.5 57% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 138.5 62% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Notre Dame ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401920377",
+      "awayTeam": "Mercer",
+      "awayScore": "67",
+      "sep": "\u2013",
+      "homeScore": "96",
+      "homeTeam": "Virginia Tech",
+      "proj": "64.4 \u2013 90.0",
+      "pick": {
+        "v": "Virginia Tech 99% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+25.6 \u2192 +29",
+        "sort": 3.3588
+      },
+      "closer": {
+        "v": "twist by 1.0",
+        "sort": 0.96,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Virginia Tech -20.5 67% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Under 154.5 50% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Virginia Tech ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401920691",
+      "awayTeam": "Vermont",
+      "awayScore": "79",
+      "sep": "\u2013",
+      "homeScore": "67",
+      "homeTeam": "Fairfield",
+      "proj": "71.0 \u2013 72.4",
+      "pick": {
+        "v": "Fairfield 55% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+1.3 \u2192 -12",
+        "sort": 13.3438
+      },
+      "closer": {
+        "v": "Barttorvik by 0.7",
+        "sort": -0.73,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Fairfield +1.5 59% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 140.5 57% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Fairfield ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401920864",
+      "awayTeam": "NJIT",
+      "awayScore": "49",
+      "sep": "\u2013",
+      "homeScore": "72",
+      "homeTeam": "Iona",
+      "proj": "71.0 \u2013 81.0",
+      "pick": {
+        "v": "Iona 81% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+10.0 \u2192 +23",
+        "sort": 12.9584
+      },
+      "closer": {
+        "v": "twist by 1.3",
+        "sort": 1.28,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Iona -9.5 52% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 145.5 65% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Over 145.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921084",
+      "awayTeam": "UMBC",
+      "awayScore": "80",
+      "sep": "\u2013",
+      "homeScore": "88",
+      "homeTeam": "Marist",
+      "proj": "69.0 \u2013 74.1",
+      "pick": {
+        "v": "Marist 68% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+5.1 \u2192 +8",
+        "sort": 2.8522
+      },
+      "closer": {
+        "v": "Barttorvik by 1.0",
+        "sort": -1.03,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Marist -4.5 53% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 138.5 62% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Marist ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921219",
+      "awayTeam": "Delaware St",
+      "awayScore": "60",
+      "sep": "\u2013",
+      "homeScore": "66",
+      "homeTeam": "Navy",
+      "proj": "65.9 \u2013 74.4",
+      "pick": {
+        "v": "Navy 78% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+8.5 \u2192 +6",
+        "sort": 2.536
+      },
+      "closer": {
+        "v": "Barttorvik by 1.1",
+        "sort": -1.14,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Navy -8.5 50% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 134.5 65% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Over 138.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921678",
+      "awayTeam": "UAlbany",
+      "awayScore": "72",
+      "sep": "\u2013",
+      "homeScore": "68",
+      "homeTeam": "Manhattan",
+      "proj": "75.7 \u2013 76.0",
+      "pick": {
+        "v": "Manhattan 51% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+0.3 \u2192 -4",
+        "sort": 4.2597
+      },
+      "closer": {
+        "v": "Barttorvik by 1.6",
+        "sort": -1.59,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "UAlbany +4.5 64% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 147.5 60% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 UAlbany ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921679",
+      "awayTeam": "UMass Lowell",
+      "awayScore": "71",
+      "sep": "\u2013",
+      "homeScore": "61",
+      "homeTeam": "Merrimack",
+      "proj": "66.4 \u2013 77.1",
+      "pick": {
+        "v": "Merrimack 83% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+10.7 \u2192 -10",
+        "sort": 20.6732
+      },
+      "closer": {
+        "v": "twist by 3.6",
+        "sort": 3.56,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Merrimack -9.5 54% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 139.5 60% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Merrimack ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921680",
+      "awayTeam": "Bryant",
+      "awayScore": "56",
+      "sep": "\u2013",
+      "homeScore": "66",
+      "homeTeam": "Quinnipiac",
+      "proj": "69.4 \u2013 78.9",
+      "pick": {
+        "v": "Quinnipiac 80% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+9.5 \u2192 +10",
+        "sort": 0.5495
+      },
+      "closer": {
+        "v": "Barttorvik by 0.4",
+        "sort": -0.39,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Quinnipiac -6.5 60% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Under 148.5 51% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Quinnipiac ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921681",
+      "awayTeam": "New Hampshire",
+      "awayScore": "66",
+      "sep": "\u2013",
+      "homeScore": "55",
+      "homeTeam": "Rider",
+      "proj": "74.0 \u2013 71.5",
+      "pick": {
+        "v": "New Hampshire 59% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-2.5 \u2192 -11",
+        "sort": 8.5177
+      },
+      "closer": {
+        "v": "Barttorvik by 1.1",
+        "sort": -1.12,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "New Hampshire -1.5 55% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 141.5 59% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 New Hampshire ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921682",
+      "awayTeam": "Maine",
+      "awayScore": "74",
+      "sep": "\u2013",
+      "homeScore": "72",
+      "homeTeam": "Sacred Heart",
+      "proj": "69.5 \u2013 76.6",
+      "pick": {
+        "v": "Sacred Heart 74% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+7.2 \u2192 -2",
+        "sort": 9.1706
+      },
+      "closer": {
+        "v": "Barttorvik by 0.6",
+        "sort": -0.58,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Sacred Heart -5.5 56% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 142.5 59% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Sacred Heart ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921747",
+      "awayTeam": "Green Bay",
+      "awayScore": "64",
+      "sep": "\u2013",
+      "homeScore": "81",
+      "homeTeam": "Cincinnati",
+      "proj": "67.6 \u2013 86.4",
+      "pick": {
+        "v": "Cincinnati 95% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+18.8 \u2192 +17",
+        "sort": 1.7557
+      },
+      "closer": {
+        "v": "Barttorvik by 0.2",
+        "sort": -0.21,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Green Bay +24.5 69% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 153.5 51% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Green Bay +24.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401924718",
+      "awayTeam": "Cornell",
+      "awayScore": "64",
+      "sep": "\u2013",
+      "homeScore": "71",
+      "homeTeam": "Lehigh",
+      "proj": "77.8 \u2013 79.2",
+      "pick": {
+        "v": "Lehigh 55% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+1.5 \u2192 +7",
+        "sort": 5.5498
+      },
+      "closer": {
+        "v": "Barttorvik by 0.1",
+        "sort": -0.09,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Lehigh -1.5 51% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Under 160.5 59% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Lehigh ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401924733",
+      "awayTeam": "Hofstra",
+      "awayScore": "58",
+      "sep": "\u2013",
+      "homeScore": "60",
+      "homeTeam": "Princeton",
+      "proj": "65.6 \u2013 71.0",
+      "pick": {
+        "v": "Princeton 69% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+5.4 \u2192 +2",
+        "sort": 3.3573
+      },
+      "closer": {
+        "v": "Barttorvik by 1.3",
+        "sort": -1.29,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Princeton -3.5 57% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 139.5 58% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Princeton ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401925684",
+      "awayTeam": "Howard",
+      "awayScore": "94",
+      "sep": "\u2013",
+      "homeScore": "83",
+      "homeTeam": "Alcorn St",
+      "proj": "81.1 \u2013 71.3",
+      "pick": {
+        "v": "Howard 80% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "-9.8 \u2192 -11",
+        "sort": 1.2236
+      },
+      "closer": {
+        "v": "Barttorvik by 1.2",
+        "sort": -1.2,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Howard -8.5 54% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 149.5 57% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Howard ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401925819",
+      "awayTeam": "Georgia St",
+      "awayScore": "67",
+      "sep": "\u2013",
+      "homeScore": "77",
+      "homeTeam": "Charlotte",
+      "proj": "69.8 \u2013 85.9",
+      "pick": {
+        "v": "Charlotte 92% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+16.1 \u2192 +10",
+        "sort": 6.0837
+      },
+      "closer": {
+        "v": "Barttorvik by 1.9",
+        "sort": -1.95,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Charlotte -11.5 65% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 142.5 80% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Charlotte ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401906792",
+      "awayTeam": "N'Western St",
+      "awayScore": "44",
+      "sep": "\u2013",
+      "homeScore": "82",
+      "homeTeam": "Mississippi St",
+      "proj": "63.7 \u2013 90.0",
+      "pick": {
+        "v": "Mississippi St 99% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+26.3 \u2192 +38",
+        "sort": 11.7235
+      },
+      "closer": {
+        "v": "twist by 3.1",
+        "sort": 3.06,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Mississippi St -21.5 65% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 153.5 51% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Mississippi St ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401911195",
+      "awayTeam": "Stonehill",
+      "awayScore": "63",
+      "sep": "\u2013",
+      "homeScore": "83",
+      "homeTeam": "Fordham",
+      "proj": "62.0 \u2013 83.3",
+      "pick": {
+        "v": "Fordham 97% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+21.4 \u2192 +20",
+        "sort": 1.3657
+      },
+      "closer": {
+        "v": "Barttorvik by 0.7",
+        "sort": -0.73,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Fordham -20.5 53% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 140.5 62% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Fordham ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401919002",
+      "awayTeam": "Jackson St",
+      "awayScore": "87",
+      "sep": "\u2013",
+      "homeScore": "85",
+      "homeTeam": "Tulane",
+      "proj": "69.6 \u2013 85.6",
+      "pick": {
+        "v": "Tulane 92% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+16.0 \u2192 -2",
+        "sort": 18.0254
+      },
+      "closer": {
+        "v": "Barttorvik by 1.3",
+        "sort": -1.28,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Tulane -12.5 62% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 153.5 54% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Tulane ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401906770",
+      "awayTeam": "Jacksonville",
+      "awayScore": "57",
+      "sep": "\u2013",
+      "homeScore": "88",
+      "homeTeam": "Florida",
+      "proj": "63.6 \u2013 97.1",
+      "pick": {
+        "v": "Florida 100% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+33.5 \u2192 +31",
+        "sort": 2.5284
+      },
+      "closer": {
+        "v": "Barttorvik by 2.0",
+        "sort": -2.01,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Jacksonville +35.5 56% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 155.5 63% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Over 153.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401906864",
+      "awayTeam": "Gardner-Webb",
+      "awayScore": "50",
+      "sep": "\u2013",
+      "homeScore": "98",
+      "homeTeam": "Texas",
+      "proj": "59.5 \u2013 97.6",
+      "pick": {
+        "v": "Texas 100% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+38.0 \u2192 +48",
+        "sort": 9.9732
+      },
+      "closer": {
+        "v": "twist by 1.1",
+        "sort": 1.07,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Gardner-Webb +41.5 61% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 154.5 56% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Over 154.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401909491",
+      "awayTeam": "Le Moyne",
+      "awayScore": "55",
+      "sep": "\u2013",
+      "homeScore": "83",
+      "homeTeam": "Creighton",
+      "proj": "63.9 \u2013 92.0",
+      "pick": {
+        "v": "Creighton 99% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+28.1 \u2192 +28",
+        "sort": 0.1149
+      },
+      "closer": {
+        "v": "twist by 1.7",
+        "sort": 1.74,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Le Moyne +29.5 54% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Under 156.5 52% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Creighton -26.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401909563",
+      "awayTeam": "Coastal",
+      "awayScore": "52",
+      "sep": "\u2013",
+      "homeScore": "113",
+      "homeTeam": "Duke",
+      "proj": "57.3 \u2013 90.7",
+      "pick": {
+        "v": "Duke 100% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+33.4 \u2192 +61",
+        "sort": 27.6198
+      },
+      "closer": {
+        "v": "twist by 2.9",
+        "sort": 2.94,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Coastal +41.5 76% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 150.5 57% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Coastal +40.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401911229",
+      "awayTeam": "West Georgia",
+      "awayScore": "53",
+      "sep": "\u2013",
+      "homeScore": "76",
+      "homeTeam": "Loyola Chicago",
+      "proj": "69.9 \u2013 82.5",
+      "pick": {
+        "v": "Loyola Chicago 87% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+12.6 \u2192 +23",
+        "sort": 10.4262
+      },
+      "closer": {
+        "v": "Barttorvik by 0.4",
+        "sort": -0.38,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "West Georgia +18.5 70% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 145.5 66% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 West Georgia ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401918968",
+      "awayTeam": "VMI",
+      "awayScore": "70",
+      "sep": "\u2013",
+      "homeScore": "95",
+      "homeTeam": "SMU",
+      "proj": "65.1 \u2013 95.5",
+      "pick": {
+        "v": "SMU 100% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+30.4 \u2192 +25",
+        "sort": 5.4098
+      },
+      "closer": {
+        "v": "twist by 0.1",
+        "sort": 0.06,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "SMU -24.5 69% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 160.5 51% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 SMU ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401920913",
+      "awayTeam": "N Illinois",
+      "awayScore": "75",
+      "sep": "\u2013",
+      "homeScore": "94",
+      "homeTeam": "Tulsa",
+      "proj": "68.3 \u2013 88.0",
+      "pick": {
+        "v": "Tulsa 96% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+19.7 \u2192 +19",
+        "sort": 0.694
+      },
+      "closer": {
+        "v": "twist by 1.1",
+        "sort": 1.15,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Tulsa -14.5 67% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 153.5 57% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Tulsa ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921094",
+      "awayTeam": "East Texas A&M",
+      "awayScore": "72",
+      "sep": "\u2013",
+      "homeScore": "71",
+      "homeTeam": "Rice",
+      "proj": "67.2 \u2013 77.9",
+      "pick": {
+        "v": "Rice 83% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "margin": {
+        "v": "+10.7 \u2192 -1",
+        "sort": 11.6927
+      },
+      "closer": {
+        "v": "twist by 1.3",
+        "sort": 1.29,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Rice -3.5 75% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 145.5 51% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 Rice ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401925754",
+      "awayTeam": "Toledo",
+      "awayScore": "61",
+      "sep": "\u2013",
+      "homeScore": "91",
+      "homeTeam": "Michigan St",
+      "proj": "65.6 \u2013 90.3",
+      "pick": {
+        "v": "Michigan St 98% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+24.8 \u2192 +30",
+        "sort": 5.2338
+      },
+      "closer": {
+        "v": "twist by 2.1",
+        "sort": 2.11,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Toledo +26.5 56% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 154.5 53% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Toledo +27.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401926780",
+      "awayTeam": "Jax State",
+      "awayScore": "80",
+      "sep": "2OT",
+      "homeScore": "83",
+      "homeTeam": "South Alabama",
+      "proj": "69.6 \u2013 70.5",
+      "pick": {
+        "v": "South Alabama 53% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+0.9 \u2192 +3",
+        "sort": 2.0702
+      },
+      "closer": {
+        "v": "Barttorvik by 0.2",
+        "sort": -0.19,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Jax State +5.5 66% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Under 141.5 54% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Jax State ML \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401909501",
+      "awayTeam": "South Florida",
+      "awayScore": "80",
+      "sep": "\u2013",
+      "homeScore": "82",
+      "homeTeam": "DePaul",
+      "proj": "71.3 \u2013 80.7",
+      "pick": {
+        "v": "DePaul 79% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+9.3 \u2192 +2",
+        "sort": 7.3299
+      },
+      "closer": {
+        "v": "Barttorvik by 1.7",
+        "sort": -1.66,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "DePaul -6.5 60% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Over 150.5 53% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "bet": {
+        "v": "\u2605 DePaul ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401913526",
+      "awayTeam": "Penn",
+      "awayScore": "70",
+      "sep": "\u2013",
+      "homeScore": "112",
+      "homeTeam": "Illinois",
+      "proj": "69.9 \u2013 90.0",
+      "pick": {
+        "v": "Illinois 96% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+20.1 \u2192 +42",
+        "sort": 21.9166
+      },
+      "closer": {
+        "v": "Barttorvik by 1.5",
+        "sort": -1.5,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Penn +30.5 82% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "ou": {
+        "v": "Under 173.5 80% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Penn +30.5 \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921133",
+      "awayTeam": "Bethune",
+      "awayScore": "58",
+      "sep": "\u2013",
+      "homeScore": "76",
+      "homeTeam": "Texas Tech",
+      "proj": "63.7 \u2013 89.1",
+      "pick": {
+        "v": "Texas Tech 99% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+25.4 \u2192 +18",
+        "sort": 7.3875
+      },
+      "closer": {
+        "v": "Barttorvik by 1.1",
+        "sort": -1.12,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Bethune +29.5 64% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 149.5 58% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Bethune +26.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401921698",
+      "awayTeam": "Towson",
+      "awayScore": "57",
+      "sep": "\u2013",
+      "homeScore": "67",
+      "homeTeam": "Utah",
+      "proj": "63.0 \u2013 76.3",
+      "pick": {
+        "v": "Utah 89% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+13.3 \u2192 +10",
+        "sort": 3.327
+      },
+      "closer": {
+        "v": "Barttorvik by 2.2",
+        "sort": -2.2,
+        "tone": "bad"
+      },
+      "ats": {
+        "v": "Utah -8.5 67% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Over 138.5 52% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Utah ML \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    },
+    {
+      "id": "401909739",
+      "awayTeam": "Cal Poly",
+      "awayScore": "84",
+      "sep": "\u2013",
+      "homeScore": "104",
+      "homeTeam": "Arizona",
+      "proj": "70.2 \u2013 96.5",
+      "pick": {
+        "v": "Arizona 99% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "margin": {
+        "v": "+26.3 \u2192 +20",
+        "sort": 6.3164
+      },
+      "closer": {
+        "v": "twist by 2.7",
+        "sort": 2.74,
+        "tone": "good"
+      },
+      "ats": {
+        "v": "Cal Poly +30.5 64% \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "ou": {
+        "v": "Under 173.5 66% \u2717",
+        "tone": "bad",
+        "sort": 0
+      },
+      "bet": {
+        "v": "\u2605 Cal Poly +30.5 \u2713",
+        "tone": "good",
+        "sort": 1
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-11-05.details.json"
+}

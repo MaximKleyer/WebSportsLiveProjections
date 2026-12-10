@@ -1,0 +1,329 @@
+{
+  "subtitle": "Sat Nov 21, 2026\u201327 \u2014 5 games \u00b7 times ET \u00b7 score = expected points with the twist \u00b7 Barttorvik = his ratings alone through the model; Twist \u0394 = how far the twist moves the home margin \u00b7 vs spread / total = the side of the market's line the twist favours \u00b7 \u2605 = flagged bet \u00b7 open a game for its layers and who's out",
+  "updated": "2026-11-21",
+  "search": "Search teams or players",
+  "filters": [
+    {
+      "field": "flagged",
+      "label": "\u2605 bets only"
+    }
+  ],
+  "columns": [
+    {
+      "key": "start",
+      "label": "Time (ET)",
+      "sortable": true
+    },
+    {
+      "key": "awayTeam",
+      "label": "Away",
+      "align": "right"
+    },
+    {
+      "key": "awayScore",
+      "label": "",
+      "align": "right"
+    },
+    {
+      "key": "sep",
+      "label": "",
+      "align": "center"
+    },
+    {
+      "key": "homeScore",
+      "label": "",
+      "align": "left"
+    },
+    {
+      "key": "homeTeam",
+      "label": "Home",
+      "align": "left"
+    },
+    {
+      "key": "homeWin",
+      "label": "Home Win",
+      "align": "right",
+      "format": "percent",
+      "sortable": true
+    },
+    {
+      "key": "torvik",
+      "label": "Barttorvik",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "spread",
+      "label": "Twist",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "move",
+      "label": "Twist \u0394",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "total",
+      "label": "Proj. Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ats",
+      "label": "vs Spread",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "ou",
+      "label": "vs Total",
+      "align": "right",
+      "sortable": true
+    },
+    {
+      "key": "bet",
+      "label": "Bet (edge)",
+      "align": "right",
+      "sortable": true
+    }
+  ],
+  "rows": [
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-22T01:00:00Z"
+      },
+      "awayTeam": {
+        "v": "Texas A&M-CC",
+        "sub": "Jordan Mizell out (box score)"
+      },
+      "awayScore": "73.1",
+      "sep": "\u2013",
+      "homeScore": "73.5",
+      "homeTeam": {
+        "v": "Oral Roberts",
+        "sub": "Connor Dow out (box score)"
+      },
+      "homeWin": 0.552,
+      "spread": {
+        "v": "Oral Roberts -0.4",
+        "sort": 0.4
+      },
+      "total": {
+        "v": "146.6",
+        "sort": 146.56
+      },
+      "torvik": {
+        "v": "Oral Roberts -1.6",
+        "sort": 1.64
+      },
+      "move": {
+        "v": "-1.2",
+        "sort": -1.24
+      },
+      "ats": {
+        "v": "Texas A&M-CC +3.5 \u00b7 59%",
+        "sort": 0.5901
+      },
+      "ou": {
+        "v": "Over 142.5 \u00b7 60%",
+        "sort": 0.5954
+      },
+      "id": "401925099",
+      "bet": {
+        "v": "\u2605 Over 142.5 (+9.1%) +2",
+        "sort": 0.091
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:00 PM",
+        "sort": "2026-11-22T01:00:00Z",
+        "sub": "neutral"
+      },
+      "awayTeam": "Valparaiso",
+      "awayScore": "74.8",
+      "sep": "\u2013",
+      "homeScore": "72.7",
+      "homeTeam": "Troy",
+      "homeWin": 0.4904,
+      "spread": {
+        "v": "Valparaiso -2.0",
+        "sort": -2.04
+      },
+      "total": {
+        "v": "147.5",
+        "sort": 147.52
+      },
+      "torvik": {
+        "v": "Troy -0.5",
+        "sort": 0.52
+      },
+      "move": {
+        "v": "-2.6",
+        "sort": -2.56
+      },
+      "ats": {
+        "v": "Valparaiso +4.5 \u00b7 69%",
+        "sort": 0.6901
+      },
+      "ou": {
+        "v": "Over 136.5 \u00b7 74%",
+        "sort": 0.7427
+      },
+      "id": "401928998",
+      "bet": {
+        "v": "\u2605 Over 136.5 (+24.7%) +2",
+        "sort": 0.247
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "8:30 PM",
+        "sort": "2026-11-22T01:30:00Z"
+      },
+      "awayTeam": {
+        "v": "LSU N Orleans",
+        "sub": "Nick Jones out (box score), Kyran Ratliff out (box score)"
+      },
+      "awayScore": "77.1",
+      "sep": "\u2013",
+      "homeScore": "75.4",
+      "homeTeam": {
+        "v": "Texas Southern",
+        "sub": "Anthony Andrews out (box score)"
+      },
+      "homeWin": 0.499,
+      "spread": {
+        "v": "LSU N Orleans -1.7",
+        "sort": -1.7
+      },
+      "total": {
+        "v": "152.5",
+        "sort": 152.5
+      },
+      "torvik": {
+        "v": "LSU N Orleans -4.4",
+        "sort": -4.42
+      },
+      "move": {
+        "v": "+2.7",
+        "sort": 2.72
+      },
+      "ats": {
+        "v": "LSU N Orleans +1.5 \u00b7 58%",
+        "sort": 0.5843
+      },
+      "ou": {
+        "v": "Under 154.5 \u00b7 55%",
+        "sort": 0.5492
+      },
+      "id": "401925049",
+      "bet": {
+        "v": "\u2605 LSU N Orleans +1.5 (+8.4%) +1",
+        "sort": 0.0843
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "10:00 PM",
+        "sort": "2026-11-22T03:00:00Z"
+      },
+      "awayTeam": "Bradley",
+      "awayScore": "67.7",
+      "sep": "\u2013",
+      "homeScore": "75.4",
+      "homeTeam": {
+        "v": "Pacific",
+        "sub": "Connor Amundsen out (box score)"
+      },
+      "homeWin": 0.7274,
+      "spread": {
+        "v": "Pacific -7.7",
+        "sort": 7.69
+      },
+      "total": {
+        "v": "143.1",
+        "sort": 143.13
+      },
+      "torvik": {
+        "v": "Pacific -7.9",
+        "sort": 7.94
+      },
+      "move": {
+        "v": "-0.2",
+        "sort": -0.25,
+        "tone": "muted"
+      },
+      "ats": {
+        "v": "Bradley +8.5 \u00b7 52%",
+        "sort": 0.5237
+      },
+      "ou": {
+        "v": "Over 130.5 \u00b7 78%",
+        "sort": 0.7772
+      },
+      "id": "401917537",
+      "bet": {
+        "v": "\u2605 Over 130.5 (+28.1%) +2",
+        "sort": 0.2815
+      },
+      "flagged": true
+    },
+    {
+      "start": {
+        "v": "11:00 PM",
+        "sort": "2026-11-22T04:00:00Z",
+        "sub": "neutral"
+      },
+      "awayTeam": {
+        "v": "Washington St",
+        "sub": "Fraser Roxburgh out (box score)"
+      },
+      "awayScore": "63.1",
+      "sep": "\u2013",
+      "homeScore": "87.6",
+      "homeTeam": {
+        "v": "Duke",
+        "sub": "Jacob Theodosiou out (box score)"
+      },
+      "homeWin": 0.9554,
+      "spread": {
+        "v": "Duke -24.4",
+        "sort": 24.43
+      },
+      "total": {
+        "v": "150.7",
+        "sort": 150.69
+      },
+      "torvik": {
+        "v": "Duke -21.7",
+        "sort": 21.7
+      },
+      "move": {
+        "v": "+2.7",
+        "sort": 2.73
+      },
+      "ats": {
+        "v": "Washington St +25.5 \u00b7 54%",
+        "sort": 0.5359
+      },
+      "ou": {
+        "v": "Over 149.5 \u00b7 53%",
+        "sort": 0.5261
+      },
+      "id": "401909567",
+      "bet": {
+        "v": "\u2605 Over 149.5 (+2.6%) +1",
+        "sort": 0.0261
+      },
+      "flagged": true
+    }
+  ],
+  "details": "2026-11-21.details.json"
+}
