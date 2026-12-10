@@ -34,7 +34,7 @@ import webbrowser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runner import NO_WINDOW, REPO, STATE_DIR, Runner  # noqa: E402
+from runner import NO_WINDOW, STATE_DIR, WEB, Runner  # noqa: E402
 from server import APP_ID, BASE, App, serve  # noqa: E402
 
 DEFAULT_PORT = 5190
@@ -241,7 +241,7 @@ def wait_for_close(app: App, edge: bool) -> None:
 
 def prepare_ui(ui: dict) -> None:
     """Rebuild dist/ if the site's source changed since the last build, then mark it ready."""
-    built = REPO / "dist" / "index.html"
+    built = WEB / "dist" / "index.html"
     stale = not built.exists() or newest_source() > built.stat().st_mtime
     if stale:
         npm = shutil.which("npm.cmd") or shutil.which("npm")
@@ -250,7 +250,7 @@ def prepare_ui(ui: dict) -> None:
         else:
             ui["building"] = True
             log.info("building the site (src changed)")
-            proc = subprocess.run([npm, "run", "build"], cwd=REPO, capture_output=True, text=True,
+            proc = subprocess.run([npm, "run", "build"], cwd=WEB, capture_output=True, text=True,
                                   encoding="utf-8", errors="replace", creationflags=NO_WINDOW)
             ui["building"] = False
             if proc.returncode != 0:
@@ -262,7 +262,7 @@ def prepare_ui(ui: dict) -> None:
 def newest_source() -> float:
     newest = 0.0
     for name in UI_SOURCES:
-        path = REPO / name
+        path = WEB / name
         files = path.rglob("*") if path.is_dir() else [path]
         for f in files:
             if f.is_file():

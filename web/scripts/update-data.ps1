@@ -44,7 +44,7 @@ $CfbRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\cfb'
 $NhlRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\nhl'
 $NbaRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\nba'
 $CbbRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\cbb'
-$Steps = Join-Path (Split-Path $PSScriptRoot -Parent) 'desktop\sports'  # protected model steps
+$Steps = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'desktop\sports'  # protected model steps
 
 function Invoke-Step {
     param([string]$Label, [string]$Exe, [string[]]$CmdArgs, [string]$Cwd)

@@ -4,8 +4,8 @@ A pass, for each model side by side (separate folders, separate venvs):
   1. plan    desktop/sports/<id>.py plan - what's due now, and why
   2. steps   each due step in order, as `<id>.py step ...` (the kickoff freeze
              and the output checks happen in there)
-  3. export  scripts/exporters/<id>.py - the model's CSVs -> public/data/<id>/
-and once every model is done, scripts/site_export.py check over all the data.
+  3. export  web/scripts/exporters/<id>.py - the model's CSVs -> web/public/data/<id>/
+and once every model is done, web/scripts/site_export.py check over all the data.
 
 What each run prints goes to desktop/.state/logs/; when each step last ran is
 kept in desktop/.state/state.json, which the plans read. Standard library only:
@@ -29,12 +29,13 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DESKTOP = REPO / "desktop"
+WEB = REPO / "web"  # the site: its source, its data (public/data) and the exporters that write it
 STATE_DIR = DESKTOP / ".state"
 STATE_FILE = STATE_DIR / "state.json"
 LOGS = STATE_DIR / "logs"
 SPORTS = DESKTOP / "sports"
-EXPORTERS = REPO / "scripts" / "exporters"
-SITE_EXPORT = REPO / "scripts" / "site_export.py"
+EXPORTERS = WEB / "scripts" / "exporters"
+SITE_EXPORT = WEB / "scripts" / "site_export.py"
 KEEP_LOGS = 60  # per model
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # no console flashing up per command

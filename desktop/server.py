@@ -30,12 +30,13 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
-DIST = REPO / "dist"
-DATA = REPO / "public" / "data"
+WEB = REPO / "web"
+DIST = WEB / "dist"
+DATA = WEB / "public" / "data"
 APP_ID = "sports-models-desktop"
 
 # The site's base path - Vite's `base`, from REPO_NAME in src/config.js.
-_repo = re.search(r"REPO_NAME\s*=\s*'([^']+)'", (REPO / "src" / "config.js").read_text(encoding="utf-8"))
+_repo = re.search(r"REPO_NAME\s*=\s*'([^']+)'", (WEB / "src" / "config.js").read_text(encoding="utf-8"))
 BASE = f"/{_repo.group(1) if _repo else 'WebSportsLiveProjections'}/"
 
 # Explicit, because Windows' registry can map .js to text/plain.
