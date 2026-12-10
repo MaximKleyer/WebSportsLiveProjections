@@ -47,7 +47,7 @@
         "tone": "bad"
       }
     ],
-    "note": "Graded the way the model grades itself: straight up is the home side at 50% or more, else the away side; log loss and Brier score the win probability (lower is better); margin and total MAE compare the expected scores with the final (overtime included). Against the market, the published spread and total are graded as the side the model gives over 50%. Preseason games are left out. Each game is graded on the prediction logged before tip-off on game day, by models 1e7128e-fe96a820 (3 games), f25f75b-fe23aa19 (13 games), a3125a5-6b553de1 (193 games), nogit-6b553de1 (3 games). Walk-forward backtest of the current version, a3125a5-6b553de1 (11,979 games): 66.6% straight up, log loss 0.611, Brier 0.211, margin MAE 10.5, total MAE 14.7."
+    "note": "Graded the way the model grades itself: straight up is the home side at 50% or more, else the away side; log loss and Brier score the win probability (lower is better); margin and total MAE compare the expected scores with the final (overtime included). Against the market, the published spread and total are graded as the side the model gives over 50%. Preseason games are left out. Each game is graded on the prediction logged before tip-off on game day, by models 1e7128e-fe96a820 (3 games), f25f75b-fe23aa19 (13 games), a3125a5-6b553de1 (193 games), nogit-6b553de1 (3 games). Walk-forward backtest of the current version, cfa147f-6b553de1 (11,979 games): 66.6% straight up, log loss 0.611, Brier 0.211, margin MAE 10.5, total MAE 14.7."
   },
   "slates": [
     {
