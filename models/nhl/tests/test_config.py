@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -65,6 +66,28 @@ def test_relative_paths_resolve_against_project_root(tmp_path: Path) -> None:
     config = load_config(write(tmp_path / "c.yaml", f"paths: {{rel: data/x.sqlite, abs: '{absolute}'}}\n"))
     assert config.path("paths.rel") == PROJECT_ROOT / "data" / "x.sqlite"
     assert config.path("paths.abs") == absolute
+
+
+def test_git_short_hash_follows_only_the_models_own_folder(tmp_path: Path) -> None:
+    def git(*args: str) -> None:
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=tmp_path, check=True,
+                       capture_output=True)
+
+    model = tmp_path / "models" / "nhl"
+    model.mkdir(parents=True)
+    git("init", "-q")
+    (model / "code.py").write_text("a = 1", encoding="utf-8")
+    git("add", "."), git("commit", "-q", "-m", "the model")
+    first = git_short_hash(model)
+    (tmp_path / "site.json").write_text("{}", encoding="utf-8")  # a commit elsewhere in the monorepo
+    git("add", "."), git("commit", "-q", "-m", "site data")
+    assert git_short_hash(model) == first
+    (tmp_path / "site.json").write_text("[]", encoding="utf-8")  # uncommitted, but not the model's
+    assert git_short_hash(model) == first
+    (model / "code.py").write_text("a = 2", encoding="utf-8")
+    assert git_short_hash(model) == first + "-dirty"
+    git("add", "."), git("commit", "-q", "-m", "the model changes")
+    assert git_short_hash(model) not in (first, first + "-dirty")
 
 
 def test_git_short_hash_outside_a_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -41,7 +41,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $NflRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\nfl'
 $CfbRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\cfb'
-$NhlRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\nhl'
+$NhlRepo = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'models\nhl'  # in this repo
 $NbaRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\nba'
 $CbbRepo = 'C:\Users\maxim\WebSportsLiveProjections\models\cbb'
 $Steps = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'desktop\sports'  # protected model steps

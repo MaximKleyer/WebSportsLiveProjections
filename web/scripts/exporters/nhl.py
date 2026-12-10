@@ -40,7 +40,7 @@ from site_export import (  # noqa: E402  (the site's shared export toolkit)
     scoreboard_columns, text, versus_row, write_card, write_table,
 )
 
-MODEL = Path(r"C:\Users\maxim\WebSportsLiveProjections\models\nhl")
+MODEL = Path(__file__).resolve().parents[3] / "models" / "nhl"  # this repo's own
 EASTERN = ZoneInfo("America/New_York")
 DAILY = re.compile(r"(?P<day>\d{4}-\d{2}-\d{2})_predictions\.csv$")
 GOALIE_ID = re.compile(r"\b\d{7}\b")

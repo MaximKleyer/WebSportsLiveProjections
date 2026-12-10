@@ -1,0 +1,30 @@
+name: Model CI
+
+# Tests for the models. Site-only changes (web/) don't trigger it.
+on:
+  pull_request:
+    paths: ['models/**', '.github/workflows/model-ci.yml']
+  push:
+    branches: [main]
+    paths: ['models/**', '.github/workflows/model-ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nhl:
+    name: NHL tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: models/nhl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: models/nhl/uv.lock
+      # The lockfile pins every dependency: CI installs exactly what the laptop runs.
+      - run: uv sync --locked
+      - run: uv run pytest

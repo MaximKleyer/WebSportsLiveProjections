@@ -47,7 +47,7 @@ def model_entry(sport: str) -> dict:
     """This sport's entry in desktop/models.toml, with `folder` and `python` as Paths."""
     with open(DESKTOP / "models.toml", "rb") as f:
         entry = next(m for m in tomllib.load(f)["model"] if m["id"] == sport)
-    folder = Path(entry["folder"])
+    folder = DESKTOP.parent / entry["folder"]  # relative: a model inside this repo; absolute stays as it is
     return {**entry, "folder": folder, "python": folder / entry["python"]}
 
 

@@ -72,11 +72,17 @@ def load_config(path: Path) -> Config:
 
 
 def git_short_hash(repo: Path = PROJECT_ROOT) -> str:
-    """HEAD's short hash, suffixed '-dirty' if tracked files changed; 'nogit' without a commit."""
+    """Short hash of the last commit that changed the model's own folder, suffixed '-dirty' if its
+    tracked files have uncommitted changes; 'nogit' without such a commit.
+
+    The model lives in a monorepo beside the site: a commit elsewhere (the site's data, another
+    model) is not a new version of this one, so it must not change the hash."""
     try:
-        head = _git(repo, "rev-parse", "--short", "HEAD")
-        changes = _git(repo, "status", "--porcelain", "--untracked-files=no")
+        head = _git(repo, "log", "-1", "--format=%h", "--", ".")
+        changes = _git(repo, "status", "--porcelain", "--untracked-files=no", "--", ".")
     except (OSError, subprocess.CalledProcessError):
+        return NO_GIT
+    if not head:
         return NO_GIT
     return f"{head}{DIRTY_SUFFIX}" if changes else head
 

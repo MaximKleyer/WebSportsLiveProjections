@@ -56,11 +56,12 @@ def _hold_awake(on: bool) -> bool:
 
 
 def load_models() -> list[dict]:
-    """desktop/models.toml, with `folder` and `python` as Paths."""
+    """desktop/models.toml, with `folder` and `python` as Paths. A relative `folder` is a model
+    inside this repo (models/nhl); the others live outside it, by their full paths."""
     with open(DESKTOP / "models.toml", "rb") as f:
         models = tomllib.load(f)["model"]
     for m in models:
-        m["folder"] = Path(m["folder"])
+        m["folder"] = REPO / m["folder"]  # (an absolute folder stays as it is)
         m["python"] = m["folder"] / m["python"]
     return models
 

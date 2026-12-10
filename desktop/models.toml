@@ -6,7 +6,7 @@
 #   3. scripts/exporters/<id>.py - its CSVs -> the site's JSON (see the README),
 #   4. its views in src/config.js.
 # Each model keeps its own folder and venv; the app only runs commands in it.
-# The models live beside this repo, in the hub's models\ folder.
+# The NHL model lives in this repo (models/nhl); the others beside it, in the hub's models\ folder.
 
 [[model]]
 id = "nfl"
@@ -23,7 +23,7 @@ python = '.venv\Scripts\python.exe'
 [[model]]
 id = "nhl"
 name = "NHL"
-folder = 'C:\Users\maxim\WebSportsLiveProjections\models\nhl'
+folder = 'models/nhl'   # inside this repo
 python = '.venv\Scripts\python.exe'
 # paid_odds = true   # let `nhl daily` use ODDS_API_KEY (The Odds API: 3 credits a run); off by default
 
