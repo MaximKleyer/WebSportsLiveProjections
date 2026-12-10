@@ -1,0 +1,21 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+
+# Cached raw API JSON
+data/raw/*
+!data/raw/.gitkeep
+
+# SQLite database and its journal files (rebuilt by `nhl migrate` plus ingest)
+data/*.sqlite
+data/*.sqlite-*
+
+# Season-level fits kept between runs (core/data/fit_cache.py); refit when missing
+data/fits/
+
+# Generated predictions, simulations and reports
+outputs/*
+!outputs/.gitkeep

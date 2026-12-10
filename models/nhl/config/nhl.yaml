@@ -1,0 +1,141 @@
+# NHL model configuration. Every tunable parameter lives here (CLAUDE.md rule 4): code reads
+# these values and never hardcodes them or falls back to defaults. The parsed content is
+# hashed into model_version, so changing any value produces a new model_version.
+
+paths:                          # relative paths resolve against the project root
+  db: data/nhl.sqlite
+  raw_cache: data/raw
+  outputs: outputs
+
+ingest:
+  first_season: 20212022        # NHL season id; backfill runs from 2021-22 to the current season
+  game_types: [2, 3]            # 2 = regular season, 3 = playoffs
+  web_api: https://api-web.nhle.com/v1
+  stats_api: https://api.nhle.com/stats/rest/en
+  workers: 4                    # concurrent boxscore/play-by-play downloads
+  progress_every: 250           # log download progress every N games
+  http:
+    timeout_s: 30
+    max_retries: 6
+    backoff_base_s: 1.0         # retry k sleeps up to min(backoff_max_s, backoff_base_s * 2**k)
+    backoff_max_s: 60
+    min_interval_s: 0.1         # minimum spacing between requests across workers (<= 10 req/s)
+
+xg:
+  rebound_window_s: 3           # an attempt within 3 s of the same team's previous attempt is a rebound
+  rush_window_s: 4              # an attempt within 4 s of an event outside the offensive zone is a rush
+  rush_triggers: [hit, giveaway, takeaway, blocked-shot, missed-shot, shot-on-goal]  # not faceoffs
+  goal_line_x: 89               # rink geometry in feet: the nets sit at x = +/-89
+  blue_line_x: 25               # the offensive zone starts at x = 25
+  skaters: [3, 6]               # skaters per side the model covers; penalty shots fall outside
+  distance_knots_ft: [5, 10, 15, 20, 30, 45, 60]
+  angle_knots_deg: [15, 30, 45, 60, 80]
+  shot_types: [wrist, snap, slap, tip-in, backhand, deflected, wrap-around]  # first is the reference
+  strength_states: ["5v5", "5v4", "4v5", "4v4", "3v3", "5v3", "6v5", "6v4"]  # first is the reference
+  min_term_shots: 200           # model terms seen on fewer training shots are dropped (avoids separation)
+  season_half_life: 1.0         # training weight halves per season back; shot recording drifts year to year
+  calibration_bins: 20          # equal-count bins in the calibration plot and ECE
+
+ratings:
+  half_life_games: 30           # a game's weight halves every 30 team-games played since it
+  xg_weight: 0.6                # weight on 5v5 xG (vs actual goals) in the rating input
+  prior_regression: 0.5         # preseason prior: last season's rating regressed 50% to league average
+  prior_games: 20               # the prior counts as 20 games played just before opening night
+  predecessors: {59: 53, 68: 59}  # team_id -> team it continues: Arizona -> Utah Hockey Club -> Utah Mammoth
+  opening_goals_per_game: 2.8   # first season only (nothing earlier): regulation goals per team-game
+  opening_home_advantage: 0.07  # first season only: log home-ice effect
+  solver_tolerance: 1.0e-9      # Newton stops when no parameter moves more than this
+  solver_max_iterations: 50
+
+backtest:
+  as_of_lead_minutes: 60        # a date's games are predicted this long before its first puck drop
+  burn_in_seasons: 1            # leading seasons that are predicted but not scored: no prior, no xG, neutral game parameters
+  calibration_bins: 10          # equal-count win-probability bins for the calibration plot and ECE (judged on the pooled scored seasons)
+  ece_target: 0.03              # the pooled ECE the calibrated model has to stay under
+  total_lines: [5.5, 6.5]       # totals the report checks the model's over probabilities at (half goals)
+
+goalie:
+  enabled: true                 # adjust each team's scoring for the goalie it faces
+  gsax_prior_shots: 1500        # shrink GSAx per shot toward 0 as if backed by 1,500 league-average shots on goal
+  use_actual_starters: true     # a game with no projected or confirmed starter on record uses the one who did start:
+                                # mild leakage in backtests (flagged in reports); live games have no such row to use
+  coefficient_prior_sd: 0.5     # the goalie term's fitted coefficient starts at face value (-1); prior sd around it
+  likely_starters: 2            # no starter on record: weigh the team's two likeliest goalies by their chances
+                                # (usual share of starts; back-to-backs); 0 uses its recent mix of goalies
+
+situational:
+  enabled: true                 # fitted back-to-back, rest and travel terms
+  rest_cap_days: 3              # days off beyond this many count the same
+  travel_cap_hours: 3           # time zones crossed since the previous game, capped at coast to coast
+  coefficient_prior_sd: 0.05    # ridge prior on each fitted coefficient: an effect on scoring of about 5% is one sd
+
+calibration:
+  enabled: true                 # Platt-scale the win probability, fit on earlier seasons' predictions
+  train_seasons: all            # how many earlier seasons the fit uses: "all", or a count (1 = only the season before)
+
+score_model:
+  max_goals: 10                 # ScoreDist covers 0..max_goals regulation goals per team
+  regulation_periods: 3
+  empty_net_leads: [0, 1, 2, 3, 4]  # leads in other goals that empty-net goals extend, by one or two (0: level);
+                                # 99.8% of the empty-net goals of 2021-26
+  opening_params:               # first season only, before any game has been predicted: neutral
+    correlation: 0.0
+    tie_inflation: 0.0
+    empty_net: [0.0, 0.0, 0.0, 0.0, 0.0]        # P(the leader scores into the empty net), per lead
+    empty_net_twice: [0.0, 0.0, 0.0, 0.0, 0.0]  # P(it scores two or more)
+    ot_intercept: 0.0
+    ot_slope: 0.0
+    ot_decided: 0.5
+    shootout_home: 0.5
+
+season_sim:
+  n_sims: 10000
+  seed: 2027                    # simulated seasons are reproducible from this; `nhl simulate --seed` overrides it
+  uncertainty_scale: fitted     # each simulated season draws every rating from its posterior, the spread times this:
+                                # "fitted" on earlier seasons, or a number (1 = the posterior as it is, 0 = no draws)
+  scale_checkpoints: [0.0, 0.25, 0.5, 0.75]  # when in each earlier season (share of its games played) the fit looks
+  scale_sims: 1000              # simulated seasons per checkpoint in that fit
+  backtest_sims: 2000           # simulated seasons per season and checkpoint in `nhl simulate --backtest`
+  grid_step: 0.04               # spacing in log means of the precomputed game distributions (numerical: about
+                                # 0.01 points of win probability)
+
+standings:
+  points_win: 2
+  points_otl: 1                 # overtime or shootout loss
+
+playoffs:
+  division_qualifiers: 3        # top 3 in each division
+  wildcards_per_conference: 2
+  series_best_of: 7
+  home_games: [1, 2, 5, 7]      # the games of a series the club with home ice hosts (2-2-1-1-1)
+  seeded_rounds: 2              # home ice goes to the higher-placed club in rounds 1-2, the better record after
+
+betting:
+  vig_removal: multiplicative
+  min_edge: 0.025               # flag bets only when model minus no-vig probability >= 2.5 points
+  kelly_fraction: 0.25
+  max_stake_fraction: 0.02      # per-bet cap, as a fraction of bankroll
+  bankroll: 1.0                 # stakes are written in these units: 1.0 makes them fractions of the bankroll
+  puck_line: 1.5                # the handicap behind predictions.p_home_pl: home -1.5
+
+daily:
+  total_lines: [5.5, 6.5]       # totals `nhl daily` prices every game at, whether or not the market's line is known
+
+power_rankings:                 # `nhl power`: scores are percentiles against earlier complete seasons' team-seasons
+  trend_days: 14                # the trend: change in the overall score over this many days
+
+odds_source: espn               # live odds for `nhl daily` and `nhl lines fetch`: espn (ESPN's public scoreboard:
+                                # one book's lines, DraftKings; free, no key) or the_odds_api (needs ODDS_API_KEY;
+                                # every request spends credits)
+
+espn_odds:                      # odds_source: espn
+  base_url: https://site.api.espn.com/apis/site/v2/sports/hockey/nhl
+
+odds_api:                       # odds_source: the_odds_api; the key comes from the ODDS_API_KEY environment variable
+  base_url: https://api.the-odds-api.com/v4
+  sport: icehockey_nhl
+  regions: us
+  markets: [h2h, spreads, totals]
+  match_window_minutes: 30      # an event is the game between its two teams that starts within this of it (either source)
+  quota_reset_day: 1            # day of the month the account's credits reset (the API does not say; the
+                                # free plan's 500 a month), for the usage shown after each request

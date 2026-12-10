@@ -1,0 +1,136 @@
+{
+ "id": 2021020006,
+ "season": 20212022,
+ "gameType": 2,
+ "gameDate": "2021-10-13",
+ "startTimeUTC": "2021-10-14T02:00:00Z",
+ "gameState": "OFF",
+ "gameScheduleState": "OK",
+ "gameOutcome": {
+  "lastPeriodType": "SO"
+ },
+ "homeTeam": {
+  "id": 22,
+  "abbrev": "EDM",
+  "placeName": {
+   "default": "Edmonton"
+  },
+  "commonName": {
+   "default": "Oilers"
+  },
+  "score": 3,
+  "sog": 34
+ },
+ "awayTeam": {
+  "id": 23,
+  "abbrev": "VAN",
+  "placeName": {
+   "default": "Vancouver"
+  },
+  "commonName": {
+   "default": "Canucks"
+  },
+  "score": 2,
+  "sog": 38
+ },
+ "playerByGameStats": {
+  "homeTeam": {
+   "goalies": [
+    {
+     "playerId": 8475156,
+     "sweaterNumber": 19,
+     "name": {
+      "default": "M. Koskinen"
+     },
+     "position": "G",
+     "evenStrengthShotsAgainst": "0/0",
+     "powerPlayShotsAgainst": "0/0",
+     "shorthandedShotsAgainst": "0/0",
+     "saveShotsAgainst": "0/0",
+     "evenStrengthGoalsAgainst": 0,
+     "powerPlayGoalsAgainst": 0,
+     "shorthandedGoalsAgainst": 0,
+     "pim": 0,
+     "goalsAgainst": 0,
+     "toi": "00:00",
+     "starter": false,
+     "shotsAgainst": 0,
+     "saves": 0
+    },
+    {
+     "playerId": 8469608,
+     "sweaterNumber": 41,
+     "name": {
+      "default": "M. Smith"
+     },
+     "position": "G",
+     "evenStrengthShotsAgainst": "27/28",
+     "powerPlayShotsAgainst": "9/10",
+     "shorthandedShotsAgainst": "0/0",
+     "saveShotsAgainst": "36/38",
+     "savePctg": 0.947,
+     "evenStrengthGoalsAgainst": 1,
+     "powerPlayGoalsAgainst": 1,
+     "shorthandedGoalsAgainst": 0,
+     "pim": 0,
+     "goalsAgainst": 2,
+     "toi": "65:00",
+     "starter": true,
+     "decision": "W",
+     "shotsAgainst": 38,
+     "saves": 36
+    }
+   ]
+  },
+  "awayTeam": {
+   "goalies": [
+    {
+     "playerId": 8477967,
+     "sweaterNumber": 35,
+     "name": {
+      "default": "T. Demko"
+     },
+     "position": "G",
+     "evenStrengthShotsAgainst": "27/28",
+     "powerPlayShotsAgainst": "3/4",
+     "shorthandedShotsAgainst": "2/2",
+     "saveShotsAgainst": "32/34",
+     "savePctg": 0.941,
+     "evenStrengthGoalsAgainst": 1,
+     "powerPlayGoalsAgainst": 1,
+     "shorthandedGoalsAgainst": 0,
+     "pim": 0,
+     "goalsAgainst": 2,
+     "toi": "65:00",
+     "starter": true,
+     "decision": "O",
+     "shotsAgainst": 34,
+     "saves": 32
+    },
+    {
+     "playerId": 8470860,
+     "sweaterNumber": 41,
+     "name": {
+      "default": "J. Halak",
+      "cs": "J. Halák",
+      "sk": "J. Halák"
+     },
+     "position": "G",
+     "evenStrengthShotsAgainst": "0/0",
+     "powerPlayShotsAgainst": "0/0",
+     "shorthandedShotsAgainst": "0/0",
+     "saveShotsAgainst": "0/0",
+     "evenStrengthGoalsAgainst": 0,
+     "powerPlayGoalsAgainst": 0,
+     "shorthandedGoalsAgainst": 0,
+     "pim": 0,
+     "goalsAgainst": 0,
+     "toi": "00:00",
+     "starter": false,
+     "shotsAgainst": 0,
+     "saves": 0
+    }
+   ]
+  }
+ }
+}
