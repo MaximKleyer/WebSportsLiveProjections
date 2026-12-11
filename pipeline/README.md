@@ -40,3 +40,34 @@ model = mlflow.pyfunc.load_model("models:/nhl-game-model@champion")
 ```
 
 The store is local for now (`mlflow.db`, `mlartifacts/`, both out of git).
+
+## Data versioning (DVC)
+
+```
+uv run snapshot nhl                         # copy the model's database, version it, push it
+git add ../data/nhl.dvc && git commit       # record which snapshot this commit goes with
+```
+
+Git versions the code; the data is too big for git and changes daily, so DVC versions it. A
+snapshot is a consistent copy of the model's database (SQLite's online backup, safe while the
+model runs) with a small manifest. The copy goes to the DVC remote; git keeps only
+`data/nhl.dvc`, a pointer holding the snapshot's hash. Every tracked run logs that hash as
+`data_version`, next to the code version.
+
+So a past result can be rebuilt from its git commit alone:
+
+```
+git checkout <commit>
+dvc pull                                    # the data that commit points at
+uv run track nhl --from-snapshot --rerun    # the backtest again, from scratch, on that data
+```
+
+Checked: the snapshot was deleted, pulled back from the remote, and backtested from scratch.
+All five forecasts matched the original run to 15 decimal places.
+
+## The model runs in its own environment
+
+The pipeline never imports the model to train it. It starts the model's backtest as a separate
+process inside the model's own locked environment (`uv run --project models/nhl`). The pipeline
+needs MLflow and DVC, which pull in newer library versions than the model is pinned to; under
+those the backtest fails. Results only count as the model's when its pinned versions produced them.

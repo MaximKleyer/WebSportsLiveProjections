@@ -4,12 +4,14 @@ version = "0.1.0"
 description = "Experiment tracking, model registry and (later) retraining and monitoring for the sports models"
 requires-python = ">=3.11"
 dependencies = [
+    "dvc[s3]>=3.50",
     "mlflow>=3.1",
     "nhl-projections",
 ]
 
 [project.scripts]
 track = "sports_pipeline.track:main"
+snapshot = "sports_pipeline.data:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]

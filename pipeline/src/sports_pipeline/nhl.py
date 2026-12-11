@@ -5,33 +5,36 @@ known before it, then scored. `evaluate()` runs it (or reads it back when this e
 is already stored) for the model and for its baselines, which are the same code with a few
 settings changed.
 
+The model always runs in its own environment: `evaluate()` starts nhl_worker.py with the model's
+project (`uv run --project models/nhl`), so the backtest uses exactly the library versions the
+model is pinned to, whatever the pipeline itself has installed.
+
 A model version is a bundle: the parameters fitted for the current season (the score model, the
 win-probability calibration, the situational and goalie coefficients, the expected-goals model),
-the settings, and the code version that fitted them. `write_bundle()` collects it; `GameModel`
-serves its last stage - two teams' expected goals in, win, overtime and total out - so a
-registered version can be loaded and called without the model's database.
+the settings, and the code version that fitted them. `GameModel` serves its last stage - two
+teams' expected goals in; win, overtime and total out - so a registered version can be loaded and
+called without the model's database.
 """
 
 from __future__ import annotations
 
-import hashlib
 import json
-import os
-from dataclasses import asdict, dataclass
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-for _threads in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):  # as the model's own CLI does
-    os.environ.setdefault(_threads, "1")
-
-import mlflow.pyfunc  # noqa: E402
-import pandas as pd  # noqa: E402
+import mlflow.pyfunc
+import pandas as pd
 
 NAME = "nhl"
 REGISTERED_MODEL = "nhl-game-model"
-# Settings that say where things are or how they're shown, not what the model does.
-NOT_MODEL_SETTINGS = ("paths", "ingest", "odds_source", "espn_odds", "odds_api", "betting", "daily", "power_rankings")
-METRICS = ("log_loss", "brier", "accuracy", "ece", "totals_mae", "totals_bias")
+REPO = Path(__file__).resolve().parents[3]
+MODEL_DIR = REPO / "models" / "nhl"
+WORKER = Path(__file__).with_name("nhl_worker.py")
 
 
 @dataclass(frozen=True)
@@ -55,97 +58,56 @@ class Evaluation:
     report_markdown: str
     calibration_svg: str
     current_season: int
+    bundle: Path | None = None    # the folder holding bundle.json, when one was asked for
 
 
-def _config():
-    from core.config import PROJECT_ROOT, load_config
-
-    return load_config(PROJECT_ROOT / "config" / "nhl.yaml")
-
-
-def _flatten(values: dict, prefix: str = "") -> dict[str, Any]:
-    flat: dict[str, Any] = {}
-    for key, value in values.items():
-        dotted = f"{prefix}{key}"
-        if isinstance(value, dict):
-            flat.update(_flatten(value, dotted + "."))
-        else:
-            flat[dotted] = value
-    return flat
+def _in_model_env(*args: str) -> dict:
+    """Run nhl_worker.py with the model's own locked environment; returns what it wrote."""
+    uv = shutil.which("uv")
+    if uv is None:
+        raise RuntimeError("uv is not on PATH: it runs the model in its own environment")
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "out.json"
+        command = [uv, "run", "--quiet", "--project", str(MODEL_DIR), "python", str(WORKER), args[0], str(out), *args[1:]]
+        done = subprocess.run(command, cwd=MODEL_DIR, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if done.returncode != 0:
+            raise RuntimeError(f"the NHL model's run failed:\n{done.stdout[-2000:]}{done.stderr[-4000:]}")
+        return json.loads(out.read_text(encoding="utf-8"))
 
 
-def evaluate(rerun: bool = False) -> Evaluation:
+def database_path() -> Path:
+    """The model's live database."""
+    return Path(_in_model_env("database")["database"])
+
+
+def describe_data(database: Path) -> dict[str, Any]:
+    """What a copy of the database holds, for a snapshot's manifest."""
+    from contextlib import closing
+
+    with closing(sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True)) as conn:
+        games, through = conn.execute("SELECT COUNT(*), MAX(date) FROM games WHERE home_score IS NOT NULL").fetchone()
+        (shots,) = conn.execute("SELECT COUNT(*) FROM shots").fetchone()
+        (predictions,) = conn.execute("SELECT COUNT(*) FROM predictions").fetchone()
+    return {"games_final": games, "through": through, "shots": shots, "predictions": predictions}
+
+
+def evaluate(rerun: bool = False, database: Path | None = None, bundle: Path | None = None) -> Evaluation:
     """Backtest the model and its baselines and score them. Reads a stored backtest back when this
-    exact version has one (seconds); otherwise runs it (minutes) and stores it, as `nhl report` does."""
-    from contextlib import closing
-
-    from core.config import model_version
-    from core.data import db, fit_cache
-    from pipelines import backtest_report
-
-    config = _config()
-    with closing(db.connect(config.path("paths.db"))) as conn:
-        db.migrate(conn)
-        result = backtest_report.run(conn, config, rerun=rerun)
-        digests = fit_cache._data_digests(conn)
-        (current,) = conn.execute("SELECT MAX(season) FROM games").fetchone()
-    comparison = result.comparison
-    runs = []
-    for name, pooled in comparison.pooled.items():
-        runs.append(Run(
-            name=name,
-            model_version=result.versions.get(name, "baseline"),
-            changed=dict(backtest_report.VARIANTS.get(name, {})),
-            pooled={m: float(getattr(pooled, m)) for m in METRICS},
-            by_season={int(s): {m: float(getattr(scores, m)) for m in METRICS}
-                       for s, scores in comparison.by_season[name].items()},
-            games=int(pooled.games),
-        ))
-    settings = _flatten({k: v for k, v in config.values.items() if k not in NOT_MODEL_SETTINGS})
-    digest = hashlib.sha256(json.dumps(digests, sort_keys=True).encode()).hexdigest()[:12]
-    assert model_version(config) == result.versions[backtest_report.MODEL]
-    return Evaluation(runs, settings, tuple(int(s) for s in comparison.seasons), digest,
-                      backtest_report.report_markdown(result), backtest_report.calibration_svg(result), int(current))
-
-
-def write_bundle(folder: Path, evaluation: Evaluation) -> Path:
-    """Collect the model version into `folder`: the current season's fitted parameters, the
-    settings and the code version. Returns the folder."""
-    from contextlib import closing
-
-    from core.config import model_version
-    from core.data import db
-
-    config = _config()
-    fits = config.path("paths.db").parent / "fits"
-    season = evaluation.current_season
-    folder.mkdir(parents=True, exist_ok=True)
-    fitted = {}
-    for kind in ("game_params", "calibration", "adjustment", "uncertainty_scale"):
-        files = sorted(fits.glob(f"{kind}-{season}-*.json"), key=lambda p: p.stat().st_mtime)
-        if files:  # the newest: the one fitted by the code and data in force
-            fitted[kind] = json.loads(files[-1].read_text(encoding="utf-8"))
-    for required in ("game_params", "calibration"):
-        if required not in fitted:
-            raise FileNotFoundError(f"no fitted {required} for {season} in {fits}: run `nhl daily` or `nhl report` first")
-    with closing(db.connect(config.path("paths.db"))) as conn:
-        row = conn.execute("SELECT train_seasons, spec, coefficients, n_train FROM xg_models WHERE season = ?",
-                           (season,)).fetchone()
-    if row is not None:
-        fitted["xg_model"] = {"train_seasons": row[0], "spec": json.loads(row[1]), "coefficients": json.loads(row[2]),
-                              "n_train": row[3]}
-    bundle = {
-        "model": NAME,
-        "model_version": model_version(config),
-        "season": season,
-        "data_digest": evaluation.data_digest,
-        "score_model": {"max_goals": config["score_model.max_goals"],
-                        "empty_net_leads": list(config["score_model.empty_net_leads"])},
-        "fitted": fitted,
-        "settings": evaluation.settings,
-    }
-    (folder / "bundle.json").write_text(json.dumps(bundle, indent=1, default=str), encoding="utf-8")
-    return folder
+    exact version has one (seconds); otherwise runs it (minutes) and stores it, as `nhl report` does.
+    `database`: score a copy of the data (a snapshot) instead of the live database. `bundle`: also
+    write the model version's bundle.json into this folder."""
+    args = ["evaluate"]
+    if rerun:
+        args.append("--rerun")
+    if database is not None:
+        args += ["--database", str(database)]
+    if bundle is not None:
+        args += ["--bundle", str(bundle)]
+    raw = _in_model_env(*args)
+    runs = [Run(r["name"], r["model_version"], r["changed"], r["pooled"],
+                {int(s): scores for s, scores in r["by_season"].items()}, r["games"]) for r in raw["runs"]]
+    return Evaluation(runs, raw["settings"], tuple(raw["seasons"]), raw["data_digest"], raw["report_markdown"],
+                      raw["calibration_svg"], raw["current_season"], bundle)
 
 
 class GameModel(mlflow.pyfunc.PythonModel):
@@ -174,7 +136,3 @@ class GameModel(mlflow.pyfunc.PythonModel):
             rows.append({"p_home_win": derived.p_home_win(dist), "p_overtime": derived.p_regulation_tie(dist),
                          "expected_total": derived.expected_total(dist)})
         return pd.DataFrame(rows, index=model_input.index)
-
-
-def run_dict(run: Run) -> dict:
-    return asdict(run)

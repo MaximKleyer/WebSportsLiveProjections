@@ -2,10 +2,12 @@
 
     uv run track nhl             # backtest the model and its baselines, log one run each
     uv run track nhl --register  # ...and register the model's bundle; promote it if it's the best yet
+    uv run track nhl --from-snapshot --rerun   # reproduce: backtest from scratch on the versioned data snapshot
     uv run mlflow ui --backend-store-uri sqlite:///mlflow.db    # then open http://127.0.0.1:5000
 
 What a run records, so any result can be traced back and rebuilt:
-  params     the model's settings, the code version (model_version) and a digest of the data
+  params     the model's settings, the code version (model_version), a digest of the data and
+             the hash of the DVC snapshot git points at (data_version)
   metrics    log loss, Brier score, accuracy, calibration error (ECE) and totals error, over all
              scored seasons and season by season
   artifacts  the backtest report, the calibration chart and the model bundle
@@ -22,13 +24,14 @@ S3 when the pipeline moves to AWS.
 from __future__ import annotations
 
 import argparse
+import shutil
 import tempfile
 from pathlib import Path
 
 import mlflow
 from mlflow import MlflowClient
 
-from sports_pipeline import nhl
+from sports_pipeline import data, nhl
 
 ROOT = Path(__file__).resolve().parents[2]  # pipeline/
 TRACKING_URI = f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
@@ -50,22 +53,38 @@ def _logged(experiment_id: str, model_version: str, forecast: str) -> bool:
     return bool(runs)
 
 
-def track(model, register: bool, rerun: bool, force: bool) -> None:
+def track(model, register: bool, rerun: bool, force: bool, from_snapshot: bool = False) -> None:
     experiment_id = _experiment(f"{model.NAME}-game-model")
-    evaluation = model.evaluate(rerun=rerun)
+    source = "live"
+    if from_snapshot:
+        # Reproduce on the versioned data: a scratch copy, so the snapshot itself is never written to.
+        snapshot = data.snapshot_dir(model.NAME) / model.database_path().name
+        if not snapshot.exists():
+            raise SystemExit(f"no snapshot at {snapshot}: run `dvc pull` (or `uv run snapshot {model.NAME}`) first")
+        with tempfile.TemporaryDirectory() as scratch:
+            copy = Path(scratch) / snapshot.name
+            shutil.copyfile(snapshot, copy)
+            evaluation = model.evaluate(rerun=rerun, database=copy)
+        source, register = "snapshot", False
+    else:
+        bundle_dir = Path(tempfile.mkdtemp(prefix='bundle-')) if register else None
+        evaluation = model.evaluate(rerun=rerun, bundle=bundle_dir)
+    version = data.data_version(model.NAME) or "none"
     main = next(r for r in evaluation.runs if not r.changed and r.model_version != "baseline")
     client = MlflowClient()
     for run in evaluation.runs:
-        if not force and _logged(experiment_id, run.model_version, run.name):
+        if not force and not from_snapshot and _logged(experiment_id, run.model_version, run.name):
             print(f"  already logged: {run.name} ({run.model_version})")
             continue
         with mlflow.start_run(experiment_id=experiment_id, run_name=run.name) as active:
             mlflow.set_tags({"forecast": run.name, "model_version": run.model_version, "sport": model.NAME,
+                             "data_source": source, "data_version": version,
                              "kind": "model" if run is main else "baseline",
                              "changed": ", ".join(f"{k}={v}" for k, v in run.changed.items()) or "nothing"})
             settings = {**evaluation.settings, **run.changed}
             mlflow.log_params({k: str(v)[:500] for k, v in settings.items()})
             mlflow.log_params({"model_version": run.model_version, "data_digest": evaluation.data_digest,
+                               "data_version": version, "data_source": source,
                                "seasons_scored": ", ".join(map(str, evaluation.seasons)), "games": run.games})
             mlflow.log_metrics(run.pooled)
             for season, scores in sorted(run.by_season.items()):
@@ -77,7 +96,7 @@ def track(model, register: bool, rerun: bool, force: bool) -> None:
                     (tmp / "backtest_calibration.svg").write_text(evaluation.calibration_svg, encoding="utf-8")
                     mlflow.log_artifacts(str(tmp), artifact_path="report")
                     if register:
-                        bundle = model.write_bundle(tmp / "bundle", evaluation)
+                        bundle = evaluation.bundle
                         info = mlflow.pyfunc.log_model(
                             name="model", python_model=model.GameModel(), artifacts={"bundle": str(bundle)},
                             input_example=_example(), registered_model_name=model.REGISTERED_MODEL,
@@ -119,8 +138,10 @@ def main() -> None:
     parser.add_argument("--register", action="store_true", help="register the model's bundle; promote it if it's the best yet")
     parser.add_argument("--rerun", action="store_true", help="backtest again even if this model version is stored")
     parser.add_argument("--force", action="store_true", help="log runs again even if this version's are logged")
+    parser.add_argument("--from-snapshot", action="store_true",
+                        help="score the DVC data snapshot (data/<model>/) instead of the live database")
     args = parser.parse_args()
-    track(MODELS[args.model], args.register, args.rerun, args.force)
+    track(MODELS[args.model], args.register, args.rerun, args.force, args.from_snapshot)
 
 
 if __name__ == "__main__":

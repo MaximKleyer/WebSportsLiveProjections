@@ -1,0 +1,11 @@
+# Add patterns of files dvc should ignore, which could improve
+# the performance. Learn more at
+# https://dvc.org/doc/user-guide/dvcignore
+
+# Nothing DVC tracks lives in these: skipping them keeps its scans fast.
+web/
+desktop/
+models/
+**/.venv/
+**/node_modules/
+pipeline/mlartifacts/
